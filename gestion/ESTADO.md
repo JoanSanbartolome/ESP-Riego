@@ -27,7 +27,6 @@ Una spec cada vez, porque comparten carpeta.
 
 ## Pendiente del usuario
 
-- Guarda: si también se analiza el código en línea (`-c`, heredoc), opción 3 de DEC-0020. Hoy no (M9).
 - Rieles: para J2 y U5, al ras, se confirma en la revisión DFM antes del pedido (DEC-0019).
 - En el prototipo: que las válvulas instaladas caben en REL-11 (`salidas.md` §13.10); T_J de U4 (60 °C/W con cobre es una suposición); arranque con *fold-back* de U4.
 
