@@ -2,15 +2,15 @@
 id: SPEC-0036
 titulo: Mantenimiento del esquema v2.0-sch
 fase: 4
-estado: abierta
+estado: cerrada
 responsable: ing-diseno
 revisor: ing-validacion
 rama: spec/SPEC-0036-mantenimiento-v2-sch
 requisitos: [FAB-05, KIC-06, ALI-13]
 depende_de: []
 creada: 2026-11-19
-cerrada:
-validacion:
+cerrada: 2026-11-30
+validacion: VAL-0036-01
 ---
 
 # SPEC-0036 · Mantenimiento del esquema v2.0-sch
@@ -71,3 +71,6 @@ Nivel **completo** (pieza alternativa y esquema; DEC-0005), con poco alcance.
 |---|---|---|---|---|---|---|
 | 2026-11-19 | coordinador | Crea la spec (propuesta) | | | | |
 | 2026-11-27 | coordinador | Abre la spec |  |  |  |  |
+| 2026-11-30 | ing-diseno | U1 con TPS26632RGET de alternativa, cifra de BUS_24V en la raíz y justify en hoja.py extraer | 01-ing-diseno | 164127 | 73 | 25 |
+| 2026-11-30 | ing-validacion | VAL-0036-01 — APROBADO_CON_OBSERVACIONES | VAL-0036-01 | 148020 | 57 | 10 |
+| 2026-11-30 | coordinador | Cierra la spec | VAL-0036-01 (APROBADO_CON_OBSERVACIONES) |  |  |  |

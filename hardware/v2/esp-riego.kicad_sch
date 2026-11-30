@@ -606,7 +606,7 @@
 		)
 		(uuid "407c8a43-fbeb-447f-92f9-be8fe30595a9")
 	)
-	(text "24 V CC, 5,1 A máx. (ALI-12)"
+	(text "24 V tras U1, ≤ 4,57 A (ALI-13)"
 		(exclude_from_sim no)
 		(at 68.58 31.75 0)
 		(effects

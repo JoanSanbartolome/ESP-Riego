@@ -51,7 +51,7 @@ Montaje de un bloque = cuota Extended × 3,07 $ / N + juntas SMT × 0,0016 + jun
 - Cuatro fuentes de calor con cobre pedido (U1 300, U2 300, U4 400, Q1 250 mm²); en b4 todas quedan justo en el margen de +10 % (U1 331/330, Q1 276/275, U2 319/315 con +5 %).
 - U1 VQFN-24 de 0,5 mm con EP y vías de 0,3/0,6 (FAB-02; la huella `_ThermalVias` no vale); JP1 a mano junto a U1.
 - C1 electrolítico de 10 mm de alto: cuenta como pieza alta para pulsadores y LED (P05, L01).
-- **Stock:** U4 (C15578, hasta SPEC-0037) 0 uds, resuelto con P4 (AP2114H, 2 300 uds el 2026-11-23); U1 (C1850278) 93 uds, sin alternativa con stock (VAL-0032-01-01, §8.9).
+- **Stock:** U4 (C15578, hasta SPEC-0037) 0 uds, resuelto con P4 (AP2114H, 2 300 uds el 2026-11-23); U1 (C1850278) 93 uds, sin alternativa con stock (VAL-0032-01-01, §8.9); desde SPEC-0036, alternativa TPS26632RGET (C2862529): 37 + 34 = 71 uds el 2026-11-27 (`alimentacion.md` §7).
 
 **Soluciones:**
 
@@ -208,7 +208,7 @@ Clases de JLCPCB (*PCB Assembly Capabilities*, https://jlcpcb.com/capabilities/p
 | P4 | U4 → AP2114H-3.3TRG1 (C150716; stock 0 de la de TI) | 0,16 | 0,07 | Medio | ALI-07, ALI-08 | Aplicada (SPEC-0038) |
 | P8 | U4 → AMS1117 | por determinar | — | Alto | ALI-07 | Usuario (no recomendada) |
 | ~~P5~~ | R15 al 1 % | 0 | 0 | ALI-09 en 3,68 % con la caída de F1 + Q1 | ALI-09 | Retirada (DEC-0018) |
-| 8.9 | U1 RGET como segunda fuente | −0,04 | −0,04 | Bajo | ALI-13 | Usuario |
+| 8.9 | U1 RGET como segunda fuente | −0,04 | −0,04 | Bajo | ALI-13 | Usuario: aceptada (2026-11-27); aplicada (SPEC-0036) |
 | §7 | Rieles (si JLCPCB los exige) | coste sin publicar | — | — | DEC-0016 | Usuario |
 | S2 | Dos caras (Standard) | −18,19 | −1,98 | — | FAB-06 | No se propone |
 

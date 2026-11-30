@@ -237,9 +237,11 @@ def extraer(archivo, forzar=False):
         elif n == "no_connect":
             puntos.setdefault(clave(at[1], at[2]), []).append(("NC", None))
         elif n == "text":
-            fuente = uno(uno(nodo, "effects", []), "font", [])
+            efectos = uno(nodo, "effects", [])
+            fuente, just = uno(efectos, "font", []), uno(efectos, "justify")
             textos.append({"x": float(at[1]), "y": float(at[2]), "tam": float(val(fuente, "size", "1.27")),
-                           "negrita": val(fuente, "bold", "no") == "yes", "texto": nodo[1]})
+                           "negrita": val(fuente, "bold", "no") == "yes", "texto": nodo[1],
+                           "justify": " ".join(just[1:]) if just else ""})    # "" = sin justify (centrado)
         elif n == "wire":
             cables.append([[float(p[1]), float(p[2])] for p in hijos(uno(nodo, "pts", []), "xy")])
         elif n == "junction":
@@ -658,8 +660,10 @@ def generar(desc, carpeta, nombre_proy, nombre_hoja, base=None, tabla=None, forz
         uid = viejos["otros"].get(("text", t["texto"]) + clave(t["x"], t["y"])) or U()
         negrita = "\n\t\t\t\t(bold yes)" if t.get("negrita") else ""
         tam = num(t.get("tam", 1.27))
+        just = t.get("justify", "left bottom")
+        just = f"\n\t\t\t(justify {just})" if just else ""                    # "" = centrado, sin justify
         textos.append(f'\t(text "{esc(t["texto"])}"\n\t\t(exclude_from_sim no)\n\t\t(at {num(t["x"])} {num(t["y"])} 0)\n\t\t(effects\n'
-                      f'\t\t\t(font\n\t\t\t\t(size {tam} {tam}){negrita}\n\t\t\t)\n\t\t\t(justify {t.get("justify", "left bottom")})\n\t\t)\n'
+                      f'\t\t\t(font\n\t\t\t\t(size {tam} {tam}){negrita}\n\t\t\t){just}\n\t\t)\n'
                       f'\t\t(uuid "{uid}")\n\t)\n')
 
     caj = desc.get("cajetin", {})

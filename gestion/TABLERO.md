@@ -2,15 +2,9 @@
 
 <!-- Generado por herramientas/gestion.py: no editar a mano. -->
 
-Specs por estado: propuesta 0 · abierta 1 · cerrada 35 · descartada 4.
+Specs por estado: propuesta 0 · abierta 0 · cerrada 36 · descartada 4.
 
-## Abiertas (1)
-
-| Spec | Título | Fase | Responsable | Rama | Validación | Creada | Cerrada |
-|---|---|---|---|---|---|---|---|
-| [SPEC-0036](specs/SPEC-0036-mantenimiento-v2-sch.md) | Mantenimiento del esquema v2.0-sch | 4 | ing-diseno | `spec/SPEC-0036-mantenimiento-v2-sch` | — | 2026-11-19 | — |
-
-## Cerradas (35)
+## Cerradas (36)
 
 | Spec | Título | Fase | Responsable | Rama | Validación | Creada | Cerrada |
 |---|---|---|---|---|---|---|---|
@@ -46,6 +40,7 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 35 · descartada 4.
 | [SPEC-0033](specs/SPEC-0033-requisitos-v07.md) | Requisitos v0.7 | 3 | coordinador | `spec/SPEC-0033-requisitos-v07` | VAL-0033-02 (APROBADO) | 2026-11-17 | 2026-11-17 |
 | [SPEC-0034](specs/SPEC-0034-limites-salidas.md) | Límites de uso de las salidas | 3 | ing-diseno | `spec/SPEC-0034-limites-salidas` | VAL-0034-02 (APROBADO) | 2026-11-17 | 2026-11-17 |
 | [SPEC-0035](specs/SPEC-0035-esquema-legible.md) | Esquema legible | 3 | ing-diseno | `spec/SPEC-0035-esquema-legible` | VAL-0035-02 (APROBADO_CON_OBSERVACIONES) | 2026-11-17 | 2026-11-18 |
+| [SPEC-0036](specs/SPEC-0036-mantenimiento-v2-sch.md) | Mantenimiento del esquema v2.0-sch | 4 | ing-diseno | `spec/SPEC-0036-mantenimiento-v2-sch` | VAL-0036-01 (APROBADO_CON_OBSERVACIONES) | 2026-11-19 | 2026-11-30 |
 | [SPEC-0037](specs/SPEC-0037-colocacion-en-texto.md) | Colocación iterada en texto (experimento M10) | 4 | ing-diseno | `spec/SPEC-0037-colocacion-en-texto` | VAL-0037-02 (APROBADO_CON_OBSERVACIONES) | 2026-11-19 | 2026-11-23 |
 | [SPEC-0038](specs/SPEC-0038-cambios-del-estudio-de-coste-en.md) | Cambios del estudio de coste en hardware/v2 | 4 | ing-diseno | `spec/SPEC-0038-cambios-del-estudio-de-coste-en` | VAL-0038-01 (APROBADO_CON_OBSERVACIONES) | 2026-11-23 | 2026-11-24 |
 | [SPEC-0039](specs/SPEC-0039-revision-general.md) | Revisión general: documentación, decisiones vigentes, memorias y ruido | 4 | coordinador | `spec/SPEC-0039-revision-general` | VAL-0039-02 (APROBADO) | 2026-11-24 | 2026-11-26 |
@@ -75,6 +70,7 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 35 · descartada 4.
 | [SPEC-0033](specs/SPEC-0033-requisitos-v07.md) | 2 | 127 583 | — | — |
 | [SPEC-0034](specs/SPEC-0034-limites-salidas.md) | 5 | 942 512 | 219 | 40 |
 | [SPEC-0035](specs/SPEC-0035-esquema-legible.md) | 6 | 1 603 105 | 550 | 157 |
+| [SPEC-0036](specs/SPEC-0036-mantenimiento-v2-sch.md) | 2 | 312 147 | 130 | 35 |
 | [SPEC-0037](specs/SPEC-0037-colocacion-en-texto.md) | 9 | 2 341 410 | 692 | 301 |
 | [SPEC-0038](specs/SPEC-0038-cambios-del-estudio-de-coste-en.md) | 5 | 805 382 | 245 | 54 |
 | [SPEC-0039](specs/SPEC-0039-revision-general.md) | 5 | 1 124 668 | 322 | 101 |
@@ -83,8 +79,8 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 35 · descartada 4.
 
 | Agente | Arranques | Tokens | Acciones | Min |
 |---|---|---|---|---|
-| ing-diseno | 29 | 7 309 230 | 2 195 | 783 |
-| ing-validacion | 27 | 3 798 856 | 949 | 224 |
+| ing-diseno | 30 | 7 473 357 | 2 268 | 808 |
+| ing-validacion | 28 | 3 946 876 | 1 006 | 234 |
 | jr-conformidad | 10 | 951 708 | 328 | 49 |
 
 ## Decisiones
@@ -165,6 +161,7 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 35 · descartada 4.
 | [VAL-0034-02](informes/VAL-0034-02.md) | SPEC-0034 | APROBADO | `8023a90` | 2026-11-17 |
 | [VAL-0035-01](informes/VAL-0035-01.md) | SPEC-0035 | APROBADO_CON_OBSERVACIONES | `f2d472b` | 2026-11-18 |
 | [VAL-0035-02](informes/VAL-0035-02.md) | SPEC-0035 | APROBADO_CON_OBSERVACIONES | `6a1a6b4` | 2026-11-18 |
+| [VAL-0036-01](informes/VAL-0036-01.md) | SPEC-0036 | APROBADO_CON_OBSERVACIONES | `3dbde7e` | 2026-11-30 |
 | [VAL-0037-01](informes/VAL-0037-01.md) | SPEC-0037 | APROBADO_CON_OBSERVACIONES | `86ceba5` | 2026-11-23 |
 | [VAL-0037-02](informes/VAL-0037-02.md) | SPEC-0037 | APROBADO_CON_OBSERVACIONES | `adcdf05` | 2026-11-23 |
 | [VAL-0038-01](informes/VAL-0038-01.md) | SPEC-0038 | APROBADO_CON_OBSERVACIONES | `41f843b` | 2026-11-24 |
