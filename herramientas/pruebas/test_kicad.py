@@ -803,6 +803,27 @@ class Hoja(unittest.TestCase):
             self.assertIn(mensaje, error)
             self.assertFalse((TMP / "raiz_no.kicad_sch").exists())
 
+    def test_raiz_ida_y_vuelta(self):
+        """extraer + generar de la raíz da el mismo archivo salvo las UUID (VAL-0032-01-03): los textos conservan su
+        justify (las tres notas de la derecha van en «left», sin «bottom»); un justify vacío se escribe centrado."""
+        proy = copia("v2_raiz_vuelta")
+        raiz, desc = proy / "esp-riego.kicad_sch", TMP / "raiz_vuelta.json"
+        sin_uuid = lambda ruta: re.sub(r'\(uuid "[^"]*"\)', "(uuid)",  # noqa: E731
+                                       _comun.leer(ruta).replace("\r\n", "\n")).splitlines()
+        codigo, salida, error = correr("hoja", "extraer", raiz, "-o", desc)
+        self.assertEqual(codigo, 0, salida + error)
+        d = json.loads(desc.read_text(encoding="utf-8"))
+        codigo, salida, error = correr("hoja", "generar", desc, "--proyecto", proy, "-o", raiz)
+        self.assertEqual(codigo, 0, salida + error)
+        self.assertEqual(sin_uuid(raiz), sin_uuid(BASE / "v2" / "esp-riego.kicad_sch"))
+        self.assertEqual(sorted(t.get("justify", "?") for t in d["textos"]), ["left"] * 3 + ["left bottom"] * 3)
+        d["textos"][0]["justify"] = ""                                                  # centrado: sin justify
+        desc.write_text(json.dumps(d), encoding="utf-8")
+        self.assertEqual(correr("hoja", "generar", desc, "--proyecto", proy, "-o", raiz)[0], 0)
+        texto = _comun.leer(raiz).replace("\r\n", "\n")
+        bloque = texto[texto.index(f'(text "{d["textos"][0]["texto"]}"'):]
+        self.assertNotIn("justify", bloque[:bloque.index("(uuid")])
+
     def test_netlist_plan(self):
         """hoja.py netlist --plan: cada red del plan, con exactamente esos pines; NC; sección; entradas sin interpretar."""
         doc = TMP / "plan.md"
