@@ -291,6 +291,10 @@ En la v0.9 (SPEC-0039, DEC-0019):
 
 - D5 (caja) se aplaza hasta terminar la PCB y D6 queda en 1 oz provisional. No cambia ningún requisito.
 
+En la v0.10 (SPEC-0040, DEC-0016, DEC-0019):
+
+- FAB-08: «Ancho ≤ 100 mm y alto ≈ 70 mm (± 5 mm)» pasa a «100 × 100 mm como máximo», dentro del precio de JLCPCB para ≤ 100 × 100 mm. Los 4 taladros M3 no cambian.
+
 ## 10. Historial
 
 | Versión | Fecha | Cambios | Spec · decisión |

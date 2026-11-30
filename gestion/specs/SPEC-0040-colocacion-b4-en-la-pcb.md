@@ -29,10 +29,11 @@ La PCB de `hardware/v2` queda con la colocación b4 que el usuario aprobó sobre
     - dibujar en `Edge.Cuts` la isla del SHT40 (U13) y sus ranuras según `sensores.md` §6, con el puente por donde pasan I2C y la alimentación (`mcu.md` §12, fila I2C); ancho de ranura y radios dentro de las reglas de fresado de JLCPCB, con su página y fecha;
     - si la isla obliga a mover piezas, solo las imprescindibles, listadas en el parte con su desplazamiento, y la tabla `colocacion-b4.csv` al día;
     - comprobar que no hay nada dentro de la zona prohibida de U5 (la huella actual, 15 mm a cada lado);
-    - imagen nueva `docs/diseno/colocacion-b4.png` con `vista.py placa`.
+    - imagen nueva `docs/diseno/colocacion-b4.png` con `vista.py placa`;
+    - tras VAL-0040-01: un `.kicad_dru` con **solo** la regla que exime de `silk_clearance` al borde la serigrafía de J2, U5 y J10 (al ras por DEC-0016 y DEC-0017); el papel de la PCB en A3 para que el cajetín no pise la placa.
   - El coordinador, en la rama: FAB-08 y la fila «Tamaño» de `docs/02` §2 a 100 × 100 mm; `docs/02` §7 (D5 y D6) y `docs/03` (fase 4) según DEC-0019.
 - Excluye:
-  - clases de red, `.kicad_dru` y rutado (specs siguientes);
+  - clases de red, el resto del `.kicad_dru` y rutado (specs siguientes);
   - la zona de U5 de un solo lado con recorte de la placa (HDG Fig. 26) y el recorte que dependa de la caja (D5);
   - cambiar huellas, símbolos o el esquema;
   - la decisión de U5 sin rieles (pendiente del usuario; no cambia la colocación aprobada).
@@ -79,3 +80,4 @@ Nivel **completo** (primer hito de layout; DEC-0005 y manual, paso 6).
 | 2026-11-30 | ing-diseno | sensores.md con las decisiones del usuario sobre la isla y su serigrafía | 01-ing-diseno | 4846 | 4 | 0 |
 | 2026-11-30 | coordinador | Usuario: acepta la isla de 7,2 × 11 mm y las referencias de U13 y C47 sobre ella | | | | |
 | 2026-11-30 | ing-validacion | VAL-0040-01 — RECHAZADO | VAL-0040-01 | 189000 | 66 | 15 |
+| 2026-11-30 | coordinador | Amplía el alcance tras VAL-0040-01 (01 y 02): regla de serigrafía al borde y papel A3 | VAL-0040-01 | | | |
