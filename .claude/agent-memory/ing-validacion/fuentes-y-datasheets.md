@@ -18,3 +18,4 @@ metadata:
 - Cuando un estudio cita una tabla de «valores típicos», se busca en el texto un «must» o «required». Por qué: en el LMR36520 (p. 20) el mínimo de entrada es obligatorio. Fuente: VAL-0037-01.
 - El stock cambia en días: se vuelve a consultar con `jlc.py` el de las piezas de la placa que cite el estudio. Por qué: el fusible C44479 pasó de 22 770 a 0 en 10 días. Fuente: VAL-0006-01.
 - Los datasheets locales están en `hardware/componentes/datasheets/`: los pines se cotejan con `pdftotext -layout` de su pinout, y para el cajetín basta `Read` del PDF exportado con `pages`. Por qué: evita descargas. Fuente: VAL-0016-01, VAL-0019-01.
+- TPS2663 (SLVSE94G rev. G, ti.com, 59 pp., página impresa = página del PDF): tabla de comparación p. 2, §8.3.4 (OVP, 34,3 V) p. 20, *Package Option Addendum* pp. 43-45 y *Pack Materials* p. 47; el PDF pesa 5,7 MB y no está en local. Por qué: los documentos citaban §8.3.4 en la p. 19. Fuente: VAL-0036-01.
