@@ -1,0 +1,9 @@
+(version 1)
+
+# Serigrafía de las huellas al ras del borde: J2 (USB-C) y J10 (IDC) al ras por DEC-0016 y DEC-0017, y el extremo
+# de la antena de U5 al ras por DEC-0016. Su serigrafía cruza Edge.Cuts y JLCPCB la recorta al fabricar; esta regla
+# quita esos avisos silk_edge_clearance y deja la comprobación para el resto (VAL-0040-01-01, SPEC-0040).
+(rule "Serigrafia de J2, U5 y J10 al ras del borde"
+	(layer "F.SilkS")
+	(condition "B.Layer == 'Edge.Cuts' && (A.memberOfFootprint('J2') || A.memberOfFootprint('U5') || A.memberOfFootprint('J10'))")
+	(constraint silk_clearance (min -10mm)))

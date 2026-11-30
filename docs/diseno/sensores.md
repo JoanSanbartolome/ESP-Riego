@@ -46,7 +46,7 @@ Restricciones de layout (filas listas para `docs/diseno/restricciones.csv`; just
 | I2C_SDA, I2C_SCL (tramo hasta U13) | ≤ 0,7 mA | 0,25 mm (`Default`) | 0,2 mm | Por el puente; **≥ 20 mm de pista** entre el borde del plano y los pads de U13; sin vías en la isla | No ensanchar: el cobre es el 70 % de la fuga térmica (§5.2). Refina la fila I2C de `mcu.md` §12 |
 | +3V3, GND (tramo hasta U13) | ≤ 0,5 mA | 0,25 mm (`Default`) | 0,2 mm | Una pista de cada por el puente, **sin plano**; C47 a ≤ 2 mm entre los pads 3 (VDD) y 4 (VSS), en la isla | Mismo criterio de longitud que el I²C |
 | Distancias de la isla | — | — | — | Borde de la isla a **≥ 20 mm** de L1/U2 (buck), U4 (LDO), U1/Q1/F1 (limitador y entrada) y U7–U12 (*high-side*); a **≥ 15 mm** de U5 y de su zona de antena (`mcu.md` §12) | Objetivo del autor, no requisito: el *floorplan* puede justificar menos (§6.3) |
-| U13 (orientación) | — | — | — | Cara superior, apertura hacia arriba y frente a las rejillas de la caja; sin barniz, etiquetas ni adhesivos sobre la isla. Las referencias de U13 y C47 y la marca del pin 1 de U13 se quedan sobre la isla (T11/T13 de DEC-0016; usuario, 2026-11-30); ninguna otra serigrafía | AMB-02; SHT §2.3, p. 7 (contaminación). La rejilla la fija la caja (decisión D5) |
+| U13 (orientación) | — | — | — | Cara superior, apertura hacia arriba y frente a las rejillas de la caja; sin barniz, etiquetas ni adhesivos sobre la isla. Las referencias de U13 y C47 y la marca del pin 1 de U13 se quedan sobre la isla (T11/T13 de DEC-0016; usuario, 2026-11-30); ninguna serigrafía aparte de la de las huellas de U13 y C47 (VAL-0040-01-03) | AMB-02; SHT §2.3, p. 7 (contaminación). La rejilla la fija la caja (decisión D5) |
 
 ## 1. Datos de partida
 
