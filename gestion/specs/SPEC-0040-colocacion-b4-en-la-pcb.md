@@ -76,3 +76,4 @@ Nivel **completo** (primer hito de layout; DEC-0005 y manual, paso 6).
 | 2026-11-30 | coordinador | Crea la spec (propuesta) | | | | |
 | 2026-11-30 | coordinador | Abre la spec |  |  |  |  |
 | 2026-11-30 | ing-diseno | b4 aplicada a la PCB, 100 × 100 mm, isla del SHT40 y contorno.py | 01-ing-diseno | 286904 | 111 | 32 |
+| 2026-11-30 | ing-diseno | sensores.md con las decisiones del usuario sobre la isla y su serigrafía | 01-ing-diseno |  | 4 | 0 |

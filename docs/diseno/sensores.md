@@ -33,7 +33,7 @@ Resultados clave:
 - **Consumo:** 0,5 mA máx. midiendo y 2,2 µA de media a 1 medida/s; cuadra con los 0,5 mA de `mcu.md` §8.2. Calentador **sin usar** (§4).
 - **Autocalentamiento:** 2 mK a 1 medida/s; 0,49 K si se midiera sin parar: el firmware mide cada ≥ 10 s (§4.3).
 - **Aislamiento (AMB-02):** isla en el borde lateral, rodeada de ranuras con un solo puente y sin planos. Estimación: la isla sigue al **≈ 30 %** del calentamiento de la placa (frente al ≈ 100 % sin ranuras): **≈ 1,3 K en reposo y ≈ 7 K con la suma de 3,5 A de ALI-12** (caso de carga; ≈ 3 K, por ejemplo, con 6 salidas a 0,25 A). La diferencia (≈ 5,7 K; ≈ 1,7 K en el ejemplo) supera ± 0,5 °C: lo previsible es que haga falta la corrección **según las salidas activas** de AMB-02/FW-03, y **hay que recalcular la HR** con la temperatura corregida (§5, §8).
-- **Isla dibujada (SPEC-0040):** 7,2 × 11,0 mm en el borde izquierdo, ranura de 1,2 mm y un puente de 3,0 × 6,3 mm hacia abajo, junto al borde; más pequeña que los ≈ 10 × 12 mm pedidos (J2, U17 y la columna R75–R78 la cierran). Fracción recalculada **f ≈ 0,36** (0,29 con 10 × 12) (§6.5).
+- **Isla dibujada (SPEC-0040):** 7,2 × 11,0 mm en el borde izquierdo, ranura de 1,2 mm y un puente de 3,0 × 6,3 mm hacia abajo, junto al borde; más pequeña que los ≈ 10 × 12 mm pedidos (J2, U17 y la columna R75–R78 la cierran), aceptada por el usuario el 2026-11-30. Fracción recalculada **f ≈ 0,36** (0,29 con 10 × 12) (§6.5).
 - **Huella sin pad central** (oficial `…_NoCentralPad`); la instancia de la PCB enlaza el modelo 3D de respaldo (`sincronizar.py`, §7).
 - **Referencias:** U13 y **C47**. El paso 1 propuso C46, pero C46 ya existe en la hoja de salidas (4,7 µF a granel): se corrige `campos-sensores.csv`.
 
@@ -41,12 +41,12 @@ Restricciones de layout (filas listas para `docs/diseno/restricciones.csv`; just
 
 | Red | Corriente | Ancho mín. | Separación | Ubicación / keepout | Notas |
 |---|---|---|---|---|---|
-| Isla de U13 y C47 (ranuras) | — | — | Ranura ≥ 1,0 mm de ancho (fresado no metalizado); cobre a borde de ranura ≥ 0,5 mm (FAB-02) | **Borde lateral** (FAB-07), de preferencia el opuesto a la antena. Isla de ≈ 10 × 12 mm (mín. 6 × 8) en `Edge.Cuts`, rodeada de ranuras con **un solo puente** de 3 mm de ancho y ≥ 5 mm de largo | AMB-02. Un 2.º puente sin cobre solo si hace falta rigidez (sube la conducción < 0,3 mW/K) |
+| Isla de U13 y C47 (ranuras) | — | — | Ranura ≥ 1,0 mm de ancho (fresado no metalizado); cobre a borde de ranura ≥ 0,5 mm (FAB-02) | **Borde lateral** (FAB-07), de preferencia el opuesto a la antena. Isla de ≈ 10 × 12 mm (mín. 6 × 8) en `Edge.Cuts`, rodeada de ranuras con **un solo puente** de 3 mm de ancho y ≥ 5 mm de largo. **Dibujada de 7,2 × 11,0 mm, aceptada sin mover J2, U17 ni R75–R78 (usuario, 2026-11-30; §6.5)** | AMB-02. Un 2.º puente sin cobre solo si hace falta rigidez (sube la conducción < 0,3 mW/K) |
 | Isla y puente (sin planos) | — | — | — | Área de regla en **F.Cu y B.Cu** sobre la isla y el puente: sin relleno de cobre ni vías; pistas permitidas. Se suma el *keepout* F.Cu de la huella bajo el sensor | AMB-02; SHT §5.3, p. 16 («no copper under the sensor other than at the pin pads») |
 | I2C_SDA, I2C_SCL (tramo hasta U13) | ≤ 0,7 mA | 0,25 mm (`Default`) | 0,2 mm | Por el puente; **≥ 20 mm de pista** entre el borde del plano y los pads de U13; sin vías en la isla | No ensanchar: el cobre es el 70 % de la fuga térmica (§5.2). Refina la fila I2C de `mcu.md` §12 |
 | +3V3, GND (tramo hasta U13) | ≤ 0,5 mA | 0,25 mm (`Default`) | 0,2 mm | Una pista de cada por el puente, **sin plano**; C47 a ≤ 2 mm entre los pads 3 (VDD) y 4 (VSS), en la isla | Mismo criterio de longitud que el I²C |
 | Distancias de la isla | — | — | — | Borde de la isla a **≥ 20 mm** de L1/U2 (buck), U4 (LDO), U1/Q1/F1 (limitador y entrada) y U7–U12 (*high-side*); a **≥ 15 mm** de U5 y de su zona de antena (`mcu.md` §12) | Objetivo del autor, no requisito: el *floorplan* puede justificar menos (§6.3) |
-| U13 (orientación) | — | — | — | Cara superior, apertura hacia arriba y frente a las rejillas de la caja; sin serigrafía, barniz, etiquetas ni adhesivos sobre la isla | AMB-02; SHT §2.3, p. 7 (contaminación). La rejilla la fija la caja (decisión D5) |
+| U13 (orientación) | — | — | — | Cara superior, apertura hacia arriba y frente a las rejillas de la caja; sin barniz, etiquetas ni adhesivos sobre la isla. Las referencias de U13 y C47 y la marca del pin 1 de U13 se quedan sobre la isla (T11/T13 de DEC-0016; usuario, 2026-11-30); ninguna otra serigrafía | AMB-02; SHT §2.3, p. 7 (contaminación). La rejilla la fija la caja (decisión D5) |
 
 ## 1. Datos de partida
 
@@ -187,7 +187,8 @@ Cotas medidas en `hardware/v2` con `python herramientas/kicad/contorno.py medir 
 - **Por qué el puente va hacia abajo:** J2 cierra el lado de arriba y R75–R78 el de la derecha. Las cuatro pistas bajan por el puente y siguen, previsiblemente por la cara inferior, hasta R24/R25 y U18 (spec de rutado): el tramo sin plano supera los 20 mm de §5.3.
 - **Térmico (§5.2 con estas cotas):** G_pistas = 0,67 mW/K; G_FR-4 = 0,3 × (3 × 1,6 mm²) / 6,3 mm = 0,23 mW/K; G_isla = 10 × 2 × 79,2 mm² = 1,58 mW/K → **f = 0,90 / (0,90 + 1,58) = 0,36**. Con los 7,1 K/W de §5.1 (cota alta): ≈ 1,6 K en reposo y ≈ 8,7 K con 3,5 A; con 100 × 100 mm (5,0 K/W): ≈ 1,1 K y ≈ 6,1 K. No cambia la conclusión de §5.3: corrección según las salidas activas.
 - **Fresado de JLCPCB** («PCB Capabilities», https://jlcpcb.com/capabilities/pcb-capabilities, consultado 2026-11-30): «Min. Non-Plated Slots: 1.0mm»; «Slot Hole size Tolerance … Non-plated: ±0.2mm» (con 1,2 mm dibujados, ≥ 1,0 mm fabricados); «Rectangular holes and slots without rounded corners are not supported» (por eso los radios de 0,6 mm); Outline, Routed: «Copper clearance from routed slots: ≧0.2 mm» (manda FAB-02, 0,5 mm).
-- **Pendiente:** el área de regla en F.Cu y B.Cu sobre la isla y el puente (sin relleno ni vías, §6.2) va con las reglas (spec siguiente). Las referencias de U13 y C47, y la marca del pin 1 de la huella de U13, quedan sobre la isla: T11 y T13 (DEC-0016) piden la referencia junto a su pieza y visible, y la fila «U13 (orientación)» de §0 pide la isla sin serigrafía.
+- **Pendiente:** el área de regla en F.Cu y B.Cu sobre la isla y el puente (sin relleno ni vías, §6.2) va con las reglas (spec siguiente).
+- **Decisiones (usuario, 2026-11-30):** (a) se acepta la isla de 7,2 × 11,0 mm, sin mover J2, U17 ni R75–R78; (b) las referencias de U13 y C47 y la marca del pin 1 de la huella de U13 se quedan sobre la isla, como piden T11 y T13 (DEC-0016): la fila «U13 (orientación)» de §0 ya lo recoge.
 
 ## 7. Símbolo, huella y modelo 3D
 

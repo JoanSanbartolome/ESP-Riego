@@ -36,5 +36,5 @@ estado: parcial
 
 - DRC 0: los 11 `silk_edge_clearance` de J2, U5 y J10 no se quitan sin tocar sus huellas (fuera de alcance). Propuesta: una regla en el `.kicad_dru` de la spec siguiente que exima la serigrafía de esas tres huellas, o recortar su serigrafía en la librería.
 - `test_kicad.py` (fuera de mi zona): 6 casos dependen de la PCB anterior y fallan con la nueva (`Colocacion.test_cinco_fallos`, `test_extraer`; `ColocacionCriterios.test_placa_y_taladros`, `test_referencias_y_vuelta`, `test_seis_fallos`; `Verificar.test_zona_sin_rellenar`). Con la PCB de `c362082` en la copia pasan los 6 (`s40_correr_antes.py`): fijarlos a ese commit, como `v2_j10_vertical()`. Añadir la clase `Contorno` y `"contorno"` a `HERRAMIENTAS`.
-- Usuario: serigrafía de U13 y C47 sobre la isla (T11/T13 de DEC-0016 frente a «sin serigrafía» de `sensores.md` §0); y si basta una isla de 7,2 × 11 mm o se mueve J2, U17 o R75–R78.
 - Spec de reglas: área de regla en F.Cu y B.Cu sobre la isla y el puente (sin relleno ni vías).
+- Corrección (usuario, 2026-11-30): isla de 7,2 × 11,0 mm aceptada sin mover J2, U17 ni R75–R78, y referencias de U13 y C47 y marca del pin 1 de U13 sobre la isla (T11/T13): recogido en `sensores.md` §0 (fila de la isla y «U13 (orientación)») y §6.5; la PCB no cambia.
