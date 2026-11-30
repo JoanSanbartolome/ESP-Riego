@@ -13,7 +13,7 @@ Consulta de LCSC/JLCPCB: **2026-11-05**, API `selectSmtComponentList` de JLCPCB 
 | D2 | SMBJ33A (SPEC-0038, DEC-0018 P1; antes Littelfuse C224019, hasta SPEC-0037) | Hongjiacheng | C19077586 | Extended preferida · 49 715 (2026-11-23) | `esp-riego:SMBJ33A` (unidireccional, K = pin 1 = pad 1) / `Diode_SMD:D_SMB` | `SMBJ33A.md` |
 | D3 | SS310 (SPEC-0038, DEC-0018 P1; antes MDD C15874, hasta SPEC-0037) | Hongjiacheng | C7420364 | Extended preferida · 387 275 (2026-11-23) | `Device:D_Schottky` / `Diode_SMD:D_SMA` | `SS310.md` |
 | D4 | KT-0603R | Hubei KENTO | C2286 | **Basic** · 6 273 838 (JLCPCB, 2026-11-10; antes 6 683 182 el 2026-11-05) | `Device:LED` / `LED_SMD:LED_0603_1608Metric` | `KT-0603R.md` |
-| U1 | TPS26632RGER | TI | C1850278 | Extended · 1 631 | `Power_Management:TPS26632RGE` / `Package_DFN_QFN:Texas_RGE0024H_VQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm` (sin vías; las vías 0,3/0,6 al EP las pone el layout, SLVSE94G p. 39) | `TPS2663.md` |
+| U1 | TPS26632RGER (alternativa TPS26632RGET, C2862529 · 34 · 3,58 $ a 1 ud, 2026-11-27: la misma pieza en bobina de 250; SPEC-0036) | TI | C1850278 | Extended · 37 · 3,53 $ a 1 ud (2026-11-27; 1 631 el 2026-11-05) | `Power_Management:TPS26632RGE` / `Package_DFN_QFN:Texas_RGE0024H_VQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm` (sin vías; las vías 0,3/0,6 al EP las pone el layout, SLVSE94G p. 39) | `TPS2663.md` |
 | U2 | LMR36520FADDAR | TI | C1858395 | Extended · 8 000 | `esp-riego:LMR36520FADDA` (nuevo) / `esp-riego:Texas_DDA0008B_…_Mask2.71x3.4mm` (propia) | `LMR36520.md` |
 | U3 | TPS2116DRLR | TI | C3235557 | Extended · 54 421 | `Power_Management:TPS2116DRL` / `Package_TO_SOT_SMD:SOT-583-8` | `TPS2116.md` |
 | U4 | AP2114H-3.3TRG1 (SPEC-0038; antes TI TLV1117LV33DCYR C15578, hasta SPEC-0037; stock 0 el 2026-11-23) | Diodes | C150716 | Extended · 2 300 (2026-11-23) | `Regulator_Linear:TLV1117-33` (mismo patillaje) / `Package_TO_SOT_SMD:SOT-223-3_TabPin2` | `AP2114H-3.3TRG1.md` |
@@ -21,7 +21,7 @@ Consulta de LCSC/JLCPCB: **2026-11-05**, API `selectSmtComponentList` de JLCPCB 
 | JP1 | — (sin pieza) | — | — | fuera de BOM y CPL | `Jumper:SolderJumper_2_Open` / `esp-riego:SolderJumper-2_P1.8mm_Open_Pad1.2x3.0mm` (nueva, sin 3D) | — |
 | TP1–TP5 | — (sin pieza) | — | — | fuera de BOM y CPL | `Connector:TestPoint` / `TestPoint:TestPoint_Pad_D2.0mm`; TP4: `TestPoint_THTPad_D2.0mm_Drill1.0mm` (sin 3D) | — |
 
-Alternativas con stock (consulta 2026-11-05, hasta SPEC-0037): TLC TA10 C2998199 (1 461); UMW SUD50P06-15 C7503186 (51 103); Ruilon SMBJ33A C10219 (11 938); LMR36520ADDAR C2879422 (6 117); JSMSEMI TLV1117LV33DCYR C48937499 (76 870; descartado en SPEC-0038); TPS26633RGER C1850275 (12); XL-1608SURC-06 C965799 (7 479 588); Diodes BZT52C15-7-F C177014 (52 710); UMW SS310A C2988628 (4 731); FXLA0630-100M C5372143 (1 545).
+Alternativas con stock (consulta 2026-11-05, hasta SPEC-0037): TLC TA10 C2998199 (1 461); UMW SUD50P06-15 C7503186 (51 103); Ruilon SMBJ33A C10219 (11 938); LMR36520ADDAR C2879422 (6 117); JSMSEMI TLV1117LV33DCYR C48937499 (76 870; descartado en SPEC-0038); TPS26632RGET C2862529 (34 el 2026-11-27; alternativa de U1 desde SPEC-0036, en lugar de TPS26633RGER C1850275, descartada con 4 uds y 14,53 $, y de TPS26631RGER C1850273, descartada por el corte OVP fijo de 34,3 V, el pulso 2× y 10,92 $; `alimentacion.md` §7); XL-1608SURC-06 C965799 (7 479 588); Diodes BZT52C15-7-F C177014 (52 710); UMW SS310A C2988628 (4 731); FXLA0630-100M C5372143 (1 545).
 
 ## 2. Pasivos
 

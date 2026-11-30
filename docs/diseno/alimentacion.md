@@ -25,7 +25,7 @@ borne 10 A    polaridad    D2 SMBJ33A   ├─ U2 LMR36520 (buck 5,0 V) ─ U3 T
 | Buck 5 V | LMR36520FADDAR, 65 V / 2 A síncrono (C1858395) | LMR36520ADDAR (C2879422) | ALI-05, ALI-06 |
 | Unión USB / 5 V | Multiplexor TPS2116DRLR, prioridad al buck (C3235557) | — (ver §3.8) | ALI-08 |
 | 3,3 V | LDO CMOS Diodes AP2114H-3.3TRG1, 1 A, SOT-223 (C150716; SPEC-0038) | ST LDL1117S33R (C435835), mismo patillaje | ALI-07 |
-| Limitador común | eFuse TPS26632RGER, 60 V, I_OL = 4,21 A (3,86–4,57 A) (C1850278) | TPS26633RGER (C1850275, stock bajo) | ALI-12, ALI-13, REL-04 |
+| Limitador común | eFuse TPS26632RGER, 60 V, I_OL = 4,21 A (3,86–4,57 A) (C1850278) | TPS26632RGET (C2862529): la misma pieza en bobina de 250 (SPEC-0036; §7) | ALI-12, ALI-13, REL-04 |
 | Medida de VIN | Divisor 100 kΩ / 4,87 kΩ al 0,1 % → ADC1 a 6 dB | Viking ARG03BTC1003 para 100 kΩ | ALI-09 |
 | LED | KT-0603R rojo + 1 kΩ en +3V3 (C2286) | XL-1608SURC-06 (C965799) | ALI-10 |
 | Test points | Pads `TestPoint` (sin pieza) | Keystone 5000/5001 THT | ALI-11 |
@@ -303,8 +303,9 @@ La FB se toma a la salida de U2, no tras U3: el multiplexor queda fuera del lazo
   - IMON de ± 6 %;
   - *clamp* de sobretensión fijo de 32–35 V en la salida (SLVSE94G pp. 2 y 6-8).
 - Frente al LM5069, ahorra el NFET, R_S, el cálculo de SOA y ≈ 1 $.
-- Variante 26632: 1× I_OL, PLIM desactivable y stock de 1 631.
-  - La 26630/31 (OVP ajustable) no tiene stock suficiente.
+- Variante 26632: 1× I_OL y PLIM desactivable. Stock en JLCPCB el 2026-11-27: 37 de TPS26632RGER y 34 de TPS26632RGET, la segunda fuente (la misma pieza en bobina de 250; §7).
+  - La 26630 (OVP ajustable) no tiene stock suficiente. La 26631 (161 uds), con OVP a GND, da un corte fijo de 34,3 V en lugar del *clamp* y es de pulso 2× (§7).
+  - La 26633 (*clamp* de 35 V, pulso 2×) tiene 4 uds (§7).
   - La 26635/36 hace *clamp* a 39 V.
 - El *clamp* de 32–35 V (V_OVC, p. 6) queda por encima del máximo de 30 V de ALI-01 (margen 2 V) y limita el bus de las salidas a ≤ 35 V ante sobretensiones de la entrada. La disipación del *clamp* dura como mucho t_OVC = 162 ms (p. 20).
 
@@ -480,7 +481,7 @@ Potencia de la lógica en la entrada (ALI-12, §6):
 
 ## 7. Lista de piezas
 
-Referencias **definitivas**: las de `hardware/v2/alimentacion.kicad_sch` (SPEC-0019); no usan las reservadas al bloque MCU (`mcu.md` §11). Stock de LCSC del 2026-11-05; los cambios de DEC-0007 (R8 y los 100 nF), con la API de JLCPCB del 2026-11-06. Las huellas y los símbolos son de las librerías oficiales de KiCad 10 salvo donde se indica `esp-riego:` (SPEC-0018).
+Referencias **definitivas**: las de `hardware/v2/alimentacion.kicad_sch` (SPEC-0019); no usan las reservadas al bloque MCU (`mcu.md` §11). Stock de LCSC del 2026-11-05; los cambios de DEC-0007 (R8 y los 100 nF), con la API de JLCPCB del 2026-11-06; U1 y su alternativa, con `jlc.py` el 2026-11-27 (SPEC-0036). Las huellas y los símbolos son de las librerías oficiales de KiCad 10 salvo donde se indica `esp-riego:` (SPEC-0018).
 
 | Ref. | Valor / función | Encapsulado | MPN principal | LCSC · stock | Alternativa (LCSC) | Símbolo / huella |
 |---|---|---|---|---|---|---|
@@ -493,7 +494,7 @@ Referencias **definitivas**: las de `hardware/v2/alimentacion.kicad_sch` (SPEC-0
 | C1 | 47 µF 63 V electrolítico 105 °C | Ø8 × 10 | SamYoung MVK 63V47 M 8*10 | C165628 · 815 | ACMECON GVZ1J476M0810CN (C22383753) | `Device:C_Polarized` / `Capacitor_SMD:CP_Elec_8x10` (10,5 mm la alternativa) |
 | C2, C6, C7, C22 | 4,7 µF 100 V X7R (C2: nodo de entrada; C6: OUT de U1; C7 + C22: CIN de U2) | 1210 | PSA FS32X475K101EGG | C381466 · 45 835 (JLCPCB Extended · 54 967) | Walsin 1210B475K101CT (C7471274) | `Device:C` / `Capacitor_SMD:C_1210_3225Metric` |
 | C3 | 220 nF 100 V X7R (IN_SYS) | 0805 | Yageo CC0805KKX7R0BB224 (como C8; usuario, 2026-11-23) | C513710 · 67 232 (2026-11-23) | Samsung CL21B224KCFSFNE (C307542) | `Device:C` / `C_0805_2012Metric` |
-| U1 | eFuse 60 V, limitador común | VQFN-24 4 × 4 | TI TPS26632RGER | C1850278 · 1 631 | TPS26633RGER (C1850275; stock 11, 6,9 $; misma huella, 2× pulso) | `Power_Management:TPS26632RGE` / `Package_DFN_QFN:Texas_RGE0024H_VQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm` (sin vías: la variante `_ThermalVias` lleva 9 vías de 0,2 / 0,5 mm y no cumple FAB-02; las vías del EP las pone el layout, §8; VAL-0019-01-02) |
+| U1 | eFuse 60 V, limitador común | VQFN-24 4 × 4 | TI TPS26632RGER (bobina de 3000) | C1850278 · 37 · 3,53 $ a 1 ud, 3,01 $ a 10 (2026-11-27; 1 631 el 2026-11-05) | TI TPS26632RGET (C2862529 · 34 · 3,58 $ a 1 ud, 3,05 $ a 10; 2026-11-27): la misma pieza en bobina de 250; nota «Alternativa de U1» bajo la tabla | `Power_Management:TPS26632RGE` / `Package_DFN_QFN:Texas_RGE0024H_VQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm` (sin vías: la variante `_ThermalVias` lleva 9 vías de 0,2 / 0,5 mm y no cumple FAB-02; las vías del EP las pone el layout, §8; VAL-0019-01-02) |
 | R2 | R_ILIM 4,30 kΩ 1 % 100 ppm | 0603 | 0603WAF4301T5E | C23159 · 113 900 | Yageo RC0603FR-074K3L | `R_0603` |
 | C4 | C_dVdT 22 nF 50 V X7R | 0603 | Samsung CL10B223KB8NNNC | C21122 · 109 250 | — | `C_0603` |
 | R3, R4 | R_IMON y serie al ADC, 10 kΩ 1 % | 0603 | 0603WAF1002T5E | C25804 · 4,9 M | — | `R_0603` |
@@ -527,6 +528,12 @@ Referencias **definitivas**: las de `hardware/v2/alimentacion.kicad_sch` (SPEC-0
 | JP1 | Puente de soldadura `VIN_PROT`–`BUS_24V`, abierto | Pads 1,2 × 3,0 mm, hueco 0,6 mm | — (sin pieza; estaño a mano) | — | Huella oficial `SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm` (descartada para 4,9 A, §3.13.9) | `Jumper:SolderJumper_2_Open` / `esp-riego:SolderJumper-2_P1.8mm_Open_Pad1.2x3.0mm` (SPEC-0018; conexión sólida a zona, `zone_connect 2`; sin el «1» de serigrafía de 0,8 mm desde SPEC-0038, porque el puente no tiene polaridad: regla T04). Símbolo y huella fuera de BOM y de posiciones |
 | TP1–TP5 | Test points | Pad | — (sin pieza) | — | Keystone 5000/5001 | `Connector:TestPoint` / `TestPoint:TestPoint_Pad_D2.0mm` (TP4: `TestPoint_THTPad_D2.0mm_Drill1.0mm`). Fuera de BOM y de posiciones |
 
+- **Alternativa de U1 (SPEC-0036, VAL-0032-01-01; la elige el usuario el 2026-11-27, `estudio-coste.md` §8.9):** TPS26632RGET (C2862529).
+  - SLVSE94G, *Package Option Addendum*, pp. 1-2 (pp. 43-44 del PDF, 8-nov-2025): RGER y RGET son el mismo dispositivo. VQFN (RGE) de 24 pines, acabado NIPDAU, MSL 1 a 260 °C, −40…125 °C y marcado «TPS 26632». Solo cambia el embalaje: 3000 por bobina (LARGE T&R) frente a 250 (SMALL T&R).
+  - *Pack Materials*, p. 1 (p. 47 del PDF): misma cavidad (4,25 × 4,25 × 1,15 mm, paso 8 mm, cinta de 12 mm) y pin 1 en Q2; bobina de 330 frente a 180 mm.
+  - Misma huella, símbolo y campos del esquema; en la compra solo cambian el MPN y el código LCSC. Stock conjunto: 71 uds el 2026-11-27 (5 placas = 5 uds). Coste: +0,046 $/placa a 1 ud. El stock se reserva antes del pedido (fase 5).
+  - Descartada TPS26633RGER (C1850275; 4 uds, 14,53 $ a 1 ud el 2026-11-27), alternativa antes de SPEC-0036: sin stock, y además es de pulso 2× (tabla de comparación, p. 2).
+  - Descartada TPS26631RGER (C1850273; 161 uds, 10,92 $): con OVP a GND da el corte fijo de 34,3 V (§8.3.4, p. 19) en lugar del *clamp* de 35 V, y es de pulso 2× (p. 2). Cambia la coordinación con la fuente (ALI-13) y cuesta +7,4 $/placa.
 - **Cambios de SPEC-0018 (VAL-0018-01-03/04/05):** + C22 (C381466, línea existente); C3 pasa a C513710 (sale C15725: una línea Extended menos); C10 pasa a C28323 (Basic; C15 sigue en C15849). Tipo y stock de JLCPCB: API `selectSmtComponentList`, 2026-11-05.
 - **Cambios de compra de DEC-0007 (SPEC-0019):**
   - R8: Yageo RT0603BRD0724K9L (C136967), misma serie, tolerancia (0,1 %) y TCR (25 ppm) que R7: el error de VOUT de §3.6 no cambia. Stock de JLCPCB 14 042 frente a 774 de la Viking.

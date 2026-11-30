@@ -1,4 +1,4 @@
-- [Entorno y guarda](entorno-y-guarda.md) — heredocs, CRLF, rutas /c/ en Python, MSYS y `/`, cygpath, zona en gestion/logs y pruebas, worktrees, carpeta temporal compartida
+- [Entorno y guarda](entorno-y-guarda.md) — heredocs, CRLF, rutas /c/ en Python, MSYS y `/`, cygpath, zona en gestion/logs y pruebas (fragmento con exec), worktrees, carpeta temporal compartida
 - [MCP de KiCad](mcp-kicad.md) — open/close reescribe .kicad_pro; sync sin campos ni jerarquía; lo que no borra; batch a 30 s; lib_symbols antiguos; PartReel
 - [Esquema](esquema.md) — etiquetas que se unen, campos girados, pines de la raíz, nombres de red al cablear, uniones, esquema.cruces, DNP, pruebas
 - [pcbnew y colocación](pcbnew-colocacion.md) — API de pcbnew 10 (contorno, polígonos, tinta), ida y vuelta, notas del CSV, método de iteración y referencias
