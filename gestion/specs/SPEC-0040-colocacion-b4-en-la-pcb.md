@@ -82,4 +82,4 @@ Nivel **completo** (primer hito de layout; DEC-0005 y manual, paso 6).
 | 2026-11-30 | ing-validacion | VAL-0040-01 — RECHAZADO | VAL-0040-01 | 189000 | 66 | 15 |
 | 2026-11-30 | coordinador | Amplía el alcance tras VAL-0040-01 (01 y 02): regla de serigrafía al borde y papel A3 | VAL-0040-01 | | | |
 | 2026-11-30 | ing-diseno | corrige VAL-0040-01 (01–03): regla de serigrafía al borde, papel A3 y sensores.md | 02-ing-diseno | 13320 | 9 | 2 |
-| 2026-11-30 | ing-validacion | VAL-0040-02 — APROBADO_CON_OBSERVACIONES | VAL-0040-02 |  | 5 | 1 |
+| 2026-11-30 | ing-validacion | VAL-0040-02 — APROBADO_CON_OBSERVACIONES | VAL-0040-02 | 10426 | 5 | 1 |
