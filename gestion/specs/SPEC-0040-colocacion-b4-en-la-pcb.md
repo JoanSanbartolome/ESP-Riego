@@ -2,15 +2,15 @@
 id: SPEC-0040
 titulo: Colocación b4 en la PCB
 fase: 4
-estado: abierta
+estado: cerrada
 responsable: ing-diseno
 revisor: ing-validacion
 rama: spec/SPEC-0040-colocacion-b4-en-la-pcb
 requisitos: [FAB-07, FAB-08, AMB-02, MCU-02]
 depende_de: []
 creada: 2026-11-30
-cerrada:
-validacion:
+cerrada: 2026-11-30
+validacion: VAL-0040-02
 ---
 
 # SPEC-0040 · Colocación b4 en la PCB
@@ -83,3 +83,4 @@ Nivel **completo** (primer hito de layout; DEC-0005 y manual, paso 6).
 | 2026-11-30 | coordinador | Amplía el alcance tras VAL-0040-01 (01 y 02): regla de serigrafía al borde y papel A3 | VAL-0040-01 | | | |
 | 2026-11-30 | ing-diseno | corrige VAL-0040-01 (01–03): regla de serigrafía al borde, papel A3 y sensores.md | 02-ing-diseno | 13320 | 9 | 2 |
 | 2026-11-30 | ing-validacion | VAL-0040-02 — APROBADO_CON_OBSERVACIONES | VAL-0040-02 | 10426 | 5 | 1 |
+| 2026-11-30 | coordinador | Cierra la spec | VAL-0040-02 (APROBADO_CON_OBSERVACIONES) |  |  |  |
