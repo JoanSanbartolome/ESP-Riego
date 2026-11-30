@@ -1,6 +1,6 @@
 # Estado
 
-Actualizado el 2026-11-26, al cerrar SPEC-0039. Lo reescribe el coordinador en cada cierre. El histórico está en git, en el registro de cada spec y, hasta el 2026-11-11, en `logs/coordinador/`.
+Actualizado el 2026-11-30, al cerrar SPEC-0036. Lo reescribe el coordinador en cada cierre. El histórico está en git, en el registro de cada spec y, hasta el 2026-11-11, en `logs/coordinador/`.
 
 ## Siguiente
 
@@ -13,13 +13,13 @@ Una spec cada vez, porque comparten carpeta.
    - clases de red y `.kicad_dru`;
    - rutado, en una o dos specs;
    - cierre.
-2. SPEC-0036 (propuesta): observaciones de VAL-0032-01. El usuario quiere una pieza de respaldo para U1; el estudio propone TPS26632RGET.
-3. D5 (caja): se diseña con la PCB terminada. D6: 1 oz, provisional hasta el diseño térmico.
+2. D5 (caja): se diseña con la PCB terminada. D6: 1 oz, provisional hasta el diseño térmico.
 
 **Reglas vigentes:** `decisiones/VIGENTES.md` (SPEC-0039); se comprueba con `gestion.py comprobar`. **Modelo de los agentes (DEC-0010):** Opus o inferior, nunca Fable 5.2. La validación ligera se lanza con `model: sonnet`.
 
-## Diseño tras SPEC-0038
+## Diseño tras SPEC-0036
 
+- U1 TPS26632RGER con TPS26632RGET de alternativa (SPEC-0036). El 2026-11-30: RGER 150 uds a 5,53 $, RGET 34 uds a 3,58 $; en la fase 5 se elige por precio y se reserva (VAL-0036-01-03).
 - U4 Diodes AP2114H-3.3TRG1; J10 BH254R-10P horizontal al ras; D1–D3 de hongjiacheng; C27–C38 de 100 nF (C28233); C3 y C8 en 220 nF; THT «a mano» en `fabricacion/v2.0-prueba/`.
 - Coste: **41,96 $ por placa con 5 uds y 23,95 $ con 50** (`estudio-coste.md` §9).
 - `colocacion-b4.csv` sobre `hardware/v2`: 0 obligatorias, 57 objetivos y PUNTOS 6151. b, b2 y b3 están en sus commits (`experimento-colocacion.md`).
@@ -27,7 +27,7 @@ Una spec cada vez, porque comparten carpeta.
 
 ## Pendiente del usuario
 
-- Rieles: para J2 y U5, al ras, se confirma en la revisión DFM antes del pedido (DEC-0019).
+- Rieles: J2 lo suelda el usuario a mano (2026-11-27), pendiente de registrar como DEC junto con la respuesta sobre U5; U5, al ras, se confirma en la revisión DFM antes del pedido (DEC-0019).
 - En el prototipo: que las válvulas instaladas caben en REL-11 (`salidas.md` §13.10); T_J de U4 (60 °C/W con cobre es una suposición); arranque con *fold-back* de U4.
 
 ## Para el layout (fase 4)
@@ -45,7 +45,8 @@ Una spec cada vez, porque comparten carpeta.
 
 ## Mantenimiento
 
-- `verificar.py hardware/v2`: ERC 0, DRC 0 con 448 sin conectar y paridad 0 (VAL-0039-02).
+- `verificar.py hardware/v2`: ERC 0, DRC 0 con 448 sin conectar y paridad 0 (SPEC-0036).
+- VAL-0036-01, observaciones B: «p. 19» → «p. 20» para §8.3.4 de SLVSE94G en `alimentacion.md`, `TPS2663.md` y `estudio-coste.md` (01); `test_raiz_ida_y_vuelta` no cubre un texto centrado leído por `extraer` (02).
 - Herramientas propuestas en SPEC-0039: 2 de `jr-conformidad` (banco de *render* de huellas; BOM con coste) y 7 de `ing-validacion` (partes 03 y 04).
 - `herramientas/kicad/README.md` dice que `hoja.py extraer` + `generar` reproduce la hoja, pero se pierde el *justify* de los textos (`hoja.py` l. 241).
 - `conectores.md` l. 6 cita `stock-conectores.csv` del 2026-11-15; la fila de J10 es del 2026-11-24.
