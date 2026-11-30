@@ -46,7 +46,7 @@ import jlc  # noqa: E402
 import restricciones  # noqa: E402
 
 HERRAMIENTAS = ["jlc", "campos", "hoja", "sincronizar", "colocar", "colocacion", "vista", "huella", "restricciones", "comprobar",
-                "dibujo"]
+                "dibujo", "contorno"]
 BTT6050 = "Infineon_PG-TDSO-14_8.65x3.9mm_P1.27mm_EP2.65x6.4mm"
 TMP = BASE = None
 
@@ -86,6 +86,7 @@ def de_commit(commit, ruta):
     return destino
 
 V2_J10_VERTICAL = "d0705a7"   # último commit de hardware/v2 antes de SPEC-0038 (J10 BH254V-10P, huella vertical)
+V2_ANTES_B4 = "c362082"       # último commit de hardware/v2 antes de SPEC-0040 (100 × 70 mm, sin colocar)
 
 
 def v2_j10_vertical():
@@ -134,9 +135,20 @@ def huella_md5(*carpetas):
     return h.hexdigest()
 
 
-def copia(nombre):
+def copia(nombre, origen=None):
     destino = BASE / nombre
-    shutil.copytree(BASE / "v2", destino)
+    shutil.copytree(origen or BASE / "v2", destino)
+    return destino
+
+
+def v2_antes_b4():
+    """Copia de hardware/v2 con la PCB de V2_ANTES_B4: contorno de 100 × 70 mm y huellas sin colocar. Las pruebas
+    de colocacion.py y de verificar.py que siembran posiciones se escribieron sobre esa PCB; desde SPEC-0040 la de
+    hardware/v2 lleva b4, 100 × 100 mm y la isla del SHT40."""
+    destino = BASE / "v2_antes_b4"
+    if not destino.exists():
+        shutil.copytree(BASE / "v2", destino)
+        (destino / "esp-riego.kicad_pcb").write_bytes(de_commit_bytes(V2_ANTES_B4, "hardware/v2/esp-riego.kicad_pcb"))
     return destino
 
 
@@ -296,7 +308,7 @@ class Verificar(unittest.TestCase):
             self.assertEqual((resumen["auto"]["fallan"], resumen["limpio"]), (0, True), nombre)
 
     def test_zona_sin_rellenar(self):
-        proy = copia("v2_zona")
+        proy = copia("v2_zona", v2_antes_b4())
         pcb = proy / "esp-riego.kicad_pcb"
         texto = _comun.leer(pcb).rstrip()
         self.assertIn("(start 100 60)", texto)                  # contorno 100 × 70 mm desde (100, 60)
@@ -983,7 +995,7 @@ class Colocacion(unittest.TestCase):
         self.assertEqual(colocacion.clase_de("/MCU/EN", clases), ("Default", 1.0))
 
     def test_extraer(self):
-        v2 = BASE / "v2"
+        v2 = v2_antes_b4()
         n = _comun.leer(v2 / "esp-riego.kicad_pcb").count("\n\t(footprint ")
         self.assertGreater(n, 150)
         codigo, salida, error = correr("colocacion", "extraer", v2, "-o", TMP / "huellas.txt")
@@ -1011,11 +1023,11 @@ class Colocacion(unittest.TestCase):
         bien, mal = TMP / "col_bien.csv", TMP / "col_mal.csv"
         bien.write_text("ref,x,y,giro,cara\n" + self.BIEN, encoding="utf-8")
         mal.write_text("ref,x,y,giro,cara\n" + self.MAL, encoding="utf-8")
-        salida, det = self.evaluar(BASE / "v2", bien)
+        salida, det = self.evaluar(v2_antes_b4(), bien)
         patron = (r"\tsolape\t\t\tR1[678]/|\tfuera\t\t\t(U5|J[124-9]|J10|U13|R16|R17|C24) |\tzona\t|\tB0[1-9]\t|\tB1[0-3]\t"
                   r"|\tA0[12]\t|\tS01\t")
         self.assertEqual([l for l in det.splitlines() if re.search(patron, l)], [])
-        salida, det = self.evaluar(BASE / "v2", mal)
+        salida, det = self.evaluar(v2_antes_b4(), mal)
         self.assertRegex(det, r"obligatoria\tsolape\t\t\tR17/R18 [\d.]+ mm²")
         self.assertRegex(det, r"obligatoria\tfuera\t\t\tC24 11\.7 mm")
         self.assertRegex(det, r"obligatoria\tzona\t\t\tR16 en U5/zona [\d.]+ mm²")
@@ -1054,6 +1066,95 @@ class Colocacion(unittest.TestCase):
         quitar = lambda s: [l for l in s.splitlines() if not l.startswith("evaluar:")]   # noqa: E731
         self.assertEqual(quitar(s1), quitar(s2))
         self.assertEqual(sorted(quitar(d1)), sorted(quitar(d2)))
+
+
+class Contorno(unittest.TestCase):
+    """contorno.py (SPEC-0040): ranura, medir y colocar.py con un contorno que no es un rectángulo."""
+
+    ISLA = "98.5,128 107.8,128 107.8,140.2 103.6,140.2 103.6,145.9"   # isla del SHT40 de hardware/v2
+
+    def rectangulo(self, carpeta):
+        """La copia con Edge.Cuts sustituido por el rectángulo de 100 × 100 mm (100,60)-(200,160)."""
+        pcb = carpeta / "esp-riego.kicad_pcb"
+        texto = pcb.read_text(encoding="utf-8")
+        trozos_ = [(i, j) for nombre, i, j in _comun.trozos(texto) if nombre in ("gr_poly", "gr_rect", "gr_line", "gr_arc")
+                   and '(layer "Edge.Cuts")' in texto[i:j]]
+        for i, j in reversed(trozos_):
+            texto = texto[:i] + texto[j:]
+        rect = ('(gr_rect (start 100 60) (end 200 160) (stroke (width 0.05) (type default)) (fill no) '
+                '(layer "Edge.Cuts") (uuid "00000000-0000-0000-0000-00000000c040"))\n\t')
+        k = texto.rindex("(embedded_fonts")
+        pcb.write_text(texto[:k] + rect + texto[k:], encoding="utf-8")
+        return pcb
+
+    def medir(self, carpeta):
+        c, o, e = correr("contorno", "medir", carpeta)
+        self.assertEqual(c, 0, e)
+        self.assertLessEqual(len(o.splitlines()), 30)
+        return o
+
+    def test_help(self):
+        c, o, _ = correr("contorno", "--help")
+        self.assertEqual(c, 0)
+        self.assertLessEqual(len(o.splitlines()), 30)
+
+    def test_isla_de_v2(self):
+        o = self.medir(BASE / "v2")                                      # la PCB del repositorio lleva la isla
+        self.assertRegex(o, r"100\.00 × 100\.00 mm")
+        self.assertRegex(o, r"Aire más estrecho \(ranura o radio interior\): 1\.(19|20|21) mm")    # ≥ 1,0 de JLCPCB
+        self.assertRegex(o, r"Cuello más estrecho: (2\.99|3\.00|3\.01) mm")                     # puente de 3 mm
+        self.assertRegex(o, r"parte 2: x 100\.00…107\.20, y 128\.60…")                          # isla de 7,2 mm
+
+    def test_ranura_y_medida(self):
+        d = copia("contorno_rect")
+        pcb = self.rectangulo(d)
+        antes = huella_md5(d)
+        o = self.medir(d)
+        self.assertEqual(huella_md5(d), antes)                          # medir no toca lo que lee
+        self.assertIn("sin ranuras", o)
+        self.assertIn("ninguno (la placa no se parte)", o)
+        c, o, e = correr("contorno", "ranura", d, "--camino", self.ISLA, "--ancho", "1.2", "-o", pcb)
+        self.assertEqual(c, 0, e)
+        self.assertRegex(o, r"1 contorno")
+        o = self.medir(d)
+        self.assertRegex(o, r"1\.(19|20|21) mm")
+        self.assertRegex(o, r"Cuello más estrecho: (2\.99|3\.00|3\.01) mm")
+        # una ranura más estrecha se mide con su ancho
+        c, _, e = correr("contorno", "ranura", d, "--camino", "150,100 160,100", "--ancho", "0.8", "-o", pcb)
+        self.assertEqual(c, 0, e)
+        self.assertRegex(self.medir(d), r"Aire más estrecho \(ranura o radio interior\): 0\.(79|80|81) mm")
+
+    def test_esquina_viva(self):
+        """Una muesca rectangular sin radios (esquinas interiores vivas) no se puede fresar: medir da ≤ 0,6 mm."""
+        d = copia("contorno_viva")
+        pcb = self.rectangulo(d)
+        texto = pcb.read_text(encoding="utf-8")
+        muesca = ('(gr_poly (pts (xy 100 60) (xy 200 60) (xy 200 160) (xy 100 160) (xy 100 112) (xy 110 112) (xy 110 108) '
+                  '(xy 100 108)) (stroke (width 0.05) (type default)) (fill no) (layer "Edge.Cuts") '
+                  '(uuid "00000000-0000-0000-0000-00000000c041"))')
+        texto = re.sub(r'\(gr_rect \(start 100 60\) \(end 200 160\)[^\n]*?\(uuid "[^"]+"\)\)', muesca, texto, count=1)
+        pcb.write_text(texto, encoding="utf-8")
+        o = self.medir(d)
+        m = re.search(r"Aire más estrecho \(ranura o radio interior\): (\d+\.\d+) mm", o)
+        self.assertIsNotNone(m, o)
+        self.assertLessEqual(float(m.group(1)), 0.62)
+
+    def test_colocar_con_isla(self):
+        """colocar.py y evaluar con la fila PLACA sobre un contorno con ranuras: misma caja, no cambia nada; otra caja,
+        cada punto conserva su distancia al borde más cercano (la isla, junto al inferior, sube con él)."""
+        d = copia("contorno_placa")
+        pcb = d / "esp-riego.kicad_pcb"
+        mismo = TMP / "contorno_mismo.kicad_pcb"
+        c, o, e = correr("colocar", pcb, REPO / "docs" / "diseno" / "colocacion-b4.csv", "-o", mismo)
+        self.assertEqual(c, 0, e)
+        self.assertIn("taladros movidos: ninguno", o)
+        self.assertEqual(mismo.read_bytes(), pcb.read_bytes())          # b4 ya está aplicada: nada cambia
+        c, o, e = correr("colocar", pcb, REPO / "docs" / "diseno" / "colocacion-b4.csv", "--placa", "100x85", "-o", pcb)
+        self.assertEqual(c, 0, e)
+        o = self.medir(d)
+        self.assertRegex(o, r"100\.00 × 85\.00 mm")
+        self.assertRegex(o, r"parte 2: x 100\.00…107\.20, y 113\.60…")   # 128,6 − 15
+        self.assertRegex(o, r"1\.(19|20|21) mm")
 
 
 class ColocacionCriterios(unittest.TestCase):
@@ -1126,8 +1227,8 @@ class ColocacionCriterios(unittest.TestCase):
         bien, mal = TMP / "colc_bien.csv", TMP / "colc_mal.csv"
         bien.write_text(self.CAB + self.BIEN, encoding="utf-8")
         mal.write_text(self.CAB + self.MAL, encoding="utf-8")
-        s_bien, d_bien = self.evaluar(bien)
-        s_mal, d_mal = self.evaluar(mal, "--placa", "110x70")
+        s_bien, d_bien = self.evaluar(bien, pcb=v2_antes_b4())
+        s_mal, d_mal = self.evaluar(mal, "--placa", "110x70", pcb=v2_antes_b4())
         casos = [  # (regla, patrón del item en el detalle)
             ("F01", r"R17/R18 0\.0[4-6]"),                   # separación de JLCPCB (IPC-7351B + FAB-02) incumplida
             ("T05", r"(C24/R16|R16/C24) 0"),                 # dos textos de serigrafía solapados
@@ -1152,10 +1253,10 @@ class ColocacionCriterios(unittest.TestCase):
     def test_placa_y_taladros(self):
         tabla = TMP / "colc_placa.csv"
         tabla.write_text(self.CAB + "PLACA,90,80,,\n" + self.BIEN, encoding="utf-8")
-        salida, det = self.evaluar(tabla)
+        salida, det = self.evaluar(tabla, pcb=v2_antes_b4())
         self.assertRegex(salida, r"(?m)^Placa 90×80 mm \(taladros movidos: (H\d ?){3}\) · PCB 2 \$")
         self.assertNotRegex(det, r"\t(G03|bloqueada)\t")             # los taladros se mueven con su esquina
-        proy = copia("v2_placa")
+        proy = copia("v2_placa", v2_antes_b4())
         codigo, salida, error = correr("colocar", proy / "esp-riego.kicad_pcb", tabla, "-o", proy / "esp-riego.kicad_pcb")
         self.assertEqual(codigo, 0, salida + error)
         self.assertIn("Placa 90 × 80 mm", salida)
@@ -1170,17 +1271,17 @@ class ColocacionCriterios(unittest.TestCase):
     def test_referencias_y_vuelta(self):
         bien, con = TMP / "colc_bien_r.csv", TMP / "colc_con_refs.csv"
         bien.write_text(self.CAB + self.BIEN, encoding="utf-8")
-        codigo, salida, error = correr("colocacion", "referencias", BASE / "v2", bien, "-o", con, "--reglas", self.REGLAS)
+        codigo, salida, error = correr("colocacion", "referencias", v2_antes_b4(), bien, "-o", con, "--reglas", self.REGLAS)
         self.assertIn(codigo, (0, 1), error)
         self.assertLessEqual(len(salida.strip().splitlines()), 30)
         filas = {l.split(",")[0]: l.split(",") for l in con.read_text(encoding="utf-8").splitlines()[1:]}
         self.assertEqual(filas["R17"][1:5], ["150", "100", "0", "F"])
         self.assertEqual(filas["R17"][8:10], ["1", "0.18"])          # alto y trazo de T01–T03
         self.assertNotRegex(salida.splitlines()[1], r"\b(R1[678]|R20|C2[45]|U[78]) \(")   # con sitio, sin fallos
-        s, det = self.evaluar(con)
+        s, det = self.evaluar(con, pcb=v2_antes_b4())
         for ref in ("R16", "R17", "R18", "R20", "C24", "C25", "U7", "U8"):
             self.assertNotRegex(det, rf"(?m)\tregla\tT(0[1-9]|1[0-3])\t[^\t]*\t{ref}\b", ref)
-        proy = copia("v2_refs")
+        proy = copia("v2_refs", v2_antes_b4())
         codigo, salida, error = correr("colocar", proy / "esp-riego.kicad_pcb", con, "-o", proy / "esp-riego.kicad_pcb")
         self.assertEqual(codigo, 0, salida + error)
         vuelta = TMP / "colc_refs_vuelta.csv"
