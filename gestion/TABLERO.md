@@ -2,7 +2,13 @@
 
 <!-- Generado por herramientas/gestion.py: no editar a mano. -->
 
-Specs por estado: propuesta 0 · abierta 0 · cerrada 37 · descartada 4.
+Specs por estado: propuesta 0 · abierta 1 · cerrada 37 · descartada 4.
+
+## Abiertas (1)
+
+| Spec | Título | Fase | Responsable | Rama | Validación | Creada | Cerrada |
+|---|---|---|---|---|---|---|---|
+| [SPEC-0041](specs/SPEC-0041-clases-de-red-y-reglas-de.md) | Clases de red y reglas de diseño | 4 | ing-diseno | `spec/SPEC-0041-clases-de-red-y-reglas-de` | — | 2026-11-30 | — |
 
 ## Cerradas (37)
 
