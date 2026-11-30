@@ -27,7 +27,7 @@ Una spec cada vez, porque comparten carpeta.
 
 ## Pendiente del usuario
 
-- Rieles: J2 lo suelda el usuario a mano (2026-11-27), pendiente de registrar como DEC junto con la respuesta sobre U5; U5, al ras, se confirma en la revisión DFM antes del pedido (DEC-0019).
+- Rieles: J2 lo suelda el usuario (DEC-0021). U5 sin rieles: consultadas las opciones el 2026-11-30 (Economic con nota, 2,5 mm hacia dentro o a mano), sin respuesta; mientras, DEC-0019 (se confirma en la revisión DFM). La imagen de b4, con U5 al ras, está aprobada (2026-11-30).
 - En el prototipo: que las válvulas instaladas caben en REL-11 (`salidas.md` §13.10); T_J de U4 (60 °C/W con cobre es una suposición); arranque con *fold-back* de U4.
 
 ## Para el layout (fase 4)
