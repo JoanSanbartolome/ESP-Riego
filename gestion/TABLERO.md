@@ -2,15 +2,9 @@
 
 <!-- Generado por herramientas/gestion.py: no editar a mano. -->
 
-Specs por estado: propuesta 0 · abierta 1 · cerrada 36 · descartada 4.
+Specs por estado: propuesta 0 · abierta 0 · cerrada 37 · descartada 4.
 
-## Abiertas (1)
-
-| Spec | Título | Fase | Responsable | Rama | Validación | Creada | Cerrada |
-|---|---|---|---|---|---|---|---|
-| [SPEC-0040](specs/SPEC-0040-colocacion-b4-en-la-pcb.md) | Colocación b4 en la PCB | 4 | ing-diseno | `spec/SPEC-0040-colocacion-b4-en-la-pcb` | — | 2026-11-30 | — |
-
-## Cerradas (36)
+## Cerradas (37)
 
 | Spec | Título | Fase | Responsable | Rama | Validación | Creada | Cerrada |
 |---|---|---|---|---|---|---|---|
@@ -50,6 +44,7 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 36 · descartada 4.
 | [SPEC-0037](specs/SPEC-0037-colocacion-en-texto.md) | Colocación iterada en texto (experimento M10) | 4 | ing-diseno | `spec/SPEC-0037-colocacion-en-texto` | VAL-0037-02 (APROBADO_CON_OBSERVACIONES) | 2026-11-19 | 2026-11-23 |
 | [SPEC-0038](specs/SPEC-0038-cambios-del-estudio-de-coste-en.md) | Cambios del estudio de coste en hardware/v2 | 4 | ing-diseno | `spec/SPEC-0038-cambios-del-estudio-de-coste-en` | VAL-0038-01 (APROBADO_CON_OBSERVACIONES) | 2026-11-23 | 2026-11-24 |
 | [SPEC-0039](specs/SPEC-0039-revision-general.md) | Revisión general: documentación, decisiones vigentes, memorias y ruido | 4 | coordinador | `spec/SPEC-0039-revision-general` | VAL-0039-02 (APROBADO) | 2026-11-24 | 2026-11-26 |
+| [SPEC-0040](specs/SPEC-0040-colocacion-b4-en-la-pcb.md) | Colocación b4 en la PCB | 4 | ing-diseno | `spec/SPEC-0040-colocacion-b4-en-la-pcb` | VAL-0040-02 (APROBADO_CON_OBSERVACIONES) | 2026-11-30 | 2026-11-30 |
 
 ## Descartadas (4)
 
@@ -80,13 +75,14 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 36 · descartada 4.
 | [SPEC-0037](specs/SPEC-0037-colocacion-en-texto.md) | 9 | 2 341 410 | 692 | 301 |
 | [SPEC-0038](specs/SPEC-0038-cambios-del-estudio-de-coste-en.md) | 5 | 805 382 | 245 | 54 |
 | [SPEC-0039](specs/SPEC-0039-revision-general.md) | 5 | 1 124 668 | 322 | 101 |
+| [SPEC-0040](specs/SPEC-0040-colocacion-b4-en-la-pcb.md) | 5 | 504 496 | 195 | 50 |
 
 ## Coste por agente
 
 | Agente | Arranques | Tokens | Acciones | Min |
 |---|---|---|---|---|
-| ing-diseno | 30 | 7 473 357 | 2 268 | 808 |
-| ing-validacion | 28 | 3 946 876 | 1 006 | 234 |
+| ing-diseno | 33 | 7 778 427 | 2 392 | 842 |
+| ing-validacion | 30 | 4 146 302 | 1 077 | 250 |
 | jr-conformidad | 10 | 951 708 | 328 | 49 |
 
 ## Decisiones
@@ -174,4 +170,6 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 36 · descartada 4.
 | [VAL-0038-01](informes/VAL-0038-01.md) | SPEC-0038 | APROBADO_CON_OBSERVACIONES | `41f843b` | 2026-11-24 |
 | [VAL-0039-01](informes/VAL-0039-01.md) | SPEC-0039 | RECHAZADO | `28b254d` | 2026-11-26 |
 | [VAL-0039-02](informes/VAL-0039-02.md) | SPEC-0039 | APROBADO | `73cf883` | 2026-11-26 |
+| [VAL-0040-01](informes/VAL-0040-01.md) | SPEC-0040 | RECHAZADO | `3700d1d` | 2026-11-30 |
+| [VAL-0040-02](informes/VAL-0040-02.md) | SPEC-0040 | APROBADO_CON_OBSERVACIONES | `7daa2b0` | 2026-11-30 |
 

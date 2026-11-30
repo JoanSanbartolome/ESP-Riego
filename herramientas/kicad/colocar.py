@@ -6,8 +6,9 @@ Uso:
 
 Tabla: CSV `ref,x,y,giro,cara` (mm y grados; cara F o B) y, opcional, `rx,ry,rgiro,ralto,rtrazo`: la
 referencia, a (rx, ry) mm del ancla en los ejes de la placa, con giro absoluto y alto y trazo en mm. Una
-celda vacía deja el dato como está. La fila `PLACA,<ancho>,<alto>` o --placa ponen un contorno rectangular
-con la misma esquina superior izquierda y llevan los taladros (MountingHole) con su esquina.
+celda vacía deja el dato como está. La fila `PLACA,<ancho>,<alto>` o --placa llevan la caja del contorno a ese tamaño
+con la misma esquina superior izquierda (un contorno con ranuras conserva cada punto a su distancia del borde
+más cercano) y llevan los taladros (MountingHole) con su esquina.
 Escribe solo el .kicad_pcb de -o (o el CSV de --exportar) y dice lo que mueve y lo que queda fuera.
 """
 import argparse
@@ -67,18 +68,46 @@ def es_taladro(fp):
 
 
 def contorno(board, ancho, alto):
-    """Cambia el rectángulo de Edge.Cuts a ancho × alto (misma esquina superior izquierda) y mueve los taladros con
-    su esquina. Devuelve las referencias de los taladros movidos."""
+    """Lleva la caja de Edge.Cuts a ancho × alto (misma esquina superior izquierda) y mueve los taladros con su
+    esquina. Con un contorno que no es un rectángulo (ranuras, isla: `contorno.py`), cada punto conserva su
+    distancia al borde de la caja más cercano; si la caja ya mide eso, no cambia nada. Devuelve las referencias
+    de los taladros movidos."""
     import pcbnew
     bordes = [d for d in board.GetDrawings() if d.GetLayer() == pcbnew.Edge_Cuts]
-    if len(bordes) != 1 or bordes[0].GetClass() != "PCB_SHAPE" or bordes[0].GetShape() != pcbnew.SHAPE_T_RECT:
-        raise Fallo("--placa solo admite un contorno de un único rectángulo en Edge.Cuts")
-    r = bordes[0]
-    a, b = r.GetStart(), r.GetEnd()
-    x0, y0, x1, y1 = min(a.x, b.x), min(a.y, b.y), max(a.x, b.x), max(a.y, b.y)
+    if not bordes or any(d.GetClass() != "PCB_SHAPE" for d in bordes):
+        raise Fallo("--placa necesita un contorno de trazos (PCB_SHAPE) en Edge.Cuts")
+    caja = board.GetBoardEdgesBoundingBox()
+    if len(bordes) == 1 and bordes[0].GetShape() == pcbnew.SHAPE_T_RECT:
+        a, b = bordes[0].GetStart(), bordes[0].GetEnd()
+        x0, y0, x1, y1 = min(a.x, b.x), min(a.y, b.y), max(a.x, b.x), max(a.y, b.y)
+    else:
+        w = bordes[0].GetWidth() // 2  # la caja de los trazos incluye medio grosor de línea
+        x0, y0, x1, y1 = caja.GetLeft() + w, caja.GetTop() + w, caja.GetRight() - w, caja.GetBottom() - w
     nx1, ny1 = x0 + pcbnew.FromMM(ancho), y0 + pcbnew.FromMM(alto)
-    r.SetStart(pcbnew.VECTOR2I(x0, y0))
-    r.SetEnd(pcbnew.VECTOR2I(nx1, ny1))
+    if (nx1, ny1) == (x1, y1):
+        return []
+
+    def mover(p):
+        return pcbnew.VECTOR2I(p.x if p.x - x0 <= x1 - p.x else nx1 - (x1 - p.x),
+                               p.y if p.y - y0 <= y1 - p.y else ny1 - (y1 - p.y))
+
+    for d in bordes:
+        forma = d.GetShape()
+        if forma in (pcbnew.SHAPE_T_RECT, pcbnew.SHAPE_T_SEGMENT):
+            d.SetStart(mover(d.GetStart()))
+            d.SetEnd(mover(d.GetEnd()))
+        elif forma == pcbnew.SHAPE_T_POLY:
+            poly = d.GetPolyShape()
+            for i in range(poly.OutlineCount()):
+                cadena = poly.Outline(i)
+                for k in range(cadena.PointCount()):
+                    cadena.SetPoint(k, mover(cadena.CPoint(k)))
+        elif forma in (pcbnew.SHAPE_T_ARC, pcbnew.SHAPE_T_CIRCLE):
+            c = d.GetCenter()
+            dx, dy = mover(c).x - c.x, mover(c).y - c.y
+            d.Move(pcbnew.VECTOR2I(dx, dy))
+        else:
+            raise Fallo(f"--placa no sabe mover un trazo de tipo {d.GetShapeStr()} en Edge.Cuts")
     movidos = []
     for fp in board.GetFootprints():
         if not es_taladro(fp):
@@ -141,7 +170,7 @@ def main():
     ap.add_argument("-o", "--salida", help=".kicad_pcb de destino")
     ap.add_argument("--exportar", metavar="CSV", help="escribe la colocación actual en un CSV y termina")
     ap.add_argument("--con-referencias", action="store_true", help="con --exportar, añade rx,ry,rgiro,ralto,rtrazo")
-    ap.add_argument("--placa", metavar="ANCHOxALTO", help="contorno rectangular de ese tamaño (mueve los taladros)")
+    ap.add_argument("--placa", metavar="ANCHOxALTO", help="caja del contorno de ese tamaño (mueve los taladros)")
     ap.add_argument("--bloquear", action="store_true", help="bloquea las huellas colocadas")
     args = ap.parse_args()
     if bool(args.exportar) == bool(args.tabla and args.salida):

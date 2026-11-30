@@ -54,7 +54,7 @@ El esquema está estable desde SPEC-0038. El resto de la fase sigue el orden de 
 
 - [x] Colocación en texto con sus criterios (DEC-0016, DEC-0017): `docs/diseno/colocacion-b4.csv`, con 0 obligatorias sobre `hardware/v2` (SPEC-0037, SPEC-0038).
 - [x] Estudio de coste y sus cambios en `hardware/v2` (DEC-0018; SPEC-0037, SPEC-0038).
-- [ ] *Floorplan* y colocación en la PCB: aplicar b4 con la imagen aprobada por el usuario. Salidas 1–3 en el borde superior y 4–6 en el inferior, junto con la entrada y la expansión (REL-09, FAB-07); antena en un lateral, lejos de las salidas; buck junto a la entrada; sensor de temperatura y humedad en un borde, aislado térmicamente (AMB-02). Incluye FAB-08 a 100 × 100 mm, la zona de U5 y la isla y las ranuras del SHT40.
+- [x] *Floorplan* y colocación en la PCB (SPEC-0040): aplicar b4 con la imagen aprobada por el usuario. Salidas 1–3 en el borde superior y 4–6 en el inferior, junto con la entrada y la expansión (REL-09, FAB-07); antena en un lateral, lejos de las salidas; buck junto a la entrada; sensor de temperatura y humedad en un borde, aislado térmicamente (AMB-02). Incluye FAB-08 a 100 × 100 mm, la zona de U5 y la isla y las ranuras del SHT40.
 - [ ] Clases de red y `.kicad_dru` (FAB-02, FAB-03, KIC-04).
 - [ ] Rutado: primero potencia y salidas, después analógica y por último señales. Planos de GND con cosido de vías. Diseño térmico con 1 oz (D6).
 - [ ] DRC sin errores y paridad esquema↔PCB limpia.

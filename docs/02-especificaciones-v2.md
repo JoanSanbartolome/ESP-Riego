@@ -1,6 +1,6 @@
 # Especificaciones de la PCB v2
 
-**Estado:** borrador v0.9 (2026-11-24). Los cambios respecto a la v0.1 están en [DEC-0002](../gestion/decisiones/DEC-0002-objetivo-v2-revisado.md), [DEC-0003](../gestion/decisiones/DEC-0003-salidas-high-side-y-limitador.md), [DEC-0004](../gestion/decisiones/DEC-0004-fuente-led-y-carga-maxima.md), [DEC-0008](../gestion/decisiones/DEC-0008-led-rojo-rueda-libre-y-separacion-salidas.md), [DEC-0011](../gestion/decisiones/DEC-0011-sin-pulsos-pulsadores-conector-y-valvulas.md), [DEC-0012](../gestion/decisiones/DEC-0012-expansion-i2c.md), [DEC-0014](../gestion/decisiones/DEC-0014-salidas-con-limites-nominales.md), [DEC-0015](../gestion/decisiones/DEC-0015-esquema-legible.md), [DEC-0019](../gestion/decisiones/DEC-0019-desglose-fase-4-caja-y-cobre.md) y en el [historial](#10-historial).
+**Estado:** borrador v0.10 (2026-11-30). Los cambios respecto a la v0.1 están en [DEC-0002](../gestion/decisiones/DEC-0002-objetivo-v2-revisado.md), [DEC-0003](../gestion/decisiones/DEC-0003-salidas-high-side-y-limitador.md), [DEC-0004](../gestion/decisiones/DEC-0004-fuente-led-y-carga-maxima.md), [DEC-0008](../gestion/decisiones/DEC-0008-led-rojo-rueda-libre-y-separacion-salidas.md), [DEC-0011](../gestion/decisiones/DEC-0011-sin-pulsos-pulsadores-conector-y-valvulas.md), [DEC-0012](../gestion/decisiones/DEC-0012-expansion-i2c.md), [DEC-0014](../gestion/decisiones/DEC-0014-salidas-con-limites-nominales.md), [DEC-0015](../gestion/decisiones/DEC-0015-esquema-legible.md), [DEC-0016](../gestion/decisiones/DEC-0016-criterios-de-colocacion.md), [DEC-0019](../gestion/decisiones/DEC-0019-desglose-fase-4-caja-y-cobre.md) y en el [historial](#10-historial).
 
 Decisiones de partida:
 
@@ -35,7 +35,7 @@ Controlador de riego de **6 salidas**, con temperatura y humedad medidas en la p
 | Expansión | — | Conector para un módulo de más canales (D9) |
 | Instalación | Caja estanca | Interior, caja ventilada a la pared |
 | Montaje | Todo a mano, 1210 / 0805 | SMT JLCPCB (≥ 0603) + THT a mano |
-| Tamaño | 129 × 96,5 mm | ≈ 100 × 70 mm (hasta SPEC-0037; 100 × 100 mm por DEC-0016, se reescribe con FAB-08 al aplicar b4) |
+| Tamaño | 129 × 96,5 mm | 100 × 100 mm (DEC-0016; FAB-08) |
 | Herramienta | KiCad 9 | KiCad 10 |
 
 ## 3. Arquitectura
@@ -139,7 +139,7 @@ Prioridad: **M** debe · **S** debería · **C** podría.
 | FAB-05 | M | SMD mínimo 0603 (sin 0402). Cada componente con campo `LCSC Part#` (preferencia: piezas *Basic* de JLCPCB) y exportación de BOM + CPL para JLCPCB. |
 | FAB-06 | M | Componentes THT (bornes) en la cara superior, soldados a mano o con montaje THT. |
 | FAB-07 | M | Conectores de campo en los bordes superior e inferior: salidas según REL-09, con 2 polos por canal (OUT_n y GND), es decir, 6 polos por borde (30,5 mm a 5,08 mm); en el inferior, también la entrada de alimentación y el conector de expansión. Antes del layout, `docs/diseno/` justifica la longitud de cada borde con los taladros M3. Los laterales quedan para la antena (MCU-02), el USB-C (accesible desde fuera) y el sensor de temperatura y humedad (AMB-02). Los pulsadores de EXP-03 van en el centro de la placa, no en los bordes. |
-| FAB-08 | M | Ancho ≤ 100 mm y alto ≈ 70 mm (± 5 mm, se confirma en el layout). 4 taladros M3 para fijarla dentro de la caja. |
+| FAB-08 | M | Placa de 100 × 100 mm como máximo, dentro del precio de JLCPCB para ≤ 100 × 100 mm (DEC-0016). 4 taladros M3 para fijarla dentro de la caja. |
 | FAB-09 | M | Serigrafía con la función de cada borne, polaridades, tensión máxima y carga máxima por canal de las salidas (REL-05), versión y fecha. |
 | FAB-10 | C | Barniz conformado si el recinto es húmedo, con los conectores y el sensor de humedad enmascarados. |
 | FAB-11 | M | Modelo 3D de todos los componentes, para comprobar el encaje en la caja. |
@@ -291,6 +291,10 @@ En la v0.9 (SPEC-0039, DEC-0019):
 
 - D5 (caja) se aplaza hasta terminar la PCB y D6 queda en 1 oz provisional. No cambia ningún requisito.
 
+En la v0.10 (SPEC-0040, DEC-0016, DEC-0019):
+
+- FAB-08: «Ancho ≤ 100 mm y alto ≈ 70 mm (± 5 mm)» pasa a «100 × 100 mm como máximo», dentro del precio de JLCPCB para ≤ 100 × 100 mm. Los 4 taladros M3 no cambian.
+
 ## 10. Historial
 
 | Versión | Fecha | Cambios | Spec · decisión |
@@ -304,3 +308,4 @@ En la v0.9 (SPEC-0039, DEC-0019):
 | v0.7 | 2026-11-17 | Salidas con límites de uso propios de la placa (REL-11), sin válvula de referencia: una carga por salida, 1 A por salida y 3,5 A en total como límites, rueda libre montada en cada salida (REL-03); D9 cerrada y módulo de expansión con 24 V y limitador propios (EXP-05) | SPEC-0033 · DEC-0014, DEC-0012 |
 | v0.8 | 2026-11-17 | KIC-06: esquema legible con el aspecto del esquema del TFG (recuadros por bloque, cables dentro del bloque, etiquetas solo entre bloques y hojas, cifras junto a la pieza) | SPEC-0035 · DEC-0015 |
 | v0.9 | 2026-11-24 | §7: D5 aplazada hasta terminar la PCB y D6 en 1 oz provisional hasta el diseño térmico del rutado. Ningún requisito cambia | SPEC-0039 · DEC-0019 |
+| v0.10 | 2026-11-30 | FAB-08 y «Tamaño» (§2): placa de 100 × 100 mm como máximo, en lugar de ≈ 100 × 70 mm | SPEC-0040 · DEC-0016, DEC-0019 |
