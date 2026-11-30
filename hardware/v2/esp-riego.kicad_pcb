@@ -47958,5 +47958,98 @@
 		(layer "Edge.Cuts")
 		(uuid "885edf98-014f-4203-9586-0707b465cd51")
 	)
+	(zone
+		(layers "F.Cu" "B.Cu")
+		(uuid "255071cd-128a-4ca0-94bd-d6dd9ab2939f")
+		(name "Isla SHT40")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 100 128.6) (xy 107.2 128.6) (xy 107.2 139.6) (xy 103 139.6) (xy 103 146.5) (xy 100 146.5)
+			)
+		)
+	)
+	(zone
+		(layers "F.Cu" "B.Cu")
+		(uuid "6ee5f702-64fd-41ef-8b95-f2d2ce1d61f0")
+		(name "Antena U5")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads not_allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 106.2 116.3) (xy 106.2 68.3) (xy 85.2 68.3) (xy 85.2 116.3)
+			)
+		)
+	)
+	(zone
+		(layer "Edge.Cuts")
+		(uuid "cef5fdc9-c75b-4144-a19e-e3924f0df32f")
+		(name "Ranura isla")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 100.3 127) (xy 108.8 127) (xy 108.8 147) (xy 100.3 147)
+			)
+		)
+	)
 	(embedded_fonts no)
 )

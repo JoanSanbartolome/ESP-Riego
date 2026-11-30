@@ -1,9 +1,75 @@
 (version 1)
 
-# Serigrafía de las huellas al ras del borde: J2 (USB-C) y J10 (IDC) al ras por DEC-0016 y DEC-0017, y el extremo
-# de la antena de U5 al ras por DEC-0016. Su serigrafía cruza Edge.Cuts y JLCPCB la recorta al fabricar; esta regla
-# quita esos avisos silk_edge_clearance y deja la comprobación para el resto (VAL-0040-01-01, SPEC-0040).
-(rule "Serigrafia de J2, U5 y J10 al ras del borde"
+# Reglas de diseño de ESP-Riego v2 (SPEC-0041; KIC-04). Las clases de red (Default, Power, Power_In y Salidas: ancho,
+# separación y vía; FAB-03) y las reglas generales del tablero (FAB-02 y JLCPCB) están en esp-riego.kicad_pro, y las
+# áreas de regla, en la PCB: «Antena U5» (todas las capas de cobre: sin pistas, vías, pads ni relleno; MCU-02), «Isla
+# SHT40» (F.Cu y B.Cu: sin vías ni relleno; AMB-02) y «Ranura isla» (Edge.Cuts, sin restricciones: solo marca la
+# ranura para la regla de serigrafía). Aquí va lo que no cabe en una clase.
+# En KiCad manda la última regla del archivo que se cumple, y una regla manda sobre la clase: las de separación van de
+# menor a mayor valor, para que una regla de menos separación no rebaje la de otra red, y cada excepción va detrás de
+# la regla que rebaja. Los anchos mínimos no van aquí: cada red tiene tramos de otro ancho (R_OL y C_OUT en OUT_n, la
+# rama del buck en VIN_PROT) que el DRC no distingue; los mide restricciones.py con docs/diseno/restricciones.csv.
+
+# Serigrafía de las huellas al ras del borde: J2 (USB-C) y J10 (IDC) al ras por DEC-0016 y DEC-0017, y el extremo de
+# la antena de U5 al ras por DEC-0016. Su serigrafía cruza Edge.Cuts y JLCPCB la recorta al fabricar; esta regla quita
+# esos avisos silk_edge_clearance (VAL-0040-01-01, SPEC-0040). Solo frente al contorno exterior: los tramos de la
+# ranura de la isla del SHT40 cortan el área «Ranura isla» y conservan la separación de serigrafía al borde
+# (VAL-0040-02, observación).
+(rule "Serigrafia de J2, U5 y J10 al ras del borde exterior"
 	(layer "F.SilkS")
-	(condition "B.Layer == 'Edge.Cuts' && (A.memberOfFootprint('J2') || A.memberOfFootprint('U5') || A.memberOfFootprint('J10'))")
+	(condition "B.Layer == 'Edge.Cuts' && !B.intersectsArea('Ranura isla') && (A.memberOfFootprint('J2') || A.memberOfFootprint('U5') || A.memberOfFootprint('J10'))")
 	(constraint silk_clearance (min -10mm)))
+
+# Nodo SW del buck: ≥ 0,3 mm (alimentacion.md §8, fila SW).
+(rule "U2_SW: 0,3 mm"
+	(condition "A.NetName == '/Alimentacion/U2_SW'")
+	(constraint clearance (min 0.3mm)))
+
+# USB: 0,2 mm dentro del par y ≥ 0,5 mm a otras señales (mcu.md §12, fila USB_D+ / USB_D−). Para pistas y vías fuera
+# de los patios de J2, U6 y U5, cuyos pads tienen un paso menor (0,5, 0,95 y 1,27 mm).
+(rule "USB: 0,5 mm a otras redes"
+	(condition "(A.NetName == '/MCU/USB_DP' || A.NetName == '/MCU/USB_DM' || A.NetName == '/MCU/USB_DP_C' || A.NetName == '/MCU/USB_DM_C') && B.NetName != '/MCU/USB_DP' && B.NetName != '/MCU/USB_DM' && B.NetName != '/MCU/USB_DP_C' && B.NetName != '/MCU/USB_DM_C' && A.Type != 'Pad' && !A.intersectsCourtyard('J2') && !A.intersectsCourtyard('U6') && !A.intersectsCourtyard('U5')")
+	(constraint clearance (min 0.5mm)))
+
+# IS_HS (pin 6 del BTT → R_SENSE): ≥ 0,6 mm, hasta 36,7 V (salidas.md §11, fila IS_HS).
+(rule "IS_HS: 0,6 mm"
+	(condition "A.NetName == '/Salidas/Canal1/IS_HS' || A.NetName == '/Salidas/Canal2/IS_HS' || A.NetName == '/Salidas/Canal3/IS_HS' || A.NetName == '/Salidas/Canal4/IS_HS' || A.NetName == '/Salidas/Canal5/IS_HS' || A.NetName == '/Salidas/Canal6/IS_HS'")
+	(constraint clearance (min 0.6mm)))
+
+# Power_In: ≥ 0,6 mm a otras redes, hasta 53 V (IPC-2221 B2, 51–100 V; FAB-03; alimentacion.md §8). Repite la
+# separación de la clase para que las reglas de arriba no la rebajen.
+(rule "Power_In: 0,6 mm"
+	(condition "A.NetClass == 'Power_In'")
+	(constraint clearance (min 0.6mm)))
+
+# Excepción de Power_In: dentro del patio de U1 (TPS26632, QFN de 0,5 mm) y de U2 (buck, VIN junto al EP), la
+# separación de la huella («en los pads de los CI, la de la huella»: alimentacion.md §8, fila VIN_RAW…), con el mínimo
+# de FAB-02.
+(rule "Power_In: huella de U1 y U2"
+	(condition "A.NetClass == 'Power_In' && ((A.intersectsCourtyard('U1') && B.intersectsCourtyard('U1')) || (A.intersectsCourtyard('U2') && B.intersectsCourtyard('U2')))")
+	(constraint clearance (min 0.2mm)))
+
+# Anillo de los pads THT de componentes: ≥ 0,18 mm (JLCPCB «PCB Capabilities», PTH annular ring, 2 capas y 1 oz:
+# mínimo absoluto 0,18 mm). Las vías y las vías térmicas de las huellas (0,3 / 0,6 en U2, U5 y U7–U12; 0,5 / 0,8 en
+# H1–H4) siguen la regla de vías del tablero (FAB-02, 0,15 mm; JLCPCB: corona = taladro + 0,1 mm).
+(rule "Anillo de los pads THT: 0,18 mm"
+	(condition "A.Type == 'Pad' && !(A.memberOfFootprint('H1') || A.memberOfFootprint('H2') || A.memberOfFootprint('H3') || A.memberOfFootprint('H4') || A.memberOfFootprint('U2') || A.memberOfFootprint('U5') || A.memberOfFootprint('U7') || A.memberOfFootprint('U8') || A.memberOfFootprint('U9') || A.memberOfFootprint('U10') || A.memberOfFootprint('U11') || A.memberOfFootprint('U12'))")
+	(constraint annular_width (min 0.18mm)))
+
+# Taladros M3 (H1–H4): sin cobre de otras redes en Ø 8 mm (conectores.md §0 y §4; FAB-08). Pad de Ø 6,4 mm:
+# 4 − 3,2 = 0,8 mm.
+(rule "H1-H4: sin cobre de otras redes en 8 mm"
+	(condition "A.Type == 'Pad' && (A.memberOfFootprint('H1') || A.memberOfFootprint('H2') || A.memberOfFootprint('H3') || A.memberOfFootprint('H4'))")
+	(constraint clearance (min 0.8mm)))
+
+# Salidas: ≥ 1 mm a otras redes (FAB-03; salidas.md §11, fila OUT_n). Repite la separación de la clase.
+(rule "Salidas: 1 mm"
+	(condition "A.NetClass == 'Salidas'")
+	(constraint clearance (min 1mm)))
+
+# Excepción de Salidas (DEC-0008; FAB-03; salidas.md §11, nota 1): 0,6 mm cuando uno de los dos objetos es un pad de
+# U7–U12 (BTT6050), R57–R62 (R_OL) o C33–C38 (C_OUT) o está dentro de su patio. Huecos de la huella: 0,62–0,90 mm,
+# con ≤ 75 V entre OUT_n y la red vecina (IPC-2221 B2 pide 0,6 mm hasta 100 V).
+(rule "Salidas: 0,6 mm en U7-U12, R57-R62 y C33-C38"
+	(condition "A.NetClass == 'Salidas' && (A.intersectsCourtyard('U7') || A.intersectsCourtyard('U8') || A.intersectsCourtyard('U9') || A.intersectsCourtyard('U10') || A.intersectsCourtyard('U11') || A.intersectsCourtyard('U12') || A.intersectsCourtyard('R57') || A.intersectsCourtyard('R58') || A.intersectsCourtyard('R59') || A.intersectsCourtyard('R60') || A.intersectsCourtyard('R61') || A.intersectsCourtyard('R62') || A.intersectsCourtyard('C33') || A.intersectsCourtyard('C34') || A.intersectsCourtyard('C35') || A.intersectsCourtyard('C36') || A.intersectsCourtyard('C37') || A.intersectsCourtyard('C38') || B.intersectsCourtyard('U7') || B.intersectsCourtyard('U8') || B.intersectsCourtyard('U9') || B.intersectsCourtyard('U10') || B.intersectsCourtyard('U11') || B.intersectsCourtyard('U12') || B.intersectsCourtyard('R57') || B.intersectsCourtyard('R58') || B.intersectsCourtyard('R59') || B.intersectsCourtyard('R60') || B.intersectsCourtyard('R61') || B.intersectsCourtyard('R62') || B.intersectsCourtyard('C33') || B.intersectsCourtyard('C34') || B.intersectsCourtyard('C35') || B.intersectsCourtyard('C36') || B.intersectsCourtyard('C37') || B.intersectsCourtyard('C38'))")
+	(constraint clearance (min 0.6mm)))

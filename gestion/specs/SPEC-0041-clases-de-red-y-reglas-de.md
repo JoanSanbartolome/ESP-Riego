@@ -73,3 +73,4 @@ Nivel **completo** (reglas que van a cobre; DEC-0005).
 |---|---|---|---|---|---|---|
 | 2026-11-30 | coordinador | Crea la spec (propuesta) | | | | |
 | 2026-11-30 | coordinador | Abre la spec |  |  |  |  |
+| 2026-11-30 | ing-diseno | clases de red, reglas del tablero, .kicad_dru, áreas de regla y restricciones.csv | 01-ing-diseno | 305210 | 89 | 33 |
