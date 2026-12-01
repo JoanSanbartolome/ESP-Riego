@@ -80,6 +80,7 @@ Una regla por fila, sacada del texto de un DEC o de sus secciones «Tras …», 
 | coste | Coste aceptado del bloque del limitador: ≈ 8,9 $ por placa en tandas de 5. | DEC-0006 | ALI-13 |
 | fabricación | Reglas de la clase estándar de 2 capas de JLCPCB, con su página y fecha; si FAB-02 es más estricto, manda FAB-02. | DEC-0016 | FAB-02 |
 | fabricación | Cobre de 1 oz, provisional: el rutado hace el diseño térmico y propone 2 oz, con su coste, si no basta. | DEC-0019 | FAB-01 |
+| fabricación | FAB-04 se lee como plano de GND continuo bajo el buck y las señales analógicas: B.Cu es GND salvo los polígonos BUS_24V bajo los BTT y el cobre de U4; F.Cu lleva el rutado y rellenos de GND cosidos. | DEC-0022 | FAB-04 |
 | fabricación | Los THT (J1, J3, J4–J9 y J10) quedan fuera del montaje de JLCPCB: los compra y los suelda el usuario. | DEC-0018 | FAB-06 |
 | fabricación | Sin rieles; para U5, al ras del borde, se confirma en la revisión DFM antes del pedido. | DEC-0019, DEC-0021 | FAB-02 |
 | fabricación | J2 (USB-C) queda fuera del montaje de JLCPCB: lo suelda el usuario. | DEC-0021 | FAB-06 |
