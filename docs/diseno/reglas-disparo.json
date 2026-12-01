@@ -1,0 +1,1518 @@
+{
+ "descripcion": "Casos de disparo de las reglas de hardware/v2: esp-riego.kicad_dru y clases (SPEC-0041; 50 casos con «drc») y docs/diseno/restricciones.csv con tramos y separación por red (SPEC-0042; casos tramo_* y sep_*, con «restricciones»). franja: x inicial, y y x final de los «par» (zona libre x 162–170, y 124,5–129).",
+ "franja": [
+  162,
+  126.0,
+  170
+ ],
+ "tabla": "restricciones.csv",
+ "casos": {
+  "salidas_0.8": {
+   "nota": "FAB-03 / DEC-0008: Salidas 1 mm y excepción 0,6 mm",
+   "elementos": [
+    [
+     "par",
+     "/Salidas/Canal1/OUT",
+     1.2,
+     "/IN1",
+     0.25,
+     0.8
+    ]
+   ],
+   "drc": [
+    "clearance"
+   ]
+  },
+  "salidas_1.0": {
+   "elementos": [
+    [
+     "par",
+     "/Salidas/Canal1/OUT",
+     1.2,
+     "/IN1",
+     0.25,
+     1.0
+    ]
+   ],
+   "drc": []
+  },
+  "salidas_C33_0.7": {
+   "elementos": [
+    [
+     "junto_pad",
+     "C33",
+     "1",
+     "izq",
+     0.7,
+     "/IN1",
+     0.25
+    ]
+   ],
+   "drc": []
+  },
+  "salidas_C33_0.55": {
+   "elementos": [
+    [
+     "junto_pad",
+     "C33",
+     "1",
+     "izq",
+     0.55,
+     "/IN1",
+     0.25
+    ]
+   ],
+   "drc": [
+    "clearance"
+   ]
+  },
+  "salidas_U7_0.65": {
+   "elementos": [
+    [
+     "junto_pad",
+     "U7",
+     "11",
+     "arr",
+     0.65,
+     "/IN1",
+     0.25
+    ]
+   ],
+   "drc": []
+  },
+  "salidas_J4_0.8": {
+   "elementos": [
+    [
+     "junto_pad",
+     "J4",
+     "1",
+     "izq",
+     0.8,
+     "/IN1",
+     0.25
+    ]
+   ],
+   "drc": [
+    "clearance"
+   ]
+  },
+  "salidas_J4_1.0": {
+   "elementos": [
+    [
+     "junto_pad",
+     "J4",
+     "1",
+     "izq",
+     1.0,
+     "/IN1",
+     0.25
+    ]
+   ],
+   "drc": []
+  },
+  "powerin_0.5": {
+   "nota": "Power_In 0,6 mm",
+   "elementos": [
+    [
+     "par",
+     "/Alimentacion/VIN_PROT",
+     2.0,
+     "/IN1",
+     0.25,
+     0.5
+    ]
+   ],
+   "drc": [
+    "clearance"
+   ]
+  },
+  "powerin_0.6": {
+   "elementos": [
+    [
+     "par",
+     "/Alimentacion/VIN_PROT",
+     2.0,
+     "/IN1",
+     0.25,
+     0.6
+    ]
+   ],
+   "drc": []
+  },
+  "sw_0.5": {
+   "nota": "Redes de más de 30 V con Vc (VAL-0041-01-02): Q1_G, U2_SW y U2_BOOT a 0,6 mm",
+   "elementos": [
+    [
+     "par",
+     "/Alimentacion/U2_SW",
+     1.0,
+     "/IN1",
+     0.25,
+     0.5
+    ]
+   ],
+   "drc": [
+    "clearance"
+   ]
+  },
+  "sw_0.6": {
+   "elementos": [
+    [
+     "par",
+     "/Alimentacion/U2_SW",
+     1.0,
+     "/IN1",
+     0.25,
+     0.6
+    ]
+   ],
+   "drc": []
+  },
+  "q1g_0.5": {
+   "elementos": [
+    [
+     "par",
+     "/Alimentacion/Q1_G",
+     0.25,
+     "GND",
+     0.25,
+     0.5
+    ]
+   ],
+   "drc": [
+    "clearance"
+   ]
+  },
+  "q1g_0.6": {
+   "elementos": [
+    [
+     "par",
+     "/Alimentacion/Q1_G",
+     0.25,
+     "GND",
+     0.25,
+     0.6
+    ]
+   ],
+   "drc": []
+  },
+  "boot_0.5": {
+   "elementos": [
+    [
+     "par",
+     "/Alimentacion/U2_BOOT",
+     0.25,
+     "GND",
+     0.25,
+     0.5
+    ]
+   ],
+   "drc": [
+    "clearance"
+   ]
+  },
+  "boot_0.6": {
+   "elementos": [
+    [
+     "par",
+     "/Alimentacion/U2_BOOT",
+     0.25,
+     "GND",
+     0.25,
+     0.6
+    ]
+   ],
+   "drc": []
+  },
+  "exc_larga_U7": {
+   "nota": "Excepciones solo en los pads (VAL-0041-01-01). Geometría de VAL-0041-01 (s_disparo_val.py, s_zona_salidas.py, s_pista_u1b.py): OUT1 que entra 0,2 mm en el patio de U7 y sigue 11 mm fuera, con GND paralela a 0,8 mm",
+   "elementos": [
+    [
+     "pista",
+     "/Salidas/Canal1/OUT",
+     0.25,
+     "F.Cu",
+     143.94500000000002,
+     86.495,
+     155.0,
+     86.495
+    ],
+    [
+     "pista",
+     "GND",
+     0.25,
+     "F.Cu",
+     148.0,
+     87.545,
+     155.0,
+     87.545
+    ]
+   ],
+   "drc": [
+    "clearance"
+   ],
+   "regla": "rule 'Salidas: 1 mm' clearance 1.0000 mm; actual 0.8000 mm"
+  },
+  "exc_larga_U7_control": {
+   "elementos": [
+    [
+     "pista",
+     "/Salidas/Canal1/OUT",
+     0.25,
+     "F.Cu",
+     144.745,
+     86.495,
+     155.0,
+     86.495
+    ],
+    [
+     "pista",
+     "GND",
+     0.25,
+     "F.Cu",
+     148.0,
+     87.545,
+     155.0,
+     87.545
+    ]
+   ],
+   "drc": [
+    "clearance"
+   ]
+  },
+  "zona_U7": {
+   "nota": "Plano GND que entra en el patio de U7 y pista OUT1 a ≈ 15 mm de U7: el relleno queda a ≥ 1,0 mm",
+   "elementos": [
+    [
+     "pista",
+     "/Salidas/Canal1/OUT",
+     0.25,
+     "F.Cu",
+     148.5,
+     62.5,
+     153.5,
+     62.5
+    ],
+    [
+     "zona",
+     "GND",
+     "F.Cu",
+     [
+      [
+       146,
+       60.6
+      ],
+      [
+       156,
+       60.6
+      ],
+      [
+       156,
+       66
+      ],
+      [
+       146.5,
+       66
+      ],
+      [
+       146.5,
+       84
+      ],
+      [
+       143.5,
+       84
+      ],
+      [
+       143.5,
+       66
+      ],
+      [
+       146,
+       66
+      ]
+     ]
+    ]
+   ],
+   "drc": [],
+   "hueco_min": 1.0
+  },
+  "zona_U7_control": {
+   "elementos": [
+    [
+     "pista",
+     "/Salidas/Canal1/OUT",
+     0.25,
+     "F.Cu",
+     148.5,
+     62.5,
+     153.5,
+     62.5
+    ],
+    [
+     "zona",
+     "GND",
+     "F.Cu",
+     [
+      [
+       146,
+       60.6
+      ],
+      [
+       156,
+       60.6
+      ],
+      [
+       156,
+       66
+      ],
+      [
+       146,
+       66
+      ]
+     ]
+    ]
+   ],
+   "drc": [],
+   "hueco_min": 1.0
+  },
+  "pista_U1_gnd_0.2": {
+   "nota": "Pista VIN_PROT de 0,5 mm que sale del pad 1 de U1 hacia la izquierda, fuera del patio (x < 186,325): con una pista GND paralela a 0,2 mm fuera del patio, error; con un plano GND que entra en el patio, relleno a ≥ 0,6",
+   "elementos": [
+    [
+     "pista",
+     "/Alimentacion/VIN_PROT",
+     0.5,
+     "F.Cu",
+     187.04,
+     116.25,
+     181.0,
+     116.25
+    ],
+    [
+     "pista",
+     "GND",
+     0.25,
+     "F.Cu",
+     181.0,
+     116.825,
+     185.5,
+     116.825
+    ]
+   ],
+   "drc": [
+    "clearance"
+   ]
+  },
+  "zona_U1": {
+   "elementos": [
+    [
+     "pista",
+     "/Alimentacion/VIN_PROT",
+     0.5,
+     "F.Cu",
+     187.04,
+     116.25,
+     181.0,
+     116.25
+    ],
+    [
+     "zona",
+     "GND",
+     "F.Cu",
+     [
+      [
+       180.0,
+       113.0
+      ],
+      [
+       188.0,
+       113.0
+      ],
+      [
+       188.0,
+       121.0
+      ],
+      [
+       180.0,
+       121.0
+      ]
+     ]
+    ]
+   ],
+   "drc": [],
+   "hueco_min": 0.6
+  },
+  "usb_pad_J2_0.3": {
+   "nota": "USB junto a un pad de J2 (A8, SBU1) a 0,3 mm: exento",
+   "elementos": [
+    [
+     "junto_pad",
+     "J2",
+     "A8",
+     "der",
+     0.3,
+     "/MCU/USB_DP",
+     0.25
+    ]
+   ],
+   "drc": []
+  },
+  "sw_vinprot_0.45": {
+   "elementos": [
+    [
+     "par",
+     "/Alimentacion/U2_SW",
+     1.0,
+     "/Alimentacion/VIN_PROT",
+     2.0,
+     0.45
+    ]
+   ],
+   "drc": [
+    "clearance"
+   ]
+  },
+  "is_hs_0.5": {
+   "nota": "IS_HS 0,6 mm",
+   "elementos": [
+    [
+     "par",
+     "/Salidas/Canal1/IS_HS",
+     0.25,
+     "/IN1",
+     0.25,
+     0.5
+    ]
+   ],
+   "drc": [
+    "clearance"
+   ]
+  },
+  "is_hs_0.6": {
+   "elementos": [
+    [
+     "par",
+     "/Salidas/Canal1/IS_HS",
+     0.25,
+     "/IN1",
+     0.25,
+     0.6
+    ]
+   ],
+   "drc": []
+  },
+  "usb_0.4": {
+   "nota": "USB 0,5 mm a otras redes y 0,2 mm dentro del par",
+   "elementos": [
+    [
+     "par",
+     "/MCU/USB_DP",
+     0.25,
+     "/IN1",
+     0.25,
+     0.4
+    ]
+   ],
+   "drc": [
+    "clearance"
+   ]
+  },
+  "usb_0.5": {
+   "elementos": [
+    [
+     "par",
+     "/MCU/USB_DP",
+     0.25,
+     "/IN1",
+     0.25,
+     0.5
+    ]
+   ],
+   "drc": []
+  },
+  "usb_par_0.2": {
+   "elementos": [
+    [
+     "par",
+     "/MCU/USB_DP",
+     0.25,
+     "/MCU/USB_DM",
+     0.25,
+     0.2
+    ]
+   ],
+   "drc": []
+  },
+  "h4_0.7": {
+   "nota": "H1–H4: Ø 8 mm sin cobre de otras redes (pad de Ø 6,4 en (104, 156))",
+   "elementos": [
+    [
+     "pista",
+     "/IN1",
+     0.25,
+     "F.Cu",
+     108.025,
+     155.9,
+     108.025,
+     156.1
+    ]
+   ],
+   "drc": [
+    "clearance"
+   ]
+  },
+  "h4_0.8": {
+   "elementos": [
+    [
+     "pista",
+     "/IN1",
+     0.25,
+     "F.Cu",
+     108.125,
+     155.9,
+     108.125,
+     156.1
+    ]
+   ],
+   "drc": []
+  },
+  "isla_via": {
+   "nota": "Áreas de regla",
+   "elementos": [
+    [
+     "via",
+     "GND",
+     0.6,
+     0.3,
+     106.3,
+     137.5
+    ]
+   ],
+   "drc": [
+    "items_not_allowed"
+   ]
+  },
+  "puente_via": {
+   "elementos": [
+    [
+     "via",
+     "GND",
+     0.6,
+     0.3,
+     101.5,
+     143.0
+    ]
+   ],
+   "drc": [
+    "items_not_allowed"
+   ]
+  },
+  "puente_via_146.0": {
+   "elementos": [
+    [
+     "via",
+     "GND",
+     0.6,
+     0.3,
+     101.5,
+     146.0
+    ]
+   ],
+   "drc": [
+    "items_not_allowed"
+   ]
+  },
+  "bajo_puente_via_147.0": {
+   "elementos": [
+    [
+     "via",
+     "GND",
+     0.6,
+     0.3,
+     101.5,
+     147.0
+    ]
+   ],
+   "drc": []
+  },
+  "puente_pista_FB": {
+   "elementos": [
+    [
+     "pista",
+     "GND",
+     0.25,
+     "F.Cu",
+     101.0,
+     141.0,
+     101.0,
+     145.0
+    ],
+    [
+     "pista",
+     "GND",
+     0.25,
+     "B.Cu",
+     102.0,
+     141.0,
+     102.0,
+     145.0
+    ]
+   ],
+   "drc": []
+  },
+  "antena_pista_F": {
+   "elementos": [
+    [
+     "pista",
+     "GND",
+     0.25,
+     "F.Cu",
+     102.0,
+     90.0,
+     104.0,
+     90.0
+    ]
+   ],
+   "drc": [
+    "items_not_allowed"
+   ]
+  },
+  "antena_pista_B": {
+   "elementos": [
+    [
+     "pista",
+     "GND",
+     0.25,
+     "B.Cu",
+     102.0,
+     90.0,
+     104.0,
+     90.0
+    ]
+   ],
+   "drc": [
+    "items_not_allowed"
+   ]
+  },
+  "antena_via": {
+   "elementos": [
+    [
+     "via",
+     "GND",
+     0.6,
+     0.3,
+     103.0,
+     75.0
+    ]
+   ],
+   "drc": [
+    "items_not_allowed"
+   ]
+  },
+  "antena_via_sin_huella": {
+   "nota": "Lo mismo sin la zona prohibida de la huella de U5: queda solo el área de regla «Antena U5» de la PCB",
+   "elementos": [
+    [
+     "sin_keepout",
+     "U5"
+    ],
+    [
+     "via",
+     "GND",
+     0.6,
+     0.3,
+     103.0,
+     75.0
+    ]
+   ],
+   "drc": [
+    "items_not_allowed"
+   ]
+  },
+  "antena_pista_B_sin_huella": {
+   "elementos": [
+    [
+     "sin_keepout",
+     "U5"
+    ],
+    [
+     "pista",
+     "GND",
+     0.25,
+     "B.Cu",
+     102.0,
+     90.0,
+     104.0,
+     90.0
+    ]
+   ],
+   "drc": [
+    "items_not_allowed"
+   ]
+  },
+  "powerin_U1_0.25": {
+   "nota": "Excepción de Power_In en el patio de U1: pista de VIN_PROT que entra al pad 2, a 0,25 mm del pad 3 (B_GATE)",
+   "elementos": [
+    [
+     "pista",
+     "/Alimentacion/VIN_PROT",
+     0.25,
+     "F.Cu",
+     185.0,
+     116.75,
+     187.04,
+     116.75
+    ]
+   ],
+   "drc": []
+  },
+  "powerin_R8_0.25": {
+   "nota": "La misma pista a 0,25 mm de un pad fuera de U1 y U2: R8 (U2_FB)",
+   "elementos": [
+    [
+     "junto_pad",
+     "R8",
+     "1",
+     "izq",
+     0.25,
+     "/Alimentacion/VIN_PROT",
+     0.25
+    ]
+   ],
+   "drc": [
+    "clearance"
+   ]
+  },
+  "silk_J2_borde": {
+   "nota": "Serigrafía: al ras del borde exterior sí; junto a la ranura de la isla, no",
+   "elementos": [
+    [
+     "silk",
+     "J2",
+     99.6,
+     124.0,
+     100.6,
+     124.0,
+     0.12
+    ]
+   ],
+   "drc": []
+  },
+  "silk_J2_ranura": {
+   "elementos": [
+    [
+     "silk",
+     "J2",
+     104.0,
+     127.29,
+     106.0,
+     127.29,
+     0.12
+    ]
+   ],
+   "drc": [
+    "silk_edge_clearance"
+   ]
+  },
+  "anillo_J3_0.15": {
+   "nota": "Anillo de pads THT de componentes (JLCPCB 0,18): pad 1 de J3 de 1,7 a 1,3 mm (taladro 1,0 → anillo 0,15)",
+   "elementos": [
+    [
+     "pad_tam",
+     "J3",
+     "1",
+     1.3
+    ]
+   ],
+   "drc": [
+    "annular_width"
+   ]
+  },
+  "anillo_J3_0.2": {
+   "elementos": [
+    [
+     "pad_tam",
+     "J3",
+     "1",
+     1.4
+    ]
+   ],
+   "drc": []
+  },
+  "fab02_pista_0.15": {
+   "nota": "Reglas del tablero (FAB-02)",
+   "elementos": [
+    [
+     "pista",
+     "/IN1",
+     0.15,
+     "F.Cu",
+     162,
+     126.0,
+     170,
+     126.0
+    ]
+   ],
+   "drc": [
+    "track_width"
+   ]
+  },
+  "fab02_via_0.5_0.25": {
+   "elementos": [
+    [
+     "via",
+     "GND",
+     0.5,
+     0.25,
+     166.0,
+     126.0
+    ]
+   ],
+   "drc": [
+    "annular_width",
+    "drill_out_of_range",
+    "via_diameter"
+   ]
+  },
+  "fab02_borde_0.4": {
+   "elementos": [
+    [
+     "pista",
+     "/IN1",
+     0.25,
+     "F.Cu",
+     199.475,
+     100.0,
+     199.475,
+     102.0
+    ]
+   ],
+   "drc": [
+    "copper_edge_clearance"
+   ]
+  },
+  "salidas_ancho_0.5": {
+   "nota": "Informativo: el DRC no mide el ancho de la clase (lo mide restricciones.py)",
+   "elementos": [
+    [
+     "pista",
+     "/Salidas/Canal1/OUT",
+     0.5,
+     "F.Cu",
+     162,
+     126.0,
+     170,
+     126.0
+    ]
+   ],
+   "drc": []
+  },
+  "tramo_out1": {
+   "nota": "restricciones.py (SPEC-0042): OUT1 como pide salidas.md §11, tronco de 1,2 mm (BTT, D12, J4) y ramas a C33 (0,6) y R57 (0,25)",
+   "elementos": [
+    [
+     "entre_pads",
+     "U7.10",
+     "U7.11",
+     1.2
+    ],
+    [
+     "entre_pads",
+     "U7.12",
+     "U7.11",
+     1.2
+    ],
+    [
+     "entre_pads",
+     "U7.11",
+     "J4.1",
+     1.2
+    ],
+    [
+     "entre_pads",
+     "D12.1",
+     "J4.1",
+     1.2
+    ],
+    [
+     "entre_pads",
+     "C33.1",
+     "J4.1",
+     0.6
+    ],
+    [
+     "entre_pads",
+     "R57.2",
+     "U7.11",
+     0.25
+    ]
+   ],
+   "restricciones": []
+  },
+  "tramo_out1_tronco_0.6": {
+   "elementos": [
+    [
+     "entre_pads",
+     "U7.10",
+     "U7.11",
+     1.2
+    ],
+    [
+     "entre_pads",
+     "U7.12",
+     "U7.11",
+     1.2
+    ],
+    [
+     "entre_pads",
+     "U7.11",
+     "J4.1",
+     0.6
+    ],
+    [
+     "entre_pads",
+     "D12.1",
+     "J4.1",
+     1.2
+    ],
+    [
+     "entre_pads",
+     "C33.1",
+     "J4.1",
+     0.6
+    ],
+    [
+     "entre_pads",
+     "R57.2",
+     "U7.11",
+     0.25
+    ]
+   ],
+   "restricciones": [
+    "OUT_n (pines"
+   ]
+  },
+  "tramo_out1_cout_0.4": {
+   "elementos": [
+    [
+     "entre_pads",
+     "U7.10",
+     "U7.11",
+     1.2
+    ],
+    [
+     "entre_pads",
+     "U7.12",
+     "U7.11",
+     1.2
+    ],
+    [
+     "entre_pads",
+     "U7.11",
+     "J4.1",
+     1.2
+    ],
+    [
+     "entre_pads",
+     "D12.1",
+     "J4.1",
+     1.2
+    ],
+    [
+     "entre_pads",
+     "C33.1",
+     "J4.1",
+     0.4
+    ],
+    [
+     "entre_pads",
+     "R57.2",
+     "U7.11",
+     0.25
+    ]
+   ],
+   "restricciones": [
+    "C_OUT (C33"
+   ]
+  },
+  "tramo_vinprot": {
+   "nota": "VIN_PROT: tronco de 2,0 mm (Q1, D2, C1, C2, U1 IN, JP1), rama del buck de 0,6 (C7, C22, C8, U2) y ramas de R9 y R14 de 0,25",
+   "elementos": [
+    [
+     "entre_pads",
+     "Q1.3",
+     "D2.1",
+     2.0
+    ],
+    [
+     "entre_pads",
+     "D2.1",
+     "C1.1",
+     2.0
+    ],
+    [
+     "entre_pads",
+     "C1.1",
+     "C2.1",
+     2.0
+    ],
+    [
+     "entre_pads",
+     "C2.1",
+     "U1.1",
+     2.0
+    ],
+    [
+     "entre_pads",
+     "U1.1",
+     "U1.2",
+     2.0
+    ],
+    [
+     "entre_pads",
+     "U1.2",
+     "JP1.1",
+     2.0
+    ],
+    [
+     "entre_pads",
+     "C2.1",
+     "C7.1",
+     0.6
+    ],
+    [
+     "entre_pads",
+     "C7.1",
+     "C22.1",
+     0.6
+    ],
+    [
+     "entre_pads",
+     "C22.1",
+     "C8.1",
+     0.6
+    ],
+    [
+     "entre_pads",
+     "C8.1",
+     "U2.2",
+     0.6
+    ],
+    [
+     "entre_pads",
+     "R9.1",
+     "C2.1",
+     0.25
+    ],
+    [
+     "entre_pads",
+     "R14.1",
+     "C2.1",
+     0.25
+    ]
+   ],
+   "restricciones": []
+  },
+  "tramo_vinprot_tronco_1.0": {
+   "elementos": [
+    [
+     "entre_pads",
+     "Q1.3",
+     "D2.1",
+     2.0
+    ],
+    [
+     "entre_pads",
+     "D2.1",
+     "C1.1",
+     1.0
+    ],
+    [
+     "entre_pads",
+     "C1.1",
+     "C2.1",
+     2.0
+    ],
+    [
+     "entre_pads",
+     "C2.1",
+     "U1.1",
+     2.0
+    ],
+    [
+     "entre_pads",
+     "U1.1",
+     "U1.2",
+     2.0
+    ],
+    [
+     "entre_pads",
+     "U1.2",
+     "JP1.1",
+     2.0
+    ],
+    [
+     "entre_pads",
+     "C2.1",
+     "C7.1",
+     0.6
+    ],
+    [
+     "entre_pads",
+     "C7.1",
+     "C22.1",
+     0.6
+    ],
+    [
+     "entre_pads",
+     "C22.1",
+     "C8.1",
+     0.6
+    ],
+    [
+     "entre_pads",
+     "C8.1",
+     "U2.2",
+     0.6
+    ],
+    [
+     "entre_pads",
+     "R9.1",
+     "C2.1",
+     0.25
+    ],
+    [
+     "entre_pads",
+     "R14.1",
+     "C2.1",
+     0.25
+    ]
+   ],
+   "restricciones": [
+    "VIN_RAW (J1"
+   ]
+  },
+  "tramo_vinprot_buck_0.4": {
+   "elementos": [
+    [
+     "entre_pads",
+     "Q1.3",
+     "D2.1",
+     2.0
+    ],
+    [
+     "entre_pads",
+     "D2.1",
+     "C1.1",
+     2.0
+    ],
+    [
+     "entre_pads",
+     "C1.1",
+     "C2.1",
+     2.0
+    ],
+    [
+     "entre_pads",
+     "C2.1",
+     "U1.1",
+     2.0
+    ],
+    [
+     "entre_pads",
+     "U1.1",
+     "U1.2",
+     2.0
+    ],
+    [
+     "entre_pads",
+     "U1.2",
+     "JP1.1",
+     2.0
+    ],
+    [
+     "entre_pads",
+     "C2.1",
+     "C7.1",
+     0.6
+    ],
+    [
+     "entre_pads",
+     "C7.1",
+     "C22.1",
+     0.6
+    ],
+    [
+     "entre_pads",
+     "C22.1",
+     "C8.1",
+     0.6
+    ],
+    [
+     "entre_pads",
+     "C8.1",
+     "U2.2",
+     0.4
+    ],
+    [
+     "entre_pads",
+     "R9.1",
+     "C2.1",
+     0.25
+    ],
+    [
+     "entre_pads",
+     "R14.1",
+     "C2.1",
+     0.25
+    ]
+   ],
+   "restricciones": [
+    "VIN_PROT → U2 VIN"
+   ]
+  },
+  "tramo_3v3": {
+   "nota": "+3V3: U4 → U5 a 0,5 mm y ramas de U13 y R24 a 0,25",
+   "elementos": [
+    [
+     "entre_pads",
+     "U4.2",
+     "U5.2",
+     0.5
+    ],
+    [
+     "entre_pads",
+     "U13.3",
+     "U5.2",
+     0.25
+    ],
+    [
+     "entre_pads",
+     "R24.1",
+     "U5.2",
+     0.25
+    ]
+   ],
+   "restricciones": []
+  },
+  "tramo_3v3_tronco_0.3": {
+   "elementos": [
+    [
+     "entre_pads",
+     "U4.2",
+     "U5.2",
+     0.3
+    ],
+    [
+     "entre_pads",
+     "U13.3",
+     "U5.2",
+     0.25
+    ],
+    [
+     "entre_pads",
+     "R24.1",
+     "U5.2",
+     0.25
+    ]
+   ],
+   "restricciones": [
+    "+3V3 (U4",
+    "+3V3 → U5 pin 2"
+   ]
+  },
+  "tramo_5v_buck": {
+   "nota": "+5V_BUCK: L1 → C11/C12 → U3 VIN1 a 0,6 mm y rama de R7 a 0,25",
+   "elementos": [
+    [
+     "entre_pads",
+     "L1.2",
+     "C11.1",
+     0.6
+    ],
+    [
+     "entre_pads",
+     "C11.1",
+     "C12.1",
+     0.6
+    ],
+    [
+     "entre_pads",
+     "C12.1",
+     "U3.3",
+     0.6
+    ],
+    [
+     "entre_pads",
+     "R7.1",
+     "C11.1",
+     0.25
+    ]
+   ],
+   "restricciones": []
+  },
+  "tramo_5v_buck_0.4": {
+   "elementos": [
+    [
+     "entre_pads",
+     "L1.2",
+     "C11.1",
+     0.6
+    ],
+    [
+     "entre_pads",
+     "C11.1",
+     "C12.1",
+     0.6
+    ],
+    [
+     "entre_pads",
+     "C12.1",
+     "U3.3",
+     0.4
+    ],
+    [
+     "entre_pads",
+     "R7.1",
+     "C11.1",
+     0.25
+    ]
+   ],
+   "restricciones": [
+    "+5V_BUCK (L1"
+   ]
+  },
+  "tramo_5v": {
+   "nota": "+5V: U3 VOUT → U4 VIN a 0,6 mm y rama de U14 (y C48) a 0,3",
+   "elementos": [
+    [
+     "entre_pads",
+     "U3.2",
+     "U4.3",
+     0.6
+    ],
+    [
+     "entre_pads",
+     "U3.7",
+     "U3.2",
+     0.6
+    ],
+    [
+     "entre_pads",
+     "U14.1",
+     "U3.2",
+     0.3
+    ],
+    [
+     "entre_pads",
+     "C48.1",
+     "U14.1",
+     0.3
+    ]
+   ],
+   "restricciones": []
+  },
+  "tramo_5v_u14_0.25": {
+   "elementos": [
+    [
+     "entre_pads",
+     "U3.2",
+     "U4.3",
+     0.6
+    ],
+    [
+     "entre_pads",
+     "U3.7",
+     "U3.2",
+     0.6
+    ],
+    [
+     "entre_pads",
+     "U14.1",
+     "U3.2",
+     0.25
+    ],
+    [
+     "entre_pads",
+     "C48.1",
+     "U14.1",
+     0.3
+    ]
+   ],
+   "restricciones": [
+    "+5V → U14-1"
+   ]
+  },
+  "sep_usb_par_0.2": {
+   "nota": "Separación por red: par USB a 0,2 mm (0,5 mm a otras redes) e I2C_EXP a 0,5 mm de las de 24 V",
+   "elementos": [
+    [
+     "par",
+     "/MCU/USB_DP",
+     0.25,
+     "/MCU/USB_DM",
+     0.25,
+     0.2
+    ]
+   ],
+   "restricciones": []
+  },
+  "sep_usb_tercera_0.2": {
+   "elementos": [
+    [
+     "par",
+     "/MCU/USB_DP",
+     0.25,
+     "/MCU/USB_DM",
+     0.25,
+     0.2
+    ],
+    [
+     "par",
+     "/MCU/USB_DP",
+     0.25,
+     "/IN1",
+     0.25,
+     0.2,
+     [
+      162,
+      128,
+      170
+     ]
+    ]
+   ],
+   "restricciones": [
+    "USB_D+ / USB_D−"
+   ]
+  },
+  "sep_i2cexp_gnd_0.3": {
+   "elementos": [
+    [
+     "par",
+     "/Conectores/EXP_SDA_J",
+     0.2,
+     "GND",
+     0.25,
+     0.3
+    ]
+   ],
+   "restricciones": []
+  },
+  "sep_i2cexp_bus24_0.3": {
+   "elementos": [
+    [
+     "par",
+     "/Conectores/EXP_SDA_J",
+     0.2,
+     "/BUS_24V",
+     2.0,
+     0.3
+    ]
+   ],
+   "restricciones": [
+    "I2C_EXP_SDA / SCL (GPIO47",
+    "BUS_24V en cada BTT"
+   ]
+  }
+ }
+}

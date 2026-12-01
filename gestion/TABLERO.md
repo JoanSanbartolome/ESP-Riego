@@ -2,15 +2,9 @@
 
 <!-- Generado por herramientas/gestion.py: no editar a mano. -->
 
-Specs por estado: propuesta 0 · abierta 1 · cerrada 38 · descartada 4.
+Specs por estado: propuesta 0 · abierta 0 · cerrada 39 · descartada 4.
 
-## Abiertas (1)
-
-| Spec | Título | Fase | Responsable | Rama | Validación | Creada | Cerrada |
-|---|---|---|---|---|---|---|---|
-| [SPEC-0042](specs/SPEC-0042-restricciones-py-por-tramos.md) | restricciones.py por tramos | 4 | ing-diseno | `spec/SPEC-0042-restricciones-py-por-tramos` | — | 2026-12-01 | — |
-
-## Cerradas (38)
+## Cerradas (39)
 
 | Spec | Título | Fase | Responsable | Rama | Validación | Creada | Cerrada |
 |---|---|---|---|---|---|---|---|
@@ -52,6 +46,7 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 38 · descartada 4.
 | [SPEC-0039](specs/SPEC-0039-revision-general.md) | Revisión general: documentación, decisiones vigentes, memorias y ruido | 4 | coordinador | `spec/SPEC-0039-revision-general` | VAL-0039-02 (APROBADO) | 2026-11-24 | 2026-11-26 |
 | [SPEC-0040](specs/SPEC-0040-colocacion-b4-en-la-pcb.md) | Colocación b4 en la PCB | 4 | ing-diseno | `spec/SPEC-0040-colocacion-b4-en-la-pcb` | VAL-0040-02 (APROBADO_CON_OBSERVACIONES) | 2026-11-30 | 2026-11-30 |
 | [SPEC-0041](specs/SPEC-0041-clases-de-red-y-reglas-de.md) | Clases de red y reglas de diseño | 4 | ing-diseno | `spec/SPEC-0041-clases-de-red-y-reglas-de` | VAL-0041-02 (APROBADO) | 2026-11-30 | 2026-12-01 |
+| [SPEC-0042](specs/SPEC-0042-restricciones-py-por-tramos.md) | restricciones.py por tramos | 4 | ing-diseno | `spec/SPEC-0042-restricciones-py-por-tramos` | VAL-0042-01 (APROBADO_CON_OBSERVACIONES) | 2026-12-01 | 2026-12-01 |
 
 ## Descartadas (4)
 
@@ -84,13 +79,14 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 38 · descartada 4.
 | [SPEC-0039](specs/SPEC-0039-revision-general.md) | 5 | 1 124 668 | 322 | 101 |
 | [SPEC-0040](specs/SPEC-0040-colocacion-b4-en-la-pcb.md) | 5 | 504 496 | 195 | 50 |
 | [SPEC-0041](specs/SPEC-0041-clases-de-red-y-reglas-de.md) | 4 | 667 149 | 218 | 81 |
+| [SPEC-0042](specs/SPEC-0042-restricciones-py-por-tramos.md) | 2 | 539 323 | 170 | 59 |
 
 ## Coste por agente
 
 | Agente | Arranques | Tokens | Acciones | Min |
 |---|---|---|---|---|
-| ing-diseno | 35 | 8 161 725 | 2 524 | 897 |
-| ing-validacion | 32 | 4 430 153 | 1 163 | 276 |
+| ing-diseno | 36 | 8 533 477 | 2 646 | 942 |
+| ing-validacion | 33 | 4 597 724 | 1 211 | 290 |
 | jr-conformidad | 10 | 951 708 | 328 | 49 |
 
 ## Decisiones
@@ -182,4 +178,5 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 38 · descartada 4.
 | [VAL-0040-02](informes/VAL-0040-02.md) | SPEC-0040 | APROBADO_CON_OBSERVACIONES | `7daa2b0` | 2026-11-30 |
 | [VAL-0041-01](informes/VAL-0041-01.md) | SPEC-0041 | RECHAZADO | `d7b51e0` | 2026-11-30 |
 | [VAL-0041-02](informes/VAL-0041-02.md) | SPEC-0041 | APROBADO | `339ce9a` | 2026-12-01 |
+| [VAL-0042-01](informes/VAL-0042-01.md) | SPEC-0042 | APROBADO_CON_OBSERVACIONES | `5e0daa2` | 2026-12-01 |
 

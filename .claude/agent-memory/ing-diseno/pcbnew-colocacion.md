@@ -5,6 +5,8 @@ metadata:
   type: reference
 ---
 
+- `pcbnew.FromMM` trunca (128,45 mm → 128 449 999 nm): una pista de prueba a 0,2 mm justos queda a 0,199999 y da un fallo falso. Se pasa a nm con `int(round(mm * 1e6))`. Por qué: un caso de disparo falló por eso. Fuente: SPEC-0042; `disparo.py`, `_nm`.
+- En scripts del Python de KiCad, `import wx; wx.Log.EnableLogging(False)` tras `import pcbnew` quita los 13 avisos «Adding duplicate image handler» de cada `LoadBoard`. Por qué: llenaban la salida de los casos. Fuente: SPEC-0042.
 - pcbnew de KiCad 10: `GetBoardPolygonOutlines(poly, False)` (el 2.º argumento es obligatorio), `SHAPE_POLY_SET.BooleanIntersection/Subtract(otro)` sin modo, `Area()` en nm², `pad.GetFPRelativePosition()` sin girar y `fp.BuildCourtyardCaches()` tras mover; las ventanas de pasta de un EP son pads sin número. Por qué: se encontraron probando una a una. Fuente: SPEC-0037; `herramientas/kicad/colocacion.py`.
 - `fp.GetSheetname()` devuelve la ruta de nombres (`/Salidas/Canal1/`), no el nombre de la hoja. Por qué: no sirve como nombre de hoja. Fuente: SPEC-0037.
 - Tinta de un texto: `TransformTextToPolySet(poly, 0, FromMM(0.01), ERROR_INSIDE)` y `poly.BBox()`, porque `GetBoundingBox()` lleva ≈ 0,25 mm de relleno; `Inflate(int, CORNER_STRATEGY_ROUND_ALL_CORNERS, maxError)` y `GetSolderMaskExpansion(F_Mask)` piden esos argumentos. Por qué: con la caja del texto salían solapes de serigrafía falsos. Fuente: SPEC-0037 paso 3.

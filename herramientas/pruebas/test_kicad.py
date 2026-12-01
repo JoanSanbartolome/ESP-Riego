@@ -46,7 +46,7 @@ import jlc  # noqa: E402
 import restricciones  # noqa: E402
 
 HERRAMIENTAS = ["jlc", "campos", "hoja", "sincronizar", "colocar", "colocacion", "vista", "huella", "restricciones", "comprobar",
-                "dibujo", "contorno"]
+                "dibujo", "contorno", "disparo"]
 BTT6050 = "Infineon_PG-TDSO-14_8.65x3.9mm_P1.27mm_EP2.65x6.4mm"
 TMP = BASE = None
 
@@ -1471,6 +1471,138 @@ class Restricciones(unittest.TestCase):
         r = restricciones.comprobar(self.d / "p.kicad_pcb", restricciones.leer_tabla(self.d / "t.csv"), self.d, "p")
         self.assertEqual(r["filas"][0]["estado"], "FALLA")          # regla 0,5 cumple; medida 0,3 no
         self.assertEqual(len(r["filas"][0]["motivos"]), 1)
+
+    # SPEC-0042: tramos («Tramo») y separación por red («Separación por red»)
+    TRAMOS = '''(kicad_pcb (version 20260206) (generator "pcbnew")
+  (footprint "x:U" (layer "F.Cu") (at 0 0) (property "Reference" "U7" (at 0 0 0) (layer "F.SilkS"))
+    (pad "10" smd rect (at 0 0) (size 1.5 1.5) (layers "F.Cu" "F.Mask") (net "/Sal/OUT1")))
+  (footprint "x:J" (layer "F.Cu") (at 20 0 90) (property "Reference" "J4" (at 0 0 0) (layer "F.SilkS"))
+    (pad "1" thru_hole circle (at 0 0 90) (size 2 2) (drill 1) (layers "*.Cu" "*.Mask") (net "/Sal/OUT1")))
+  (footprint "x:D" (layer "F.Cu") (at 5 -4) (property "Reference" "D12" (at 0 0 0) (layer "F.SilkS"))
+    (pad "1" smd rect (at 0 0) (size 1 1) (layers "F.Cu") (net "/Sal/OUT1")))
+  (footprint "x:R" (layer "F.Cu") (at 10 6 90) (property "Reference" "R57" (at 0 0 0) (layer "F.SilkS"))
+    (pad "2" smd rect (at 1 0 90) (size 0.8 0.9) (layers "F.Cu") (net "/Sal/OUT1")))
+  (footprint "x:C" (layer "F.Cu") (at 15 -5) (property "Reference" "C33" (at 0 0 0) (layer "F.SilkS"))
+    (pad "1" smd rect (at 0 0) (size 0.9 1) (layers "F.Cu") (net "/Sal/OUT1")))
+  (segment (start 0 0) (end 10 0) (width 1.2) (layer "F.Cu") (net "/Sal/OUT1") (uuid "t1"))
+  (segment (start 10 0) (end 20 0) (width 1.2) (layer "F.Cu") (net "/Sal/OUT1") (uuid "t2"))
+  (segment (start 5 -4) (end 5 0) (width 1.2) (layer "F.Cu") (net "/Sal/OUT1") (uuid "t3"))
+  (segment (start 10 0) (end 10 5) (width 0.25) (layer "F.Cu") (net "/Sal/OUT1") (uuid "r1"))
+  (segment (start 15 0) (end 15 -2) (width 0.6) (layer "F.Cu") (net "/Sal/OUT1") (uuid "c1"))
+  (via (at 15 -2) (size 0.6) (drill 0.3) (layers "F.Cu" "B.Cu") (net "/Sal/OUT1") (uuid "v1"))
+  (segment (start 15 -2) (end 16 -3) (width 0.6) (layer "B.Cu") (net "/Sal/OUT1") (uuid "c2"))
+  (via (at 16 -3) (size 0.6) (drill 0.3) (layers "F.Cu" "B.Cu") (net "/Sal/OUT1") (uuid "v2"))
+  (segment (start 16 -3) (end 15 -5) (width 0.6) (layer "F.Cu") (net "/Sal/OUT1") (uuid "c3"))
+  (segment (start 0 20) (end 10 20) (width 0.25) (layer "F.Cu") (net "/MCU/USB_DP") (uuid "u1"))
+  (segment (start 0 20.45) (end 10 20.45) (width 0.25) (layer "F.Cu") (net "/MCU/USB_DM") (uuid "u2"))
+  (footprint "x:J" (layer "F.Cu") (at 0 40) (property "Reference" "J1" (at 0 0 0) (layer "F.SilkS"))
+    (pad "1" thru_hole circle (at 0 0) (size 2.5 2.5) (drill 1.2) (layers "*.Cu" "*.Mask") (net "VIN")))
+  (footprint "x:F" (layer "F.Cu") (at 10 40) (property "Reference" "F1" (at 0 0 0) (layer "F.SilkS"))
+    (pad "1" smd rect (at 0 0) (size 2 2) (layers "F.Cu") (net "VIN")))
+  (footprint "x:R" (layer "F.Cu") (at 11 46) (property "Reference" "R9" (at 0 0 0) (layer "F.SilkS"))
+    (pad "1" smd rect (at 0 0) (size 0.8 0.9) (layers "F.Cu") (net "VIN")))
+  (zone (net "VIN") (layer "F.Cu") (uuid "z1") (polygon (pts (xy 8 38) (xy 13 38) (xy 13 43) (xy 8 43)))
+    (filled_polygon (layer "F.Cu") (pts (xy 8 38) (xy 13 38) (xy 13 43) (xy 8 43))))
+  (segment (start 0 40) (end 8.5 40) (width 2) (layer "F.Cu") (net "VIN") (uuid "j1"))
+  (segment (start 11 42) (end 11 46) (width 0.25) (layer "F.Cu") (net "VIN") (uuid "j2"))
+)'''
+    TABLA_TRAMOS = ("Elemento;Red;Tramo;Ancho mín.;Separación;Separación por red\n"
+                    "OUT_n;/Sal/OUT*;U7 D12 J4;1,2;1;\n"
+                    "C_OUT;/Sal/OUT*;U7 D12 J4 C33;0,6;1;\n"
+                    "R_OL;/Sal/OUT*;;0,25;1;\n"
+                    "USB;/MCU/USB_DP, /MCU/USB_DM;;0,25;0,5;/MCU/USB_D* = 0,2\n"
+                    "VIN;VIN;J1 F1;2;;\n")
+
+    def tramos(self, pcb=None, tabla=None):
+        (self.d / "tr.kicad_pcb").write_text(pcb or self.TRAMOS, encoding="utf-8")
+        (self.d / "tr.kicad_pro").write_text(json.dumps(
+            {"net_settings": {"classes": [{"name": "Default", "clearance": 0.2}, {"name": "Salidas", "clearance": 1.0}],
+                              "netclass_patterns": [{"netclass": "Salidas", "pattern": "/Sal/OUT*"}]}}), encoding="utf-8")
+        (self.d / "tr.kicad_dru").write_text("(version 1)\n(rule \"usb\" (condition \"A.NetName == '/MCU/USB_DP' || "
+                                             "A.NetName == '/MCU/USB_DM'\") (constraint clearance (min 0.5mm)))\n", encoding="utf-8")
+        (self.d / "tr.csv").write_text(tabla or self.TABLA_TRAMOS, encoding="utf-8")
+        return restricciones.comprobar(self.d / "tr.kicad_pcb", restricciones.leer_tabla(self.d / "tr.csv"), self.d, "tr")
+
+    def test_tramos_y_separacion_por_red(self):
+        self.tramos()
+        tabla = restricciones.leer_tabla(self.d / "tr.csv")
+        self.assertEqual(tabla[0]["tramo"], [("U", 7, 7, None), ("D", 12, 12, None), ("J", 4, 4, None)])
+        self.assertEqual(tabla[3]["sep_red"], [(["/MCU/USB_D*"], 0.2)])
+        self.assertEqual(restricciones.leer_tramo("U7-U12.15, J4-J9.1"), [("U", 7, 12, "15"), ("J", 4, 9, "1")])
+        r = self.tramos()                              # tronco de 1,2 y ramas de 0,6 (C_OUT) y 0,25 (R_OL); par a 0,2
+        self.assertEqual([f["estado"] for f in r["filas"]], ["OK"] * 5, r["filas"])
+        out, cout, rol, usb, vin = r["filas"]
+        self.assertEqual((out["pistas"], out["pistas_red"], out["vias"]), (3, 7, 0))   # tronco, D12 en T; sin ramas
+        self.assertEqual((cout["pistas"], cout["vias"]), (6, 2))                      # + la rama a C33 por B.Cu
+        self.assertEqual(rol["pistas"], 7)                                             # sin tramo: toda la red
+        self.assertEqual(vin["pistas"], 1)                                             # J1 → zona con F1; R9, fuera
+        self.assertAlmostEqual(usb["separacion_medida"], 0.2)
+        # Sin las columnas nuevas, las mismas pistas fallan: OUT_n y C_OUT por las ramas y el par por 0,2 < 0,5
+        viejo = "\n".join(";".join(c for i, c in enumerate(l.split(";")) if i not in (2, 5))
+                          for l in self.TABLA_TRAMOS.splitlines()) + "\n"
+        r = self.tramos(tabla=viejo)
+        self.assertEqual([f["estado"] for f in r["filas"]], ["FALLA", "FALLA", "OK", "FALLA", "FALLA"])
+        self.assertIn("pistas de menos de 1.2 (mín. 0.25)", r["filas"][0]["motivos"][0])
+        # Tronco estrecho (J4 a 0,6): OUT_n sigue fallando; C_OUT (0,6) no
+        r = self.tramos(pcb=self.TRAMOS.replace('(end 20 0) (width 1.2)', '(end 20 0) (width 0.6)'))
+        self.assertEqual([f["estado"] for f in r["filas"]], ["FALLA", "OK", "OK", "OK", "OK"])
+        self.assertEqual(r["filas"][0]["motivos"], ["1 pistas de menos de 1.2 (mín. 0.6)"])
+        # Una pista de J1 a la zona de F1 forma parte del tramo aunque no llegue al pad
+        r = self.tramos(pcb=self.TRAMOS.replace('(end 8.5 40) (width 2)', '(end 8.5 40) (width 0.5)'))
+        self.assertEqual(r["filas"][4]["estado"], "FALLA")
+        # Una tercera red a 0,2 mm del par: falla con los 0,5 mm generales
+        tercera = self.TRAMOS.replace(')\n)', ')\n  (segment (start 0 19.55) (end 10 19.55) (width 0.25) (layer "F.Cu")'
+                                      ' (net "/IN1") (uuid "u3"))\n)')
+        self.assertTrue(tercera.count("/IN1") == 1)
+        r = self.tramos(pcb=tercera)
+        self.assertEqual(r["filas"][3]["motivos"], ["/MCU/USB_DP queda a 0.200 de /IN1 y se piden 0.5"])
+        codigo, salida, _ = correr("restricciones", self.d / "tr.kicad_pcb", self.d / "tr.csv")
+        self.assertEqual(codigo, 1)
+        self.assertIn("3 de 7 pistas (tramo)", salida)
+
+    def test_tramos_errores_de_tabla(self):
+        tabla = ("Red;Tramo;Ancho mín.;Separación;Separación por red\n/Sal/OUT*;U7 R99;1,2;;\n"
+                 "/MCU/USB_DM;;0,25;0,2;/Sal/OUT* = 1,5\n/MCU/USB_DP;;0,25;0,2;/Sal/OUT* = 0,5\nVIN;;0,25;;NADA* = 1\n")
+        r = self.tramos(tabla=tabla)
+        self.assertEqual([f["estado"] for f in r["filas"]], ["FALLA", "FALLA", "OK", "FALLA"])
+        self.assertEqual(r["filas"][0]["motivos"], ["tabla: el tramo toca 1 pad(s) de /Sal/OUT1 y necesita dos"])
+        # Frente a OUT se piden 1,5 y el DRC dará 1,0 (clase Salidas); con 0,5 basta
+        self.assertEqual(r["filas"][1]["motivos"], ["el DRC aplicará 1 entre /MCU/USB_DM y /Sal/OUT1 y se piden 1.5"])
+        self.assertEqual(r["filas"][3]["motivos"], ["tabla: ninguna red de la PCB casa con «NADA*»"])
+        with self.assertRaises(restricciones.Fallo):
+            restricciones.leer_tramo("U7 J4:1")
+
+
+class Disparo(unittest.TestCase):
+    """disparo.py (SPEC-0042): los casos de docs/diseno/reglas-disparo.json disparan el DRC y restricciones.py."""
+
+    # SPEC-0042: clase nueva Disparo (disparo.py; añadir "disparo" a HERRAMIENTAS para la prueba de --help)
+    def test_casos_drc_y_restricciones(self):
+        casos = TMP / "disparo.json"
+        par_usb = lambda hueco: [["par", "/MCU/USB_DP", 0.25, "/IN1", 0.25, hueco]]
+        casos.write_text(json.dumps({"franja": [162, 126, 170], "tabla": str(REPO / "docs" / "diseno" / "restricciones.csv"),
+                                     "casos": {
+            "usb_0.4": {"elementos": par_usb(0.4), "drc": ["clearance"]},
+            "usb_0.5": {"elementos": par_usb(0.5), "drc": []},
+            "out1_rama": {"elementos": [["entre_pads", "U7.11", "J4.1", 1.2], ["entre_pads", "R57.2", "U7.11", 0.25]],
+                          "restricciones": []},
+            "out1_tronco": {"elementos": [["entre_pads", "U7.11", "J4.1", 0.6], ["entre_pads", "R57.2", "U7.11", 0.25]],
+                            "restricciones": ["OUT_n (pines"]},
+            "mal": {"elementos": par_usb(0.4), "drc": []}}}), encoding="utf-8")
+        salida_dir, detalle = TMP / "disparo_casos", TMP / "disparo.txt"
+        antes = huella_md5(BASE)
+        codigo, salida, error = correr("disparo", BASE / "v2", casos, "-o", salida_dir, "--detalle", detalle)
+        self.assertEqual(codigo, 1, error)
+        lineas = salida.strip().splitlines()
+        self.assertTrue(lineas[0].startswith("5 casos · fallan 1"), salida)
+        self.assertRegex(lineas[1], r"^FALLA mal +DRC esperado — · obtenido \['clearance'\]")
+        for caso in ("usb_0.4", "usb_0.5", "out1_rama", "out1_tronco"):
+            self.assertRegex(salida, rf"(?m)^OK +{re.escape(caso)} ")
+        self.assertIn("rule 'USB: 0,5 mm a otras redes'", detalle.read_text(encoding="utf-8"))
+        self.assertTrue((salida_dir / "v2_usb_0.4" / "esp-riego.kicad_pcb").is_file())
+        self.assertEqual(antes, huella_md5(BASE), "disparo.py ha tocado el proyecto que lee")
+        codigo, salida, _ = correr("disparo", BASE / "v2", casos, "out1_*")      # filtro y sin -o
+        self.assertEqual((codigo, salida.splitlines()[0]), (0, "2 casos · fallan 0"))
 
 
 class Comprobar(unittest.TestCase):

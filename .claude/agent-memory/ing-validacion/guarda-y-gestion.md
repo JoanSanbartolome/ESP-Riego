@@ -22,3 +22,4 @@ metadata:
 - Al sondear la lectura de scripts de la guarda, probar opciones con valor (`python -X utf8 x.py`), `python3.12` y un BOM. Por qué: `script_de` tomaba el valor de la opción como script hasta `73cf883`, y los análisis por argumentos fallan así. Fuente: VAL-0039-01-01, VAL-0039-02; `guardia.py` (`script_de`).
 - En Bash, las redirecciones a la carpeta temporal van con la ruta absoluta, no con `$S` tras `export … &&` ni dentro de `( … )`. Por qué: la guarda no sustituye la variable ahí y bloquea la redirección. Fuente: VAL-0039-01.
 - Python de Windows no entiende `/c/Users/...`: en los scripts, `r"C:\..."` o `C:/...`. Por qué: la ruta se lee como `C:\c\Users`. Fuente: VAL-0015-02.
+- La guardia bloquea `python herramientas/pruebas/test_kicad.py` (lee los textos del script como destinos de escritura); `cd herramientas/pruebas && python -m unittest test_kicad` sí corre (79 pruebas, ≈ 4,5 min, en segundo plano). Por qué: VAL-0042-01.
