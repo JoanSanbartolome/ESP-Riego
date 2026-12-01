@@ -66,4 +66,4 @@ Nivel **ligero** (herramienta de comprobación, sin cambios en el diseño; DEC-0
 | 2026-12-01 | coordinador | Crea la spec (propuesta) | | | | |
 | 2026-12-01 | coordinador | Abre la spec |  |  |  |  |
 | 2026-12-01 | ing-diseno | restricciones.py por tramos y separación por red; disparo.py con los casos en reglas-disparo.json | 01-ing-diseno | 371752 | 122 | 45 |
-| 2026-12-01 | ing-validacion | VAL-0042-01 — APROBADO_CON_OBSERVACIONES | VAL-0042-01 |  | 48 | 14 |
+| 2026-12-01 | ing-validacion | VAL-0042-01 — APROBADO_CON_OBSERVACIONES | VAL-0042-01 | 167571 | 48 | 14 |

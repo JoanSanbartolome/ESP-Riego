@@ -1,6 +1,6 @@
 # Estado
 
-Actualizado el 2026-11-30, al cerrar SPEC-0041. Lo reescribe el coordinador en cada cierre. El histórico está en git, en el registro de cada spec y, hasta el 2026-11-11, en `logs/coordinador/`.
+Actualizado el 2026-12-01, al cerrar SPEC-0042. Lo reescribe el coordinador en cada cierre. El histórico está en git, en el registro de cada spec y, hasta el 2026-11-11, en `logs/coordinador/`.
 
 ## Siguiente
 
@@ -11,7 +11,7 @@ Una spec cada vez, porque comparten carpeta.
 1. Desglose de la fase 4, aprobado (DEC-0019):
    - ~~aplicar b4 a la PCB~~ (SPEC-0040);
    - ~~clases de red y `.kicad_dru`~~ (SPEC-0041): 4 clases en el `.kicad_pro`, `.kicad_dru` con su origen en cada regla, áreas de regla de la antena (todas las capas) y de la isla y el puente (F.Cu y B.Cu, hasta y = 146,5), y `docs/diseno/restricciones.csv` (48 filas);
-   - **siguiente:** rutado, en una o dos specs, con el diseño térmico de 1 oz (D6). Antes, `restricciones.py` tiene que admitir tramos o filas por pad: hoy toma la pista más estrecha de cada red y mide la separación contra todas, y daría fallos falsos en OUT_n, VIN_PROT, +3V3, +5V, USB e I2C_EXP (SPEC-0041, parte 01). Bajo el puente de la isla quedan 1,8 mm entre U16 y H4 para las 4 pistas del SHT40: la transición a B.Cu, justo debajo de y = 146,5 (VAL-0040-01-05);
+   - **siguiente:** rutado, en una o dos specs, con el diseño térmico de 1 oz (D6). `restricciones.py` ya admite tramos y separación por red, y `disparo.py` prueba las reglas (SPEC-0042). Antes de rutar la alimentación: ancho de las ramas de BUS_24V a D3 y C6, que ninguna tabla da (VAL-0042-01-02, M); y las de VIN_PROT a R9, R14, D1, TP1 e IN_SYS. Enfoque del rutado explicado al usuario el 2026-12-01 (B.Cu como plano de GND salvo BUS_24V bajo los BTT y las pestañas de U4 y Q1; FAB-04 leído como «continuo bajo el buck y las analógicas»), pendiente de su visto bueno. Bajo el puente de la isla quedan 1,8 mm entre U16 y H4 para las 4 pistas del SHT40: la transición a B.Cu, justo debajo de y = 146,5 (VAL-0040-01-05);
    - cierre.
 2. D5 (caja): se diseña con la PCB terminada. D6: 1 oz, provisional hasta el diseño térmico.
 
@@ -46,7 +46,8 @@ Una spec cada vez, porque comparten carpeta.
 
 ## Mantenimiento
 
-- `verificar.py hardware/v2`: ERC 0, DRC 0 (0 avisos) con 448 sin conectar y paridad 0 (SPEC-0041).
+- `verificar.py hardware/v2`: ERC 0, DRC 0 (0 avisos) con 448 sin conectar y paridad 0 (SPEC-0042).
+- VAL-0042-01, B: un grupo sin cifra en «Separación por red» no tiene prueba (01); `salidas.md` §11 dice «3 tabs» y, si se regenera el CSV desde ella, vuelve el ancho de 3 mm (03). Propuesta `[auto]`: avisar si el primer número de «Ancho mín.» o «Separación» no va seguido de «mm».
 - VAL-0036-01, observaciones B: «p. 19» → «p. 20» para §8.3.4 de SLVSE94G en `alimentacion.md`, `TPS2663.md` y `estudio-coste.md` (01); `test_raiz_ida_y_vuelta` no cubre un texto centrado leído por `extraer` (02).
 - Herramientas propuestas en SPEC-0039: 2 de `jr-conformidad` (banco de *render* de huellas; BOM con coste) y 7 de `ing-validacion` (partes 03 y 04).
 - `conectores.md` l. 6 cita `stock-conectores.csv` del 2026-11-15; la fila de J10 es del 2026-11-24.
