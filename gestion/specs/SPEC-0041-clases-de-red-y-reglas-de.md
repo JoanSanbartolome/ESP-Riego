@@ -75,3 +75,4 @@ Nivel **completo** (reglas que van a cobre; DEC-0005).
 | 2026-11-30 | coordinador | Abre la spec |  |  |  |  |
 | 2026-11-30 | ing-diseno | clases de red, reglas del tablero, .kicad_dru, áreas de regla y restricciones.csv | 01-ing-diseno | 305210 | 89 | 33 |
 | 2026-11-30 | ing-validacion | VAL-0041-01 — RECHAZADO | VAL-0041-01 |  | 67 | 19 |
+| 2026-12-01 | ing-diseno | corrige VAL-0041-01 (01–04): excepciones solo en pads, Q1_G, U2_BOOT y U2_SW a 0,6 mm, fuentes de JLCPCB y fila USB | 02-ing-diseno |  | 43 | 22 |

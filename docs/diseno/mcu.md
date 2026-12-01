@@ -401,6 +401,11 @@ Referencias definitivas, las de la hoja `hardware/v2/mcu.kicad_sch` (SPEC-0022);
 | LED_STATUS (R23, D5) | ≤ 1,8 mA | 0,25 mm | 0,2 mm | D5 visible desde la cara superior | Serigrafía «STATUS» junto a D5: es rojo como D4 y los LED de canal (§7) |
 | GPIO3, 45 y 46 | — | — | — | Sin pistas ni piezas | Pines de arranque sin conectar (§5.2) |
 
+**Fila USB en `restricciones.csv` (SPEC-0041, VAL-0041-01-04).** Hay dos diferencias con esta tabla:
+
+- En «Ancho mín.» va primero la cifra de 0,25–0,3 mm y después el par de 90 Ω, porque `restricciones.py` toma como ancho el primer número de la celda. Se mantiene la preferencia por el par, que queda escrita en la celda.
+- El ≥ 0,5 mm a otras señales no se aplica frente a los pads de J2, U6 y U5, cuyo paso (0,5, 0,95 y 1,27 mm) no deja 0,5 mm. Es una excepción del autor de la regla del `.kicad_dru`, no de esta tabla.
+
 ## 13. Trazabilidad
 
 | Requisito | Pieza o cálculo | Sección |
