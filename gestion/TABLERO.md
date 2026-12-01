@@ -2,15 +2,9 @@
 
 <!-- Generado por herramientas/gestion.py: no editar a mano. -->
 
-Specs por estado: propuesta 0 · abierta 1 · cerrada 37 · descartada 4.
+Specs por estado: propuesta 0 · abierta 0 · cerrada 38 · descartada 4.
 
-## Abiertas (1)
-
-| Spec | Título | Fase | Responsable | Rama | Validación | Creada | Cerrada |
-|---|---|---|---|---|---|---|---|
-| [SPEC-0041](specs/SPEC-0041-clases-de-red-y-reglas-de.md) | Clases de red y reglas de diseño | 4 | ing-diseno | `spec/SPEC-0041-clases-de-red-y-reglas-de` | — | 2026-11-30 | — |
-
-## Cerradas (37)
+## Cerradas (38)
 
 | Spec | Título | Fase | Responsable | Rama | Validación | Creada | Cerrada |
 |---|---|---|---|---|---|---|---|
@@ -51,6 +45,7 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 37 · descartada 4.
 | [SPEC-0038](specs/SPEC-0038-cambios-del-estudio-de-coste-en.md) | Cambios del estudio de coste en hardware/v2 | 4 | ing-diseno | `spec/SPEC-0038-cambios-del-estudio-de-coste-en` | VAL-0038-01 (APROBADO_CON_OBSERVACIONES) | 2026-11-23 | 2026-11-24 |
 | [SPEC-0039](specs/SPEC-0039-revision-general.md) | Revisión general: documentación, decisiones vigentes, memorias y ruido | 4 | coordinador | `spec/SPEC-0039-revision-general` | VAL-0039-02 (APROBADO) | 2026-11-24 | 2026-11-26 |
 | [SPEC-0040](specs/SPEC-0040-colocacion-b4-en-la-pcb.md) | Colocación b4 en la PCB | 4 | ing-diseno | `spec/SPEC-0040-colocacion-b4-en-la-pcb` | VAL-0040-02 (APROBADO_CON_OBSERVACIONES) | 2026-11-30 | 2026-11-30 |
+| [SPEC-0041](specs/SPEC-0041-clases-de-red-y-reglas-de.md) | Clases de red y reglas de diseño | 4 | ing-diseno | `spec/SPEC-0041-clases-de-red-y-reglas-de` | VAL-0041-02 (APROBADO) | 2026-11-30 | 2026-12-01 |
 
 ## Descartadas (4)
 
@@ -82,13 +77,14 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 37 · descartada 4.
 | [SPEC-0038](specs/SPEC-0038-cambios-del-estudio-de-coste-en.md) | 5 | 805 382 | 245 | 54 |
 | [SPEC-0039](specs/SPEC-0039-revision-general.md) | 5 | 1 124 668 | 322 | 101 |
 | [SPEC-0040](specs/SPEC-0040-colocacion-b4-en-la-pcb.md) | 5 | 504 496 | 195 | 50 |
+| [SPEC-0041](specs/SPEC-0041-clases-de-red-y-reglas-de.md) | 4 | 667 149 | 218 | 81 |
 
 ## Coste por agente
 
 | Agente | Arranques | Tokens | Acciones | Min |
 |---|---|---|---|---|
-| ing-diseno | 33 | 7 778 427 | 2 392 | 842 |
-| ing-validacion | 30 | 4 146 302 | 1 077 | 250 |
+| ing-diseno | 35 | 8 161 725 | 2 524 | 897 |
+| ing-validacion | 32 | 4 430 153 | 1 163 | 276 |
 | jr-conformidad | 10 | 951 708 | 328 | 49 |
 
 ## Decisiones
@@ -178,4 +174,6 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 37 · descartada 4.
 | [VAL-0039-02](informes/VAL-0039-02.md) | SPEC-0039 | APROBADO | `73cf883` | 2026-11-26 |
 | [VAL-0040-01](informes/VAL-0040-01.md) | SPEC-0040 | RECHAZADO | `3700d1d` | 2026-11-30 |
 | [VAL-0040-02](informes/VAL-0040-02.md) | SPEC-0040 | APROBADO_CON_OBSERVACIONES | `7daa2b0` | 2026-11-30 |
+| [VAL-0041-01](informes/VAL-0041-01.md) | SPEC-0041 | RECHAZADO | `d7b51e0` | 2026-11-30 |
+| [VAL-0041-02](informes/VAL-0041-02.md) | SPEC-0041 | APROBADO | `339ce9a` | 2026-12-01 |
 

@@ -2,4 +2,5 @@
 - [Copias y comparaciones](copias-y-comparaciones.md) — reglas del commit, patio redondeado, netlist sin propiedades, pinfunction, sin conectar esperados, CRLF, mutaciones y copia para mutar herramientas, límites de hoja.py, test_kicad desde el repo, cajetín A4, silk al ras
 - [Fuentes y datasheets](fuentes-y-datasheets.md) — render de tablas, python -I, pdfUrl de LCSC, TI, Infineon, SimSurfing, HDG −3, tablas a 25 °C, «must», stock, figura de keepout de la HDG
 - [Piezas y huellas](piezas-y-huellas.md) — polaridad LED, D_TVS bidireccional, oficiales de TI, placa de control, vías de JLCPCB, STEP, DFN, ERC de símbolos, cajetín
+- [Reglas del DRC](reglas-drc.md) — excepciones por patio en todo el objeto y en zonas, hueco de relleno con pcbnew, pruebas de disparo, Edge.Cuts en tramos, redes > 30 V
 - [Revisión de cálculos](revision-calculos.md) — huecos con Vc, tolerancias por puntos, ADC, costes, I²C, HLG, X5R, referencias libres, HEAD final, IDs retirados, trailer Co-Authored-By

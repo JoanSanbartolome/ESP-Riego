@@ -2,15 +2,15 @@
 id: SPEC-0041
 titulo: Clases de red y reglas de diseño
 fase: 4
-estado: abierta
+estado: cerrada
 responsable: ing-diseno
 revisor: ing-validacion
 rama: spec/SPEC-0041-clases-de-red-y-reglas-de
 requisitos: [FAB-02, FAB-03, KIC-04, MCU-02, AMB-02, REL-05]
 depende_de: []
 creada: 2026-11-30
-cerrada:
-validacion:
+cerrada: 2026-12-01
+validacion: VAL-0041-02
 ---
 
 # SPEC-0041 · Clases de red y reglas de diseño
@@ -73,3 +73,8 @@ Nivel **completo** (reglas que van a cobre; DEC-0005).
 |---|---|---|---|---|---|---|
 | 2026-11-30 | coordinador | Crea la spec (propuesta) | | | | |
 | 2026-11-30 | coordinador | Abre la spec |  |  |  |  |
+| 2026-11-30 | ing-diseno | clases de red, reglas del tablero, .kicad_dru, áreas de regla y restricciones.csv | 01-ing-diseno | 305210 | 89 | 33 |
+| 2026-11-30 | ing-validacion | VAL-0041-01 — RECHAZADO | VAL-0041-01 | 249896 | 67 | 19 |
+| 2026-12-01 | ing-diseno | corrige VAL-0041-01 (01–04): excepciones solo en pads, Q1_G, U2_BOOT y U2_SW a 0,6 mm, fuentes de JLCPCB y fila USB | 02-ing-diseno | 78088 | 43 | 22 |
+| 2026-12-01 | ing-validacion | VAL-0041-02 — APROBADO | VAL-0041-02 | 33955 | 19 | 7 |
+| 2026-12-01 | coordinador | Cierra la spec | VAL-0041-02 (APROBADO) |  |  |  |
