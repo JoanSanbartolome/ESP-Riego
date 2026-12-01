@@ -4,18 +4,17 @@ Uso:
     python herramientas/kicad/restricciones.py hardware/v2 docs/diseno/restricciones.csv
     python herramientas/kicad/restricciones.py placa.kicad_pcb tabla.md --json
 
-Tabla: CSV (coma o punto y coma) o tabla Markdown con las columnas de los documentos de bloque:
-`Red | Corriente | Ancho mín. | Separación | Ubicación / keepout | Notas`, y opcionalmente `Vía`
-(taladro/corona, p. ej. «0,3/0,6»). `Red` admite varios nombres separados por comas y comodines
-(`OUT*`); se compara con el nombre completo de la red y con su último tramo (`/Salidas/OUT1` → `OUT1`).
-Cotas en mm. Por cada fila comprueba:
-  - ancho: la pista más estrecha de esas redes frente a «Ancho mín.»;
-  - separación: la regla que aplicará el DRC (clase de red del .kicad_pro o regla del .kicad_dru
-    con `A.NetClass == '…'` o `A.NetName == '…'`) y la distancia medida entre pistas y vías de
-    redes distintas en la misma capa (los pads y las zonas los mide el DRC);
-  - vías: taladro y corona de cada vía frente a «Vía» o, si no hay columna, a FAB-02 (0,3 / 0,6).
-Una fila sin redes en la PCB o sin pistas todavía se da como «sin datos», no como fallo.
-Solo lee. Sale con 1 si alguna fila falla.
+Tabla: CSV (coma o punto y coma) o Markdown con `Red | Corriente | Ancho mín. | Separación | …` y, opcionales,
+`Vía` (taladro/corona, «0,3/0,6»), `Tramo` y `Separación por red`. `Red`: nombres separados por comas, con
+comodines (`OUT*`), frente al nombre completo y a su último tramo (`/Salidas/OUT1` → `OUT1`). Cotas en mm.
+  - ancho: la pista más estrecha de la fila frente a «Ancho mín.»;
+  - separación: la regla que aplicará el DRC (clase o .kicad_dru) y la distancia medida entre pistas y vías
+    de redes distintas en la misma capa (pads y zonas los mide el DRC);
+  - vías: taladro y corona frente a «Vía» o, sin columna, a FAB-02 (0,3 / 0,6).
+`Tramo` («U7-U12 J4-J9.1»): la fila mide solo las pistas que unen esos pads en cada red (las ramas que no llevan
+a ellos quedan fuera). `Separación por red` («USB_D* = 0,2; OUT* = 1»; sin cifra, exenta): otra separación frente
+a esas redes. Formato y límites en el README. Una fila sin pistas da «sin datos». Solo lee; sale con 1 si alguna
+fila falla.
 """
 import argparse
 import csv
@@ -25,13 +24,15 @@ import json
 import math
 import re
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _comun import Fallo, emitir, leer, parse, principal, proyecto, trozos, uno, val  # noqa: E402
+from _comun import Fallo, emitir, hijos, leer, parse, principal, proyecto, trozos, uno, val  # noqa: E402
 
 FAB02 = (0.3, 0.6)
-EPS = 1e-6
+EPS = 1e-4      # mm: margen de las comparaciones (coordenadas en nm redondeadas: 128,45 puede ser 128,449999)
+TOL = 1e-4      # mm: tolerancia de conexión (anclas de KiCad)
 
 
 def numero(celda):
@@ -40,8 +41,39 @@ def numero(celda):
     return float(m.group(0).replace(",", ".")) if m else None
 
 
+def _vacia(celda):
+    return not (celda or "").strip() or (celda or "").strip() in ("—", "-", "–")
+
+
+def leer_tramo(celda):
+    """Pads del tramo: lista de (prefijo, primero, último, pad o None). «U7-U12 J4-J9.1 U1.2» ; vacía → None."""
+    if _vacia(celda):
+        return None
+    pads = []
+    for t in re.split(r"[\s,;]+", celda.replace("`", "").strip()):
+        m = re.fullmatch(r"([A-Za-z_#]+)(\d+)(?:-(?:[A-Za-z_#]+)?(\d+))?(?:\.(\S+))?", t)
+        if not m:
+            raise Fallo(f"Tramo «{celda}»: no se entiende «{t}» (REF, REF1-REF2 o REF.pad)")
+        pads.append((m.group(1), int(m.group(2)), int(m.group(3) or m.group(2)), m.group(4)))
+    return pads
+
+
+def leer_sep_red(celda):
+    """Grupos de `Separación por red`: [(patrones, separación o None = exenta)]. «A, B = 0,2; C»."""
+    grupos = []
+    for g in (celda or "").replace("`", "").split(";"):
+        if _vacia(g):
+            continue
+        patrones, cifra = (g.rsplit("=", 1) + [""])[:2] if "=" in g else (g, "")
+        patrones = [p.strip() for p in patrones.split(",") if p.strip()]
+        if not patrones:
+            raise Fallo(f"Separación por red «{celda}»: grupo sin redes")
+        grupos.append((patrones, numero(cifra)))
+    return grupos
+
+
 def leer_tabla(ruta):
-    """Filas de la tabla: dict con redes (patrones), ancho, separacion, via (taladro, corona) y texto."""
+    """Filas: dict con redes (patrones), ancho, separacion, via (taladro, corona), tramo, sep_red, texto y elemento."""
     texto = Path(ruta).read_text(encoding="utf-8-sig")
     lineas = [l for l in texto.splitlines() if l.strip()]
     md = [l for l in lineas if l.strip().startswith("|")]
@@ -55,10 +87,13 @@ def leer_tabla(ruta):
         raise Fallo(f"{ruta}: tabla vacía")
     cab = [re.sub(r"[^a-záéíóúñ]", "", c.lower()) for c in celdas[0]]
 
-    def col(*nombres):
-        return next((i for i, c in enumerate(cab) if any(c.startswith(n) for n in nombres)), None)
+    def col(*nombres, salvo=None):
+        return next((i for i, c in enumerate(cab) if i != salvo and any(c.startswith(n) for n in nombres)), None)
 
-    i_red, i_ancho, i_sep, i_via = col("red", "net"), col("ancho"), col("separaci", "clearance"), col("vía", "via")
+    i_red, i_ancho, i_via, i_tramo = col("red", "net"), col("ancho"), col("vía", "via"), col("tramo")
+    i_elem = col("elemento")
+    i_sred = col("separaciónporred", "separacionporred")
+    i_sep = col("separaci", "clearance", salvo=i_sred)
     if i_red is None or (i_ancho is None and i_sep is None):
         raise Fallo(f"{ruta}: faltan las columnas Red y Ancho mín. o Separación")
     filas = []
@@ -72,14 +107,30 @@ def leer_tabla(ruta):
             nums = [float(x.replace(",", ".")) for x in re.findall(r"\d+(?:[.,]\d+)?", f[i_via])]
             via = (nums[0], nums[1] if len(nums) > 1 else FAB02[1])
         filas.append({"redes": redes, "ancho": numero(f[i_ancho]) if i_ancho is not None else None,
-                      "separacion": numero(f[i_sep]) if i_sep is not None else None, "via": via, "texto": f[i_red]})
+                      "separacion": numero(f[i_sep]) if i_sep is not None else None, "via": via, "texto": f[i_red],
+                      "tramo": leer_tramo(f[i_tramo]) if i_tramo is not None else None,
+                      "sep_red": leer_sep_red(f[i_sred]) if i_sred is not None else [],
+                      "elemento": f[i_elem] if i_elem is not None else ""})
     return filas
 
 
-def leer_pcb(pcb):
-    """Pistas (con arcos) y vías: listas de dict con red, ancho, capa y extremos."""
+def _rotar(x, y, grados):
+    """Giro de KiCad (positivo = antihorario en pantalla, con y hacia abajo)."""
+    a = math.radians(grados)
+    return x * math.cos(a) + y * math.sin(a), -x * math.sin(a) + y * math.cos(a)
+
+
+def _puntos(nodo):
+    pts = uno(nodo, "pts") or []
+    return [(float(p[1]), float(p[2])) for p in pts[1:] if isinstance(p, list) and p and p[0] == "xy"]
+
+
+def leer_pcb(pcb, con_pads=False):
+    """Pistas (con arcos, por su cuerda) y vías: listas de dict con red, ancho, capa y extremos; redes.
+    Con `con_pads`, también pads (centro, giro, tamaño, capas) y zonas de cobre (islas rellenas por capa)."""
     texto = leer(pcb)
-    pistas, vias, redes = [], [], set(re.findall(r'\(net "((?:\\.|[^"\\])*)"\)', texto))
+    pistas, vias, pads, zonas = [], [], [], []
+    redes = set(re.findall(r'\(net "((?:\\.|[^"\\])*)"\)', texto))
     for nombre, i, j in trozos(texto):
         if nombre in ("segment", "arc"):
             n = parse(texto[i:j])
@@ -91,11 +142,50 @@ def leer_pcb(pcb):
             at = uno(n, "at")
             vias.append({"red": val(n, "net"), "corona": float(val(n, "size", "0")), "taladro": float(val(n, "drill", "0")),
                          "a": (float(at[1]), float(at[2])), "b": (float(at[1]), float(at[2]))})
+        elif con_pads and nombre == "footprint":
+            n = parse(texto[i:j])
+            ref = next((c[2] for c in hijos(n, "property") if len(c) > 2 and c[1] == "Reference"), "")
+            at = uno(n, "at") or ["at", "0", "0"]
+            fx, fy, fa = float(at[1]), float(at[2]), float(at[3]) if len(at) > 3 else 0.0
+            for p in hijos(n, "pad"):
+                red = val(p, "net")
+                if not red:
+                    continue
+                pat, tam = uno(p, "at"), uno(p, "size") or ["size", "0", "0"]
+                dx, dy = _rotar(float(pat[1]), float(pat[2]), fa)
+                w, h = float(tam[1]), float(tam[2] if len(tam) > 2 else tam[1])
+                giro = float(pat[3]) if len(pat) > 3 else 0.0       # en la PCB, el giro del pad ya incluye el de la huella
+                for prim in hijos(uno(p, "primitives") or [], "gr_poly"):   # pad custom: caja de sus polígonos
+                    xs, ys = zip(*_puntos(prim)) if _puntos(prim) else ((0,), (0,))
+                    w, h = max(w, 2 * max(map(abs, xs))), max(h, 2 * max(map(abs, ys)))
+                pads.append({"ref": ref, "num": p[1], "red": red, "c": (fx + dx, fy + dy), "giro": giro, "w": w, "h": h,
+                             "capas": (uno(p, "layers") or ["layers"])[1:]})
+        elif con_pads and nombre == "zone":
+            n = parse(texto[i:j])
+            red = val(n, "net")
+            if not red or uno(n, "keepout"):
+                continue
+            capas = (uno(n, "layers") or uno(n, "layer") or ["layer"])[1:]
+            islas = [(val(f, "layer"), _puntos(f)) for f in hijos(n, "filled_polygon")]
+            if not islas:      # sin rellenar: el contorno, en cada capa
+                islas = [(c, _puntos(uno(n, "polygon") or [])) for c in capas]
+            for capa, pts in islas:
+                if len(pts) >= 3:
+                    xs, ys = zip(*pts)
+                    zonas.append({"red": red, "capa": capa, "pts": pts, "caja": (min(xs), min(ys), max(xs), max(ys))})
+    if con_pads:
+        return pistas, vias, redes - {""}, pads, zonas
     return pistas, vias, redes - {""}
 
 
 def casa(patron, red):
     return fnmatch.fnmatchcase(red, patron) or fnmatch.fnmatchcase(red.rsplit("/", 1)[-1], patron)
+
+
+def pad_del_tramo(tramo, pad):
+    m = re.fullmatch(r"([A-Za-z_#]+)(\d+)", pad["ref"])
+    return bool(m) and any(m.group(1) == pre and a <= int(m.group(2)) <= b and (num is None or num == pad["num"])
+                           for pre, a, b, num in tramo)
 
 
 def reglas_separacion(carpeta, nombre):
@@ -143,11 +233,16 @@ def reglas_separacion(carpeta, nombre):
     return de
 
 
-def _dist_punto(p, a, b):
+def _proyeccion(p, a, b):
+    """(distancia de p al segmento ab, parámetro 0…1 del punto más cercano)."""
     dx, dy = b[0] - a[0], b[1] - a[1]
     l2 = dx * dx + dy * dy
     t = 0.0 if l2 == 0 else max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2))
-    return math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy)
+    return math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy), t
+
+
+def _dist_punto(p, a, b):
+    return _proyeccion(p, a, b)[0]
 
 
 def _cortan(a, b, c, d):
@@ -166,16 +261,136 @@ def distancia(s, t):
     return centro - s.get("ancho", s.get("corona", 0)) / 2 - t.get("ancho", t.get("corona", 0)) / 2
 
 
-def separacion_medida(mias, otras, limite):
-    """Menor separación entre los elementos `mias` y los de otras redes en la misma capa, hasta `limite` + 1 mm."""
+def _en_pad(p, pad, margen=TOL):
+    dx, dy = p[0] - pad["c"][0], p[1] - pad["c"][1]
+    a = math.radians(pad["giro"])
+    lx, ly = dx * math.cos(a) - dy * math.sin(a), dx * math.sin(a) + dy * math.cos(a)
+    return abs(lx) <= pad["w"] / 2 + margen and abs(ly) <= pad["h"] / 2 + margen
+
+
+def _en_capa(pad, capa):
+    c = pad["capas"]
+    return capa in c or "*.Cu" in c or ("F&B.Cu" in c and capa in ("F.Cu", "B.Cu"))
+
+
+def _dentro(p, zona):
+    x0, y0, x1, y1 = zona["caja"]
+    if not (x0 - TOL <= p[0] <= x1 + TOL and y0 - TOL <= p[1] <= y1 + TOL):
+        return False
+    pts, dentro = zona["pts"], False
+    for (xa, ya), (xb, yb) in zip(pts, pts[1:] + pts[:1]):
+        if (ya > p[1]) != (yb > p[1]) and p[0] < xa + (p[1] - ya) * (xb - xa) / (yb - ya):
+            dentro = not dentro
+    return dentro
+
+
+def tramo_de_red(pistas, vias, pads, zonas, terminales):
+    """Pistas (índices) y vías (índices) del subárbol mínimo que une los pads `terminales` (índices en `pads`).
+
+    Grafo con las conexiones de KiCad (un extremo de pista dentro de otra pista, de una vía, de un pad o del relleno
+    de una zona; el centro de una vía o de un pad sobre una pista la parte en dos). Se podan una y otra vez las hojas
+    que no son pads del tramo: lo que queda une esos pads. Un lazo no se poda (sus pistas cuentan como tramo)."""
+    padre = []
+
+    def nuevo():
+        padre.append(len(padre))
+        return len(padre) - 1
+
+    def raiz(x):
+        while padre[x] != x:
+            padre[x] = padre[padre[x]]
+            x = padre[x]
+        return x
+
+    def unir(x, y):
+        padre[raiz(x)] = raiz(y)
+
+    n_pad, n_via, n_zona = [nuevo() for _ in pads], [nuevo() for _ in vias], [nuevo() for _ in zonas]
+    extremos = [(nuevo(), nuevo()) for _ in pistas]
+    ataduras = [[(0.0, a), (1.0, b)] for a, b in extremos]
+    for k, z in enumerate(zonas):
+        x0, y0, x1, y1 = z["caja"]
+        for j, pad in enumerate(pads):
+            r, (cx, cy) = max(pad["w"], pad["h"]), pad["c"]
+            if not (_en_capa(pad, z["capa"]) and x0 - r <= cx <= x1 + r and y0 - r <= cy <= y1 + r):
+                continue
+            if _dentro(pad["c"], z) or any(_en_pad(q, pad, 0.01) for q in z["pts"]):    # radios del alivio térmico
+                unir(n_pad[j], n_zona[k])
+        for j, v in enumerate(vias):
+            if _dentro(v["a"], z):
+                unir(n_via[j], n_zona[k])
+    for i, s in enumerate(pistas):
+        for lado, p in enumerate((s["a"], s["b"])):
+            nodo = extremos[i][lado]
+            for j, pad in enumerate(pads):
+                if _en_capa(pad, s["capa"]) and _en_pad(p, pad):
+                    unir(nodo, n_pad[j])
+            for j, v in enumerate(vias):
+                if math.hypot(p[0] - v["a"][0], p[1] - v["a"][1]) <= v["corona"] / 2 + TOL:
+                    unir(nodo, n_via[j])
+            for k, z in enumerate(zonas):
+                if z["capa"] == s["capa"] and _dentro(p, z):
+                    unir(nodo, n_zona[k])
+        for j, t in enumerate(pistas):
+            if j != i and t["capa"] == s["capa"]:
+                for lado, p in enumerate((t["a"], t["b"])):
+                    d, u = _proyeccion(p, s["a"], s["b"])
+                    if d <= s["ancho"] / 2 + TOL:
+                        ataduras[i].append((u, extremos[j][lado]))
+        for j, v in enumerate(vias):
+            d, u = _proyeccion(v["a"], s["a"], s["b"])
+            if d <= s["ancho"] / 2 + TOL:
+                ataduras[i].append((u, n_via[j]))
+        for j, pad in enumerate(pads):
+            d, u = _proyeccion(pad["c"], s["a"], s["b"])
+            if _en_capa(pad, s["capa"]) and d <= s["ancho"] / 2 + TOL:
+                ataduras[i].append((u, n_pad[j]))
+    aristas = []
+    for i, s in enumerate(pistas):
+        largo = math.hypot(s["b"][0] - s["a"][0], s["b"][1] - s["a"][1]) or 1.0
+        grupo = None
+        for u, nodo in sorted(ataduras[i]):
+            if grupo is not None and (u - grupo[0]) * largo <= 0.001:
+                unir(nodo, grupo[1])
+                continue
+            if grupo is not None:
+                aristas.append((grupo[1], nodo, i))
+            grupo = (u, nodo)
+    aristas = [(raiz(a), raiz(b), i) for a, b, i in aristas]
+    aristas = [e for e in aristas if e[0] != e[1]]
+    term = {raiz(n_pad[j]) for j in terminales}
+    incid = defaultdict(set)
+    for k, (a, b, _) in enumerate(aristas):
+        incid[a].add(k)
+        incid[b].add(k)
+    cola = [n for n, ks in incid.items() if len(ks) == 1 and n not in term]
+    while cola:
+        n = cola.pop()
+        if len(incid[n]) != 1 or n in term:
+            continue
+        k = incid[n].pop()
+        a, b, _ = aristas[k]
+        otro = b if a == n else a
+        incid[otro].discard(k)
+        if len(incid[otro]) == 1 and otro not in term:
+            cola.append(otro)
+    vivas = {k for ks in incid.values() for k in ks}
+    nodos = {raiz(x) for k in vivas for x in aristas[k][:2]}
+    return {aristas[k][2] for k in vivas}, {j for j in range(len(vias)) if raiz(n_via[j]) in nodos}
+
+
+def separacion_medida(mias, otras, limite, exigida=None):
+    """Peor separación entre los elementos `mias` y los de otras redes en la misma capa, buscando hasta `limite` + 1 mm.
+    `exigida(red)` da la separación pedida frente a cada red (None: exenta); sin ella, `limite`. Devuelve
+    (distancia, red propia, otra red, separación pedida) de la pareja con menos margen, o None."""
     celda, rejilla = 2.0, {}
     for k, t in enumerate(otras):
         for cx in range(int(min(t["a"][0], t["b"][0]) // celda) - 1, int(max(t["a"][0], t["b"][0]) // celda) + 2):
             for cy in range(int(min(t["a"][1], t["b"][1]) // celda) - 1, int(max(t["a"][1], t["b"][1]) // celda) + 2):
                 rejilla.setdefault((cx, cy), []).append(k)
-    menor, vistos = None, set()
+    menor = None
     alcance = int((limite + 1.0) // celda) + 1
-    for n, s in enumerate(mias):
+    for s in mias:
         cerca = set()
         for cx in range(int(min(s["a"][0], s["b"][0]) // celda) - alcance, int(max(s["a"][0], s["b"][0]) // celda) + alcance + 1):
             for cy in range(int(min(s["a"][1], s["b"][1]) // celda) - alcance, int(max(s["a"][1], s["b"][1]) // celda) + alcance + 1):
@@ -184,23 +399,56 @@ def separacion_medida(mias, otras, limite):
             t = otras[k]
             if t["red"] == s["red"] or (s.get("capa") and t.get("capa") and s["capa"] != t["capa"]):
                 continue
+            pedida = exigida(t["red"]) if exigida else limite
+            if pedida is None:
+                continue
             d = distancia(s, t)
-            if menor is None or d < menor[0]:
-                menor = (d, s["red"], t["red"])
+            if menor is None or d - pedida < menor[0] - menor[3]:
+                menor = (d, s["red"], t["red"], pedida)
     return menor
 
 
+def _exigida(fila):
+    def de(red):
+        for patrones, cifra in fila["sep_red"]:
+            if any(casa(p, red) for p in patrones):
+                return cifra
+        return fila["separacion"]
+    return de
+
+
 def comprobar(pcb, tabla, carpeta=None, nombre=None):
-    """Resultado por fila y global: dict con 'filas' y 'vias_fab02'."""
-    pistas, vias, redes = leer_pcb(pcb)
+    """Resultado por fila y global: dict con 'filas' y 'vias_bajo_fab02'."""
+    con_tramos = any(f.get("tramo") for f in tabla)
+    if con_tramos:
+        pistas, vias, redes, pads, zonas = leer_pcb(pcb, con_pads=True)
+    else:
+        (pistas, vias, redes), pads, zonas = leer_pcb(pcb), [], []
     regla = reglas_separacion(carpeta or Path(pcb).parent, nombre or Path(pcb).stem)
     todo = pistas + vias
+    por_red = defaultdict(lambda: ([], [], [], []))
+    for lista, k in ((pistas, 0), (vias, 1), (pads, 2), (zonas, 3)):
+        for x in lista:
+            por_red[x["red"]][k].append(x)
     filas = []
     for fila in tabla:
+        fila = {"tramo": None, "sep_red": [], **fila}
         mias = sorted(r for r in redes if any(casa(p, r) for p in fila["redes"]))
         r = {"red": fila["texto"], "redes": mias, "estado": "OK", "motivos": []}
         mis_pistas = [p for p in pistas if p["red"] in mias]
         mis_vias = [v for v in vias if v["red"] in mias]
+        if fila["tramo"]:
+            r["pistas_red"] = len(mis_pistas)
+            mis_pistas, mis_vias = [], []
+            for red in mias:
+                ps, vs, pd, zs = por_red[red]
+                term = [j for j, pad in enumerate(pd) if pad_del_tramo(fila["tramo"], pad)]
+                if len(term) < 2:
+                    r["motivos"].append(f"tabla: el tramo toca {len(term)} pad(s) de {red} y necesita dos")
+                    continue
+                en_p, en_v = tramo_de_red(ps, vs, pd, zs, term)
+                mis_pistas += [ps[i] for i in sorted(en_p)]
+                mis_vias += [vs[i] for i in sorted(en_v)]
         r["pistas"], r["vias"] = len(mis_pistas), len(mis_vias)
         if not mias:
             r["estado"], r["motivos"] = "SIN DATOS", ["ninguna red de la PCB casa con la fila"]
@@ -211,16 +459,28 @@ def comprobar(pcb, tabla, carpeta=None, nombre=None):
             estrechas = sum(p["ancho"] < fila["ancho"] - EPS for p in mis_pistas)
             if estrechas:
                 r["motivos"].append(f"{estrechas} pistas de menos de {fila['ancho']:g} (mín. {r['ancho_min']:g})")
+        cifras = [c for c in [fila["separacion"]] + [c for _, c in fila["sep_red"]] if c is not None]
         if fila["separacion"] is not None:
             peor = min((regla(red) + (red,) for red in mias), key=lambda t: t[0])
             r["separacion_regla"] = peor[0]
             if peor[0] < fila["separacion"] - EPS:
                 r["motivos"].append(f"el DRC aplicará {peor[0]:g} a {peor[2]} ({peor[1]}) y se piden {fila['separacion']:g}")
-            medida = separacion_medida(mis_pistas + mis_vias, todo, fila["separacion"])
+        for patrones, cifra in fila["sep_red"]:
+            if cifra is None or (fila["separacion"] is not None and cifra <= fila["separacion"] + EPS):
+                continue
+            otras = sorted(o for o in redes if o not in mias and any(casa(p, o) for p in patrones))
+            if not otras:
+                r["motivos"].append(f"tabla: ninguna red de la PCB casa con «{', '.join(patrones)}»")
+                continue
+            peor = min((max(regla(a)[0], regla(b)[0]), a, b) for a in mias for b in otras)
+            if peor[0] < cifra - EPS:
+                r["motivos"].append(f"el DRC aplicará {peor[0]:g} entre {peor[1]} y {peor[2]} y se piden {cifra:g}")
+        if cifras:
+            medida = separacion_medida(mis_pistas + mis_vias, todo, max(cifras), _exigida(fila))
             if medida:
                 r["separacion_medida"] = round(medida[0], 4)
-                if medida[0] < fila["separacion"] - EPS:
-                    r["motivos"].append(f"{medida[1]} queda a {medida[0]:.3f} de {medida[2]} y se piden {fila['separacion']:g}")
+                if medida[0] < medida[3] - EPS:
+                    r["motivos"].append(f"{medida[1]} queda a {medida[0]:.3f} de {medida[2]} y se piden {medida[3]:g}")
         taladro, corona = fila["via"] or FAB02
         malas = [v for v in mis_vias if v["taladro"] < taladro - EPS or v["corona"] < corona - EPS]
         if malas:
@@ -228,7 +488,7 @@ def comprobar(pcb, tabla, carpeta=None, nombre=None):
         if r["motivos"]:
             r["estado"] = "FALLA"
         elif not mis_pistas and not mis_vias:
-            r["estado"], r["motivos"] = "SIN DATOS", ["redes sin pistas todavía"]
+            r["estado"], r["motivos"] = "SIN DATOS", ["tramo sin pistas todavía" if fila["tramo"] else "redes sin pistas todavía"]
         filas.append(r)
     fuera = [v for v in vias if v["taladro"] < FAB02[0] - EPS or v["corona"] < FAB02[1] - EPS]
     return {"filas": filas, "pistas": len(pistas), "vias": len(vias), "vias_bajo_fab02": len(fuera),
@@ -246,7 +506,8 @@ def informe(r):
             datos.append(f"regla {f['separacion_regla']:g}")
         if "separacion_medida" in f:
             datos.append(f"medida {f['separacion_medida']:g}")
-        datos.append(f"{f['pistas']} pistas, {f['vias']} vías")
+        datos.append(f"{f['pistas']} de {f['pistas_red']} pistas (tramo), {f['vias']} vías" if "pistas_red" in f
+                     else f"{f['pistas']} pistas, {f['vias']} vías")
         lineas.append(f"{f['estado']:<9} {f['red'][:28]:<28} {' · '.join(datos)}" + (f" — {'; '.join(f['motivos'])}" if f["motivos"] else ""))
     return lineas
 
