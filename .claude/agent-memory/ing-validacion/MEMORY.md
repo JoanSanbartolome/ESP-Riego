@@ -1,4 +1,4 @@
-- [Guarda y gestión](guarda-y-gestion.md) — sondas sin riesgo, scripts de la auditoría, lectura de scripts, auditoría (ok, tokens, huecos), TFG = M, ciclo de gestion.py y commit_msg en copia, herramientas MCP que escriben
+- [Guarda y gestión](guarda-y-gestion.md) — test_kicad por módulo (la guardia bloquea el script), sondas sin riesgo, scripts de la auditoría, lectura de scripts, auditoría (ok, tokens, huecos), TFG = M, ciclo de gestion.py y commit_msg en copia, herramientas MCP que escriben
 - [Copias y comparaciones](copias-y-comparaciones.md) — reglas del commit, patio redondeado, netlist sin propiedades, pinfunction, sin conectar esperados, CRLF, mutaciones y copia para mutar herramientas, límites de hoja.py, test_kicad desde el repo, cajetín A4, silk al ras
 - [Fuentes y datasheets](fuentes-y-datasheets.md) — render de tablas, python -I, pdfUrl de LCSC, TI, Infineon, SimSurfing, HDG −3, tablas a 25 °C, «must», stock, figura de keepout de la HDG
 - [Piezas y huellas](piezas-y-huellas.md) — polaridad LED, D_TVS bidireccional, oficiales de TI, placa de control, vías de JLCPCB, STEP, DFN, ERC de símbolos, cajetín
