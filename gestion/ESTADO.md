@@ -11,7 +11,7 @@ Una spec cada vez, porque comparten carpeta.
 1. Desglose de la fase 4, aprobado (DEC-0019):
    - ~~aplicar b4 a la PCB~~ (SPEC-0040);
    - ~~clases de red y `.kicad_dru`~~ (SPEC-0041): 4 clases en el `.kicad_pro`, `.kicad_dru` con su origen en cada regla, áreas de regla de la antena (todas las capas) y de la isla y el puente (F.Cu y B.Cu, hasta y = 146,5), y `docs/diseno/restricciones.csv` (48 filas);
-   - **siguiente:** rutado, en una o dos specs, con el diseño térmico de 1 oz (D6). Antes, `restricciones.py` tiene que admitir tramos o filas por pad: hoy toma la pista más estrecha de cada red y mide la separación contra todas, y daría fallos falsos en OUT_n, VIN_PROT, +3V3, +5V, USB e I2C_EXP (SPEC-0041, parte 01). Script de pruebas de disparo de las reglas, para llevar a `herramientas/kicad/` con su prueba (copia en `gestion/logs/SPEC-0041/s41_disparo.py`). Bajo el puente de la isla quedan 1,8 mm entre U16 y H4 para las 4 pistas del SHT40: la transición a B.Cu, justo debajo de y = 146,5 (VAL-0040-01-05);
+   - **siguiente:** rutado, en una o dos specs, con el diseño térmico de 1 oz (D6). Antes, `restricciones.py` tiene que admitir tramos o filas por pad: hoy toma la pista más estrecha de cada red y mide la separación contra todas, y daría fallos falsos en OUT_n, VIN_PROT, +3V3, +5V, USB e I2C_EXP (SPEC-0041, parte 01). Bajo el puente de la isla quedan 1,8 mm entre U16 y H4 para las 4 pistas del SHT40: la transición a B.Cu, justo debajo de y = 146,5 (VAL-0040-01-05);
    - cierre.
 2. D5 (caja): se diseña con la PCB terminada. D6: 1 oz, provisional hasta el diseño térmico.
 
