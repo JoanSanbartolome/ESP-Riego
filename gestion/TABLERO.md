@@ -2,7 +2,13 @@
 
 <!-- Generado por herramientas/gestion.py: no editar a mano. -->
 
-Specs por estado: propuesta 0 · abierta 0 · cerrada 38 · descartada 4.
+Specs por estado: propuesta 0 · abierta 1 · cerrada 38 · descartada 4.
+
+## Abiertas (1)
+
+| Spec | Título | Fase | Responsable | Rama | Validación | Creada | Cerrada |
+|---|---|---|---|---|---|---|---|
+| [SPEC-0042](specs/SPEC-0042-restricciones-py-por-tramos.md) | restricciones.py por tramos | 4 | ing-diseno | `spec/SPEC-0042-restricciones-py-por-tramos` | — | 2026-12-01 | — |
 
 ## Cerradas (38)
 
