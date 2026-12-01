@@ -2,15 +2,15 @@
 id: SPEC-0042
 titulo: restricciones.py por tramos
 fase: 4
-estado: abierta
+estado: cerrada
 responsable: ing-diseno
 revisor: ing-validacion
 rama: spec/SPEC-0042-restricciones-py-por-tramos
 requisitos: [FAB-03, KIC-04]
 depende_de: []
 creada: 2026-12-01
-cerrada:
-validacion:
+cerrada: 2026-12-01
+validacion: VAL-0042-01
 ---
 
 # SPEC-0042 · restricciones.py por tramos
@@ -67,3 +67,4 @@ Nivel **ligero** (herramienta de comprobación, sin cambios en el diseño; DEC-0
 | 2026-12-01 | coordinador | Abre la spec |  |  |  |  |
 | 2026-12-01 | ing-diseno | restricciones.py por tramos y separación por red; disparo.py con los casos en reglas-disparo.json | 01-ing-diseno | 371752 | 122 | 45 |
 | 2026-12-01 | ing-validacion | VAL-0042-01 — APROBADO_CON_OBSERVACIONES | VAL-0042-01 | 167571 | 48 | 14 |
+| 2026-12-01 | coordinador | Cierra la spec | VAL-0042-01 (APROBADO_CON_OBSERVACIONES) |  |  |  |
