@@ -1,6 +1,6 @@
 # Estado
 
-Actualizado el 2026-11-30, al cerrar SPEC-0040. Lo reescribe el coordinador en cada cierre. El histórico está en git, en el registro de cada spec y, hasta el 2026-11-11, en `logs/coordinador/`.
+Actualizado el 2026-11-30, al cerrar SPEC-0041. Lo reescribe el coordinador en cada cierre. El histórico está en git, en el registro de cada spec y, hasta el 2026-11-11, en `logs/coordinador/`.
 
 ## Siguiente
 
@@ -10,8 +10,8 @@ Una spec cada vez, porque comparten carpeta.
 
 1. Desglose de la fase 4, aprobado (DEC-0019):
    - ~~aplicar b4 a la PCB~~ (SPEC-0040);
-   - **siguiente:** clases de red y `.kicad_dru`. Partir del `.kicad_dru` que ya existe y conservar su regla de serigrafía al borde de J2, U5 y J10; esa regla, con `min -10mm` contra todo `Edge.Cuts`, cubre también la ranura de la isla junto a J2 (VAL-0040-02). Área de regla en F.Cu y B.Cu sobre la isla y el puente, sin relleno ni vías, hasta y = 146,5 (VAL-0040-01-05);
-   - rutado, en una o dos specs. Bajo el puente de la isla quedan 1,8 mm entre U16 y H4 para las 4 pistas del SHT40: la transición a B.Cu, justo debajo de y = 146,5 (VAL-0040-01-05);
+   - ~~clases de red y `.kicad_dru`~~ (SPEC-0041): 4 clases en el `.kicad_pro`, `.kicad_dru` con su origen en cada regla, áreas de regla de la antena (todas las capas) y de la isla y el puente (F.Cu y B.Cu, hasta y = 146,5), y `docs/diseno/restricciones.csv` (48 filas);
+   - **siguiente:** rutado, en una o dos specs, con el diseño térmico de 1 oz (D6). Antes, `restricciones.py` tiene que admitir tramos o filas por pad: hoy toma la pista más estrecha de cada red y mide la separación contra todas, y daría fallos falsos en OUT_n, VIN_PROT, +3V3, +5V, USB e I2C_EXP (SPEC-0041, parte 01). Script de pruebas de disparo de las reglas, para llevar a `herramientas/kicad/` con su prueba (copia en `gestion/logs/SPEC-0041/s41_disparo.py`). Bajo el puente de la isla quedan 1,8 mm entre U16 y H4 para las 4 pistas del SHT40: la transición a B.Cu, justo debajo de y = 146,5 (VAL-0040-01-05);
    - cierre.
 2. D5 (caja): se diseña con la PCB terminada. D6: 1 oz, provisional hasta el diseño térmico.
 
@@ -46,7 +46,7 @@ Una spec cada vez, porque comparten carpeta.
 
 ## Mantenimiento
 
-- `verificar.py hardware/v2`: ERC 0, DRC 0 (0 avisos) con 448 sin conectar y paridad 0 (SPEC-0040).
+- `verificar.py hardware/v2`: ERC 0, DRC 0 (0 avisos) con 448 sin conectar y paridad 0 (SPEC-0041).
 - VAL-0036-01, observaciones B: «p. 19» → «p. 20» para §8.3.4 de SLVSE94G en `alimentacion.md`, `TPS2663.md` y `estudio-coste.md` (01); `test_raiz_ida_y_vuelta` no cubre un texto centrado leído por `extraer` (02).
 - Herramientas propuestas en SPEC-0039: 2 de `jr-conformidad` (banco de *render* de huellas; BOM con coste) y 7 de `ing-validacion` (partes 03 y 04).
 - `conectores.md` l. 6 cita `stock-conectores.csv` del 2026-11-15; la fila de J10 es del 2026-11-24.
