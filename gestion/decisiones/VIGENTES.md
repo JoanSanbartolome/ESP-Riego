@@ -36,7 +36,7 @@ Una regla por fila, sacada del texto de un DEC o de sus secciones «Tras …», 
 | requisitos | 5 pulsadores manuales en la placa, uno por salida, en fila en el centro, que lee el firmware con antirrebote sin actuar directamente sobre la salida. | DEC-0011, DEC-0023 | EXP-03 |
 | requisitos | El diseño no se hace a medida de una válvula: la placa publica sus límites de uso en una tabla, como un manual. | DEC-0014 | REL-11 |
 | requisitos | El módulo de expansión lleva su propia entrada de 24 V y su propio limitador, y EXP-02 no lleva 24 V. | DEC-0012, DEC-0014 | EXP-05 |
-| requisitos | Esquema legible: subhoja «Canal» repetida 6 veces, un recuadro por bloque con nombre, referencias y requisitos, cables dentro del bloque, etiquetas solo para lo que sale y rejilla de 1,27 mm. | DEC-0015 | KIC-02, KIC-06 |
+| requisitos | Esquema legible: subhoja «Canal» repetida 5 veces (DEC-0023), un recuadro por bloque con nombre, referencias y requisitos, cables dentro del bloque, etiquetas solo para lo que sale y rejilla de 1,27 mm. | DEC-0015, DEC-0023 | KIC-02, KIC-06 |
 | alimentación | Fuente LED de 24 V DC y 5 A de tensión constante, en su ajuste de fábrica de 24 V; la placa funciona entre 18 y 30 V. | DEC-0004 | ALI-01 |
 | alimentación | La polaridad inversa se rechaza con Q1, D1 y R1 (el N-MOSFET externo de U1). | DEC-0018 | ALI-03 |
 | alimentación | TVS SMBJ33A, con su ruptura mínima (36,7 V) por encima de la OVP máxima supuesta (33,6 V); limitador y nodo de entrada de ≥ 60 V. | DEC-0004 | ALI-04, ALI-05 |
@@ -56,8 +56,8 @@ Una regla por fila, sacada del texto de un DEC o de sus secciones «Tras …», 
 | salidas | Sin protección por canal: la pista, el borne y el retorno de cada salida soportan 4,9 A con ΔT ≤ 40 °C (≈ 1,2 mm con 1 oz). | DEC-0004 | REL-05, FAB-03 |
 | salidas | Ante un corto, el firmware identifica el canal (IS, DEN y fallo del limitador), lo deja apagado y rearma los demás en ≤ 5 s. | DEC-0003 | REL-08 |
 | salidas | El bus de las salidas se habilita mientras riega algún canal y durante la comprobación de carga abierta. | DEC-0004 | REL-10, ALI-13 |
-| salidas | Rueda libre D12–D17 (M7, C95872) montada en las seis salidas. | DEC-0014 | REL-03 |
-| salidas | DEN común (OUT_DEN, GPIO38) a los 6 BTT6050, con R_DEN de 10 kΩ por canal y R_PD de 100 kΩ; cada IS en su canal de ADC1. | DEC-0007 | REL-10, MCU-05 |
+| salidas | Rueda libre D12–D16 (M7, C95872) montada en las cinco salidas. | DEC-0014, DEC-0023 | REL-03 |
+| salidas | DEN común (OUT_DEN, GPIO38) a los 5 BTT6050, con R_DEN de 10 kΩ por canal y R_PD de 100 kΩ; cada IS en su canal de ADC1. | DEC-0007, DEC-0023 | REL-10, MCU-05 |
 | salidas | Separación de 0,6 mm en la clase `Salidas` cuando un objeto es un pad de U7–U12, R57–R62 o C33–C38 o está en su patio, y 1 mm en el resto, escrita en las reglas de diseño. | DEC-0008 | FAB-03 |
 | salidas | C27–C38 son de 100 nF 100 V Basic (C28233). | DEC-0018 | REL-10 |
 | MCU | LED de estado D5 rojo (KT-0603R, C2286), con la serigrafía «STATUS». | DEC-0008 | MCU-07 |
