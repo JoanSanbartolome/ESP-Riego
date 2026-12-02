@@ -2,15 +2,15 @@
 id: SPEC-0044
 titulo: v3.0: quitar el canal 6
 fase: 4
-estado: abierta
+estado: cerrada
 responsable: ing-diseno
 revisor: ing-validacion
 rama: spec/SPEC-0044-v3-0-quitar-el-canal-6
 requisitos: [REL-01, REL-05, REL-06, REL-09, EXP-03, FAB-07, MCU-05, MCU-02]
 depende_de: []
 creada: 2026-12-02
-cerrada:
-validacion:
+cerrada: 2026-12-02
+validacion: VAL-0044-01
 ---
 
 # SPEC-0044 · v3.0: quitar el canal 6
@@ -77,3 +77,4 @@ Nivel **completo** (esquema y PCB; DEC-0005), al final del paso 2.
 | 2026-12-02 | ing-diseno | paso 1: v3.0 sin el canal 6 en esquema, PCB y documentación; propuesta b5 | 01-ing-diseno |  | 149 | 24 |
 | 2026-12-02 | ing-diseno | paso 2: b5 aplicada y U5 a 2,7 mm del borde (DEC-0024) | 02-ing-diseno | 289174 | 112 | 23 |
 | 2026-12-02 | ing-validacion | VAL-0044-01 — APROBADO_CON_OBSERVACIONES | VAL-0044-01 | 225509 | 81 | 10 |
+| 2026-12-02 | coordinador | Cierra la spec | VAL-0044-01 (APROBADO_CON_OBSERVACIONES) |  |  |  |
