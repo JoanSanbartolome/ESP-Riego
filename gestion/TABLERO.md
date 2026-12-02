@@ -2,7 +2,13 @@
 
 <!-- Generado por herramientas/gestion.py: no editar a mano. -->
 
-Specs por estado: propuesta 0 · abierta 0 · cerrada 41 · descartada 4.
+Specs por estado: propuesta 0 · abierta 1 · cerrada 41 · descartada 4.
+
+## Abiertas (1)
+
+| Spec | Título | Fase | Responsable | Rama | Validación | Creada | Cerrada |
+|---|---|---|---|---|---|---|---|
+| [SPEC-0045](specs/SPEC-0045-bom-coste-y-stock-de-la.md) | BOM, coste y stock de la v3.0 | 4 | jr-conformidad | `spec/SPEC-0045-bom-coste-y-stock-de-la` | — | 2026-12-02 | — |
 
 ## Cerradas (41)
 
