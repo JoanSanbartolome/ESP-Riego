@@ -30,7 +30,7 @@ Una regla por fila, sacada del texto de un DEC o de sus secciones «Tras …», 
 | requisitos | Sensor de temperatura y humedad en la placa, que mide el aire de la caseta, con corrección calibrada en el firmware. | DEC-0002 | AMB-01, AMB-02, AMB-03 |
 | requisitos | Sin sensor de nivel. | DEC-0002 | — |
 | requisitos | Instalación en interior, en una caja ventilada colgada en la pared. | DEC-0002 | FAB-10 |
-| requisitos | Las 6 salidas pueden estar activas a la vez. | DEC-0002 | ALI-12, REL-05 |
+| requisitos | Las 5 salidas pueden estar activas a la vez. | DEC-0002, DEC-0023 | ALI-12, REL-05 |
 | requisitos | Ante un corte de la fuente basta con que Home Assistant vea la placa «no disponible»: sin reserva de energía. | DEC-0002 | ALI-09, FW-03 |
 | requisitos | Sin entrada de pulsos ni de lluvia. | DEC-0011 | — |
 | requisitos | 5 pulsadores manuales en la placa, uno por salida, en fila en el centro, que lee el firmware con antirrebote sin actuar directamente sobre la salida. | DEC-0011, DEC-0023 | EXP-03 |

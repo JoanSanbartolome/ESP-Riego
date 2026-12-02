@@ -2,15 +2,9 @@
 
 <!-- Generado por herramientas/gestion.py: no editar a mano. -->
 
-Specs por estado: propuesta 0 · abierta 1 · cerrada 39 · descartada 4.
+Specs por estado: propuesta 0 · abierta 0 · cerrada 40 · descartada 4.
 
-## Abiertas (1)
-
-| Spec | Título | Fase | Responsable | Rama | Validación | Creada | Cerrada |
-|---|---|---|---|---|---|---|---|
-| [SPEC-0043](specs/SPEC-0043-requisitos-de-la-v3-0-con.md) | Requisitos de la v3.0 con 5 salidas | 4 | coordinador | `spec/SPEC-0043-requisitos-de-la-v3-0-con` | — | 2026-12-02 | — |
-
-## Cerradas (39)
+## Cerradas (40)
 
 | Spec | Título | Fase | Responsable | Rama | Validación | Creada | Cerrada |
 |---|---|---|---|---|---|---|---|
@@ -53,6 +47,7 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 39 · descartada 4.
 | [SPEC-0040](specs/SPEC-0040-colocacion-b4-en-la-pcb.md) | Colocación b4 en la PCB | 4 | ing-diseno | `spec/SPEC-0040-colocacion-b4-en-la-pcb` | VAL-0040-02 (APROBADO_CON_OBSERVACIONES) | 2026-11-30 | 2026-11-30 |
 | [SPEC-0041](specs/SPEC-0041-clases-de-red-y-reglas-de.md) | Clases de red y reglas de diseño | 4 | ing-diseno | `spec/SPEC-0041-clases-de-red-y-reglas-de` | VAL-0041-02 (APROBADO) | 2026-11-30 | 2026-12-01 |
 | [SPEC-0042](specs/SPEC-0042-restricciones-py-por-tramos.md) | restricciones.py por tramos | 4 | ing-diseno | `spec/SPEC-0042-restricciones-py-por-tramos` | VAL-0042-01 (APROBADO_CON_OBSERVACIONES) | 2026-12-01 | 2026-12-01 |
+| [SPEC-0043](specs/SPEC-0043-requisitos-de-la-v3-0-con.md) | Requisitos de la v3.0 con 5 salidas | 4 | coordinador | `spec/SPEC-0043-requisitos-de-la-v3-0-con` | VAL-0043-01 (APROBADO_CON_OBSERVACIONES) | 2026-12-02 | 2026-12-02 |
 
 ## Descartadas (4)
 
@@ -86,13 +81,14 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 39 · descartada 4.
 | [SPEC-0040](specs/SPEC-0040-colocacion-b4-en-la-pcb.md) | 5 | 504 496 | 195 | 50 |
 | [SPEC-0041](specs/SPEC-0041-clases-de-red-y-reglas-de.md) | 4 | 667 149 | 218 | 81 |
 | [SPEC-0042](specs/SPEC-0042-restricciones-py-por-tramos.md) | 2 | 539 323 | 170 | 59 |
+| [SPEC-0043](specs/SPEC-0043-requisitos-de-la-v3-0-con.md) | 1 | 125 459 | 28 | 4 |
 
 ## Coste por agente
 
 | Agente | Arranques | Tokens | Acciones | Min |
 |---|---|---|---|---|
 | ing-diseno | 36 | 8 533 477 | 2 646 | 942 |
-| ing-validacion | 33 | 4 597 724 | 1 211 | 290 |
+| ing-validacion | 34 | 4 723 183 | 1 239 | 294 |
 | jr-conformidad | 10 | 951 708 | 328 | 49 |
 
 ## Decisiones
@@ -187,4 +183,5 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 39 · descartada 4.
 | [VAL-0041-01](informes/VAL-0041-01.md) | SPEC-0041 | RECHAZADO | `d7b51e0` | 2026-11-30 |
 | [VAL-0041-02](informes/VAL-0041-02.md) | SPEC-0041 | APROBADO | `339ce9a` | 2026-12-01 |
 | [VAL-0042-01](informes/VAL-0042-01.md) | SPEC-0042 | APROBADO_CON_OBSERVACIONES | `5e0daa2` | 2026-12-01 |
+| [VAL-0043-01](informes/VAL-0043-01.md) | SPEC-0043 | APROBADO_CON_OBSERVACIONES | `65d1721` | 2026-12-02 |
 
