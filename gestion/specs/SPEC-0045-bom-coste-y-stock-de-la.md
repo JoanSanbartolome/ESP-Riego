@@ -2,15 +2,15 @@
 id: SPEC-0045
 titulo: BOM, coste y stock de la v3.0
 fase: 4
-estado: abierta
+estado: cerrada
 responsable: jr-conformidad
 revisor: ing-validacion
 rama: spec/SPEC-0045-bom-coste-y-stock-de-la
 requisitos: [REL-01, FAB-05, FAB-06]
 depende_de: []
 creada: 2026-12-02
-cerrada:
-validacion:
+cerrada: 2026-12-02
+validacion: VAL-0045-01
 ---
 
 # SPEC-0045 · BOM, coste y stock de la v3.0
@@ -77,3 +77,4 @@ Nivel **ligero** (BOM y documentación de coste; DEC-0005).
 | 2026-12-02 | jr-conformidad | paso 1: BOM v3.0, tipo, stock y precios del 2026-12-02 | 01-jr-conformidad | 119683 | 52 | 6 |
 | 2026-12-02 | ing-diseno | paso 2: coste de la v3.0 (42,34 / 24,23 $) y Stock y Fecha solo en las tablas | 02-ing-diseno | 177300 | 68 | 10 |
 | 2026-12-02 | ing-validacion | VAL-0045-01 — APROBADO_CON_OBSERVACIONES | VAL-0045-01 | 141309 | 40 | 5 |
+| 2026-12-02 | coordinador | Cierra la spec | VAL-0045-01 (APROBADO_CON_OBSERVACIONES) |  |  |  |
