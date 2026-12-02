@@ -370,6 +370,29 @@ class Campos(unittest.TestCase):
         self.assertTrue(any("no está en la tabla" in t for t in r["tabla"]))
         self.assertFalse(any(t.startswith(("R16:", "C23:", "D5:")) for t in r["tabla"]), r["tabla"])
 
+    def test_solo_tabla(self):
+        """SPEC-0045: Stock y Fecha son columnas solo de la tabla: leer_tabla no las da, revisar avisa si un símbolo
+        las lleva y aplicar las quita (la inversa exacta de insertarlas); Tipo sí va al símbolo."""
+        origen = BASE / "v2" / "mcu.kicad_sch"
+        texto = _comun.leer(origen)
+        s = next(s for s in _comun.simbolos_hoja(texto) if s["ref"] == "R16")
+        tabla, destino = TMP / "campos_solo.csv", TMP / "mcu_solo.kicad_sch"
+        tabla.write_text(f"Refs,Tipo,Stock,Fecha\nR16,{s['props']['Tipo']},123,2026-12-02\n", encoding="utf-8")
+        self.assertEqual(campos.leer_tabla(tabla), {"R16": {"Tipo": s["props"]["Tipo"]}})
+        k = texto.index('(property "Tipo"', s["i"], s["j"])
+        m = _comun.fin_bloque(texto, k)
+        sangria = texto[texto.rindex("\n", 0, k):k]
+        _comun.escribir(destino, texto[:m] + sangria + texto[k:m].replace('"Tipo"', '"Stock"', 1) + texto[m:])
+        codigo, salida, _ = correr("campos", "revisar", destino, "--json")
+        self.assertEqual(codigo, 1)
+        self.assertEqual(json.loads(salida)["solo_tabla"], {"Stock": "R16"})
+        codigo, salida, error = correr("campos", "aplicar", tabla, destino, "-o", destino)
+        self.assertEqual(codigo, 0, error)
+        self.assertIn("1 campos cambiados", salida)
+        self.assertEqual(_comun.leer(destino), texto)
+        codigo, salida, _ = correr("campos", "revisar", destino, "--json")
+        self.assertEqual((codigo, json.loads(salida)["solo_tabla"]), (0, {}))
+
 
 class Huella(unittest.TestCase):
     def test_btt6050(self):
@@ -945,6 +968,26 @@ class Pcb(unittest.TestCase):
         codigo, _, error = correr("vista", "hoja", v2, "--hoja", "noexiste", "-o", TMP / "n.png")
         self.assertEqual(codigo, 2)
         self.assertIn("no hay ninguna hoja", error)
+
+    def test_sincronizar_quita_solo_tabla(self):
+        """SPEC-0045: sincronizar.py quita Stock y Fecha de una huella que los lleve; Tipo se queda y la paridad es 0."""
+        proy = copia("v2_solo_tabla")
+        pcb = proy / "esp-riego.kicad_pcb"
+        texto = _comun.leer(pcb)
+        i, j = bloque(texto, "R16")
+        k = texto.index('(property "Tipo"', i, j)
+        m = _comun.fin_bloque(texto, k)
+        sangria = texto[texto.rindex("\n", 0, k):k]
+        _comun.escribir(pcb, texto[:m] + sangria + texto[k:m].replace('"Tipo"', '"Fecha"', 1) + texto[m:])
+        codigo, salida, error = correr("sincronizar", proy, "-o", TMP / "sync_solo.kicad_pcb")
+        self.assertEqual(codigo, 0, salida + error)
+        self.assertIn("campos cambiados 1", salida)
+        self.assertIn("R16: Fecha quitado", salida)
+        self.assertIn("Paridad 0", salida)
+        nueva = _comun.leer(TMP / "sync_solo.kicad_pcb")
+        self.assertNotIn('(property "Fecha"', nueva)
+        i, j = bloque(nueva, "R16")
+        self.assertIn('(property "Tipo"', nueva[i:j])
 
 
 class Colocacion(unittest.TestCase):

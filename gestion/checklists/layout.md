@@ -17,7 +17,7 @@
 
 ## Floorplan
 
-- [ ] [juicio] Salidas 1–3 en el borde superior y 4–6 en el inferior, con la entrada y la expansión en el inferior; USB-C accesible desde un lateral (REL-09, FAB-07).
+- [ ] [juicio] Salidas 1–3 en el borde superior y 4–5 en el inferior, con la entrada y la expansión en el inferior; USB-C accesible desde un lateral (REL-09, FAB-07).
 - [ ] [juicio] Antena del módulo en el borde con zona libre de cobre en todas las capas (MCU-02).
 - [ ] [juicio] Buck junto a la entrada con bucle de conmutación mínimo.
 - [ ] [juicio] Sensor de temperatura y humedad en un borde, con ranuras y sin cobre debajo, lejos del buck, del LDO, del módulo ESP32-S3 y de las salidas (AMB-02).
@@ -64,3 +64,4 @@
 | v8 | 2026-11-12 | VAL-0027-01-01 y -03: la corriente y el ΔT de las pistas vuelven a `[juicio]` (el script solo compara con la tabla); zonas con relleno en cada capa |
 | v9 | 2026-11-16 | SPEC-0028: cruce pad ↔ netlist cuando se sincroniza por script (VAL-0019-02) |
 | v10 | 2026-11-23 | SPEC-0037: fiduciales solo en montaje Standard y serigrafía ≥ 1,0 mm de alto y 0,15 mm de trazo (JLCPCB; `estudio-coste.md` §8.7) |
+| v11 | 2026-12-02 | v3.0 (DEC-0023, VAL-0044-01): salidas 4–5 en el borde inferior |
