@@ -76,3 +76,4 @@ Nivel **ligero** (BOM y documentación de coste; DEC-0005).
 | 2026-12-02 | coordinador | Abre la spec |  |  |  |  |
 | 2026-12-02 | jr-conformidad | paso 1: BOM v3.0, tipo, stock y precios del 2026-12-02 | 01-jr-conformidad | 119683 | 52 | 6 |
 | 2026-12-02 | ing-diseno | paso 2: coste de la v3.0 (42,34 / 24,23 $) y Stock y Fecha solo en las tablas | 02-ing-diseno | 177300 | 68 | 10 |
+| 2026-12-02 | ing-validacion | VAL-0045-01 — APROBADO_CON_OBSERVACIONES | VAL-0045-01 | 141309 | 40 | 5 |
