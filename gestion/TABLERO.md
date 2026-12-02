@@ -2,7 +2,13 @@
 
 <!-- Generado por herramientas/gestion.py: no editar a mano. -->
 
-Specs por estado: propuesta 0 · abierta 0 · cerrada 40 · descartada 4.
+Specs por estado: propuesta 0 · abierta 1 · cerrada 40 · descartada 4.
+
+## Abiertas (1)
+
+| Spec | Título | Fase | Responsable | Rama | Validación | Creada | Cerrada |
+|---|---|---|---|---|---|---|---|
+| [SPEC-0044](specs/SPEC-0044-v3-0-quitar-el-canal-6.md) | v3.0: quitar el canal 6 | 4 | ing-diseno | `spec/SPEC-0044-v3-0-quitar-el-canal-6` | — | 2026-12-02 | — |
 
 ## Cerradas (40)
 
