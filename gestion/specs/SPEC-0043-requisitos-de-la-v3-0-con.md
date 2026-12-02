@@ -58,3 +58,4 @@ Nivel **ligero** (texto de requisitos; DEC-0005), con `model: sonnet`.
 |---|---|---|---|---|---|---|
 | 2026-12-02 | coordinador | Crea la spec (propuesta) | | | | |
 | 2026-12-02 | coordinador | Abre la spec |  |  |  |  |
+| 2026-12-02 | ing-validacion | VAL-0043-01 — APROBADO_CON_OBSERVACIONES | VAL-0043-01 |  | 28 | 4 |
