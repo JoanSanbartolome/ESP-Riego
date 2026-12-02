@@ -2,15 +2,15 @@
 id: SPEC-0043
 titulo: Requisitos de la v3.0 con 5 salidas
 fase: 4
-estado: abierta
+estado: cerrada
 responsable: coordinador
 revisor: ing-validacion
 rama: spec/SPEC-0043-requisitos-de-la-v3-0-con
 requisitos: [REL-01, REL-05, REL-06, REL-09, EXP-03, FAB-07, ALI-12]
 depende_de: []
 creada: 2026-12-02
-cerrada:
-validacion:
+cerrada: 2026-12-02
+validacion: VAL-0043-01
 ---
 
 # SPEC-0043 · Requisitos de la v3.0 con 5 salidas
@@ -60,3 +60,4 @@ Nivel **ligero** (texto de requisitos; DEC-0005), con `model: sonnet`.
 | 2026-12-02 | coordinador | Abre la spec |  |  |  |  |
 | 2026-12-02 | ing-validacion | VAL-0043-01 — APROBADO_CON_OBSERVACIONES | VAL-0043-01 | 125459 | 28 | 4 |
 | 2026-12-02 | coordinador | Corrige VAL-0043-01-01 a 04 (VIGENTES l. 33; docs/03 l. 34, 57, 66 y 74); 05 pasa a la spec siguiente | VAL-0043-01 | | | |
+| 2026-12-02 | coordinador | Cierra la spec | VAL-0043-01 (APROBADO_CON_OBSERVACIONES) |  |  |  |
