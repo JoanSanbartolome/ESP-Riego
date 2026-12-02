@@ -1,6 +1,6 @@
 # Estado
 
-Actualizado el 2026-12-02, al cerrar SPEC-0043. Lo reescribe el coordinador en cada cierre. El histórico está en git, en el registro de cada spec y, hasta el 2026-11-11, en `logs/coordinador/`.
+Actualizado el 2026-12-02, al cerrar SPEC-0044. Lo reescribe el coordinador en cada cierre. El histórico está en git, en el registro de cada spec y, hasta el 2026-11-11, en `logs/coordinador/`.
 
 ## Siguiente
 
@@ -8,7 +8,7 @@ Una spec cada vez, porque comparten carpeta.
 
 **No abrir ninguna spec hasta que el usuario lo pida** (DEC-0019). El usuario aprobó el 2026-12-02 el desglose de la v3.0 (DEC-0023), que va antes del rutado.
 
-0. **v3.0 con 5 salidas (DEC-0023)**, aprobada: ~~requisitos~~ (SPEC-0043, `docs/02` v0.11); **siguiente:** quitar el canal 6 (J9, U12, SW8 y lo suyo) del esquema, de `docs/diseno/` (`salidas.md`, `mcu.md`, `conectores.md`, `restricciones.csv`, `colocacion-reglas.csv`, `reglas-disparo.json`), de VIGENTES l. 39, 59 y 60 (VAL-0043-01-05) y de la PCB, con la colocación b4 adaptada y su imagen aprobada por el usuario antes de aplicarla; después, BOM, coste y fichas (`jr-conformidad`). El estado de 6 salidas está en la etiqueta local `v2.0` (sin subir: el push de etiquetas lo autoriza el usuario).
+0. **v3.0 con 5 salidas (DEC-0023)**, aprobada: ~~requisitos~~ (SPEC-0043, `docs/02` v0.11); ~~quitar el canal 6 y aplicar b5~~ (SPEC-0044, con U5 a 2,7 mm del borde, DEC-0024); **siguiente:** BOM, coste, stock y fichas de la v3.0 (`jr-conformidad`: `estudio-coste-bom.csv`, CSV de stock y `estudio-coste.md` §9). El estado de 6 salidas está en la etiqueta local `v2.0` (sin subir: el push de etiquetas lo autoriza el usuario).
 
 1. Desglose de la fase 4, aprobado (DEC-0019):
    - ~~aplicar b4 a la PCB~~ (SPEC-0040);
@@ -19,19 +19,19 @@ Una spec cada vez, porque comparten carpeta.
 
 **Reglas vigentes:** `decisiones/VIGENTES.md` (SPEC-0039); se comprueba con `gestion.py comprobar`. **Modelo de los agentes (DEC-0010):** Opus o inferior, nunca Fable 5.2. La validación ligera se lanza con `model: sonnet`.
 
-## Diseño tras SPEC-0040
+## Diseño tras SPEC-0044
 
-- PCB de `hardware/v2` con b4 aplicada, 100 × 100 mm, taladros M3, papel A3 e isla del SHT40 de 7,2 × 11 mm con ranuras de 1,2 mm y puente de 3 mm hacia abajo (`sensores.md` §6.5). Isla y referencias de U13 y C47 sobre ella aceptadas por el usuario el 2026-11-30. Sin rutar.
+- PCB de `hardware/v2` en la v3.0 (5 salidas, 182 huellas) con b5 aplicada: 0 obligatorias, 41 objetivos, PUNTOS 4519; U5 con la antena a 2,7 mm del borde y sin rieles (DEC-0024). Imagen en `docs/diseno/colocacion-b5.png`; b4 queda como la colocación de la v2.0. Antes, con b4: 100 × 100 mm, taladros M3, papel A3 e isla del SHT40 de 7,2 × 11 mm con ranuras de 1,2 mm y puente de 3 mm hacia abajo (`sensores.md` §6.5). Isla y referencias de U13 y C47 sobre ella aceptadas por el usuario el 2026-11-30. Sin rutar.
 
 - U1 TPS26632RGER con TPS26632RGET de alternativa (SPEC-0036). El 2026-11-30: RGER 150 uds a 5,53 $, RGET 34 uds a 3,58 $; en la fase 5 se elige por precio y se reserva (VAL-0036-01-03).
 - U4 Diodes AP2114H-3.3TRG1; J10 BH254R-10P horizontal al ras; D1–D3 de hongjiacheng; C27–C38 de 100 nF (C28233); C3 y C8 en 220 nF; THT «a mano» en `fabricacion/v2.0-prueba/`.
-- Coste: **41,96 $ por placa con 5 uds y 23,95 $ con 50** (`estudio-coste.md` §9).
+- Coste de la v2.0: **41,96 $ por placa con 5 uds y 23,95 $ con 50** (`estudio-coste.md` §9); se recalcula para la v3.0.
 - `colocacion-b4.csv` sobre `hardware/v2`: 0 obligatorias, 57 objetivos y PUNTOS 6151. b, b2 y b3 están en sus commits (`experimento-colocacion.md`). Las pruebas de colocación usan la PCB anterior a b4 (`V2_ANTES_B4` en `test_kicad.py`).
 - Placa de 100 × 100 mm, que no crece. El cobre de disipación lleva un +10 % de margen (+5 % en U2): justo, se comprueba al rutar.
 
 ## Pendiente del usuario
 
-- Rieles: J2 lo suelda el usuario (DEC-0021). U5 sin rieles: consultadas las opciones el 2026-11-30 (Economic con nota, 2,5 mm hacia dentro o a mano), sin respuesta; mientras, DEC-0019 (se confirma en la revisión DFM). La imagen de b4, con U5 al ras, está aprobada (2026-11-30).
+- La imagen final de b5, con U5 movido (2,55 mm) y 35 piezas recolocadas a su alrededor, se le enseña al usuario al cerrar SPEC-0044.
 - En el prototipo: que las válvulas instaladas caben en REL-11 (`salidas.md` §13.10); T_J de U4 (60 °C/W con cobre es una suposición); arranque con *fold-back* de U4.
 
 ## Para el layout (fase 4)
@@ -48,7 +48,8 @@ Una spec cada vez, porque comparten carpeta.
 
 ## Mantenimiento
 
-- `verificar.py hardware/v2`: ERC 0, DRC 0 (0 avisos) con 448 sin conectar y paridad 0 (SPEC-0042).
+- `verificar.py hardware/v2`: ERC 0, DRC 0 con 415 sin conectar y paridad 0 (SPEC-0044). Las pruebas de colocaciones antiguas leen las reglas de la etiqueta `v2.0` (`reglas_v2_0()` en `test_kicad.py`).
+- VAL-0044-01, B: el `origen` de R01 cita aún DEC-0017 y no DEC-0024, DEC-0021 y DEC-0018 (02); el ejemplo de `herramientas/kicad/README.md` («Formatos») usa rangos de 6 canales (03). Checklists: `esquema.md` l. 42 y 63 («6 salidas» → «todas»), `layout.md` l. 124 («4–6» → «4–5») y un punto `[auto]` que compare la PCB exportada con la tabla aplicada.
 - VAL-0042-01, B: un grupo sin cifra en «Separación por red» no tiene prueba (01); `salidas.md` §11 dice «3 tabs» y, si se regenera el CSV desde ella, vuelve el ancho de 3 mm (03). Propuesta `[auto]`: avisar si el primer número de «Ancho mín.» o «Separación» no va seguido de «mm».
 - VAL-0036-01, observaciones B: «p. 19» → «p. 20» para §8.3.4 de SLVSE94G en `alimentacion.md`, `TPS2663.md` y `estudio-coste.md` (01); `test_raiz_ida_y_vuelta` no cubre un texto centrado leído por `extraer` (02).
 - Herramientas propuestas en SPEC-0039: 2 de `jr-conformidad` (banco de *render* de huellas; BOM con coste) y 7 de `ing-validacion` (partes 03 y 04).
