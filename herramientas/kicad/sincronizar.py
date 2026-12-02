@@ -6,12 +6,12 @@ Uso:
 
 Añade las huellas que faltan (sin colocar: en filas bajo el contorno, por tipo), borra las que ya
 no tienen símbolo (salvo --conservar) y pone en todas valor, campos, ruta, hoja, atributos (DNP,
-fuera de BOM y de posiciones) y la red de cada pad. «Fuera de posiciones» no se quita de una huella
-que ya lo lleva (se avisa). Una huella cuyo identificador cambió, o pedida con --actualizar
-(referencias o «todas»), se recarga de la librería en su posición, giro y cara. Al cargar una huella,
-un modelo 3D de la librería que no existe se sustituye por el de ../libraries/3d con el mismo nombre.
-Trabaja sobre una copia: solo escribe el .kicad_pcb de -o. Da los cambios y la paridad del
-resultado (sale con 1 si no es cero). Se relanza con el Python de KiCad si hace falta.
+fuera de BOM y de posiciones) y la red de cada pad, y les quita Stock y Fecha (_comun.SOLO_TABLA).
+«Fuera de posiciones» no se quita de una huella que ya lo lleva (se avisa). Una huella cuyo identificador
+cambió, o pedida con --actualizar (referencias o «todas»), se recarga de la librería en su posición, giro
+y cara. Al cargar una huella, un modelo 3D de la librería que no existe se sustituye por el de
+../libraries/3d con el mismo nombre. Trabaja sobre una copia: solo escribe el .kicad_pcb de -o. Da los
+cambios y la paridad del resultado (sale con 1 si no es cero). Se relanza con el Python de KiCad si hace falta.
 """
 import argparse
 import json
@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _comun import (Fallo, cli, con_python_kicad, copia_trabajo, emitir, leer_netlist,  # noqa: E402
+from _comun import (SOLO_TABLA, Fallo, cli, con_python_kicad, copia_trabajo, emitir, leer_netlist,  # noqa: E402
                     modelo_de_respaldo, principal, proyecto, ruta_huella)
 
 ORDEN = ["J", "F", "D", "Q", "U", "L", "JP", "SW", "C", "R", "TP", "H"]
@@ -134,6 +134,11 @@ def sincronizar(pcb_entrada, pcb_salida, net, carpeta, conservar=False, actualiz
                 if ref not in informe["nuevas"] and ref not in informe["recargadas"]:
                     informe["campos"].append(f"{ref}: {campo}")
                 fp.SetField(campo, valor)
+        for campo in list(fp.GetFields()):
+            if campo.GetName() in SOLO_TABLA:   # datos de compra de campos-*.csv: no van en la huella
+                fp.RemoveNative(campo)
+                if ref not in informe["nuevas"] and ref not in informe["recargadas"]:
+                    informe["campos"].append(f"{ref}: {campo.GetName()} quitado")
         for campo in fp.GetFields():
             if campo.GetName() not in ("Reference", "Value"):
                 campo.SetVisible(False)

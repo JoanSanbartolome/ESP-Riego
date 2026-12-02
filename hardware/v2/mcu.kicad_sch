@@ -5272,28 +5272,6 @@
 				)
 			)
 		)
-		(property "Stock" "37635704"
-			(at 40.64 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Fecha" "2026-12-02"
-			(at 40.64 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "7adfe0c8-e9ca-4f5e-b01d-4805247b5d81")
 		)
@@ -5409,28 +5387,6 @@
 			)
 		)
 		(property "Tipo" "Basic"
-			(at 53.34 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Stock" "15225210"
-			(at 53.34 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Fecha" "2026-12-02"
 			(at 53.34 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -5566,28 +5522,6 @@
 				)
 			)
 		)
-		(property "Stock" "543605"
-			(at 71.12 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Fecha" "2026-12-02"
-			(at 71.12 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "5fcd28dd-2f55-4f5d-88c4-6124f503fd23")
 		)
@@ -5703,28 +5637,6 @@
 			)
 		)
 		(property "Tipo" "Basic"
-			(at 40.64 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Stock" "37635704"
-			(at 40.64 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Fecha" "2026-12-02"
 			(at 40.64 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -5860,28 +5772,6 @@
 				)
 			)
 		)
-		(property "Stock" "543605"
-			(at 71.12 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Fecha" "2026-12-02"
-			(at 71.12 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "74426a3d-5285-411c-aa5b-eb52a0f5d05f")
 		)
@@ -5997,28 +5887,6 @@
 			)
 		)
 		(property "Tipo" "Extended"
-			(at 160.02 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Stock" "1797"
-			(at 160.02 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Fecha" "2026-12-02"
 			(at 160.02 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -6271,28 +6139,6 @@
 				)
 			)
 		)
-		(property "Stock" "4563292"
-			(at 203.2 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Fecha" "2026-12-02"
-			(at 203.2 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "cad43a29-5b04-4513-be63-9a37b7382192")
 		)
@@ -6418,28 +6264,6 @@
 				)
 			)
 		)
-		(property "Stock" "34624126"
-			(at 215.9 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Fecha" "2026-12-02"
-			(at 215.9 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "55e80e6d-33af-4206-8440-bdcb8da5f7c2")
 		)
@@ -6555,28 +6379,6 @@
 			)
 		)
 		(property "Tipo" "Extended"
-			(at 304.8 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Stock" "75594"
-			(at 304.8 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Fecha" "2026-12-02"
 			(at 304.8 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -6716,28 +6518,6 @@
 				)
 			)
 		)
-		(property "Stock" "4465362"
-			(at 276.86 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Fecha" "2026-12-02"
-			(at 276.86 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "2bf68f1f-86fd-4d27-ae64-0c199ba80634")
 		)
@@ -6851,28 +6631,6 @@
 			)
 		)
 		(property "Tipo" "Basic"
-			(at 276.86 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Stock" "33214802"
-			(at 276.86 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Fecha" "2026-12-02"
 			(at 276.86 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -7008,28 +6766,6 @@
 				)
 			)
 		)
-		(property "Stock" "8017440"
-			(at 294.64 92.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Fecha" "2026-12-02"
-			(at 294.64 92.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "ddf313cf-5195-41ea-81b1-fb89ce0cc692")
 		)
@@ -7145,28 +6881,6 @@
 			)
 		)
 		(property "Tipo" "Basic"
-			(at 276.86 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Stock" "17216951"
-			(at 276.86 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Fecha" "2026-12-02"
 			(at 276.86 127 0)
 			(hide yes)
 			(show_name no)
@@ -7302,28 +7016,6 @@
 				)
 			)
 		)
-		(property "Stock" "17216951"
-			(at 289.56 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Fecha" "2026-12-02"
-			(at 289.56 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "703457b3-15c0-4c87-b16a-8fa68ce26d07")
 		)
@@ -7439,28 +7131,6 @@
 			)
 		)
 		(property "Tipo" "Extended"
-			(at 45.72 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Stock" "368673"
-			(at 45.72 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Fecha" "2026-12-02"
 			(at 45.72 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -7641,28 +7311,6 @@
 				)
 			)
 		)
-		(property "Stock" "2787492"
-			(at 106.68 163.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Fecha" "2026-12-02"
-			(at 106.68 163.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "99c66a5c-abc2-4954-a3d6-7e58ec72738f")
 		)
@@ -7778,28 +7426,6 @@
 			)
 		)
 		(property "Tipo" "Basic"
-			(at 93.98 171.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Stock" "15841742"
-			(at 93.98 171.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Fecha" "2026-12-02"
 			(at 93.98 171.45 0)
 			(hide yes)
 			(show_name no)
@@ -7935,28 +7561,6 @@
 				)
 			)
 		)
-		(property "Stock" "15841742"
-			(at 83.82 173.99 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Fecha" "2026-12-02"
-			(at 83.82 173.99 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "9d531232-3070-44d6-8b61-f0a908d3210b")
 		)
@@ -8070,28 +7674,6 @@
 			)
 		)
 		(property "Tipo" "Basic"
-			(at 104.14 187.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Stock" "6125161"
-			(at 104.14 187.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Fecha" "2026-12-02"
 			(at 104.14 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -8225,28 +7807,6 @@
 				)
 			)
 		)
-		(property "Stock" "6125161"
-			(at 104.14 198.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Fecha" "2026-12-02"
-			(at 104.14 198.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "cea62768-d54a-435b-a2e7-7797013c4df5")
 		)
@@ -8362,28 +7922,6 @@
 			)
 		)
 		(property "Tipo" "Extended"
-			(at 160.02 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Stock" "21686"
-			(at 160.02 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Fecha" "2026-12-02"
 			(at 160.02 190.5 0)
 			(hide yes)
 			(show_name no)

@@ -1,20 +1,21 @@
 # Estudio de coste efectivo de ESP-Riego v2 (SPEC-0037, paso 6)
 
-> **v3.0 (DEC-0023, SPEC-0044):** este documento describe la v2.0 con 6 salidas (canal 6: U12, J9, D17, SW8, IN6 e IS6). La placa vigente tiene 5; sus cifras se conservan como registro y, donde dependen del número de canales, son cota alta.
+> **v3.0 (DEC-0023, SPEC-0044, SPEC-0045):** la placa vigente tiene 5 salidas. Su coste (precios del 2026-12-02, 172 piezas) está en §0, §3 y §9 y, línea a línea, en `estudio-coste-bom.csv`. El resto del documento describe la v2.0 con 6 salidas (canal 6: U12, J9, D17, SW8, IN6 e IS6): sus cifras se conservan como registro y, donde dependen del número de canales, son cota alta. La BOM de la v2.0 (2026-11-23, 187 piezas) es `estudio-coste-bom.csv` en la etiqueta `v2.0`.
 
 **Autor:** ing-diseno · **Fecha:** 2026-11-20 · **Estado:** propuesta; lo que cambia un requisito o una decisión lo decide el usuario (columna «Decide»). **Rev. VAL-0037-01** (2026-11-23, DEC-0018): P4 queda como «LDO a elegir en SPEC-0038», P3 sin C8, P5 retirada; ahorros recalculados; procedimiento de b4 en §8.10. **Rev. SPEC-0038** (2026-11-23, jr-conformidad): P1 aplicada, U4 → AP2114H-3.3TRG1 (P4 con cifra), C3 se queda en 220 nF (usuario, DEC-0018), J10 BH254R-10P; BOM y coste recalculados en §0, §2 y §9. §1, §3–§6 conservan las cifras del 2026-11-20.
 **Entradas:** BOM de `hardware/v2` (187 piezas montables, 53 líneas, campos de `hardware/componentes/campos-*.csv`), colocación `docs/diseno/colocacion-b4.csv` (100 × 100 mm), DEC-0007, DEC-0016, DEC-0017.
-**Precios y stock:** API de JLCPCB (`herramientas/kicad/jlc.py`), consulta del 2026-11-20 (2026-11-23 en §0, §2 y §9); precio unitario del tramo de 5 y de 50 placas. Línea a línea: `docs/diseno/estudio-coste-bom.csv` (2026-11-23, con la columna `montaje`). BOM y CPL de prueba con los THT «a mano»: `fabricacion/v2.0-prueba/`.
+**Precios y stock:** API de JLCPCB (`herramientas/kicad/jlc.py`), consulta del 2026-11-20 (2026-11-23 en §0, §2 y §9 para la v2.0; 2026-12-02 para la v3.0, SPEC-0045 paso 1); precio unitario del tramo de 5 y de 50 placas. Línea a línea: `docs/diseno/estudio-coste-bom.csv` (v3.0, 2026-12-02, con la columna `montaje`; copia de `hardware/componentes/bom-v3.0.csv` ordenada por bloque). BOM y CPL de prueba con los THT «a mano»: `fabricacion/v2.0-prueba/`.
 
 ## 0. Resumen
 
 | Decisión o hallazgo | Cifra | Fuente |
 |---|---|---|
+| **Coste por placa de la v3.0** (SPEC-0045, 2026-12-02): 5 salidas, Economic a una cara, THT y J2 a mano (DEC-0018, DEC-0021), sin rieles (DEC-0024) | **42,34 $ con 5 uds · 24,23 $ con 50** (211,68 $ y 1 211,73 $ por pedido; 172 piezas, 54 líneas, 19 Extended con cargo, 525 juntas SMT). +0,38 / +0,29 $ frente a la v2.0: −1,39 / −1,27 del canal 6 y −0,64 / −0,09 de J2 fuera del montaje, que no compensan +2,41 / +1,64 de precios (U1 +1,99 / +1,52) | §9; `estudio-coste-bom.csv` |
 | Coste por placa del estudio (2026-11-20, hasta SPEC-0037), Economic a una cara, THT por JLCPCB (E1) | 47,15 $ con 5 uds · 25,02 $ con 50 | §1, §6 |
-| **Coste por placa tras SPEC-0038** (2026-11-23): P1 + P2 (THT a mano, E2) + P3 con C3 en 220 nF + P4 | **41,96 $ con 5 uds · 23,95 $ con 50** (209,79 $ y 1 197,31 $ por pedido; 54 líneas, 20 Extended con cargo). Sin P2 (E1): 44,97 / 24,66 $ | §9; `estudio-coste-bom.csv` |
-| Lo que más pesa con 5 uds: la carga de las 26 líneas Extended | 79,82 $ por pedido = **16,0 $ por placa (34 %)** | JLCPCB *PCB Assembly Price*, 2026-10-22 |
-| Lo que más pesa con 50 uds: las piezas | 21,46 $ por placa (86 %) | `estudio-coste-bom.csv` |
-| Bloque más caro | Alimentación: 39 % (5 uds) · Salidas: 33 % (50 uds) | §1 |
+| Coste por placa de la v2.0 tras SPEC-0038 (2026-11-23): P1 + P2 (THT a mano, E2) + P3 con C3 en 220 nF + P4 | 41,96 $ con 5 uds · 23,95 $ con 50 (209,79 $ y 1 197,31 $ por pedido; 54 líneas, 20 Extended con cargo). Sin P2 (E1): 44,97 / 24,66 $ | §9; `estudio-coste-bom.csv` de la etiqueta `v2.0` |
+| Lo que más pesa con 5 uds: la carga de las líneas Extended | v3.0: 19 líneas, 58,33 $ por pedido = **11,67 $ por placa (28 %)**. Hasta SPEC-0037: 26 líneas, 79,82 $ = 16,0 $ (34 %) | JLCPCB *PCB Assembly Price*, 2026-10-22 |
+| Lo que más pesa con 50 uds: las piezas | v3.0: 21,73 $ por placa (90 %). Hasta SPEC-0037: 21,46 $ (86 %) | `estudio-coste-bom.csv` |
+| Bloque más caro (hasta SPEC-0037) | Alimentación: 39 % (5 uds) · Salidas: 33 % (50 uds) | §1 |
 | Quitar Q1 (ALI-03) | **No recomendado.** U1 no rechaza la polaridad inversa por sí solo: necesita un N-MOSFET externo en B_GATE (SLVSE94G §8.3.5, pp. 20-21, Fig. 8-7 y 8-8). Sin protección, la entrada invertida pone en corto la fuente a través de la rueda libre M7 y del diodo del BTT6050 | §2.1 |
 | Montaje | **Economic a una cara**; THT a mano por el usuario si acepta el trabajo (−3,02 $/placa con 5 uds). Dos caras (Standard): +18,2 $/placa con 5 uds | §6 |
 | Rieles | Economic no los pide («Edge rails: Not necessary»). Cerrado por DEC-0024: U5 a 2,5–3,0 mm del borde; J2 y J10 se sueldan a mano | §7 |
@@ -97,22 +98,22 @@ Montaje de un bloque = cuota Extended × 3,07 $ / N + juntas SMT × 0,0016 + jun
 
 **A tener en cuenta:** Q1 sigue sin protección frente a transitorios negativos de más de ≈ 36 V (`alimentacion.md` §3.3, limitación aceptada).
 
-## 3. Salidas (33 % con 50 uds)
+## 3. Salidas (v3.0: 5 canales)
 
-**Coste:** 6 × BTT6050 (1,09 $; 1 604 uds) = 6,55 $ de 8,41 $. Extended: BTT6050, C513710 (hasta SPEC-0037; desde SPEC-0038, C28233 Basic), C381466 (C45/C46) y J4–J9 (C8465, compartida con J1).
+**Coste (v3.0, 2026-12-02):** 73 piezas; piezas 7,22 $/placa con 5 uds y 6,13 $ con 50 (17 % y 25 % del coste por placa, sin su parte de montaje). 5 × BTT6050 (C534868; 1 487 uds) = 5,83 $ con 5 uds (1,1666 $, tramo de 10–29: 25 uds) y 5,12 $ con 50 (1,0241 $, tramo de 100–499). Extended con cargo: BTT6050 y C381466 (C45/C46); J4–J8 (C8465, compartida con J1) van a mano y no pagan carga. C27–C31 y C33–C37, C28233 Basic (DEC-0018). Hasta SPEC-0037 (6 canales, 2026-11-20): 6 × BTT6050 = 6,55 $ de 8,41 $.
 
 **Problemas:**
-- Seis TDSO-14 con EP y 10 vías cada uno, 300 mm² de cobre por canal (+10 %): es lo que llena la placa. En b4, U10 330/330, U11 y U12 332/330: sin margen para pistas o vías nuevas.
+- Cinco TDSO-14 con EP y 10 vías cada uno, 300 mm² de cobre por canal: es lo que llena la placa. En b5 (v3.0, SPEC-0044, parte 02) U7 337, U10 371 y U11 418 mm² frente a 300: con un canal menos hay margen (en b4, con 6, U10 330/330 y U11, U12 332/330).
 - Separación de 0,6 mm de FAB-03 dentro de las huellas (DEC-0008).
-- Bornes de 14 mm de alto en los dos bordes: condicionan pulsadores y LED (P05, L01, O04).
-- Las R_IN/R_DEN/R_IS (O10, O11) quedan a 5–15 mm de U5: 15 objetivos sin cumplir.
+- Bornes de 14 mm de alto en los dos bordes (canales 1–3 arriba y 4–5 abajo): condicionan pulsadores y LED (P05, L01, O04).
+- Las R_IN/R_DEN/R_IS (O10, O11) quedaban en b4 a 5–15 mm de U5 (15 objetivos); b5 deja 41 objetivos en total (SPEC-0044).
 
 **Soluciones:**
 
 | Id | Propuesta | Ahorro $/placa (5 / 50) | Riesgo | Requisito | Decide |
 |---|---|---|---|---|---|
-| P3 | C_OUT C33–C38 → 100 nF 100 V Basic (Infineon propone 10 nF, Tabla 11, p. 48: mejora τ de la carga abierta); C_VS también (73–80 nF efectivos, DEC-0018) | incluido en P3 | Bajo | salidas.md §5 | Usuario / validación |
-| P2 | J4–J9 a mano (escenario E2) | incluido en P2 | Trabajo del usuario: 12 juntas por placa | FAB-06 | Usuario |
+| P3 | C_OUT C33–C37 → 100 nF 100 V Basic (Infineon propone 10 nF, Tabla 11, p. 48: mejora τ de la carga abierta); C_VS también (73–80 nF efectivos, DEC-0018). Aplicada | incluido en P3 | Bajo | salidas.md §5 | Usuario: aceptada (DEC-0018) |
+| P2 | J4–J8 a mano (escenario E2). Aplicada | incluido en P2 | Trabajo del usuario: 10 juntas por placa | FAB-06 | Usuario: aceptada (DEC-0018) |
 | P9 | Cobre de 2 oz (FAB-01, D6) para recuperar margen térmico sin crecer | coste por presupuesto | Precio de la PCB | FAB-01, D6 | Usuario |
 
 **A tener en cuenta:** no hay alternativa Basic ni preferida para el BTT6050 ni para el 4,7 µF 100 V (memoria de proyecto y búsqueda del 2026-11-20).
@@ -227,3 +228,32 @@ Estimación del 2026-11-20 (hasta SPEC-0037), con P1 + P2 + P3 sin C8 (lo acepta
 | P3 real frente a la estimación: C3 se queda en 220 nF (12 piezas en lugar de 13: +0,014 con 5 uds); con 50, C28233 cae al tramo de 600 uds (0,0101 $ en lugar de 0,0159) y C3 + C8 suben al tramo de 1–199 uds (+0,019) | +0,02 | −0,05 |
 | Precios del 2026-11-20 al 2026-11-23 en el resto (U5 +0,013, BTT6050 6 × +0,003, C15849 +0,014, U1 +0,009, U14/U15 −0,011…) | +0,05 | +0,04 |
 | **Total** (con el redondeo de 47,15 y 25,02, hasta SPEC-0037) | **−0,06** | **−0,05** |
+
+### 9.1 Coste de la v3.0 (SPEC-0045)
+
+**Recalculado para la v3.0** (BOM de `hardware/v2` con 5 salidas, DEC-0023; precios y stock del 2026-12-02, SPEC-0045 paso 1; mismo modelo de §1; `estudio-coste-bom.csv`): **42,34 $/placa con 5 uds** (211,68 $ por pedido) y **24,23 $ con 50** (1 211,73 $). Escenario aceptado: Economic a una cara, THT a mano (DEC-0018), J2 a mano (DEC-0021), sin rieles (DEC-0024). 172 piezas, 54 líneas (50 las monta JLCPCB), 19 Extended con cargo, 525 juntas SMT. A mano, fuera del montaje y de la carga Extended: J1, J3, J4–J8 y J10 (26 juntas THT) y J2 (16 juntas SMT); sus piezas sí se cuentan (1,17 $/placa con 5 uds, 0,85 con 50).
+
+| Por placa ($) | 5 uds | 50 uds |
+|---|---|---|
+| Piezas (todas, también las de a mano) | 27,49 | 21,73 |
+| Montaje: preparación 8,18 + plantilla 1,53 + 19 × 3,07 + 525 juntas × 0,0016 × N (72,24 / 110,04 $ por pedido) | 14,45 | 2,20 |
+| PCB (2 $ / 15 $ por pedido, §1) | 0,40 | 0,30 |
+| **Total** | **42,34** | **24,23** |
+
+| Diferencia frente a la v2.0 (41,958 / 23,946 $, 2026-11-23) | 5 uds | 50 uds |
+|---|---|---|
+| Canal 6 fuera: 15 piezas (U12, J9, D17, SW8, C32, C38, C44, D11, R31, R37, R43, R50, R56, R62, R68) a precios del 2026-11-23 (−1,324 / −1,195) y 44 juntas SMT (−0,070). Ninguna línea desaparece: todas las comparte otro canal | −1,394 | −1,266 |
+| J2 fuera del montaje (DEC-0021): C165948 sale de la carga Extended (3,07 $ por pedido: −0,614 / −0,061) y 16 juntas SMT (−0,026); la pieza se sigue comprando | −0,640 | −0,087 |
+| Precios del 2026-11-23 al 2026-12-02, en las mismas referencias: | +2,412 | +1,641 |
+| · U1 TPS26632RGER (C1850278): 3,5279 → 5,5182 $ con 5 uds; 2,6885 → 4,2058 con 50 | +1,990 | +1,517 |
+| · 5 × BTT6050 (C534868): con 5 uds, 25 piezas caen al tramo de 10–29 (1,1666 $) en lugar del de 30–99 (1,0961 $; +0,352) y el precio sube +0,007; con 50, 250 y 300 están en el mismo tramo | +0,359 | +0,007 |
+| · SHT40 (C2909890): 1,3091 → 1,6565 / 0,9606 → 1,3059 | +0,347 | +0,345 |
+| · TCA9554PWR (C477924) | +0,108 | +0,079 |
+| · 6 × FS32X475K101EGG (C381466) | −0,234 | −0,158 |
+| · 4 × CL31A226KAHNNNE (C12891) | −0,116 | −0,096 |
+| · Resto (C19666, C8465, C45783, C55266, C15849, C19702, C492448, C150716, C25804…) | −0,042 | −0,054 |
+| **Total** (42,336 − 41,958; 24,235 − 23,946; redondeo a 0,001) | **+0,378** | **+0,288** |
+
+Sin la subida de precios, la v3.0 costaría 2,03 $ menos con 5 uds y 1,35 $ con 50 (canal 6 y J2). La subida de U1 es casi toda la diferencia.
+
+**U1:** la misma pieza en bobina de 250, TPS26632RGET (C2862529), cuesta 3,5783 $ (1–9 uds) y 2,7296 $ (30–249) el 2026-12-02, −1,94 / −1,48 $ por placa, con 28 uds de stock (parte 01 de SPEC-0045). No entra en este cálculo: el proveedor de U1 se elige por precio y stock en la fase 5 (`gestion/ESTADO.md`; VAL-0036-01-03).
