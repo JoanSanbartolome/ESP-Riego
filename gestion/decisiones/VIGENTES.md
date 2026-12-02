@@ -58,10 +58,10 @@ Una regla por fila, sacada del texto de un DEC o de sus secciones «Tras …», 
 | salidas | El bus de las salidas se habilita mientras riega algún canal y durante la comprobación de carga abierta. | DEC-0004 | REL-10, ALI-13 |
 | salidas | Rueda libre D12–D16 (M7, C95872) montada en las cinco salidas. | DEC-0014, DEC-0023 | REL-03 |
 | salidas | DEN común (OUT_DEN, GPIO38) a los 5 BTT6050, con R_DEN de 10 kΩ por canal y R_PD de 100 kΩ; cada IS en su canal de ADC1. | DEC-0007, DEC-0023 | REL-10, MCU-05 |
-| salidas | Separación de 0,6 mm en la clase `Salidas` cuando un objeto es un pad de U7–U12, R57–R62 o C33–C38 o está en su patio, y 1 mm en el resto, escrita en las reglas de diseño. | DEC-0008 | FAB-03 |
-| salidas | C27–C38 son de 100 nF 100 V Basic (C28233). | DEC-0018 | REL-10 |
+| salidas | Separación de 0,6 mm en la clase `Salidas` cuando un objeto es un pad de U7–U11, R57–R61 o C33–C37 o está en su patio, y 1 mm en el resto, escrita en las reglas de diseño. | DEC-0008, DEC-0023 | FAB-03 |
+| salidas | C27–C31 y C33–C37 son de 100 nF 100 V Basic (C28233). | DEC-0018, DEC-0023 | REL-10 |
 | MCU | LED de estado D5 rojo (KT-0603R, C2286), con la serigrafía «STATUS». | DEC-0008 | MCU-07 |
-| MCU | GPIO39 es `BTN_INT`, y GPIO10, 18 y 37 quedan libres. | DEC-0013 | MCU-05 |
+| MCU | GPIO39 es `BTN_INT`, y GPIO9, 10, 17, 18 y 37 quedan libres. | DEC-0013, DEC-0023 | MCU-05 |
 | sensores | El SHT40 (0x44) y el TCA9554 (0x20) comparten el bus I²C de la placa a 100 kHz, con el riesgo de bloqueo aceptado. | DEC-0013 | AMB-01 |
 | conectores | Bornes de salida de 2 polos (OUT_n y GND). | DEC-0003 | FAB-07 |
 | conectores | Expansión por I²C con TCA9535 y ADS1115 en el módulo, cuyo diseño queda fuera de la v2. | DEC-0012 | EXP-02, EXP-04 |
@@ -76,12 +76,12 @@ Una regla por fila, sacada del texto de un DEC o de sus secciones «Tras …», 
 | colocación | El TCA9554 va junto a la fila de pulsadores, en el centro de la placa. | DEC-0013 | EXP-03 |
 | colocación | Resto de la fase 4, por orden: aplicar b4 a la PCB con la imagen aprobada; clases de red y `.kicad_dru`; rutado (potencia y salidas, analógica, señales y planos); cierre con DRC 0, paridad 0 y 3D. | DEC-0019 | FAB-02, FAB-03, FAB-08, KIC-04 |
 | coste | Cambios de pieza sin consulta si hacen la placa más fácil o más barata de fabricar sin empeorar ninguna especificación; se anotan en el documento del bloque. | DEC-0007 | — |
-| coste | Se aplican P1 (D1–D3 de hongjiacheng), P2 (THT a mano), P3 (C27–C38 a 100 nF) y P4 (U4 AP2114H); P5 se retira. | DEC-0018 | ALI-03, ALI-04, ALI-07, FAB-06 |
+| coste | Se aplican P1 (D1–D3 de hongjiacheng), P2 (THT a mano), P3 (C27–C31 y C33–C37 a 100 nF) y P4 (U4 AP2114H); P5 se retira. | DEC-0018, DEC-0023 | ALI-03, ALI-04, ALI-07, FAB-06 |
 | coste | Coste aceptado del bloque del limitador: ≈ 8,9 $ por placa en tandas de 5. | DEC-0006 | ALI-13 |
 | fabricación | Reglas de la clase estándar de 2 capas de JLCPCB, con su página y fecha; si FAB-02 es más estricto, manda FAB-02. | DEC-0016 | FAB-02 |
 | fabricación | Cobre de 1 oz, provisional: el rutado hace el diseño térmico y propone 2 oz, con su coste, si no basta. | DEC-0019 | FAB-01 |
 | fabricación | FAB-04 se lee como plano de GND continuo bajo el buck y las señales analógicas: B.Cu es GND salvo los polígonos BUS_24V bajo los BTT y el cobre de U4; F.Cu lleva el rutado y rellenos de GND cosidos. | DEC-0022 | FAB-04 |
-| fabricación | Los THT (J1, J3, J4–J9 y J10) quedan fuera del montaje de JLCPCB: los compra y los suelda el usuario. | DEC-0018 | FAB-06 |
+| fabricación | Los THT (J1, J3, J4–J8 y J10) quedan fuera del montaje de JLCPCB: los compra y los suelda el usuario. | DEC-0018, DEC-0023 | FAB-06 |
 | fabricación | Sin rieles: ninguna pieza que monta JLCPCB queda a menos de 2,5 mm del borde. | DEC-0019, DEC-0021, DEC-0024 | FAB-02 |
 | fabricación | J2 (USB-C) queda fuera del montaje de JLCPCB: lo suelda el usuario. | DEC-0021 | FAB-06 |
 
