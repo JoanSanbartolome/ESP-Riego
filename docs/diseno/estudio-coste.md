@@ -17,7 +17,7 @@
 | Bloque más caro | Alimentación: 39 % (5 uds) · Salidas: 33 % (50 uds) | §1 |
 | Quitar Q1 (ALI-03) | **No recomendado.** U1 no rechaza la polaridad inversa por sí solo: necesita un N-MOSFET externo en B_GATE (SLVSE94G §8.3.5, pp. 20-21, Fig. 8-7 y 8-8). Sin protección, la entrada invertida pone en corto la fuente a través de la rueda libre M7 y del diodo del BTT6050 | §2.1 |
 | Montaje | **Economic a una cara**; THT a mano por el usuario si acepta el trabajo (−3,02 $/placa con 5 uds). Dos caras (Standard): +18,2 $/placa con 5 uds | §6 |
-| Rieles | Economic no los pide («Edge rails: Not necessary»); preguntar a JLCPCB por J2, U5 y J10 al ras antes del primer pedido | §7 |
+| Rieles | Economic no los pide («Edge rails: Not necessary»). Cerrado por DEC-0024: U5 a 2,5–3,0 mm del borde; J2 y J10 se sueldan a mano | §7 |
 | U4 (TLV1117LV33 de TI hasta SPEC-0037, stock 0) | **AP2114H-3.3TRG1** (C150716, Extended, 2 300 uds el 2026-11-23): 0,2386 $ con 5 uds y 0,1899 $ con 50, frente a 0,3967 / 0,2645 $ del de TI (P4, SPEC-0038; `alimentacion.md` §3.9) | §2 |
 | Ahorro de lo aceptado (P1 + P2 + P3 con C3 en 220 nF + P4) | 5,19 $/placa con 5 uds · 1,07 $ con 50 (frente a 47,15 / 25,02 $, hasta SPEC-0037) | §9 |
 
@@ -123,7 +123,7 @@ Montaje de un bloque = cuota Extended × 3,07 $ / N + juntas SMT × 0,0016 + jun
 
 **Problemas:**
 - Zona sin cobre de la antena: 298 mm² dentro de la placa (§8.4).
-- J2 al ras del borde (B12) y U5 con la antena al ras (A01): la pregunta de los rieles (§7).
+- J2 al ras del borde (B12) y U5 con la antena al ras (A01): la pregunta de los rieles (§7), cerrada por DEC-0024 (U5 a 2,5–3,0 mm).
 - USB: par diferencial de 90 Ω ± 10 % y referencia continua (HDG §1.4.8, p. 30); en 2 capas de 1,6 mm hay que calcular el coplanar con plano.
 - Desacoplos de U5 a 0,11–0,18 mm de su patio (F02): sin sitio para vías por ese lado.
 
@@ -173,13 +173,15 @@ Clases de JLCPCB (*PCB Assembly Capabilities*, https://jlcpcb.com/capabilities/p
 
 ## 7. Rieles por J2, U5 y J10 al ras
 
+> **Cerrado (DEC-0024, 2026-12-02; SPEC-0044, paso 2):** los rieles ya no se preguntan. U5 se mueve hacia dentro y la antena queda a 2,7 mm del borde (A01: 2,5–3,0 mm), así que cumple el §2.3 de los términos (2,5 mm del cuerpo al borde). J2 y J10 se sueldan a mano (DEC-0021, DEC-0018) y no cuentan para el montaje. Ninguna pieza montada por JLCPCB queda a < 2,5 mm del borde (regla F03 y A01 en `evaluar`). La regla R01 queda solo con U5. Lo que sigue es el análisis que llevó a la decisión.
+
 - **Economic:** «Edge rails / Fiducials: Not necessary» (capacidades PCBA, consultado 2026-11-20). JLCPCB paneliza los pedidos Economic y fresa con ± 0,2 mm; recomienda pistas y piezas a > 0,3 mm del borde (*PCB Assembly FAQs (Part 2)*, P14, https://jlcpcb.com/help/article/pcb-assembly-faqs-part-2, actualizado 2026-09-09).
 - **Términos** (https://jlcpcb.com/help/article/terms-and-conditions-of-jlcpcb-assembly-service, actualizado 2026-09-09): §2.3 pide 2,5 mm del cuerpo al borde; §5.5 dice que, si los rieles faltan o no valen, JLCPCB «will help to add or modify them by default», sin precio; §5.14, que sin rieles elige el método (p. ej., *mouse bites*).
 - **Rieles** (*How to add edge rails/fiducials*, actualizado 2026-09-09): ≥ 5 mm; la placa se entrega con ellos puestos y quitarlos tiene un cargo sin publicar.
 - **Coste si los pide:** J2/U5 en el borde izquierdo y J10 en el inferior → rieles en los dos ejes, panel de 110 × 110 mm, fuera del precio especial de ≤ 102 × 102 (*In what cases will there be charged extra*, actualizado 2026-11-10). Con rieles solo arriba y abajo (los bordes que van por la cinta) basta para J10, y J2/U5 quedan en bordes que no tocan la guía: 100 × 110 mm, también por encima de 102. Sin tarifa publicada: presupuesto.
 - **Alternativas sin rieles:** (a) **Economic tal cual**, con una nota en el pedido («J2, U5 y J10 a < 2,5 mm del borde, a propósito») y la boca de J2 y J10 a 0,3–0,5 mm del borde (P14) en lugar de 0–0,5 mm; (b) panel propio no ayuda: añade el mismo área; (c) placa de 100 × 90 mm + 2 rieles de 5 mm = 100 × 100: no cabe con la densidad actual. Mover el *V-cut* no aplica a una placa suelta (JLCPCB fresa el contorno).
 
-**Recomendación:** (a). Decide el usuario; confirmar con JLCPCB antes del primer pedido. Para (a), la regla `ras` necesitaría un mínimo de 0,3 mm (hoy 0…0,5): cambio de herramienta en otra spec.
+**Recomendación de entonces:** (a). El usuario eligió mover U5 (DEC-0024). La regla `ras` admite ahora un mínimo (`valor` = MIN-MAX, SPEC-0044).
 
 ## 8. Fallos abiertos de la colocación (b4)
 

@@ -1,6 +1,6 @@
 # Bloque MCU: módulo, USB-C, arranque, UART, LED y tabla de GPIO (SPEC-0020)
 
-**Estado:** **Rev. SPEC-0044 (2026-12-02, DEC-0023): v3.0 con 5 canales; GPIO9 y GPIO17 (IS6 e IN6) quedan libres, §0 y §9.2.** Propuesta para validación. **Autor:** ing-esquematicos · **Fecha:** 2026-11-05. **Rev. VAL-0020-01** (2026-11-06): referencias renumeradas (C23–C26), DEN común fijado por DEC-0007, observaciones 02–07. **Rev. SPEC-0022** (2026-11-07): esquema dibujado (`hardware/v2/mcu.kicad_sch`); huellas `esp-riego:` y stock de SPEC-0021; cambios de compra de DEC-0007 (C23 → C15849, D5 → KT-0603R; U6 se queda en ST, §4); IS de SPEC-0023 (§9.2, Anexo B). **Rev. VAL-0022-01** (2026-11-07): I_mín de D5 en el peor caso (§7) y ficha y polaridad del KT-0603R (§11, Anexo A). **Rev. SPEC-0031** (2026-11-15): EXP-01 retirado (DEC-0011; GPIO37 libre); GPIO36 pasa a EXP_EN, salida con *pull-down* (`viabilidad-expansion.md` §10.6); GPIO39 pasa a BTN_INT, INT del expansor de los pulsadores (DEC-0013); bus de la placa a 100 kHz.
+**Estado:** **Rev. SPEC-0044 (2026-12-02, DEC-0023): v3.0 con 5 canales; GPIO9 y GPIO17 (IS6 e IN6) quedan libres, §0 y §9.2. Paso 2 (DEC-0024): U5 con la antena a 2,5–3,0 mm del borde, §0, §3, §12, §13 y §14.** Propuesta para validación. **Autor:** ing-esquematicos · **Fecha:** 2026-11-05. **Rev. VAL-0020-01** (2026-11-06): referencias renumeradas (C23–C26), DEN común fijado por DEC-0007, observaciones 02–07. **Rev. SPEC-0022** (2026-11-07): esquema dibujado (`hardware/v2/mcu.kicad_sch`); huellas `esp-riego:` y stock de SPEC-0021; cambios de compra de DEC-0007 (C23 → C15849, D5 → KT-0603R; U6 se queda en ST, §4); IS de SPEC-0023 (§9.2, Anexo B). **Rev. VAL-0022-01** (2026-11-07): I_mín de D5 en el peor caso (§7) y ficha y polaridad del KT-0603R (§11, Anexo A). **Rev. SPEC-0031** (2026-11-15): EXP-01 retirado (DEC-0011; GPIO37 libre); GPIO36 pasa a EXP_EN, salida con *pull-down* (`viabilidad-expansion.md` §10.6); GPIO39 pasa a BTN_INT, INT del expansor de los pulsadores (DEC-0013); bus de la placa a 100 kHz.
 **Requisitos:** MCU-01…MCU-07, ALI-07 (comprobación de U4: AP2114H-3.3TRG1 desde SPEC-0038; TLV1117LV hasta SPEC-0037), REL-04, REL-10 (pines de IS), AMB-01, EXP-02 y EXP-03 (pines).
 **Precios y stock:** LCSC, consulta del 2026-11-05 (`wmsc.lcsc.com/.../product/detail?productCode=…`); C2913198 y los cambios de compra de DEC-0007 revisados el 2026-11-06. Tipo Basic/Extended y stock de JLCPCB: SPEC-0021 (2026-11-06) y API de JLCPCB (2026-11-07) para C2286, C15849 y C2687116.
 
@@ -18,7 +18,7 @@
 | Función | Pieza principal | Alternativa | Requisito |
 |---|---|---|---|
 | MCU | ESP32-S3-WROOM-1-**N8** (8 MB de flash, sin PSRAM, −40…85 °C), C2913198 | ESP32-S3-WROOM-1-N16 (C2913199) | MCU-01 |
-| Antena | Antena del módulo **fuera del borde lateral**, en una esquina; zona libre según HDG Fig. 26 | — | MCU-02 |
+| Antena | Antena del módulo en el borde lateral, en una esquina, con su extremo a **2,5–3,0 mm** del borde (DEC-0024; al ras con DEC-0016, fuera del borde en la propuesta original) y la franja hasta el borde sin cobre; se aparta de la HDG §1.4.7 (§3) | — | MCU-02 |
 | USB-C | HRO TYPE-C-31-M-12 (C165948) + USBLC6-2SC6 de ST (C7519) + CC 2 × 5,1 kΩ + 2 × 22 Ω en serie | TYPE-C-31-M-12A (C5337088). El UMW (C2687116) no se acepta como alternativa (§4) | MCU-03, ALI-08 |
 | RESET / EN | RC de 10 kΩ / 1 µF (C15849, Basic; DEC-0007) + pulsador XKB TS-1187A-B-A-B (C318884, Basic) | TS-1187A-C-E-B (C318887; 2,5 mm de alto y 260 gf) | MCU-04 |
 | BOOT / GPIO0 | *Pull-up* de 10 kΩ + pulsador igual al de RESET | ídem | MCU-04 |
@@ -65,6 +65,7 @@ Fuente: HDG §1.4.7 (pp. 28-31, Fig. 24 y 26) y WROOM-1 §11.2 (p. 46).
 - **Posición:** módulo en una esquina, con la antena **sobresaliendo del borde lateral** (posiciones 3 o 4 de la Fig. 24, p. 30). Los laterales están reservados para la antena (FAB-07).
   - El punto de alimentación de la antena (*feed point*) mira hacia la esquina de la placa.
   - Según la Fig. 24 («*antenna feed point on the right*»), es el lado derecho del módulo con la antena arriba. El layout lo confirma con el modelo 3D.
+- **Colocación de la v3.0 (DEC-0016 y DEC-0024):** U5 con giro 90 en el borde izquierdo y el extremo de la antena (caja de F.Fab, y = −12,75 de la huella) a **2,7 mm** del borde (regla A01: 2,5–3,0 mm), para que JLCPCB lo monte sin rieles (§2.3 de sus condiciones de montaje: 2,5 mm del cuerpo al borde; `estudio-coste.md` §7). Es **un apartamiento de la HDG**: HDG §1.4.7, p. 30: «If the antenna cannot extend beyond the board edge, the feed point should still be placed as close to the board edge as possible». La franja entre la antena y el borde (2,7 × 48 mm) va sin cobre en las dos capas: zona de la huella y área de regla «Antena U5» de la PCB, de x = 87,75 a 108,75 mm, que salen del contorno. Riesgo en §14.
 - **Si la antena no puede sobresalir:**
   - Zona libre de 6 mm (alto de la antena) × ≥ 15 mm hacia el lado contrario al punto de alimentación, recortando la placa (Fig. 26, p. 31).
   - Las cotas «Max 1» y «Max 2» de la Fig. 26 fijan la alineación del módulo con los bordes.
@@ -383,7 +384,7 @@ Referencias definitivas, las de la hoja `hardware/v2/mcu.kicad_sch` (SPEC-0022);
 
 | Red | Corriente | Ancho mín. | Separación | Ubicación / keepout | Notas |
 |---|---|---|---|---|---|
-| Antena de U5 | — | — | Zona libre en **todas las capas** (*keepout* de la huella oficial, 21 × 48 mm, o placa recortada) | U5 en una esquina, con la antena sobresaliendo del borde **lateral** y el punto de alimentación hacia la esquina (HDG Fig. 24/26, pp. 30-31). Objetivo del autor (no es requisito de la HDG): ≥ 15 mm entre el área de la antena y el buck (SW, L1), los *high-side* y sus pistas, el USB, la UART y el SHT4x; el *floorplan* puede justificar menos | MCU-02. Cosido de GND junto a la antena, fuera de la zona. ≥ 15 mm libres en la caja (HDG p. 30; decisión D5). Si sobresale ≈ 6 mm, se revisa FAB-08 en el *floorplan* |
+| Antena de U5 | — | — | Zona libre en **todas las capas** (*keepout* de la huella oficial, 21 × 48 mm, o placa recortada). v3.0: área de regla «Antena U5» que se mueve con el módulo y llega hasta el borde, sin cobre en las dos capas (DEC-0024) | U5 en una esquina, con la antena sobresaliendo del borde **lateral** y el punto de alimentación hacia la esquina (HDG Fig. 24/26, pp. 30-31). Objetivo del autor (no es requisito de la HDG): ≥ 15 mm entre el área de la antena y el buck (SW, L1), los *high-side* y sus pistas, el USB, la UART y el SHT4x; el *floorplan* puede justificar menos | MCU-02. Cosido de GND junto a la antena, fuera de la zona. ≥ 15 mm libres en la caja (HDG p. 30; decisión D5). Si sobresale ≈ 6 mm, se revisa FAB-08 en el *floorplan* |
 | +3V3 → U5 pin 2 | 0,45 A (pico 0,5 A) | 0,5 mm | 0,2 mm | C24 y C25 a ≤ 3 mm del pin 2, con la vía de GND junto a ellos | — |
 | GND de U5 (pines 1, 40 y EPAD 41) | 0,45 A | Plano | — | EPAD con las 12 vías de 0,3/0,6 de `esp-riego:ESP32-S3-WROOM-1` al plano | Poca pasta en el EPAD (WROOM-1 p. 41). Las vías quedan abiertas por arriba y a 0,10 mm de la pasta: aceptar o pedir vías tapadas en fabricación (VAL-0021-01-03) |
 | EN (U5-3, R16, C23, SW1) | µA | 0,25 mm | 0,2 mm | C23 y R16 junto al pin 3; pista de EN lo más corta posible (HDG p. 8) | Lejos de SW del buck y de la antena |
@@ -411,7 +412,7 @@ Referencias definitivas, las de la hoja `hardware/v2/mcu.kicad_sch` (SPEC-0022);
 | Requisito | Pieza o cálculo | Sección |
 |---|---|---|
 | MCU-01 | U5 ESP32-S3-WROOM-1-N8, −40…85 °C, sin PSRAM (WROOM-1 tabla 1-1, p. 3) | §2 |
-| MCU-02 | Antena fuera del borde lateral, en una esquina; zona libre de la HDG Fig. 26; objetivo de ≥ 15 mm del buck y de las salidas (no es requisito de la HDG) | §3, §12 |
+| MCU-02 | Antena en el borde lateral, en una esquina, con su extremo a 2,5–3,0 mm del borde (DEC-0024; apartamiento de la HDG §1.4.7, §3); zona libre de la HDG Fig. 26 hasta el borde; objetivo de ≥ 15 mm del buck y de las salidas (no es requisito de la HDG) | §3, §12 |
 | MCU-03 | J2 + U6 USBLC6-2SC6 + R18/R19 5,1 kΩ; GPIO19/20 | §4 |
 | MCU-04 | SW1 + R16/C23 (10 kΩ / 1 µF C15849; EN ≤ 0,159·VDD con el raíl a 3,0 V); SW2 + R17 en GPIO0 | §5 |
 | MCU-05 | Tabla de GPIO: 8 analógicas en ADC1 sin GPIO3; ninguna salida en los pines de arranque, en GPIO18/39/40/43/44 ni en GPIO19/20; GPIO35–36 en uso porque no hay PSRAM octal; GPIO39 solo como entrada (BTN_INT) | §9 |
@@ -429,8 +430,9 @@ Referencias definitivas, las de la hoja `hardware/v2/mcu.kicad_sch` (SPEC-0022);
 3. **GPIO tras `esp_restart()` y OTA:** pueden conservar su nivel hasta que la aplicación los reconfigura. Se cubre en el firmware (Anexo B) y se prueba en §6 («Salidas… desactivados durante el reset y el flasheo»), haciendo también un OTA con un canal activo.
 4. **Arranque con alimentación lenta o con cortes rápidos (§5.1):** sin supervisor. Prueba en el prototipo: cortar y reponer la fuente en < 50 ms, 20 veces; la placa tiene que arrancar siempre. Si falla, C23 = 2,2 µF o un supervisor de 2,9–3,0 V.
 5. **Antena:** el lado del punto de alimentación y las cotas «Max 1/Max 2» se confirman con el modelo 3D y la Fig. 26. El módulo puede asomar ≈ 6 mm frente a FAB-08 (decisión D5, caja).
-6. **Solo USB:** el 5 V de la expansión (0,30 A) supera lo que da un puerto USB 2.0 (§4).
-7. Cerrado: SPEC-0018 pasó C10 a C28323 (Basic). C23 (EN) pasa a C15849 (Basic, 13,0 M en JLCPCB el 2026-11-07; DEC-0007, §5.1).
+6. **Antena a 2,5–3,0 mm del borde (DEC-0024):** se aparta de la HDG §1.4.7 (p. 30), que pide el punto de alimentación lo más cerca posible del borde; se acepta para el montaje de JLCPCB sin rieles. La franja hasta el borde va sin cobre. Comprobar en el prototipo el RSSI y el alcance del Wi-Fi frente a un ESP32-S3-DevKitC (o a la v1) en el mismo sitio.
+7. **Solo USB:** el 5 V de la expansión (0,30 A) supera lo que da un puerto USB 2.0 (§4).
+8. Cerrado: SPEC-0018 pasó C10 a C28323 (Basic). C23 (EN) pasa a C15849 (Basic, 13,0 M en JLCPCB el 2026-11-07; DEC-0007, §5.1).
 
 ## Anexo A. Datos para las fichas nuevas (`hardware/componentes/`, fuera de la zona de ing-esquematicos)
 

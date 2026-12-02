@@ -132,6 +132,14 @@ def leer_reglas(ruta):
             raise Fallo(f"{ruta}: regla {r['id']}: serigrafía «{r['objetivo']}» ({', '.join(sorted(SERIGRAFIA))})")
         if tipo == "serigrafia" and r["objetivo"] == "visible" and not r["valor"]:
             r["valor"] = "0"
+        if tipo == "ras":  # «MAX» (0…MAX) o «MIN-MAX» (DEC-0024: U5 a 2,5–3,0 mm del borde)
+            m = re.fullmatch(r"\s*(\d+(?:[.,]\d+)?)\s*[-–…]\s*(\d+(?:[.,]\d+)?)\s*", r["valor"])
+            if m:
+                r["min"], r["valor"] = numero(m.group(1)), m.group(2)
+                if r["min"] > numero(r["valor"]):
+                    raise Fallo(f"{ruta}: regla {r['id']}: valor «{fila.get('valor')}» (MIN-MAX con MIN ≤ MAX)")
+            else:
+                r["min"] = 0.0
         if tipo in NUMERICOS:
             try:
                 r["mm"] = numero(r["valor"])
@@ -1161,12 +1169,16 @@ def evaluar(modelo, reglas, clases):
                     if d < lim - 1e-6:
                         mal(f"{a['ref']}/{b['ref']} {cifra(d, lim, True)}", lim - d, cab)
         elif t == "ras":
-            cab = f"{rid} al ras del borde {r['objetivo']} (0…{f(lim)}, sin salir)"
+            mn = r.get("min", 0.0)
+            cab = (f"{rid} al ras del borde {r['objetivo']} (0…{f(lim)}, sin salir)" if mn <= 0 else
+                   f"{rid} a {f(mn)}…{f(lim)} del borde {r['objetivo']}")
             for o in piezas:
                 an = o.anillos if (o.nombre.count("/") or o.nombre.count(".")) else [anillo_caja(o.h["caja_cuerpo"])]
                 d, lado = a_borde(an, caja, r["objetivo"])
                 if d < -1e-6:
                     mal(f"{o.nombre} sale {cifra(-d, 0, False, 2)} ({lado})", -d, cab)
+                elif d < mn - 1e-6:
+                    mal(f"{o.nombre} {cifra(d, mn, True, 2)} ({lado})", mn - d, cab)
                 elif d > lim + 1e-6:
                     mal(f"{o.nombre} {cifra(d, lim, False, 2)} ({lado})", d - lim, cab)
         elif t == "lazo":
