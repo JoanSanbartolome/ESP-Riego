@@ -10,9 +10,9 @@ Hoja de ruta para pasar de la PCB del TFG (v1) a la v2 definida en [02-especific
 | 1 | Importar el proyecto del TFG y migrarlo a KiCad 10 | `hardware/v1-tfg/` abre sin librerías rotas | `v1.1-tfg` |
 | 2 | Arquitectura y selección de componentes | Diagrama de bloques, presupuesto de potencia, BOM preliminar con LCSC, pinout | — |
 | 3 | Esquema v2 | Esquema jerárquico con ERC limpio y revisado | `v2.0-sch` |
-| 4 | Layout v2 | PCB con DRC y paridad limpios, comprobada en 3D dentro de la caja | `v2.0-layout` |
-| 5 | Fabricación | Gerber, taladros, BOM/CPL para JLCPCB, revisión DFM y pedido | `v2.0` |
-| 6 | Firmware y validación | YAML de ESPHome v2 e informe de pruebas | `v2.0-validada` |
+| 4 | Layout v2 | PCB con DRC y paridad limpios, comprobada en 3D dentro de la caja | `v3.0-layout` (DEC-0023) |
+| 5 | Fabricación | Gerber, taladros, BOM/CPL para JLCPCB, revisión DFM y pedido | `v3.0` (la etiqueta `v2.0` guarda la placa de 6 salidas antes de la v3.0) |
+| 6 | Firmware y validación | YAML de ESPHome v2 e informe de pruebas | `v3.0-validada` |
 
 ## Fase 1: importación de la v1
 
@@ -50,12 +50,13 @@ La v1 se conserva **tal como se fabricó**: solo se arreglan las rutas de librer
 
 ## Fase 4: layout v2
 
-El esquema está estable desde SPEC-0038. El resto de la fase sigue el orden de DEC-0019.
+El esquema está estable desde SPEC-0038. El resto de la fase sigue el orden de DEC-0019. Tras las reglas (SPEC-0041), la placa pasa a la **v3.0 con 5 salidas** (DEC-0023): el estado con 6 salidas queda en la etiqueta `v2.0` y el rutado se hace sobre la v3.0.
 
 - [x] Colocación en texto con sus criterios (DEC-0016, DEC-0017): `docs/diseno/colocacion-b4.csv`, con 0 obligatorias sobre `hardware/v2` (SPEC-0037, SPEC-0038).
 - [x] Estudio de coste y sus cambios en `hardware/v2` (DEC-0018; SPEC-0037, SPEC-0038).
 - [x] *Floorplan* y colocación en la PCB (SPEC-0040): aplicar b4 con la imagen aprobada por el usuario. Salidas 1–3 en el borde superior y 4–6 en el inferior, junto con la entrada y la expansión (REL-09, FAB-07); antena en un lateral, lejos de las salidas; buck junto a la entrada; sensor de temperatura y humedad en un borde, aislado térmicamente (AMB-02). Incluye FAB-08 a 100 × 100 mm, la zona de U5 y la isla y las ranuras del SHT40.
 - [x] Clases de red y `.kicad_dru` (FAB-02, FAB-03, KIC-04; SPEC-0041).
+- [ ] v3.0 con 5 salidas (DEC-0023): requisitos (SPEC-0043); quitar el canal 6 del esquema, la documentación de diseño y la PCB, con la colocación aprobada por el usuario; BOM y coste.
 - [ ] Rutado: primero potencia y salidas, después analógica y por último señales. Planos de GND con cosido de vías. Diseño térmico con 1 oz (D6).
 - [ ] DRC sin errores y paridad esquema↔PCB limpia.
 - [ ] Revisión en 3D. Con la caja ventilada (D5), cuando se diseñe, tras la PCB (DEC-0019).
