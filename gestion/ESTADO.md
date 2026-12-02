@@ -1,17 +1,19 @@
 # Estado
 
-Actualizado el 2026-12-01, al cerrar SPEC-0042. Lo reescribe el coordinador en cada cierre. El histórico está en git, en el registro de cada spec y, hasta el 2026-11-11, en `logs/coordinador/`.
+Actualizado el 2026-12-02, al cerrar SPEC-0043. Lo reescribe el coordinador en cada cierre. El histórico está en git, en el registro de cada spec y, hasta el 2026-11-11, en `logs/coordinador/`.
 
 ## Siguiente
 
 Una spec cada vez, porque comparten carpeta.
 
-**No abrir ninguna spec hasta que el usuario lo pida** (DEC-0019).
+**No abrir ninguna spec hasta que el usuario lo pida** (DEC-0019). El usuario aprobó el 2026-12-02 el desglose de la v3.0 (DEC-0023), que va antes del rutado.
+
+0. **v3.0 con 5 salidas (DEC-0023)**, aprobada: ~~requisitos~~ (SPEC-0043, `docs/02` v0.11); **siguiente:** quitar el canal 6 (J9, U12, SW8 y lo suyo) del esquema, de `docs/diseno/` (`salidas.md`, `mcu.md`, `conectores.md`, `restricciones.csv`, `colocacion-reglas.csv`, `reglas-disparo.json`), de VIGENTES l. 39, 59 y 60 (VAL-0043-01-05) y de la PCB, con la colocación b4 adaptada y su imagen aprobada por el usuario antes de aplicarla; después, BOM, coste y fichas (`jr-conformidad`). El estado de 6 salidas está en la etiqueta local `v2.0` (sin subir: el push de etiquetas lo autoriza el usuario).
 
 1. Desglose de la fase 4, aprobado (DEC-0019):
    - ~~aplicar b4 a la PCB~~ (SPEC-0040);
    - ~~clases de red y `.kicad_dru`~~ (SPEC-0041): 4 clases en el `.kicad_pro`, `.kicad_dru` con su origen en cada regla, áreas de regla de la antena (todas las capas) y de la isla y el puente (F.Cu y B.Cu, hasta y = 146,5), y `docs/diseno/restricciones.csv` (48 filas);
-   - **siguiente:** rutado, en una o dos specs, con el diseño térmico de 1 oz (D6). `restricciones.py` ya admite tramos y separación por red, y `disparo.py` prueba las reglas (SPEC-0042). Antes de rutar la alimentación: ancho de las ramas de BUS_24V a D3 y C6, que ninguna tabla da (VAL-0042-01-02, M); y las de VIN_PROT a R9, R14, D1, TP1 e IN_SYS. Enfoque del rutado explicado al usuario el 2026-12-01 (B.Cu como plano de GND salvo BUS_24V bajo los BTT y las pestañas de U4 y Q1; FAB-04 leído como «continuo bajo el buck y las analógicas»), pendiente de su visto bueno. Bajo el puente de la isla quedan 1,8 mm entre U16 y H4 para las 4 pistas del SHT40: la transición a B.Cu, justo debajo de y = 146,5 (VAL-0040-01-05);
+   - rutado, sobre la v3.0, en una o dos specs, con el diseño térmico de 1 oz (D6). `restricciones.py` ya admite tramos y separación por red, y `disparo.py` prueba las reglas (SPEC-0042). Antes de rutar la alimentación: ancho de las ramas de BUS_24V a D3 y C6, que ninguna tabla da (VAL-0042-01-02, M); y las de VIN_PROT a R9, R14, D1, TP1 e IN_SYS. Enfoque del rutado explicado al usuario el 2026-12-01 (B.Cu como plano de GND salvo BUS_24V bajo los BTT y las pestañas de U4 y Q1; FAB-04 leído como «continuo bajo el buck y las analógicas»), aprobado por el usuario y registrado en DEC-0022. Bajo el puente de la isla quedan 1,8 mm entre U16 y H4 para las 4 pistas del SHT40: la transición a B.Cu, justo debajo de y = 146,5 (VAL-0040-01-05);
    - cierre.
 2. D5 (caja): se diseña con la PCB terminada. D6: 1 oz, provisional hasta el diseño térmico.
 
