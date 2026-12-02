@@ -25,15 +25,15 @@ Una regla por fila, sacada del texto de un DEC o de sus secciones «Tras …», 
 | orquestación | El `.kicad_pro` se versiona cuando cambia. | DEC-0011 | KIC-01 |
 | agentes | Tres agentes: `ing-diseno` (esquema, layout y piezas), `jr-conformidad` (tipo y stock, fichas, campos, BOM, CPL y paquete de fabricación) e `ing-validacion`. | DEC-0009 | — |
 | agentes | `ing-diseno` e `ing-validacion` llevan `model: opus`, y `jr-conformidad` y la validación ligera, Sonnet; ningún agente se lanza con Fable 5.2 ni se continúa una instancia que arrancó con él. | DEC-0010 | — |
-| requisitos | Al menos 6 salidas en la placa, ampliables con un módulo de expansión. | DEC-0002 | REL-01, EXP-04 |
-| requisitos | Salidas repartidas en dos bordes: 3 canales en el borde superior y 3 en el inferior. | DEC-0002 | REL-09, FAB-07 |
+| requisitos | 5 salidas en la placa (v3.0: se quita el canal 6), ampliables con un módulo de expansión. | DEC-0002, DEC-0023 | REL-01, EXP-04 |
+| requisitos | Salidas repartidas en dos bordes: canales 1–3 en el borde superior y 4–5 en el inferior. | DEC-0002, DEC-0023 | REL-09, FAB-07 |
 | requisitos | Sensor de temperatura y humedad en la placa, que mide el aire de la caseta, con corrección calibrada en el firmware. | DEC-0002 | AMB-01, AMB-02, AMB-03 |
 | requisitos | Sin sensor de nivel. | DEC-0002 | — |
 | requisitos | Instalación en interior, en una caja ventilada colgada en la pared. | DEC-0002 | FAB-10 |
 | requisitos | Las 6 salidas pueden estar activas a la vez. | DEC-0002 | ALI-12, REL-05 |
 | requisitos | Ante un corte de la fuente basta con que Home Assistant vea la placa «no disponible»: sin reserva de energía. | DEC-0002 | ALI-09, FW-03 |
 | requisitos | Sin entrada de pulsos ni de lluvia. | DEC-0011 | — |
-| requisitos | 6 pulsadores manuales en la placa, uno por salida, en fila en el centro, que lee el firmware con antirrebote sin actuar directamente sobre la salida. | DEC-0011 | EXP-03 |
+| requisitos | 5 pulsadores manuales en la placa, uno por salida, en fila en el centro, que lee el firmware con antirrebote sin actuar directamente sobre la salida. | DEC-0011, DEC-0023 | EXP-03 |
 | requisitos | El diseño no se hace a medida de una válvula: la placa publica sus límites de uso en una tabla, como un manual. | DEC-0014 | REL-11 |
 | requisitos | El módulo de expansión lleva su propia entrada de 24 V y su propio limitador, y EXP-02 no lleva 24 V. | DEC-0012, DEC-0014 | EXP-05 |
 | requisitos | Esquema legible: subhoja «Canal» repetida 6 veces, un recuadro por bloque con nombre, referencias y requisitos, cables dentro del bloque, etiquetas solo para lo que sale y rejilla de 1,27 mm. | DEC-0015 | KIC-02, KIC-06 |
