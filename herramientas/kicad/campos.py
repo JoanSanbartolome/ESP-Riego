@@ -7,15 +7,15 @@ Uso:
 
 revisar: lista (1) campos que faltan (Value, Footprint, MPN, Fabricante, Datasheet, Description,
 LCSC Part#; a lo que está fuera del BOM solo se le pide Value, Footprint y Description), (2) la misma pieza (mismo LCSC o MPN) con campos distintos, también entre hojas,
-(3) los DNP y (4) las diferencias con la tabla. Sin --tabla busca
-`../componentes/campos-<hoja>.csv` junto a la carpeta del proyecto (una subhoja sin tabla propia usa la de la
-hoja que la contiene). Sale con 1 si hay incidencias.
+(3) los DNP, (4) las diferencias con la tabla y (5) los símbolos con un campo solo de la tabla. Sin --tabla
+busca `../componentes/campos-<hoja>.csv` junto a la carpeta del proyecto (una subhoja sin tabla propia usa la
+de la hoja que la contiene). Sale con 1 si hay incidencias.
 
-aplicar: escribe en -o una copia de la hoja con los campos y el DNP de la tabla. No toca la hoja
-de origen (salvo que -o sea la misma ruta).
+aplicar: escribe en -o una copia de la hoja con los campos y el DNP de la tabla, y quita de sus piezas
+los campos solo de la tabla. No toca la hoja de origen (salvo que -o sea la misma ruta).
 
 Tabla: CSV con cabecera `Refs` (R1, «R26-R31» o «C45, C46»), los nombres de los campos y `DNP`
-(sí/no). Una celda vacía deja el campo como está.
+(sí/no). Una celda vacía deja el campo como está. `Stock` y `Fecha` (_comun.SOLO_TABLA) son solo de la tabla.
 """
 import argparse
 import csv
@@ -27,8 +27,8 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _comun import (CAMPOS, Fallo, emitir, es_pieza, esc, hojas, leer, escribir, por_instancia,  # noqa: E402
-                    principal, proyecto, simbolos_hoja)
+from _comun import (CAMPOS, SOLO_TABLA, Fallo, emitir, es_pieza, esc, fin_bloque, hojas, leer, escribir,  # noqa: E402
+                    por_instancia, principal, proyecto, simbolos_hoja)
 
 MISMA_PIEZA = ("Value", "Footprint", "MPN", "Fabricante", "Datasheet", "LCSC Part#")
 SIN_PIEZA = ("Value", "Footprint", "Description")  # lo exigible a lo que no va al BOM (TP, JP, taladros)
@@ -82,7 +82,7 @@ def leer_tabla(ruta):
     for fila in filas:
         datos = {}
         for campo, valor in fila.items():
-            if campo is None or campo == col_ref:
+            if campo is None or campo == col_ref or campo.strip() in SOLO_TABLA:
                 continue
             valor = (valor or "").strip()
             if campo.strip().upper() == "DNP":
@@ -157,8 +157,14 @@ def revisar(archivos, tablas=None):
         sobran = [r for r in tabla if r not in refs]
         if sobran:
             de_tabla.append(f"{', '.join(comparten)}: en la tabla y no en la hoja: {rangos(sobran)}")
+    solo_tabla = defaultdict(list)   # campo solo de la tabla -> refs que lo llevan en el símbolo
+    for _, s in piezas:
+        for campo in SOLO_TABLA:
+            if campo in s["props"]:
+                solo_tabla[campo].append(s["ref"])
     return {"piezas": len(piezas), "faltan": {f"{h}|{c}": rangos(r) for (h, c), r in sorted(faltan.items())},
-            "n_faltan": sum(len(r) for r in faltan.values()), "distintos": distintos, "dnp": dnp, "tabla": de_tabla}
+            "n_faltan": sum(len(r) for r in faltan.values()), "distintos": distintos, "dnp": dnp, "tabla": de_tabla,
+            "solo_tabla": {c: rangos(r) for c, r in solo_tabla.items()}}
 
 
 def corto(texto, n=46):
@@ -168,7 +174,7 @@ def corto(texto, n=46):
 def informe(r, n_tablas):
     lineas = [f"{r['piezas']} piezas · campos que faltan {r['n_faltan']} · misma pieza con campos distintos "
               f"{len(r['distintos'])} · DNP {len(r['dnp'])} · diferencias con la tabla {len(r['tabla'])}"
-              f"{'' if n_tablas else ' (sin tabla)'}"]
+              f"{'' if n_tablas else ' (sin tabla)'} · campos solo de la tabla en los símbolos {len(r['solo_tabla'])}"]
     for clave, refs in r["faltan"].items():
         hoja, campo = clave.split("|")
         lineas.append(f"FALTA {campo} en {hoja}: {corto(refs, 90)}")
@@ -178,6 +184,7 @@ def informe(r, n_tablas):
     if r["dnp"]:
         lineas.append(f"DNP: {rangos(r['dnp'])}")
     lineas += [f"TABLA {t}" for t in r["tabla"]]
+    lineas += [f"SOLO TABLA {c} en el símbolo (se quita con aplicar): {corto(refs, 90)}" for c, refs in r["solo_tabla"].items()]
     return lineas
 
 
@@ -189,18 +196,31 @@ def _bloque_campo(nombre, valor, x, y, sangria, salto):
         f"{t}\t)", f"{t})", f"{sangria})"]) + salto
 
 
+def quitar_campo(bloque, campo):
+    """(bloque sin la propiedad `campo`, con su línea entera, y 1) o (bloque, 0) si no la lleva."""
+    m = re.search(r'(?:\r?\n)[ \t]*(\(property\s+"' + re.escape(esc(campo)) + r'"\s)', bloque)
+    if not m:
+        return bloque, 0
+    return bloque[:m.start()] + bloque[fin_bloque(bloque, m.start(1)):], 1
+
+
 def aplicar(texto, tabla):
-    """Devuelve (texto nuevo, nº de campos cambiados, refs sin tocar por no estar en la tabla)."""
+    """Devuelve (texto nuevo, nº de campos cambiados o quitados, refs sin tocar por no estar en la tabla).
+    Los campos solo de la tabla (SOLO_TABLA) se quitan de todas las piezas de la hoja."""
     salto = "\r\n" if "\r\n" in texto else "\n"
     cambios, fuera = 0, []
     for s in sorted(simbolos_hoja(texto), key=lambda s: -s["i"]):
         if not es_pieza(s):
             continue
+        bloque = texto[s["i"]:s["j"]]
+        for campo in SOLO_TABLA:
+            bloque, n = quitar_campo(bloque, campo)
+            cambios += n
         fila = tabla.get(s["ref"])
         if fila is None:
             fuera.append(s["ref"])
+            texto = texto[:s["i"]] + bloque + texto[s["j"]:]
             continue
-        bloque = texto[s["i"]:s["j"]]
         for campo, valor in fila.items():
             if campo == "DNP":
                 if valor is not None and valor != s["dnp"]:
@@ -285,7 +305,7 @@ def main():
         print(json.dumps(res, ensure_ascii=False))
     else:
         emitir(informe(res, len(tablas)), detalle=args.detalle)
-    return 1 if res["n_faltan"] or res["distintos"] or res["tabla"] else 0
+    return 1 if res["n_faltan"] or res["distintos"] or res["tabla"] or res["solo_tabla"] else 0
 
 
 if __name__ == "__main__":

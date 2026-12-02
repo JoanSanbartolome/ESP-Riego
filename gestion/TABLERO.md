@@ -2,15 +2,9 @@
 
 <!-- Generado por herramientas/gestion.py: no editar a mano. -->
 
-Specs por estado: propuesta 0 · abierta 1 · cerrada 41 · descartada 4.
+Specs por estado: propuesta 0 · abierta 0 · cerrada 42 · descartada 4.
 
-## Abiertas (1)
-
-| Spec | Título | Fase | Responsable | Rama | Validación | Creada | Cerrada |
-|---|---|---|---|---|---|---|---|
-| [SPEC-0045](specs/SPEC-0045-bom-coste-y-stock-de-la.md) | BOM, coste y stock de la v3.0 | 4 | jr-conformidad | `spec/SPEC-0045-bom-coste-y-stock-de-la` | — | 2026-12-02 | — |
-
-## Cerradas (41)
+## Cerradas (42)
 
 | Spec | Título | Fase | Responsable | Rama | Validación | Creada | Cerrada |
 |---|---|---|---|---|---|---|---|
@@ -55,6 +49,7 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 41 · descartada 4.
 | [SPEC-0042](specs/SPEC-0042-restricciones-py-por-tramos.md) | restricciones.py por tramos | 4 | ing-diseno | `spec/SPEC-0042-restricciones-py-por-tramos` | VAL-0042-01 (APROBADO_CON_OBSERVACIONES) | 2026-12-01 | 2026-12-01 |
 | [SPEC-0043](specs/SPEC-0043-requisitos-de-la-v3-0-con.md) | Requisitos de la v3.0 con 5 salidas | 4 | coordinador | `spec/SPEC-0043-requisitos-de-la-v3-0-con` | VAL-0043-01 (APROBADO_CON_OBSERVACIONES) | 2026-12-02 | 2026-12-02 |
 | [SPEC-0044](specs/SPEC-0044-v3-0-quitar-el-canal-6.md) | v3.0: quitar el canal 6 | 4 | ing-diseno | `spec/SPEC-0044-v3-0-quitar-el-canal-6` | VAL-0044-01 (APROBADO_CON_OBSERVACIONES) | 2026-12-02 | 2026-12-02 |
+| [SPEC-0045](specs/SPEC-0045-bom-coste-y-stock-de-la.md) | BOM, coste y stock de la v3.0 | 4 | jr-conformidad | `spec/SPEC-0045-bom-coste-y-stock-de-la` | VAL-0045-01 (APROBADO_CON_OBSERVACIONES) | 2026-12-02 | 2026-12-02 |
 
 ## Descartadas (4)
 
@@ -90,14 +85,15 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 41 · descartada 4.
 | [SPEC-0042](specs/SPEC-0042-restricciones-py-por-tramos.md) | 2 | 539 323 | 170 | 59 |
 | [SPEC-0043](specs/SPEC-0043-requisitos-de-la-v3-0-con.md) | 1 | 125 459 | 28 | 4 |
 | [SPEC-0044](specs/SPEC-0044-v3-0-quitar-el-canal-6.md) | 3 | 514 683 | 342 | 57 |
+| [SPEC-0045](specs/SPEC-0045-bom-coste-y-stock-de-la.md) | 3 | 438 292 | 160 | 21 |
 
 ## Coste por agente
 
 | Agente | Arranques | Tokens | Acciones | Min |
 |---|---|---|---|---|
-| ing-diseno | 38 | 8 822 651 | 2 907 | 989 |
-| ing-validacion | 35 | 4 948 692 | 1 320 | 304 |
-| jr-conformidad | 10 | 951 708 | 328 | 49 |
+| ing-diseno | 39 | 8 999 951 | 2 975 | 999 |
+| ing-validacion | 36 | 5 090 001 | 1 360 | 309 |
+| jr-conformidad | 11 | 1 071 391 | 380 | 55 |
 
 ## Decisiones
 
@@ -194,4 +190,5 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 41 · descartada 4.
 | [VAL-0042-01](informes/VAL-0042-01.md) | SPEC-0042 | APROBADO_CON_OBSERVACIONES | `5e0daa2` | 2026-12-01 |
 | [VAL-0043-01](informes/VAL-0043-01.md) | SPEC-0043 | APROBADO_CON_OBSERVACIONES | `65d1721` | 2026-12-02 |
 | [VAL-0044-01](informes/VAL-0044-01.md) | SPEC-0044 | APROBADO_CON_OBSERVACIONES | `9110522` | 2026-12-02 |
+| [VAL-0045-01](informes/VAL-0045-01.md) | SPEC-0045 | APROBADO_CON_OBSERVACIONES | `931d58e` | 2026-12-02 |
 

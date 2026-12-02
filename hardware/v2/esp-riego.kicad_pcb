@@ -225,6 +225,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "86118696-7125-4914-8dc9-7298cd01b15f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/c9828000-d422-45db-98fd-ff424230ec62/444c473b-735c-498b-aa23-4c337b1ff501")
 		(sheetname "/Salidas/Canal2/")
 		(sheetfile "canal.kicad_sch")
@@ -403,6 +415,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e18a1423-507d-428b-8e8f-e47790f67886")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "973b4a69-6629-4164-810f-964c74f24edd")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -644,6 +668,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f39fe383-c8b1-43e2-abb4-e8cda58b7fd3")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/2e8fa142-64be-434e-ad3a-3ba85cc03eef")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -814,6 +850,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "0cddf171-907e-4935-88b6-a68fda137771")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d2f214eb-2b2d-4e51-9576-ea96fc737b58")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1333,6 +1381,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "03770fe1-0392-4fda-b0e4-ee7503e81158")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/c9828000-d422-45db-98fd-ff424230ec62/1f7b82dc-6296-46a6-9841-491371b7c505")
 		(sheetname "/Salidas/Canal2/")
 		(sheetfile "canal.kicad_sch")
@@ -1662,6 +1722,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5a6e694d-e9de-4cc2-b70c-85f5b7530c9a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/ed7b3144-bb7d-45ee-94d0-b42e78066208/ba439297-fc1f-4282-91a3-c5cb06294181")
 		(sheetname "/Salidas/Canal4/")
 		(sheetfile "canal.kicad_sch")
@@ -1840,6 +1912,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "bac68f33-2224-4dfc-a9aa-d0bc07f28631")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9900574f-99f3-406c-9cb9-2dbeeed10758")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2032,6 +2116,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "87885d46-9137-4776-820a-96a4cc844a78")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/9546df97-d37d-4333-ab86-caa3e12294e8")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -2210,6 +2306,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b6e56373-7722-4d71-9109-de2c89c17d60")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "de9ee8c7-c7e9-469a-b4d3-f829c37ed9d9")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2402,6 +2510,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "06ce5b68-3450-4384-a601-c693ba468892")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/ed7b3144-bb7d-45ee-94d0-b42e78066208/2497ffbe-2ddc-4546-9e9a-60a843780d49")
 		(sheetname "/Salidas/Canal4/")
 		(sheetfile "canal.kicad_sch")
@@ -2572,6 +2692,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "eeb5ac87-470d-410a-a5ca-441e18963e11")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended (preferida)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "78c57302-9701-459e-8111-c04444669ab7")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2892,6 +3024,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9c4b7b4a-6ad7-4221-9714-9d9e5227815e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/b123bf84-d86b-41a8-9087-1cf08147494c")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -3070,6 +3214,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "5aa1253c-e3ae-4dcd-ae87-84894d5e89b0")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "218b79d9-a5e9-4f5d-8320-d76aa23a65c9")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3262,6 +3418,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ebdcf185-02a3-43fc-8ed0-e36d2356bf53")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/2e360523-1f2e-4401-823b-4a3065ef0afa/444c473b-735c-498b-aa23-4c337b1ff501")
 		(sheetname "/Salidas/Canal3/")
 		(sheetfile "canal.kicad_sch")
@@ -3440,6 +3608,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "ce10c449-bbcd-417b-a0ed-90d50fef8715")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8c54a326-322f-4595-8910-d347042bbe3e")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3632,6 +3812,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "26a85cfd-3116-4d56-bb47-f5e7182524e4")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/987ffad0-70d7-4e7d-851f-74d5a02fa72c/82f863d7-5427-49c9-a0e7-5defcf030b59")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
@@ -3810,6 +4002,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "82bcaa76-0402-4046-84b6-29f2f6e7995f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "78ec7dd5-decc-4ab3-b78e-d6f1ccc68a0c")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4002,6 +4206,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ab834d4e-d72f-49d9-96a9-604f52cf8a6e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/2e360523-1f2e-4401-823b-4a3065ef0afa/03e1cf17-ac2b-49dd-8648-bfb5a47d6a7d")
 		(sheetname "/Salidas/Canal3/")
 		(sheetfile "canal.kicad_sch")
@@ -4172,6 +4388,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b865e61b-8608-49b2-a726-6e0c654fed0c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "69e1d5f5-e04d-4a56-b1a7-3708498417bc")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4485,6 +4713,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1ef6022f-77a2-4499-9046-56c3c7ed1661")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dafa36cb-4c3e-4de7-a2e0-d2e9275bc60f")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5055,6 +5295,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "639852d7-86e8-4bc3-940e-ce6303841e5c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/702d70ec-db6e-44d8-99ba-d99ecd7e9a03/444c473b-735c-498b-aa23-4c337b1ff501")
 		(sheetname "/Salidas/Canal1/")
 		(sheetfile "canal.kicad_sch")
@@ -5240,6 +5492,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b314c1c4-0f8b-4fa2-af6a-3c4fed3eced0")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/702d70ec-db6e-44d8-99ba-d99ecd7e9a03/97651899-10bd-4a3c-acbe-e1d0ef897a90")
 		(sheetname "/Salidas/Canal1/")
 		(sheetfile "canal.kicad_sch")
@@ -5408,6 +5672,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "fc1adbaf-58bf-47b8-a3c5-ab947ec0c443")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4b99e683-c9ac-45ad-a736-6fa08dcd25a0")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5737,6 +6013,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c8a85c6c-b599-4b72-a6f7-6710cf6e267f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "89481609-45d0-4690-b274-9e8fe095e1f9")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6123,6 +6411,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4d62cb0f-f474-470b-8383-d4284d246c7f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/702d70ec-db6e-44d8-99ba-d99ecd7e9a03/abb4d76b-3d16-4332-b85f-77865e84f674")
 		(sheetname "/Salidas/Canal1/")
 		(sheetfile "canal.kicad_sch")
@@ -6308,6 +6608,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a6f08b74-44d9-4982-b405-4c5a6047720f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/26102513-361f-4afb-a47d-54501af2abff")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -6476,6 +6788,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "58174f58-b43b-4e64-863d-d035714a6f6a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fff9824c-2380-4a59-9b21-028d7b6aec2f")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7057,6 +7381,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "507fb2be-a02b-48e0-aa31-bdf9d0596c70")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/2e360523-1f2e-4401-823b-4a3065ef0afa/04968627-9968-4513-804c-d95ec37255e6")
 		(sheetname "/Salidas/Canal3/")
 		(sheetfile "canal.kicad_sch")
@@ -7235,6 +7571,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "64b17cef-4e8f-495b-ac00-b43c37b15c72")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eb421b4a-c687-450c-ae73-1805fd313a0f")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7427,6 +7775,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c73e0a67-4221-4777-9c5f-340797a1b497")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f35208bc-3074-4a95-9125-8cc49111e506/a153f988-da5a-4f03-998d-2f07d128fa4a")
 		(sheetname "/Conectores/")
 		(sheetfile "conectores.kicad_sch")
@@ -7597,6 +7957,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7ad36b3d-6ddf-4111-9a63-ded1adf98c63")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2155e966-a94d-4d26-9132-f9eb5a267eba")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8118,6 +8490,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "753ea86a-86ae-4d27-8aec-7f26c2f40059")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/7eab2d02-e79e-4900-bb20-48a2da2d1a55/767cb17e-675c-4462-97b4-8a635064cbdf")
 		(sheetname "/Salidas/Canal5/")
 		(sheetfile "canal.kicad_sch")
@@ -8414,6 +8798,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "47c5015f-6083-495e-8fe5-2e3022fbd221")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "83eb0fa7-6f7f-46fa-b2d3-124b13d94f10")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8978,6 +9374,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "8e2422a1-a2c8-4a97-aaa3-57e0d279e0c2")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5b600a26-7fc7-4663-a392-9d3aaa305128")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9559,6 +9967,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "91ed7926-d755-4c57-917f-ab21dd8d4682")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f35208bc-3074-4a95-9125-8cc49111e506/37a882fa-b36e-42ad-bbf3-c12cd0cb03d4")
 		(sheetname "/Conectores/")
 		(sheetfile "conectores.kicad_sch")
@@ -9737,6 +10157,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "981f9454-c6a3-42ab-bee6-fbfa903e9a64")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c429c738-74e8-4c7b-8f98-bc0172b272d8")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9929,6 +10361,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bb7a4a8e-32d1-42f3-909d-e3e79b95c306")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/702d70ec-db6e-44d8-99ba-d99ecd7e9a03/04968627-9968-4513-804c-d95ec37255e6")
 		(sheetname "/Salidas/Canal1/")
 		(sheetfile "canal.kicad_sch")
@@ -10114,6 +10558,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6d97d35f-ec10-40b8-8ec8-c16b93b096d2")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/7eab2d02-e79e-4900-bb20-48a2da2d1a55/a64547a6-de51-4771-9a48-000d7b84dc25")
 		(sheetname "/Salidas/Canal5/")
 		(sheetfile "canal.kicad_sch")
@@ -10286,6 +10742,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "ab9a5e8e-a4b6-43ba-a7c2-19f2081bce06")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ee32a19e-9902-4ec0-8809-b5f6c07a6837")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10534,6 +11002,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6f220123-7992-4678-8ad0-a174f2065324")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/f0a88aff-0136-490d-a2da-3a9ffc815a71")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -10712,6 +11192,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "caff09df-3aa5-4ee6-bc95-5166d1d9550a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5b72941f-91c9-48bd-9471-f825b0c170e6")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10904,6 +11396,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "de95cb0c-3fe6-4770-848a-61a2bd7e1a6c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/ed7b3144-bb7d-45ee-94d0-b42e78066208/a64547a6-de51-4771-9a48-000d7b84dc25")
 		(sheetname "/Salidas/Canal4/")
 		(sheetfile "canal.kicad_sch")
@@ -11082,6 +11586,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c3100ba7-ae94-4047-aed0-a68900bac5de")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e3e9775f-9d1b-4bf6-bc96-58952d6d1835")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11274,6 +11790,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ceea21ee-c304-40e5-bea5-50f06e4f6e45")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/c9828000-d422-45db-98fd-ff424230ec62/03e1cf17-ac2b-49dd-8648-bfb5a47d6a7d")
 		(sheetname "/Salidas/Canal2/")
 		(sheetfile "canal.kicad_sch")
@@ -11444,6 +11972,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "919f6aeb-d6a0-4cb2-b66a-921baaeef6bc")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c6b25d1d-bb80-4f51-a44a-03b3607ee948")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11973,6 +12513,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "64ea832b-01f2-437c-813e-4a966a49cdd8")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/426cc08d-c6d2-4b68-aa09-44b13596ff43")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -12151,6 +12703,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7f573380-464f-4f53-a401-9468896a578b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8a4c8524-f93f-486e-a6c2-7103b7c3cd32")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12343,6 +12907,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6d0c3dac-ca75-4538-a50e-712a1bb73202")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/ee6ccb61-dee6-4f67-a1e5-d8aba1c897d6")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -12511,6 +13087,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "ab11d269-bc0f-43dc-a72a-a3f6c1f3c1f4")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "85cc4ed3-9bb9-4f86-bfa6-1fa36c37d54d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12830,6 +13418,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "3841f27e-abeb-4c24-a614-845aedfce035")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "430388f2-2b66-4e92-b7b3-4ec4802fa77b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13355,6 +13955,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3e47aa94-248a-483d-ace1-d18ebc0c2f22")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/987ffad0-70d7-4e7d-851f-74d5a02fa72c/5d018b6e-8892-4190-95c9-c6203c65da5b")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
@@ -13533,6 +14145,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "434038d4-c8cd-4648-9b5b-27c6a29960a9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cb1d0444-c892-4c27-9b02-7ce5e2a949dc")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13877,6 +14501,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b88fcbe0-1d93-4b58-a21c-8a6c6c964144")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ad26917f-f9a8-43fb-b919-e4436f0e9868")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14263,6 +14899,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "30e08476-67e5-473d-8ca4-4105f53292f7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/ed7b3144-bb7d-45ee-94d0-b42e78066208/04ae3ee0-0c49-4aa2-b82a-405100db0c16")
 		(sheetname "/Salidas/Canal4/")
 		(sheetfile "canal.kicad_sch")
@@ -14441,6 +15089,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "2accace3-5e2d-45e3-9489-dbe6b544e1ae")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1e01089d-d8ec-4693-b297-771933bd63f4")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14633,6 +15293,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4bd11268-6e7f-45a8-b648-90dfae8a8a65")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/ed7b3144-bb7d-45ee-94d0-b42e78066208/abb4d76b-3d16-4332-b85f-77865e84f674")
 		(sheetname "/Salidas/Canal4/")
 		(sheetfile "canal.kicad_sch")
@@ -14811,6 +15483,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1521428e-ca31-427b-bf8d-381ab12b345a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6e4a75bd-ba91-4530-b82e-e0b74ecd2a41")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15003,6 +15687,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "806ad098-4348-4385-bf5e-201c66bdf7ba")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/cfe7fa94-1781-4f6c-91bb-39fdc2767662")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -15188,6 +15884,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d3ca60aa-5231-448a-baec-7b4266bdd30d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/c9828000-d422-45db-98fd-ff424230ec62/abb4d76b-3d16-4332-b85f-77865e84f674")
 		(sheetname "/Salidas/Canal2/")
 		(sheetfile "canal.kicad_sch")
@@ -15366,6 +16074,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "be38866a-0fde-47c2-a1b4-307b66c271bd")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cd8d835a-c6e7-4129-9468-15442d7919dd")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15607,6 +16327,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9b9d7dfd-43d9-42d7-82e3-6338b9dcaabd")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/1bc5114d-8fe3-4451-a24b-aadbd7259993")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -15785,6 +16517,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "28f96133-15bc-4451-9180-d5c990fe36e2")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "13931b99-301b-4fb9-8f83-a3864c355bda")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15977,6 +16721,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3ba5ab29-4ac0-4f4e-ae8a-84f7c475d9af")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/774b5bcc-8848-4113-8163-8e5ffa0d6d07")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -16155,6 +16911,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "4e4f3e8d-0c67-4fe6-b143-ee6fc7080696")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6738b2b9-4d5a-43b6-a598-bccbbc6af80a")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16347,6 +17115,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ab467f93-a7e3-4672-9e26-57623f757b36")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/ed7b3144-bb7d-45ee-94d0-b42e78066208/444c473b-735c-498b-aa23-4c337b1ff501")
 		(sheetname "/Salidas/Canal4/")
 		(sheetfile "canal.kicad_sch")
@@ -16517,6 +17297,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "cd43df46-a1e0-4814-accf-2bfa659f6b3a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3361f893-a4c1-410a-9d71-5b03c74aae6c")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16837,6 +17629,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "92ebd69d-0e1f-44fb-8558-18e8eaeed8b3")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/987ffad0-70d7-4e7d-851f-74d5a02fa72c/116bc893-53d7-4ae3-a39b-48b25745755a")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
@@ -17114,6 +17918,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "097f73c9-e5b1-47c2-a796-8fef1a30f7c4")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7eabe86b-3ff0-4d97-94a2-22a8143b0979")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17781,6 +18597,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "19af4293-02b5-459d-8a1f-6ab3c359b55b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/7eab2d02-e79e-4900-bb20-48a2da2d1a55/2497ffbe-2ddc-4546-9e9a-60a843780d49")
 		(sheetname "/Salidas/Canal5/")
 		(sheetfile "canal.kicad_sch")
@@ -17959,6 +18787,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "9fa733f5-586a-434d-9174-1424bae84046")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b9890e41-b42c-478b-917e-da8eb987751b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18151,6 +18991,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bedc5556-673b-4689-874f-1282904bd87a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/786ade75-4fc8-4c00-90f2-b8ea2e728b18")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -18329,6 +19181,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "560a07e0-e90e-4ab2-9dfb-9fd2d092c540")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7d0ab181-becb-4d4e-98e0-446991a303f9")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18521,6 +19385,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "87f50355-a8e0-4313-9b95-dedd9ec8f896")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/b2895ff8-2f8d-4e6b-83ce-aa2f0dde3d8a")
 		(sheetname "/Salidas/")
 		(sheetfile "salidas.kicad_sch")
@@ -18699,6 +19575,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "2996afa7-3d82-4eb2-aa4c-2846688e46e4")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0708f7a9-0a5d-4be8-9756-9f90c826a254")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18891,6 +19779,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e6b6cf7a-6290-48e9-9376-443dca10054f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/987ffad0-70d7-4e7d-851f-74d5a02fa72c/c8bab483-231c-43d7-a2a2-d6c935b42460")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
@@ -19069,6 +19969,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "0bd5aa72-7ea2-4a61-ad36-35c4b9effead")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b2985bff-1acf-48b8-a2f1-3725025c1cc3")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19386,6 +20298,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "85a93f9d-f626-4dab-b29a-d6ddfbb38d53")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/2e360523-1f2e-4401-823b-4a3065ef0afa/97651899-10bd-4a3c-acbe-e1d0ef897a90")
 		(sheetname "/Salidas/Canal3/")
 		(sheetfile "canal.kicad_sch")
@@ -19556,6 +20480,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "6a152af9-946e-426f-ba5c-4b877a21aa7d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended (preferida)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "26fc51e4-2c33-4626-bb0f-8304ca60f0dd")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19861,6 +20797,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7fa84c8d-5d8e-4df9-b699-929aeb1eba38")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9c052b36-f339-4922-9c73-252dc3f309b3")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20273,6 +21221,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "256e2005-c9da-47b0-a8c9-4cf437a8f9f0")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f35208bc-3074-4a95-9125-8cc49111e506/f0db97dc-a041-422b-9ebc-40495b5daf9e")
 		(sheetname "/Conectores/")
 		(sheetfile "conectores.kicad_sch")
@@ -20458,6 +21418,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ef5de8aa-3b21-4042-a4c2-441cf7b0ed1c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/702d70ec-db6e-44d8-99ba-d99ecd7e9a03/a64547a6-de51-4771-9a48-000d7b84dc25")
 		(sheetname "/Salidas/Canal1/")
 		(sheetfile "canal.kicad_sch")
@@ -20628,6 +21600,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "8f97e0e6-93de-4820-96f6-b7312acbb38f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "581a7c07-0bf1-47e0-bf0a-e7f95288dceb")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21157,6 +22141,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f91a8238-d41d-4a9f-bb81-47076ce8b947")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/5b36dd48-979f-47fb-aa69-6ebe6e3240e5")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -21335,6 +22331,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "952cb785-def9-4c2d-aa55-0c8a939a27ac")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6e97414b-2fdf-4b29-b6e5-dec25c9b8089")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21721,6 +22729,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "61f60cb2-a8bf-448b-b209-303cdef948f7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/702d70ec-db6e-44d8-99ba-d99ecd7e9a03/319f3e48-1d07-4dfc-ac42-fabbdd6854f0")
 		(sheetname "/Salidas/Canal1/")
 		(sheetfile "canal.kicad_sch")
@@ -22031,6 +23051,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d8de87c4-75b2-430b-ae5a-fce93354aa3c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/ed7b3144-bb7d-45ee-94d0-b42e78066208/04968627-9968-4513-804c-d95ec37255e6")
 		(sheetname "/Salidas/Canal4/")
 		(sheetfile "canal.kicad_sch")
@@ -22201,6 +23233,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "650d4c48-79cf-4ebe-863b-39cde1c9a52f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "73f17a33-f85e-4fff-a871-b8ec52fc42f5")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22715,6 +23759,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "33f380f3-0d87-4f49-a9f7-6b4add0a74be")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f96ead49-7599-490e-8736-b656fd7f3441")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23244,6 +24300,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "74219b48-0c6b-4aeb-a20b-760d63ac8d12")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/f48b720a-a67e-43ab-9a80-2346574349df")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -23429,6 +24497,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "176a3991-32d8-4c63-953f-f102a4961dbd")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/702d70ec-db6e-44d8-99ba-d99ecd7e9a03/2497ffbe-2ddc-4546-9e9a-60a843780d49")
 		(sheetname "/Salidas/Canal1/")
 		(sheetfile "canal.kicad_sch")
@@ -23607,6 +24687,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "cd7601b8-05cd-49b5-96c9-0956471555e6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "275facc7-dbe8-40ca-a04c-b0d79ec2bd88")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23993,6 +25085,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ab6e2f09-27fe-4e3b-8ceb-bda4ceb209cf")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/987ffad0-70d7-4e7d-851f-74d5a02fa72c/015d634f-09ff-4d86-aabd-de2469253ce9")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
@@ -24171,6 +25275,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d1231b34-1a0d-42b4-b6d8-a7eca0c55946")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9f79af98-da26-4099-b9d0-1b1d00f09a72")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24475,6 +25591,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "9f7f1fef-2315-4916-9033-118c888b746b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f13ed5d4-3295-4769-9efe-ffe869324f90")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25004,6 +26132,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2858e07c-06de-4a6b-94fc-100374425e55")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/2e360523-1f2e-4401-823b-4a3065ef0afa/2497ffbe-2ddc-4546-9e9a-60a843780d49")
 		(sheetname "/Salidas/Canal3/")
 		(sheetfile "canal.kicad_sch")
@@ -25189,6 +26329,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cbe98b47-6ded-447a-a8c5-26e4610458f0")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/b05a3e4a-8b52-4f77-a922-98eedc29c78c")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -25357,6 +26509,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e758aa16-27a0-4edd-a430-b17a84333258")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f2be6366-c0e8-4bae-8e7a-d7dac74a7564")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25938,6 +27102,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "327d0895-0170-4acf-9be5-9b27c0a0fe2d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f35208bc-3074-4a95-9125-8cc49111e506/509ea0c2-79d7-4570-823d-54219dde41d1")
 		(sheetname "/Conectores/")
 		(sheetfile "conectores.kicad_sch")
@@ -26477,6 +27653,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "902302c0-a158-4e55-b8e3-a615c572b119")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/987ffad0-70d7-4e7d-851f-74d5a02fa72c/5da2e250-70ab-4741-8439-9174788567b6")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
@@ -26704,6 +27892,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b0740f09-5f65-4684-9dcd-ae021bc8beb3")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ad17fd62-ca98-424b-ba5b-a060404212e6")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -26945,6 +28145,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d9eb70aa-099a-435e-88ff-2947af0909e1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/2540516a-38da-4132-834d-ed9a6786ef3a")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -27115,6 +28327,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "121747db-e7e3-4b6e-8d00-b925e2f35b4b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "da7d2cd2-cb01-4971-ada6-acc72755d06d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -27435,6 +28659,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2de5b6a1-f69c-4214-9252-e5d58865c4c3")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/c9828000-d422-45db-98fd-ff424230ec62/ba439297-fc1f-4282-91a3-c5cb06294181")
 		(sheetname "/Salidas/Canal2/")
 		(sheetfile "canal.kicad_sch")
@@ -27613,6 +28849,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "33c0c9c6-235d-487e-8b95-fb86806f2a62")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "289bb2a5-68c7-46f9-b76e-f5c7abeb37ee")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -27805,6 +29053,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7ca3a883-85b6-46dd-b33d-45b9c47be2a3")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/987ffad0-70d7-4e7d-851f-74d5a02fa72c/79c5364c-c4f2-4e2b-9ea1-01ccce45ec84")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
@@ -27983,6 +29243,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c26216ab-736d-44dc-afdb-1249d2772cc7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8227beb7-35e5-4705-98ff-d27a0fc117a2")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -28175,6 +29447,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f5b8a884-864c-4a6b-ac3d-8fcc655ebd54")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/ed7b3144-bb7d-45ee-94d0-b42e78066208/97651899-10bd-4a3c-acbe-e1d0ef897a90")
 		(sheetname "/Salidas/Canal4/")
 		(sheetfile "canal.kicad_sch")
@@ -28343,6 +29627,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "5c66588b-1d42-4f5b-82f4-54f61fe9df95")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a3e5bbd3-7fa2-4349-a7db-cf4b3799f501")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -28924,6 +30220,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4b079890-62a2-4b4f-8604-fd922b7a271a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/ed7b3144-bb7d-45ee-94d0-b42e78066208/3f4bc004-9177-4dbb-80bf-aaa5925ae80b")
 		(sheetname "/Salidas/Canal4/")
 		(sheetfile "canal.kicad_sch")
@@ -29158,6 +30466,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bdcf922c-1900-4ba4-9bab-3c295c7a249f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f35208bc-3074-4a95-9125-8cc49111e506/7ee94845-a09a-441b-82b3-8bb29097358b")
 		(sheetname "/Conectores/")
 		(sheetfile "conectores.kicad_sch")
@@ -29330,6 +30650,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b37612f5-eea8-4eec-8a18-d0e45217a135")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a6ff293c-9256-4deb-a0eb-979834ee0eed")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29659,6 +30991,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0d7f4e0d-015d-41c8-8b2b-281535ad97b6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/b500b8ae-c460-4414-ac28-3b3461d5b9ff")
 		(sheetname "/Salidas/")
 		(sheetfile "salidas.kicad_sch")
@@ -29954,6 +31298,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "ac3b6c5a-6506-479e-a98a-932ce97ac870")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7236a831-384b-49f8-a70c-315c1df1b6fc")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -30262,6 +31618,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a6e45dea-e9ee-427b-b2a7-ac521a004ff8")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f35208bc-3074-4a95-9125-8cc49111e506/5ef6fe9a-4e15-477b-a59e-56ec99b07219")
 		(sheetname "/Conectores/")
 		(sheetfile "conectores.kicad_sch")
@@ -30440,6 +31808,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "36685d41-891b-4c8a-af49-1d9d8b480eb9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "354eef3f-f96c-41f3-8659-f105011f5a6b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -30632,6 +32012,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9f9863ee-a82e-4962-aefb-0b6eaf4b1b07")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/0ea6b13d-dc40-42e2-9024-999082c81c64")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -30804,6 +32196,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "54d54510-7ecc-4e06-a1d6-79ce2c3a668b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "03fe24aa-b08a-4faa-89c0-eed80a67c41b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31678,6 +33082,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "34e35bfd-826d-4f81-9f6a-45dacd7d681d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/c9828000-d422-45db-98fd-ff424230ec62/a64547a6-de51-4771-9a48-000d7b84dc25")
 		(sheetname "/Salidas/Canal2/")
 		(sheetfile "canal.kicad_sch")
@@ -31856,6 +33272,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "cd1323f1-2515-432e-9864-6adcd6481852")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "12102623-ac89-4d40-be1a-2d3f51ff3485")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -32048,6 +33476,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ff2273d0-0a5a-4e03-9bcb-d6ed6a7b8fe8")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/7eab2d02-e79e-4900-bb20-48a2da2d1a55/97651899-10bd-4a3c-acbe-e1d0ef897a90")
 		(sheetname "/Salidas/Canal5/")
 		(sheetfile "canal.kicad_sch")
@@ -32226,6 +33666,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "04468e9a-52e7-427a-93f8-2b2839b058c9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a2ba6e44-b5e0-4066-8ed3-c75b854cfcbe")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -32418,6 +33870,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "caa8a79a-b6aa-41fc-9b02-71ecf0bc9df5")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f35208bc-3074-4a95-9125-8cc49111e506/2b276c09-ab70-449e-9c90-a8f88489edd8")
 		(sheetname "/Conectores/")
 		(sheetfile "conectores.kicad_sch")
@@ -32596,6 +34060,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "8295d2fa-ac46-45c8-982d-63d3b032d3c3")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "67d92da5-288d-4f8f-bc0d-899fd7bdb1c9")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -32788,6 +34264,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d6c04fd2-1464-4778-86e2-7f8f025f22e6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/987ffad0-70d7-4e7d-851f-74d5a02fa72c/07e36c12-2060-4287-ad7a-a184d348688c")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
@@ -32966,6 +34454,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "8ac17909-8db5-4bea-8baa-33878de6f57d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f6b21727-fbd5-420b-9a7c-0b731b88b1fc")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -33158,6 +34658,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "08e36edb-4d5d-402a-a82c-ffd20dad8fcc")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/987ffad0-70d7-4e7d-851f-74d5a02fa72c/9a6ab195-ced5-46b3-bf62-50a67b8dd8bb")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
@@ -33336,6 +34848,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "9d2b8853-13bb-477a-a018-6e85dc04f345")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f6b63d72-8522-4223-9caa-5f172fb30311")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -33528,6 +35052,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "01f42a4c-c392-48b3-b088-9878515af65d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/c9828000-d422-45db-98fd-ff424230ec62/97651899-10bd-4a3c-acbe-e1d0ef897a90")
 		(sheetname "/Salidas/Canal2/")
 		(sheetfile "canal.kicad_sch")
@@ -33706,6 +35242,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b1886019-5d9d-4d2d-bbec-440cddf5b0a1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e1aa565c-1196-436a-b52c-34d0bcca95af")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -33940,6 +35488,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "04f47cd3-ae7b-4ff6-93e8-3111f19525aa")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "afb7fb95-f8e6-4ad1-9650-7819aee017c0")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -34326,6 +35886,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "45356485-45e2-4b3f-8aec-610f65a77e7b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/80920b3e-8df9-4663-ae0b-084d4527a05b")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -34511,6 +36083,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "daf3fa31-1a25-4359-a140-bd73df6f5ae9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/6ffc9b3b-cfa3-4be4-9b04-4ad8b070b396")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -34689,6 +36273,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7f3d7d99-3615-4132-9b49-022377e6276a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9c746b97-229d-46b2-98cb-e68c353df1d8")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -35030,6 +36626,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ad40afc5-e18e-4bee-9e07-6d4ee6c98e08")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/0e181b98-b654-47f3-a7e5-685c180a9723")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -35200,6 +36808,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b4bfc4b2-f2c0-4aaf-bb47-ee8255cef721")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "30d6fb65-9be0-44d1-8984-ba4072d47e74")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -35646,6 +37266,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ca6546ad-9879-4513-bd1f-3acf8ae74cd7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/3f3887b7-6c8e-4ce0-90c4-fc22c9f8278e")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -35824,6 +37456,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "3a9ff2ad-36a6-4ea1-96ca-4640b2c8d40c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bf84a907-6752-411b-a574-0e169f59eb7c")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -36016,6 +37660,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "830103aa-f1ea-4a87-8729-0ff3d16ffb98")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/fd5f7932-f1df-4b35-990a-3571bfd9ff80")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -36194,6 +37850,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "33a4bbfc-394e-4538-b537-6d234fed86fc")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3fea137b-e064-43e1-bdac-e7175a8a586d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -36386,6 +38054,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "93b0f283-4f54-42df-9b39-a96a232ae407")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/7eab2d02-e79e-4900-bb20-48a2da2d1a55/319f3e48-1d07-4dfc-ac42-fabbdd6854f0")
 		(sheetname "/Salidas/Canal5/")
 		(sheetfile "canal.kicad_sch")
@@ -36571,6 +38251,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "80fbe0ab-6439-4227-b7ba-8f6fa5a50320")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/b2d75e0f-dd76-4772-a9b4-9783f94e26ce")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -36749,6 +38441,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "9ea26f68-5010-44e8-8d6c-8053f05bbbe3")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0efadc70-99e8-40b7-ba94-cb3594306bfe")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -37176,6 +38880,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f35185fd-b75a-4f82-8042-60c6ccf5aaad")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f35208bc-3074-4a95-9125-8cc49111e506/cba3e8bb-4cfd-44ce-99d8-cd381d7881e5")
 		(sheetname "/Conectores/")
 		(sheetfile "conectores.kicad_sch")
@@ -37595,6 +39311,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "62cb1bc6-fb82-4d03-9748-5abd54c6d02d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/987ffad0-70d7-4e7d-851f-74d5a02fa72c/c4198047-df3a-4d62-b6b8-2bbb439fb1f0")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
@@ -37773,6 +39501,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "6f86d6bf-7dff-4da1-94c9-b08f4e24ff9d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "951c216c-4049-4f51-bf7e-c3d26a4a9e1d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -37965,6 +39705,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2e4cccfc-cd12-421e-a2d2-3fd979a7a8ba")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f35208bc-3074-4a95-9125-8cc49111e506/099e417c-2438-4111-9ef2-8ed1a2b3aaca")
 		(sheetname "/Conectores/")
 		(sheetfile "conectores.kicad_sch")
@@ -38143,6 +39895,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "67b53194-134e-4030-8b6b-bcbb4c4c1d41")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a2a79c9a-d7c1-4fc8-a956-45f6078568a2")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -38335,6 +40099,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "beb0e353-27f3-4588-a009-dcbf041d130b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/7eab2d02-e79e-4900-bb20-48a2da2d1a55/abb4d76b-3d16-4332-b85f-77865e84f674")
 		(sheetname "/Salidas/Canal5/")
 		(sheetfile "canal.kicad_sch")
@@ -38520,6 +40296,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "12cc43e5-2a52-4b34-90f1-9c682aa7f3e2")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/fef7f257-bee5-49fd-bd23-60977ea1ad4f")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -38698,6 +40486,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "9b594e8c-d711-4849-a9ab-43eac4214c95")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9a1b9325-7dc2-4d6e-80ef-029c9f9fa676")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -38939,6 +40739,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "25badc59-4dc4-4fb3-a6d3-6170d3c34967")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/2e360523-1f2e-4401-823b-4a3065ef0afa/ba439297-fc1f-4282-91a3-c5cb06294181")
 		(sheetname "/Salidas/Canal3/")
 		(sheetfile "canal.kicad_sch")
@@ -39117,6 +40929,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f36b6350-fda0-4856-85c5-f370b0031aba")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "da85c5ba-6669-415d-b48f-543e2a8e40a4")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -39309,6 +41133,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8353d56b-d639-4800-8f94-d19a70bbf923")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/8735d035-dc3f-43ae-a10a-6d41004c8e58")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -39487,6 +41323,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e1dbb922-0106-4c00-962c-4cf480db67d8")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "806a823d-7693-402c-b1db-d8abc73bdb3e")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -39679,6 +41527,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "69da101f-86a5-4b69-bef4-ab518c61cbbe")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/c9828000-d422-45db-98fd-ff424230ec62/04ae3ee0-0c49-4aa2-b82a-405100db0c16")
 		(sheetname "/Salidas/Canal2/")
 		(sheetfile "canal.kicad_sch")
@@ -39857,6 +41717,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e4b4cc58-7907-40d7-8855-4e9c93779611")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "43a15b93-21b2-4fa7-9355-da3f3abd196b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -40049,6 +41921,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e8d82928-509f-42bd-8376-f42f2416acf8")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/e57715cb-0977-47a1-bac8-c401306e93bd")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -40234,6 +42118,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b7ad0e88-81cd-4d77-a126-dbfb9da7b716")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/ec2eaeb4-8419-4196-aad3-2f046cb508bc")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -40404,6 +42300,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "0d944faa-efa8-46bd-9491-20f79499ff33")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a7659e41-f0dd-4593-a3ea-495907ac4193")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -40707,6 +42615,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "a8a8aec5-0b39-4f74-8536-eeef7e38fc40")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eed8a1ce-9e22-4b7b-afc1-d63926b1bec3")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -41035,6 +42955,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "34f16de2-1d66-439b-9fa4-00096c43c7bc")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/d4edc991-66e8-430c-b64d-d9eea6f467f2/70e4979c-f678-477f-b92b-3f86a39d6931")
 		(sheetname "/Sensores/")
 		(sheetfile "sensores.kicad_sch")
@@ -41345,6 +43277,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "66d40d7e-0c32-4379-aacb-2a484a975421")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/987ffad0-70d7-4e7d-851f-74d5a02fa72c/799ee173-aa3a-4a10-a1e0-37a879167af3")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
@@ -41523,6 +43467,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "0200f2b6-e12d-4e06-b64d-b0fdd0f35e97")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c1aef8e4-7033-4b8f-b28e-7fc2b142b06a")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -41715,6 +43671,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7977c22e-47fc-4d6c-9808-603307f5998a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/702d70ec-db6e-44d8-99ba-d99ecd7e9a03/03e1cf17-ac2b-49dd-8648-bfb5a47d6a7d")
 		(sheetname "/Salidas/Canal1/")
 		(sheetfile "canal.kicad_sch")
@@ -41885,6 +43853,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "adbcc21e-43af-402c-be8d-193d7e4e2906")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended (preferida)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8070ea11-a0e8-43df-9202-07abcdac34e7")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -42215,6 +44195,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c6893c08-e4d4-4a4f-888f-df3e5e9cbe10")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/2e360523-1f2e-4401-823b-4a3065ef0afa/319f3e48-1d07-4dfc-ac42-fabbdd6854f0")
 		(sheetname "/Salidas/Canal3/")
 		(sheetfile "canal.kicad_sch")
@@ -42518,6 +44510,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "6cd4802b-aa42-450c-a28d-9b3256cc8533")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dad707c2-4d0f-4ba1-9010-e9d81e90e4ff")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -42999,6 +45003,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cfc0d0a2-e0be-4753-84e5-0321bb5804c6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/7eab2d02-e79e-4900-bb20-48a2da2d1a55/444c473b-735c-498b-aa23-4c337b1ff501")
 		(sheetname "/Salidas/Canal5/")
 		(sheetfile "canal.kicad_sch")
@@ -43184,6 +45200,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "abf7bbb5-80b0-434e-bd89-1f8b6d09e65a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f35208bc-3074-4a95-9125-8cc49111e506/9f87d32c-36c8-402f-9984-afdf34c8c9af")
 		(sheetname "/Conectores/")
 		(sheetfile "conectores.kicad_sch")
@@ -43362,6 +45390,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b19a6401-d08c-4545-9aad-a67d64648171")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3e87ab42-a257-492e-aa96-c14fe3b03d7b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -43733,6 +45773,18 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f0468dba-5c94-4aea-b297-cade71fe6a20")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/6f78fdea-cd84-4824-87b6-5209cfe28e46")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -44055,6 +46107,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "99cec28b-7195-432f-9151-251f18a4fc12")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended (preferida)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "57c0a2cd-6574-4669-a5a7-0f54c43676c5")
 			(effects
 				(font
 					(size 1.27 1.27)

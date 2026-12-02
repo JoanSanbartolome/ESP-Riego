@@ -4,7 +4,7 @@ fabricante: Infineon Technologies
 funcion: interruptor inteligente *high-side* miniPROFET de 1 canal, 6-52 V, 200 mΩ (salidas, tercera opción de DEC-0003)
 lcsc: C112644
 tipo_jlcpcb: extended
-stock_consultado: 2026-11-05
+stock_consultado: 2026-12-02
 datasheet: https://www.infineon.com/assets/row/public/documents/10/49/infineon-bsp752r-datasheet-en.pdf
 datasheet_espejo: https://www.lcsc.com/datasheet/lcsc_datasheet_1810010328_Infineon-Technologies-BSP752R_C112644.pdf
 datasheet_local: datasheets/BSP752R.pdf (V1.3, 2017-06-13, 0,5 MB; idéntica byte a byte a la de infineon.com, revisión vigente comprobada el 2026-11-05)
@@ -55,13 +55,13 @@ Criterio de páginas: las del número impreso en cada hoja del datasheet; entre 
 | BTT6050-1ERA | C534868 | Principal; con medida de corriente |
 | ISP752RFUMA1 | C454923 | Industrial; stock de 89 el 2026-11-04 (descartado) |
 
-## Aprovisionamiento (JLCPCB/LCSC, consulta 2026-11-05)
+## Aprovisionamiento (JLCPCB/LCSC, consulta 2026-12-02, `jlc.py`)
 
-| Código | Tipo | Stock | Precio unitario por tramo (USD) | 5 placas (30 uds) | 10 placas (60 uds) |
+| Código | Tipo | Stock | Precio unitario por tramo (USD) | 5 placas (25 uds) | 10 placas (50 uds) |
 |---|---|---|---|---|---|
-| C112644 | Extended | 288 | 1–9: 1,5405 · 10–29: 1,2920 · 30–99: 1,1350 · 100–499: 0,9747 | 34,05 $ | 68,10 $ |
+| C112644 | Extended | 352 | 1–9: 1,8367 · 10–29: 1,5418 · 30–99: 1,355 · 100–499: 1,1666 | 38,55 $ | 67,75 $ |
 
-El stock de 288 cubre las 60 unidades de 10 placas con poco margen: riesgo de aprovisionamiento si se elige esta opción (el estudio anotó 277 el 2026-11-04).
+5 canales por placa en la v3.0 (30 y 60 uds con los 6 de la v2.0). El stock de 352 cubre las 50 unidades de 10 placas (7 veces) pero con poco margen: riesgo de aprovisionamiento si se elige esta opción (el estudio anotó 277 el 2026-11-04 y 288 el 2026-11-05).
 
 ## Notas de los assets
 

@@ -4,7 +4,7 @@ fabricante: Infineon Technologies
 funcion: interruptor inteligente *high-side* de 1 canal, 24 V, 50 mΩ, con medida de corriente (salidas, DEC-0003)
 lcsc: C534868
 tipo_jlcpcb: extended
-stock_consultado: 2026-11-10
+stock_consultado: 2026-12-02
 datasheet: https://www.infineon.com/assets/row/public/documents/10/49/infineon-btt6050-1era-datasheet-en.pdf
 datasheet_espejo: https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Infineon-Technologies-BTT6050-1ERA_C534868.pdf
 datasheet_local: datasheets/BTT6050-1ERA.pdf (Rev. 1.00, 2019-03-09, 1,7 MB, idéntica byte a byte a la de infineon.com, revisión vigente comprobada el 2026-11-05)
@@ -69,11 +69,11 @@ Tabla 2, p. 4. Símbolo `esp-riego:BTT6050-1ERA`: 15 pines (4 IN, 5 DEN, 6 IS, 3
 
 ## Aprovisionamiento (JLCPCB/LCSC, consulta 2026-11-10)
 
-| Código | Tipo | Stock | Precio unitario por tramo (USD) | 5 placas (30 uds) | 10 placas (60 uds) |
+| Código | Tipo | Stock | Precio unitario por tramo (USD) | 5 placas (25 uds) | 10 placas (50 uds) |
 |---|---|---|---|---|---|
-| C534868 | Extended | 1 628 | 1–9: 1,2763 · 10–29: 1,165 · 30–99: 1,0947 · 100–499: 1,0227 · 500–999: 0,9916 | 32,84 $ | 65,68 $ |
+| C534868 | Extended | 1 487 | 1–9: 1,278 · 10–29: 1,1666 · 30–99: 1,0961 · 100–499: 1,0241 · 500–999: 0,9929 | 29,17 $ | 54,81 $ |
 
-5 canales por placa en la v3.0 (`salidas.md` §9): 50 de 1 628 uds. para 10 placas (3,1 %; 60 con los 6 de la v2.0); margen limitado (el stock bajó de 1 698 el 2026-11-05 a 1 628).
+(Consulta 2026-12-02, `jlc.py`.) 5 canales por placa en la v3.0 (`salidas.md` §9): 50 de 1 487 uds. para 10 placas (3,4 %; 60 con los 6 de la v2.0); margen limitado (el stock bajó de 1 698 el 2026-11-05 a 1 628 el 2026-11-10 y a 1 487 el 2026-12-02).
 
 ## Notas de los assets
 

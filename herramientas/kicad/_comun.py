@@ -24,6 +24,7 @@ MODELOS = KICAD / "share" / "kicad" / "3dmodels"
 TFG = Path(r"C:\Users\josan\proyectos\TFG")
 MAX_LINEAS = 30
 CAMPOS = ("Value", "Footprint", "MPN", "Fabricante", "Datasheet", "Description", "LCSC Part#")
+SOLO_TABLA = ("Stock", "Fecha")  # columnas de campos-*.csv que no van a los símbolos ni a las huellas (SPEC-0045)
 
 
 class Fallo(Exception):
