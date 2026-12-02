@@ -32,6 +32,7 @@ La BOM de la v3.0 (`hardware/v2`, 5 salidas, DEC-0023) con tipo, stock y precio 
     - las piezas sin stock suficiente para 50 placas o con una equivalente *Basic* se tratan con DEC-0007: se aplican los cambios de compra que no exigen recalcular y se proponen los demás.
   - paso 2 (`ing-diseno`):
     - `docs/diseno/estudio-coste-bom.csv`, con los datos de `bom-v3.0.csv`;
+    - `campos.py`: `Stock` y `Fecha` son columnas solo de la tabla: `aplicar` no las copia y `revisar` no las compara; se quitan esos dos campos de los símbolos de `hardware/v2` y de las huellas (`sincronizar.py`), que el paso 1 copió. `Tipo` se queda en el esquema. README al día y, en el parte, el fragmento de prueba para `test_kicad.py`, que integra el coordinador;
     - `estudio-coste.md`: coste por placa de la v3.0 con 5 y 50 uds, con el modelo de §1, en §0 y §9, y la diferencia frente a 41,96 / 23,95 $ de la v2.0 desglosada (canal 6, J2 fuera del montaje, precios); §3 con 5 canales; la nota de cabecera sobre la v2.0, al día.
 - Excluye:
   - el paquete de fabricación (BOM y CPL para el pedido, fase 5);
@@ -55,7 +56,7 @@ La BOM de la v3.0 (`hardware/v2`, 5 salidas, DEC-0023) con tipo, stock y precio 
 
 - [ ] `bom-v3.0.csv` tiene una fila por pieza montable de la netlist de `hardware/v2`, sin ninguna del canal 6, y sus LCSC coinciden con los campos del esquema.
 - [ ] Cada línea tiene tipo, stock y precios con fecha del paso 1; ninguna principal se queda sin stock para 50 placas sin su propuesta en PENDIENTE.
-- [ ] `campos.py` sin diferencias entre las tablas y el esquema.
+- [ ] `campos.py` sin diferencias entre las tablas y el esquema; `Stock` y `Fecha` no están en los símbolos ni en las huellas.
 - [ ] El coste por placa de la v3.0 con 5 y 50 uds sale de `estudio-coste-bom.csv` con el modelo de §1, y la diferencia frente a la v2.0 está desglosada.
 - [ ] J2 y los THT van «a mano», fuera del montaje y de la carga de Extended; no se cuentan rieles.
 - [ ] `verificar.py hardware/v2`: ERC 0, DRC 0 y paridad 0 (los campos no cambian conexiones).
