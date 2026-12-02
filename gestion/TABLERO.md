@@ -2,7 +2,13 @@
 
 <!-- Generado por herramientas/gestion.py: no editar a mano. -->
 
-Specs por estado: propuesta 0 · abierta 0 · cerrada 39 · descartada 4.
+Specs por estado: propuesta 0 · abierta 1 · cerrada 39 · descartada 4.
+
+## Abiertas (1)
+
+| Spec | Título | Fase | Responsable | Rama | Validación | Creada | Cerrada |
+|---|---|---|---|---|---|---|---|
+| [SPEC-0043](specs/SPEC-0043-requisitos-de-la-v3-0-con.md) | Requisitos de la v3.0 con 5 salidas | 4 | coordinador | `spec/SPEC-0043-requisitos-de-la-v3-0-con` | — | 2026-12-02 | — |
 
 ## Cerradas (39)
 
@@ -114,6 +120,8 @@ Specs por estado: propuesta 0 · abierta 0 · cerrada 39 · descartada 4.
 | [DEC-0019](decisiones/DEC-0019-desglose-fase-4-caja-y-cobre.md) | Desglose del resto de la fase 4, caja después de la PCB y cobre de 1 oz provisional | modificada | usuario | 2026-11-24 |
 | [DEC-0020](decisiones/DEC-0020-guarda-lee-los-scripts.md) | La guarda lee los scripts de python y node antes de ejecutarlos | aceptada | usuario | 2026-11-24 |
 | [DEC-0021](decisiones/DEC-0021-j2-soldado-a-mano.md) | J2 (USB-C) fuera del montaje de JLCPCB, soldado a mano por el usuario | aceptada | usuario | 2026-11-30 |
+| [DEC-0022](decisiones/DEC-0022-interpretacion-de-fab-04.md) | Interpretación de FAB-04 y enfoque de capas del rutado | aceptada | usuario | 2026-12-01 |
+| [DEC-0023](decisiones/DEC-0023-v3-cinco-salidas.md) | v3.0 con 5 salidas: se quita el canal 6 | aceptada | usuario | 2026-12-02 |
 
 ## Informes de validación
 
