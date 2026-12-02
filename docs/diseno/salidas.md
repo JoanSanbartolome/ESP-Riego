@@ -1,6 +1,6 @@
-# Bloque de salidas: 6 canales *high-side* BTT6050-1ERA y bornes (SPEC-0023)
+# Bloque de salidas: 5 canales *high-side* BTT6050-1ERA y bornes (SPEC-0023; v3.0, SPEC-0044)
 
-**Estado:** **SPEC-0038 (DEC-0018 P3): C_VS y C_OUT (C27–C38) pasan a 100 nF 100 V X7R 0805 Basic (C28233), §4.3, §4.4 y §9**. Revisado tras VAL-0023-01 (M-01, M-02, B-03…B-06); actualizado en SPEC-0025 (cambios propuestos en SPEC-0024 y DEC-0008); **rehecho en SPEC-0034 sin válvula de referencia (DEC-0014): límites de uso en §0, rueda libre montada en §5**. **Autor:** ing-esquematicos; ing-diseno (SPEC-0025, SPEC-0034) · **Fecha:** 2026-11-07; 2026-11-13; 2026-11-17.
+**Estado:** **SPEC-0044 (DEC-0023): v3.0 con 5 canales; se quita el canal 6 (U12, J9, D17, D11, R31, R37, R43, R50, R56, R62, R68, C32, C38, C44); los canales 1–5 conservan sus referencias.** SPEC-0038 (DEC-0018 P3): C_VS y C_OUT (C27–C31 y C33–C37) pasan a 100 nF 100 V X7R 0805 Basic (C28233), §4.3, §4.4 y §9**. Revisado tras VAL-0023-01 (M-01, M-02, B-03…B-06); actualizado en SPEC-0025 (cambios propuestos en SPEC-0024 y DEC-0008); **rehecho en SPEC-0034 sin válvula de referencia (DEC-0014): límites de uso en §0, rueda libre montada en §5**. **Autor:** ing-esquematicos; ing-diseno (SPEC-0025, SPEC-0034) · **Fecha:** 2026-11-07; 2026-11-13; 2026-11-17.
 **Requisitos:** REL-01, REL-03…REL-11; además ALI-01, ALI-12, ALI-13, FAB-03, FAB-07, FAB-09 y §6 de `docs/02` v0.7; DEC-0003, DEC-0004, DEC-0006, DEC-0007, DEC-0008 (salvo su punto 2), DEC-0014.
 **Precios y stock:** API de JLCPCB (`selectSmtComponentList`), consulta del 2026-11-06. El tipo Basic/Extended y los códigos LCSC definitivos fueron confirmados por jr-conformidad el 2026-11-10 (SPEC-0024). Stock de §9 del 2026-11-12 (`hardware/componentes/stock-salidas.csv`, SPEC-0025).
 
@@ -19,7 +19,7 @@ BUS_24V ─┬─ C_VS ─ GND            (por canal; C45/C46 a granel, uno por 
          ├─ VS(tab) U(n) BTT6050 OUT ─┬─ OUT_n ─ C_OUT ─ GND ─ J(n) pin 1   ── carga (1) ── J(n) pin 2 = GND
          └─ R_OL 47 kΩ ───────────────┘          (D M7, rueda libre: ánodo GND → cátodo OUT_n)
 GPIO IN_n ─┬─ R_PD 100 kΩ ─ GND ;  ├─ R_LED 1 kΩ ─ LED ─ GND ;  └─ R_IN 10 kΩ ─ IN
-OUT_DEN (GPIO38) ─ R_PD 100 kΩ ─ GND ;  ─ 6 × R_DEN 10 kΩ ─ DEN de cada BTT
+OUT_DEN (GPIO38) ─ R_PD 100 kΩ ─ GND ;  ─ 5 × R_DEN 10 kΩ ─ DEN de cada BTT
 IS (pin) ─ R_SENSE 10 kΩ 1206 ─┬─ IS_n → ADC1 (6 dB)
                                ├─ R_IS 820 Ω ─ GND
                                └─ C_IS 100 nF ─ GND
@@ -28,14 +28,14 @@ BTT GND (pin 3) ─ GND directo (sin R_GND ni diodo, §4.4)
 
 | Función | Pieza principal | Alternativa | Requisito |
 |---|---|---|---|
-| *High-side* (×6) | Infineon BTT6050-1ERA, C534868 (Extended, 1 628) | BTT6030-2ERA, C534865 (otro *routing*, §10) | REL-01, REL-03, REL-08 |
-| Borne (×6) | Kangnex WJ500V-5.08-2P, C8465 | — (ficha existente; misma línea que J1) | REL-05, REL-06, REL-09, FAB-07 |
+| *High-side* (×5) | Infineon BTT6050-1ERA, C534868 (Extended, 1 628) | BTT6030-2ERA, C534865 (otro *routing*, §10) | REL-01, REL-03, REL-08 |
+| Borne (×5) | Kangnex WJ500V-5.08-2P, C8465 | — (ficha existente; misma línea que J1) | REL-05, REL-06, REL-09, FAB-07 |
 | Medida IS | R_SENSE 10 kΩ 1206 + R_IS 820 Ω + C_IS 100 nF; **el divisor acota V_ADC sin diodo** | — | REL-10 |
 | Carga abierta en OFF | R_OL 47 kΩ 0805 de BUS_24V a OUT_n | 56 kΩ (§3.3) | REL-10 |
 | Entradas | R_IN = R_DEN = 10 kΩ; R_PD 100 kΩ en cada IN y una en OUT_DEN | — | REL-03, REL-04 |
 | LED de canal | KT-0603R (C2286, Basic) + 1 kΩ desde el GPIO IN_n | KT-0603YG (C2289) | REL-07 |
 | Desacoplo | C_VS y C_OUT 100 nF 100 V X7R 0805 (Samsung CL21B104KCFNNNE, C28233, Basic; SPEC-0038); 2 × 4,7 µF 100 V 1210 (C381466, línea existente) | — | — |
-| Rueda libre (×6) | MDD M7, C95872 (Basic), **montada** (DEC-0014) | — | REL-03 (§5) |
+| Rueda libre (×5) | MDD M7, C95872 (Basic), **montada** (DEC-0014) | — | REL-03 (§5) |
 
 ### Límites de uso de las salidas (REL-11)
 
@@ -44,7 +44,7 @@ La placa no se diseña para una válvula concreta (DEC-0014): admite cualquier c
 | Límite | Valor | Origen | Si se supera |
 |---|---|---|---|
 | Tensión de salida | La de la entrada menos ≈ 0,1–0,5 V: **18–30 V DC** (24 V ± 2 % con la fuente en su ajuste de fábrica). La carga tiene que admitir la tensión máxima de la entrada | ALI-01, REL-02; `alimentacion.md` §1 | Por encima de 30 V la carga recibe la tensión de la entrada (aviso de sobretensión a 32,5 V, ALI-09; U1 la recorta a 32–35 V durante ≤ 162 ms) |
-| Tipo de carga | **Bobina DC** (electroválvula, relé o contactor de continua). Una bobina AC alimentada en continua, solo si su resistencia DC cumple la fila de resistencia mínima y su fabricante admite DC. Sin PWM. Nada de 230 V AC ni de fuentes externas en el borne | REL-02, REL-03, REL-11; DEC-0014 | Bobina AC en DC: disipa V²/R_DC, varias veces lo que en alterna (daño de la bobina, fuera de la placa). Solenoide biestable (*latching*): no conmuta, necesita invertir la polaridad. Lámpara, motor o carga capacitiva: el pico de arranque puede llevar el BTT a su limitación (22–56 A, Tabla 7, p. 22) o disparar U1, y el diagnóstico no vale. **230 V AC o fuente externa en el borne:** en el semiciclo o la polaridad negativos, la fuente queda en corto por D12–D17 (I_FSM 30 A); en el positivo, por encima de V_S, la corriente vuelve al bus por el diodo interno del BTT (corriente inversa sin protecciones, §5.4, p. 14) y la tensión supera V_S(LD) = 65 V (Tabla 3, p. 6). Se destruyen el diodo y el BTT, y la tensión puede llegar al bus y al resto de la placa |
+| Tipo de carga | **Bobina DC** (electroválvula, relé o contactor de continua). Una bobina AC alimentada en continua, solo si su resistencia DC cumple la fila de resistencia mínima y su fabricante admite DC. Sin PWM. Nada de 230 V AC ni de fuentes externas en el borne | REL-02, REL-03, REL-11; DEC-0014 | Bobina AC en DC: disipa V²/R_DC, varias veces lo que en alterna (daño de la bobina, fuera de la placa). Solenoide biestable (*latching*): no conmuta, necesita invertir la polaridad. Lámpara, motor o carga capacitiva: el pico de arranque puede llevar el BTT a su limitación (22–56 A, Tabla 7, p. 22) o disparar U1, y el diagnóstico no vale. **230 V AC o fuente externa en el borne:** en el semiciclo o la polaridad negativos, la fuente queda en corto por D12–D16 (I_FSM 30 A); en el positivo, por encima de V_S, la corriente vuelve al bus por el diodo interno del BTT (corriente inversa sin protecciones, §5.4, p. 14) y la tensión supera V_S(LD) = 65 V (Tabla 3, p. 6). Se destruyen el diodo y el BTT, y la tensión puede llegar al bus y al resto de la placa |
 | Cargas por salida | **1** | REL-05, DEC-0014 | Las corrientes se suman (el límite de 1 A es del total) y la desconexión de una de ellas no se detecta (§3.3) |
 | Corriente continua por salida | **≤ 1 A** a la tensión máxima de la entrada | REL-05. La soportan el M7 (I_F(AV) 1 A, p. 1; §5.2), el BTT (T_J 77 °C a 60 °C, §6), la pista (ΔT ≈ 1 °C, §4.2) y la IS (lineal hasta 1,73 A, §3.2) | Aviso de sobrecarga del firmware, sin cortar (seguro a ≥ 1 A, §12). Por encima de ≈ 1,7 A la IS satura; a ≥ ≈ 4,0 A (60 °C) el BTT se apaga y se enclava por temperatura (REL-08). El diodo pasa de su I_F(AV) en cada apagado (impulso dentro de su I_FSM) |
 | Suma de las salidas activas a la vez | **≤ 3,5 A** | ALI-12, ALI-13: U1 no corta por debajo de 3,86 A (`alimentacion.md` §3.13.2) | Aviso del firmware por LIM_IMON: seguro a ≥ 3,6 A y puede saltar desde ≈ 3,0 A por la tolerancia de la medida (§12). Por encima de 3,86 A U1 puede cortar el bus: se apagan todas las salidas y el firmware rearma (REL-08); si la sobrecarga sigue, vuelve a cortar |
@@ -62,10 +62,10 @@ Resultados clave:
 - **IS (REL-10):** V_ADC ≤ **2,32 V a 30 V** en fallo con la cota física V_IS ≤ V_S (≤ 2,83 V hasta 36,7 V, la V_BR mínima de la TVS), siempre por debajo de VDD mín. (3,211 V): **no entra corriente al pin** del ESP32-S3. Lectura lineal hasta ≥ 1,7 A con el bus a 17,5 V; 547 mV a 1 A.
 - **Carga abierta en ON:** umbral de **18 mV**. La carga abierta da ≤ 16,6 mV y una carga de ≥ 80 mA (límite de uso) ≥ 18,4 mV en el peor caso, ADC incluido (§3.2).
 - **Carga abierta en OFF:** fuga por la carga **≤ 0,64 mA a 30 V** (0,79 mA a 36,7 V) ≤ 1 mA; ≤ 0,14 V sobre una carga de ≤ 218 Ω. Detección con la carga presente hasta 89 kΩ y de la carga ausente con un aislamiento del cable ≥ 394 kΩ (fuga máxima del M7) a 17,5 V (§3.3, §5.4).
-- **Rueda libre (REL-03, §5):** D12–D17 (M7) montados. La energía de la bobina no pasa por el BTT (≤ 1,5 mJ de conmutación): **sin límite de inductancia**. V_RRM 1000 V frente a ≤ 53,3 V; I_F(AV) 1 A = REL-05; en un corto del cable, ≤ 56 A durante τ ≤ 62,5 µs: 0,098 A²s frente a 3,75 A²s de la I_FSM (× 38); fuga ≤ 50 µA < 84 µA del presupuesto de R_OL. La carga se desmagnetiza en 2,5–3,7·L/R.
-- **Layout (FAB-03):** clase `Salidas` con 1 mm de separación, salvo **0,6 mm dentro de las huellas U7–U12, R57–R62 y C33–C38**, que no permiten 1 mm (§11). Fijada por DEC-0008.
+- **Rueda libre (REL-03, §5):** D12–D16 (M7) montados. La energía de la bobina no pasa por el BTT (≤ 1,5 mJ de conmutación): **sin límite de inductancia**. V_RRM 1000 V frente a ≤ 53,3 V; I_F(AV) 1 A = REL-05; en un corto del cable, ≤ 56 A durante τ ≤ 62,5 µs: 0,098 A²s frente a 3,75 A²s de la I_FSM (× 38); fuga ≤ 50 µA < 84 µA del presupuesto de R_OL. La carga se desmagnetiza en 2,5–3,7·L/R.
+- **Layout (FAB-03):** clase `Salidas` con 1 mm de separación, salvo **0,6 mm dentro de las huellas U7–U11, R57–R61 y C33–C37**, que no permiten 1 mm (§11). Fijada por DEC-0008.
 - **Térmica:** T_J = 77 °C a 1 A y 60 °C (R_thJA 50 K/W, con 300 mm² de cobre en VS). Sin enclavamiento hasta ≈ 4,0 A a 60 °C; a 4,57–4,9 A el BTT llega al apagado térmico y se enclava (previsto en DEC-0004 y REL-08).
-- **Piezas nuevas:** ningún símbolo ni huella; las del BTT6050 y el WJ500V existen (`esp-riego`). Líneas de BOM nuevas: C534868 (Extended), tres resistencias Basic (C17902, C17713, C23253) y, desde SPEC-0034, el M7 (C95872, Basic) de D12–D17.
+- **Piezas nuevas:** ningún símbolo ni huella; las del BTT6050 y el WJ500V existen (`esp-riego`). Líneas de BOM nuevas: C534868 (Extended), tres resistencias Basic (C17902, C17713, C23253) y, desde SPEC-0034, el M7 (C95872, Basic) de D12–D16.
 
 ## 1. Datos de partida
 
@@ -76,12 +76,12 @@ Resultados clave:
 | Carga por salida | Una carga (bobina DC), como parámetro: de la resistencia mínima que da 1 A a 30 V a la carga mínima que detecta el diagnóstico (límites de uso de §0). Sin válvula de referencia | REL-05, REL-11, DEC-0014 |
 | Parámetro de la placa | 1 A continuo por salida; suma de las activas ≤ 3,5 A; pista, borne y retorno para 4,9 A | REL-05, ALI-12, DEC-0004 |
 | Cable de campo | ≥ 10 m (prueba de corto de §6) | `docs/02` §6 |
-| Pines | IN1–6: GPIO11, 12, 13, 15, 16, 17; OUT_DEN: GPIO38; IS1–6: GPIO4–9 (ADC1_CH3–CH8) | `mcu.md` §9.2 |
+| Pines | IN1–5: GPIO11, 12, 13, 15, 16; OUT_DEN: GPIO38; IS1–5: GPIO4–8 (ADC1_CH3–CH7) | `mcu.md` §9.2 |
 | GPIO | V_OH ≥ 0,8·VDD = 2,64 V; fuga ≤ 50 nA; máximo VDD + 0,3 V; VDD = 3,211–3,389 V | S tabla 5-4, p. 65; `mcu.md` §1 |
 | ADC1 | ATTEN2 (6 dB): 0–1600 mV, ± 10 mV; ATTEN3 (12 dB): 0–2900 mV, ± 50 mV (con 100 nF en el pin) | S tabla 5-6, p. 66 |
 | Ambiente | 50 °C + 10 °C en la caja = **60 °C**; mínimo −10 °C (resistencia mínima de la carga) | §5 de `docs/02`, checklist de esquema |
 
-**Nota sobre «U5» y «U6» de `estudio-salidas.md`:** en la tabla de datos de entrada de ese estudio (línea 31), U5 y U6 son identificadores de observaciones de VAL-0004-01, no referencias de piezas. Este documento no los usa como designadores: U5 y U6 son el ESP32-S3 y el USBLC6 (`mcu.md` §11), y los *high-side* son U7–U12.
+**Nota sobre «U5» y «U6» de `estudio-salidas.md`:** en la tabla de datos de entrada de ese estudio (línea 31), U5 y U6 son identificadores de observaciones de VAL-0004-01, no referencias de piezas. Este documento no los usa como designadores: U5 y U6 son el ESP32-S3 y el USBLC6 (`mcu.md` §11), y los *high-side* son U7–U11.
 
 ## 2. *High-side* y entradas (REL-03, REL-04)
 
@@ -98,7 +98,7 @@ Datos: V_IN(H) ≥ 2,0 V, V_IN(L) ≤ 0,8 V, I_IN(H) ≤ 25 µA, I_IN(L) ≥ 1 �
 | IN alto | V_IN ≥ V_OH − I_IN(H)·R_IN = 2,64 − 25 µA × 10,1 kΩ | **2,39 V** ≥ 2,0 V (margen 0,39 V); con VDD = 3,211 V: 2,32 V ✔ |
 | IN alto con el LED (§7) | 1,4 mA de LED + 33 µA de R_PD + 25 µA: la V_OH de 2,64 V la garantiza S con 40 mA típicos (tabla 5-4); con 1,5 mA la caída es de decenas de mV | ≥ 2,3 V ✔ |
 | IN bajo, GPIO en Z (REL-04) | 50 nA × 100 kΩ; la corriente interna de IN (≥ 1 µA) tira hacia abajo | **≤ 5 mV** ≪ 0,8 V ✔ (`mcu.md` §10.2) |
-| DEN común (6 entradas) | Cada R_DEN lleva su I_DEN(H) ≤ 25 µA: V_DEN ≥ 2,39 V. Carga del GPIO38: 6 × 25 + 33 = 183 µA | ✔ (`mcu.md` §9.2) |
+| DEN común (5 entradas) | Cada R_DEN lleva su I_DEN(H) ≤ 25 µA: V_DEN ≥ 2,39 V. Carga del GPIO38: 5 × 25 + 33 = 158 µA | ✔ (`mcu.md` §9.2) |
 | Corriente con el bus apagado e IN alto | BTT sin alimentar: (3,3 − 0,6 V)/10 kΩ | ≤ 0,27 mA ≤ 2 mA ✔ |
 | Pérdida de la masa del BTT | R_IN y R_DEN limitan la corriente hacia el GPIO a ≤ (30 − 3,3)/10 kΩ = 2,7 mA (fallo); Infineon recomienda 10 kΩ para esto (§6.1, p. 17; Tabla 11, p. 47) | Aceptado (caso de fallo) |
 
@@ -109,7 +109,7 @@ Datos: V_IN(H) ≥ 2,0 V, V_IN(L) ≤ 0,8 V, I_IN(H) ≤ 25 µA, I_IN(L) ≥ 1 �
 
 - IN y DEN solo tienen protección ESD hacia GND (Fig. 28, §8.1-8.2, p. 33; Fig. 14, p. 17): no hay camino de IN/DEN a VS. Con LIM_EN bajo e IN/DEN altos, el bus no se alimenta.
 - IS tiene un diodo hacia VS (Z_IS(AZ), Fig. 20, p. 23), pero el nodo IS solo lo excita el propio BTT: R_IS va a GND y el ADC es una entrada. No hay fuente que lo suba por encima de VS.
-- **Prototipo:** con LIM_EN bajo, IN1–6 y OUT_DEN altos, medir BUS_24V ≤ 0,5 V.
+- **Prototipo:** con LIM_EN bajo, IN1–5 y OUT_DEN altos, medir BUS_24V ≤ 0,5 V.
 
 ## 3. Diagnóstico (REL-10)
 
@@ -182,9 +182,9 @@ Umbral: el BTT da I_IS(FAULT) en OFF (DEN alto, IN bajo) cuando V_S − V_OUT < 
 | **Fuga por la carga ≤ 1 mA** | V_S/(R_OL mín. + R_L), con R_L = 30 Ω (resistencia mínima de uso, §0) | 0,52 mA a 24 V; **0,64 mA a 30 V**; 0,72 mA a 33,6 V; 0,79 mA a 36,7 V ✔ |
 | **Sin activar la carga** | V_L = V_S·R_L/(R_OL + R_L), con R_L ≤ 218 Ω (máximo de uso, §0) | **≤ 0,14 V** a 30 V (0,5 % del bus) ✔ (criterio de 1 mA de REL-10). Una carga de alta impedancia ve más: queda fuera de los límites de uso |
 | Carga presente → sin aviso | D > 6 V ⇔ R_L < R_OL·(V_S − 6)/6 | R_L < 89 kΩ a 17,5 V (R_OL − 1 %): × 400 por encima del máximo de uso (218 Ω) ✔. La resistencia del cable y la tolerancia de la carga no influyen |
-| Carga ausente o cable cortado → aviso | D = I_fuga × R_OL < 4 V ⇔ I_fuga < 4 V/47,47 kΩ = 84,3 µA | Sin diodo, detecta con fugas externas (humedad del cable) equivalentes a R_fuga ≥ 160 kΩ (17,5 V), 237 kΩ (24 V) y 309 kΩ (30 V). **Con D12–D17** (fuga ≤ 50 µA, §5.4): ≥ 394 / 584 / 759 kΩ; con la fuga típica (≤ 1,5 µA a 100 °C), 163 / 242 / 314 kΩ. La fuga del BTT (I_L(OFF) ≤ 0,5 µA a ≤ 85 °C, Tabla 6, p. 15) sale por OUT y ayuda |
+| Carga ausente o cable cortado → aviso | D = I_fuga × R_OL < 4 V ⇔ I_fuga < 4 V/47,47 kΩ = 84,3 µA | Sin diodo, detecta con fugas externas (humedad del cable) equivalentes a R_fuga ≥ 160 kΩ (17,5 V), 237 kΩ (24 V) y 309 kΩ (30 V). **Con D12–D16** (fuga ≤ 50 µA, §5.4): ≥ 394 / 584 / 759 kΩ; con la fuga típica (≤ 1,5 µA a 100 °C), 163 / 242 / 314 kΩ. La fuga del BTT (I_L(OFF) ≤ 0,5 µA a ≤ 85 °C, Tabla 6, p. 15) sale por OUT y ayuda |
 | Disipación | V_S²/R_OL | 12 mW a 24 V; 29 mW a 36,7 V. En la desmagnetización, con la rueda libre, ve V_S + V_F ≤ 38 V (75 V, V_DS(AZ) máx., solo si faltara el diodo). 0805: 125 mW, 150 V ✔ |
-| Consumo de los 6 R_OL | Solo con el bus habilitado y el canal apagado (encendido, R_OL queda en corto) | ≤ 6 × 0,64 = 3,8 mA (115 mW a 30 V) |
+| Consumo de los 5 R_OL | Solo con el bus habilitado y el canal apagado (encendido, R_OL queda en corto) | ≤ 5 × 0,64 = 3,2 mA (96 mW a 30 V) |
 | Asentamiento | τ = R_OL × (C_OUT + cable ≈ 5 nF) = 47 kΩ × 105 nF (C_OUT de 100 nF, SPEC-0038) | 4,9 ms → leer a ≥ 60 ms (12 τ; con 220 nF eran 10,6 ms) |
 
 - Alternativa: 56 kΩ (0,54 mA a 30 V; detecta con R_fuga ≥ 196 kΩ a 17,5 V). Se elige 47 kΩ por la tolerancia a fugas.
@@ -210,7 +210,7 @@ Umbral: el BTT da I_IS(FAULT) en OFF (DEN alto, IN bajo) cuando V_S − V_OUT < 
 
 | Escenario | Qué pasa | Qué ve el firmware | Respuesta (REL-08) |
 |---|---|---|---|
-| Corto franco en OUT_n con el canal encendido | Los condensadores locales (C_VS + C45/C46) dan el pico; el BTT limita a 38–56 A. U1 corta por *fast-trip* (8,4 A nom., ≤ 4,5 µs, `alimentacion.md` §3.13.2) y se enclava. El bus cae y todos los BTT se apagan por subtensión (V_S(UV) 3–4,1 V, Tabla 4, p. 8); la corriente que queda en el cable recircula por D12–D17 (§5.3). La lógica no se reinicia (`alimentacion.md` §3.13.4) | LIM_FLT bajo; IS no válida | Todos los IN a bajo → rearme (LIM_EN bajo-alto) → espera de 20 ms → encender uno a uno **los canales que estaban activos**, 50 ms cada uno, vigilando LIM_FLT. El que vuelve a disparar queda apagado y se avisa. Total < 1 s ≤ 5 s ✔ |
+| Corto franco en OUT_n con el canal encendido | Los condensadores locales (C_VS + C45/C46) dan el pico; el BTT limita a 38–56 A. U1 corta por *fast-trip* (8,4 A nom., ≤ 4,5 µs, `alimentacion.md` §3.13.2) y se enclava. El bus cae y todos los BTT se apagan por subtensión (V_S(UV) 3–4,1 V, Tabla 4, p. 8); la corriente que queda en el cable recircula por D12–D16 (§5.3). La lógica no se reinicia (`alimentacion.md` §3.13.4) | LIM_FLT bajo; IS no válida | Todos los IN a bajo → rearme (LIM_EN bajo-alto) → espera de 20 ms → encender uno a uno **los canales que estaban activos**, 50 ms cada uno, vigilando LIM_FLT. El que vuelve a disparar queda apagado y se avisa. Total < 1 s ≤ 5 s ✔ |
 | Corto blando (4,57–8,4 A) | U1 regula a I_OL durante ≤ 162 ms y se enclava. El BTT del canal: 4,2 A × 0,1 Ω ≈ 1,8 W × Z_th(0,16 s) ≈ 10 K/W (Fig. 6, p. 10) = +18 °C: no llega al apagado térmico | LIM_FLT bajo; IS saturada o alta | Igual que el anterior |
 | Sobrecarga de 1 A a ≈ 1,7 A | Sin corte por hardware (DEC-0004) | IS lineal > 450 mV | Aviso en Home Assistant (REL-10), sin cortar |
 | Sobrecarga de ≈ 1,7 A a 3,86 A (p. ej. 3,4 A de §6) | Sin corte; IS saturada | V_ADC ≥ 0,9 V con IN alto; LIM_IMON coherente con la carga | Aviso de sobrecarga, sin cortar |
@@ -236,14 +236,14 @@ IPC-2221, capa externa, 1 oz (35 µm): I = 0,048·ΔT^0,44·A^0,725 (A en mil²)
 ### 4.3 Cable largo (≥ 10 m) y ESD
 
 - El BTT especifica la robustez al corto con un cable de 0 o 5 m (V_BAT(SC) 36 V, R 16 mΩ/m, L 1 µH/m; P_4.1.3, p. 6). Con ≥ 10 m se sale de esa condición, pero la corriente de la fuente la corta U1 (≤ 8,4 A): el BTT no llega a su limitación desde la fuente, solo desde los condensadores locales.
-- Energía del cable al disparar U1: ½·L·I² = ½ × 50 µH (50 m) × 8,4² = 1,8 mJ. Si el BTT sigue encendido, recircula por D3 (SS310 en la salida de U1, `alimentacion.md` §3.13.6); si se apaga, por D12–D17 (§5.3).
+- Energía del cable al disparar U1: ½·L·I² = ½ × 50 µH (50 m) × 8,4² = 1,8 mJ. Si el BTT sigue encendido, recircula por D3 (SS310 en la salida de U1, `alimentacion.md` §3.13.6); si se apaga, por D12–D16 (§5.3).
 - **C_OUT = 100 nF 100 V X7R 0805** (Samsung CL21B104KCFNNNE, C28233, Basic; DEC-0018 P3, SPEC-0038) en cada OUT, junto al borne: protección frente a ESD y BCI (Tabla 11, p. 48, propone 10 nF). Hasta SPEC-0037 era 220 nF (C513710). Con 100 nF, el valor se acerca al de Infineon. OUT va de −V_F (≈ −1 V, con la rueda libre) a +36,7 V; −57 V (V_S − V_DS(AZ) máx. con V_S = 18 V) solo si faltara el diodo: 100 V ✔. Efectos del valor (mayor que los 10 nF de Infineon): pico de carga al encender 0,8 V/µs × 0,1 µF = 0,08 A (0,18 A con 220 nF); τ de la carga abierta 4,9 ms (§3.3).
 - El OUT del BTT aguanta ± 4 kV HBM (Tabla 3, p. 7). No se pone TVS en OUT: la rueda libre fija el negativo en −V_F, y el positivo es el del bus, ya protegido por la TVS de entrada.
 
 ### 4.4 VS, GND del chip y sobretensión
 
 - **C_VS = 100 nF 100 V X7R 0805** (C28233, Basic; DEC-0018 P3, SPEC-0038) entre VS y GND de cada BTT (Infineon: 100 nF, Tabla 11, p. 48). El valor nominal es el de Infineon. Efectivo: 80 / 73 nF a 24 / 30 V y 60 °C (72 / 66 nF con −10 %; SimSurfing CL21B104KCFNNN: −19,9 % / −27,1 % por tensión, +0,1 % a 60 °C; `bloque-alimentacion.md` §3). DEC-0018 aceptó «≈ 85–90 nF» (cifra hasta SPEC-0037), y la real es menor. Hasta SPEC-0037 era 220 nF C513710 (0,15–0,17 µF efectivos). 100 V ≥ 53,3 V con JP1 cerrado ✔.
-- **C45, C46 = 4,7 µF 100 V X7R 1210** (C381466), uno por borde, a la entrada de BUS_24V de cada grupo de 3 canales: desacoplo al final de 50–70 mm de pista `Power_In`. Efectivo ≈ 3,9 µF a 24 V. Suma en el bus: C6 4,7 + 2 × 4,7 + 6 × 0,1 = **14,7 µF nominales** (15,4 µF con 220 nF), los ≈ 15 µF supuestos en el arranque suave de U1 (`alimentacion.md` §3.13.6): I_INRUSH baja de 33 a 32 mA ✔.
+- **C45, C46 = 4,7 µF 100 V X7R 1210** (C381466), uno por borde, a la entrada de BUS_24V de cada grupo (3 canales arriba, 2 abajo): desacoplo al final de 50–70 mm de pista `Power_In`. Efectivo ≈ 3,9 µF a 24 V. Suma en el bus: C6 4,7 + 2 × 4,7 + 5 × 0,1 = **14,6 µF nominales** (15,3 µF con 220 nF), los ≈ 15 µF supuestos en el arranque suave de U1 (`alimentacion.md` §3.13.6): I_INRUSH baja de 33 a 32 mA ✔.
 - **GND del BTT directo al plano, sin R_GND ni diodo** (Infineon: 27 Ω + BAS21 y zéner de 58 V en VS, Tabla 11, p. 48). Motivos:
   - la polaridad inversa la bloquea Q1 (ALI-03), así que no hay −V_S(REV);
   - V_S ≤ 53,3 V (Vc de la TVS), por debajo de V_S(AZ) = 65 V mín. (Tabla 7, p. 22): el zéner interno no conduce y no hace falta limitar su corriente;
@@ -251,9 +251,9 @@ IPC-2221, capa externa, 1 oz (35 µm): I = 0,048·ΔT^0,44·A^0,725 (A en mil²)
   - una R_GND desplaza la masa lógica del BTT (9 mA × 27 Ω = 0,24 V) y resta margen a V_IN(H).
 - V_S > 48 V (máximo absoluto, P_4.1.1) solo con JP1 cerrado y durante el impulso de la TVS: cubierto por V_S(LD) = 65 V (ALI-04).
 
-## 5. Carga inductiva: rueda libre D12–D17 (REL-03)
+## 5. Carga inductiva: rueda libre D12–D16 (REL-03)
 
-**D12–D17 = MDD M7 (C95872, Basic), montados en las seis salidas** (DEC-0014, que sustituye el punto 2 de DEC-0008): ánodo a GND, cátodo a OUT_n, junto al borne. Datos del M7 (M7, p. 1 y p. 2; ficha `M7.md`): V_RRM 1000 V; I_F(AV) 1 A, sin *derating* hasta T_case = 125 °C (Fig. 1); I_FSM 30 A (semionda de 8,3 ms); V_F ≤ 1,1 V a 1 A (≈ 0,8–0,95 V típ. a 0,5 A entre 100 y 25 °C, Fig. 3); I_R ≤ 5 µA a 25 °C y ≤ 50 µA a 125 °C, ambas a 1000 V; típica ≈ 0,2 µA a 75 °C y ≈ 1–1,5 µA a 100 °C, a ≤ 40 V (Fig. 2); Z_th ≈ 11–12 K/W a 50 ms (Fig. 6); R_θJA 75 K/W, con pads de cobre de 2 × 2″ (nota 2 de la p. 1), no con los del SMA.
+**D12–D16 = MDD M7 (C95872, Basic), montados en las cinco salidas** (DEC-0014, que sustituye el punto 2 de DEC-0008): ánodo a GND, cátodo a OUT_n, junto al borne. Datos del M7 (M7, p. 1 y p. 2; ficha `M7.md`): V_RRM 1000 V; I_F(AV) 1 A, sin *derating* hasta T_case = 125 °C (Fig. 1); I_FSM 30 A (semionda de 8,3 ms); V_F ≤ 1,1 V a 1 A (≈ 0,8–0,95 V típ. a 0,5 A entre 100 y 25 °C, Fig. 3); I_R ≤ 5 µA a 25 °C y ≤ 50 µA a 125 °C, ambas a 1000 V; típica ≈ 0,2 µA a 75 °C y ≈ 1–1,5 µA a 100 °C, a ≤ 40 V (Fig. 2); Z_th ≈ 11–12 K/W a 50 ms (Fig. 6); R_θJA 75 K/W, con pads de cobre de 2 × 2″ (nota 2 de la p. 1), no con los del SMA.
 
 La carga es un parámetro (DEC-0014): el cálculo usa I_L ≤ 1 A (REL-05) y τ = L/R (bobina + cable) sin valor fijo. Se sustituye el cálculo de E_AS con el *clamp* integrado y la inductancia estimada de una válvula concreta (SPEC-0023/0025), que limitaba L por válvula.
 
@@ -310,7 +310,7 @@ Modelo: R_DS(on) máx. = 100 mΩ a 150 °C (P_5.5.1, p. 15) escalado con la curv
 | Caso | T_A | P | T_J | Límite (T_J(SC) ≥ 150 °C, Tabla 7, p. 22) |
 |---|---|---|---|---|
 | 1 A continuo, 30 V | 60 °C | 0,34 W | **77 °C** (92 °C solo con la huella) | ✔ margen 73 K |
-| Ensayo térmico de §6: 1 + 1 + 4 × 0,375 A | 60 °C | 0,34 / 0,28 W | 77 / 74 °C | ✔ |
+| Ensayo térmico de §6 (`docs/02` v0.11): 1 + 1 + 3 × 0,5 A | 60 °C | 0,34 / 0,29 W (0,5² × 0,072 + 0,27) | 77 / 75 °C | ✔ |
 | 3,4 A, 1 h (§6, a 24 V) | 25 °C | 1,06 W | 78 °C | ✔ sin enclavamiento |
 | 3,4 A | 60 °C | 1,25 W | 123 °C | ✔ |
 | 4,57 A (máx. del limitador) | 60 °C | — | > 150 °C | Apagado térmico y enclavamiento (REL-08) |
@@ -326,7 +326,7 @@ Modelo: R_DS(on) máx. = 100 mΩ a 150 °C (P_5.5.1, p. 15) escalado con la curv
 |---|---|---|---|---|
 | LED + R en OUT_n a GND (24 V) | 2 mA, ≈ 70 mW a 30 V | Con R_OL: 0,38 mA por el LED, V_OUT ≈ 6 V → D = 18 V > 6 V: **enmascara la carga abierta**, y el LED luce tenue en OFF. Además ve −57 V en el apagado (necesita diodo) | LED + R + diodo | ✘ |
 | Transistor desde 3,3 V mandado por OUT (divisor) | 1,5 mA de 3,3 V | El divisor carga OUT (≥ 1 MΩ para no enmascarar) y el LED se enciende con la carga abierta en OFF | LED + transistor + 3 R | ✘ por coste y ambigüedad |
-| **LED + 1 kΩ desde el GPIO IN_n (lado del GPIO de R_IN)** | **1,5 mA** de cada GPIO (6 × 1,5 = 9 mA de +3V3, dentro de los ≈ 45 mA de `alimentacion.md` §4) | **Ninguno** (lado lógico) | LED C2286 + R C21190 (Basic, líneas existentes): ≈ 0,06 $/placa | **✔ Elegida** |
+| **LED + 1 kΩ desde el GPIO IN_n (lado del GPIO de R_IN)** | **1,5 mA** de cada GPIO (5 × 1,5 = 7,5 mA de +3V3, dentro de los ≈ 45 mA de `alimentacion.md` §4) | **Ninguno** (lado lógico) | LED C2286 + R C21190 (Basic, líneas existentes): ≈ 0,06 $/placa | **✔ Elegida** |
 | Sin LED | — | — | 0 | Posible (REL-07 es S; el estado está en Home Assistant) |
 
 - Indica la orden del firmware, no la salida real: si el BTT se enclava, el LED sigue encendido y el aviso llega por Home Assistant.
@@ -336,11 +336,11 @@ Modelo: R_DS(on) máx. = 100 mΩ a 150 °C (P_5.5.1, p. 15) escalado con la curv
 
 ## 8. Bornes (REL-05, REL-06, REL-09, FAB-07, FAB-09)
 
-- **J4–J9: WJ500V-5.08-2P** (C8465), 2 polos por canal. **Pin 1 = OUT_n, pin 2 = GND** en los seis (REL-06).
-- **J4, J5, J6 = canales 1, 2, 3 en el borde superior; J7, J8, J9 = canales 4, 5, 6 en el inferior** (REL-09). 6 polos por borde = 30,5 mm (FAB-07).
-- Los seis con la entrada del cable hacia fuera de la placa y con el pin 1 en el mismo lado visto desde la entrada del cable (los del borde inferior van girados 180° respecto a los del superior). Lo fija el layout y lo comprueba con la serigrafía.
+- **J4–J8: WJ500V-5.08-2P** (C8465), 2 polos por canal. **Pin 1 = OUT_n, pin 2 = GND** en los cinco (REL-06).
+- **J4, J5, J6 = canales 1, 2, 3 en el borde superior; J7, J8 = canales 4, 5 en el inferior** (REL-09). 6 polos en el borde superior (30,5 mm) y 4 en el inferior (20,3 mm) (FAB-07). El hueco del canal 6 (v2.0) queda para la entrada (colocación b5).
+- Los cinco con la entrada del cable hacia fuera de la placa y con el pin 1 en el mismo lado visto desde la entrada del cable (los del borde inferior van girados 180° respecto a los del superior). Lo fija el layout y lo comprueba con la serigrafía.
 - Corriente: 4,9 A frente a 15 A (UL) ✔ (§4.2).
-- **Serigrafía** (FAB-09, REL-02, REL-11; se coloca en la fase 4): «OUTn» y «GND» (o «+» / «−») en cada borne y, junto a cada grupo de tres bornes (las dos copias iguales), los límites esenciales en tres líneas:
+- **Serigrafía** (FAB-09, REL-02, REL-11; se coloca en la fase 4): «OUTn» y «GND» (o «+» / «−») en cada borne y, junto a cada grupo de bornes, tres arriba y dos abajo (las dos copias iguales), los límites esenciales en tres líneas:
 
   ```
   SALIDA = ENTRADA 18-30 V DC
@@ -350,87 +350,87 @@ Modelo: R_DS(on) máx. = 100 mΩ a 150 °C (P_5.5.1, p. 15) escalado con la curv
 
   - Altura de letra ≥ 1,0 mm y trazo de 0,15 mm: 28 caracteres ≈ 22–27 mm, dentro de los 30,5 mm del grupo. Solo ASCII (sin «≤», «·» ni tildes) para no depender de la fuente.
   - El resto de los límites (resistencia mínima, carga mínima del diagnóstico, una carga por salida, fuga, cable) va en el manual, con la tabla de §0.
-- Ficha existente con símbolo `Connector:Screw_Terminal_01x02` y huella `esp-riego:TerminalBlock_Kangnex_WJ500V-5.08-2P_1x02_P5.08mm_Horizontal`. La ficha `WJ500V-5.08-2P.md` (corregida en SPEC-0024) da el uso: J1 en `alimentacion.kicad_sch` y J4–J9 en `salidas.kicad_sch`.
+- Ficha existente con símbolo `Connector:Screw_Terminal_01x02` y huella `esp-riego:TerminalBlock_Kangnex_WJ500V-5.08-2P_1x02_P5.08mm_Horizontal`. La ficha `WJ500V-5.08-2P.md` (corregida en SPEC-0024) da el uso: J1 en `alimentacion.kicad_sch` y J4–J8 en `salidas.kicad_sch`.
 
 ## 9. Lista de piezas
 
-Referencias provisionales: siguen a las de `mcu.md` §11 (U6, R25, C26, D5, J3, SW2) y `alimentacion.md` §7 sin chocar. «n» = canal 1…6, en orden (R26 = canal 1 … R31 = canal 6).
+Referencias provisionales: siguen a las de `mcu.md` §11 (U6, R25, C26, D5, J3, SW2) y `alimentacion.md` §7 sin chocar. «n» = canal 1…5, en orden (R26 = canal 1 … R30 = canal 5). Las del canal 6 de la v2.0 (R31, R37, R43, R50, R56, R62, R68, C32, C38, C44, D11, D17, U12 y J9) no se reutilizan.
 
 | Ref. | Valor / función | Encapsulado | MPN principal | LCSC · tipo · stock JLCPCB (2026-11-12) | Alternativa (LCSC) | Símbolo / huella |
 |---|---|---|---|---|---|---|
-| U7–U12 | *High-side* 24 V, canales 1–6 | PG-TDSO-14 | Infineon BTT6050-1ERA | C534868 · Extended · 1 628 | BTT6030-2ERA (C534865 · 10 556; otro *routing*, §10) | `esp-riego:BTT6050-1ERA` / `esp-riego:Infineon_PG-TDSO-14_8.65x3.9mm_P1.27mm_EP2.65x6.4mm` |
-| J4–J9 | Borne 2P 5,08 mm, salidas 1–6 | THT | Kangnex WJ500V-5.08-2P | C8465 · Extended (THT) · 293 197 | — | `Connector:Screw_Terminal_01x02` / `esp-riego:TerminalBlock_Kangnex_WJ500V-5.08-2P_1x02_P5.08mm_Horizontal` |
-| R26–R31 | R_IN, 10 kΩ 1 % | 0603 | UNI-ROYAL 0603WAF1002T5E | C25804 · Basic · 42,9 M | Yageo RC0603FR-0710KL (C98220) | `Device:R` / `Resistor_SMD:R_0603_1608Metric` |
-| R32–R37 | R_PD de IN1–6, 100 kΩ 1 % | 0603 | 0603WAF1003T5E | C25803 · Basic · 15,2 M | Yageo RC0603FR-07100KL (C14675) | `R_0603` |
-| R38–R43 | R_DEN, 10 kΩ 1 % | 0603 | 0603WAF1002T5E | C25804 | C98220 | `R_0603` |
+| U7–U11 | *High-side* 24 V, canales 1–5 | PG-TDSO-14 | Infineon BTT6050-1ERA | C534868 · Extended · 1 628 | BTT6030-2ERA (C534865 · 10 556; otro *routing*, §10) | `esp-riego:BTT6050-1ERA` / `esp-riego:Infineon_PG-TDSO-14_8.65x3.9mm_P1.27mm_EP2.65x6.4mm` |
+| J4–J8 | Borne 2P 5,08 mm, salidas 1–5 | THT | Kangnex WJ500V-5.08-2P | C8465 · Extended (THT) · 293 197 | — | `Connector:Screw_Terminal_01x02` / `esp-riego:TerminalBlock_Kangnex_WJ500V-5.08-2P_1x02_P5.08mm_Horizontal` |
+| R26–R30 | R_IN, 10 kΩ 1 % | 0603 | UNI-ROYAL 0603WAF1002T5E | C25804 · Basic · 42,9 M | Yageo RC0603FR-0710KL (C98220) | `Device:R` / `Resistor_SMD:R_0603_1608Metric` |
+| R32–R36 | R_PD de IN1–5, 100 kΩ 1 % | 0603 | 0603WAF1003T5E | C25803 · Basic · 15,2 M | Yageo RC0603FR-07100KL (C14675) | `R_0603` |
+| R38–R42 | R_DEN, 10 kΩ 1 % | 0603 | 0603WAF1002T5E | C25804 | C98220 | `R_0603` |
 | R44 | R_PD de OUT_DEN, 100 kΩ 1 % | 0603 | 0603WAF1003T5E | C25803 | C14675 | `R_0603` |
-| R45–R50 | R_SENSE, 10 kΩ 1 % 0,25 W 200 V | **1206** | UNI-ROYAL 1206W4F1002T5E | C17902 · Basic · 1,92 M | Yageo RC1206FR-0710KL (C132649) | `Device:R` / `Resistor_SMD:R_1206_3216Metric` |
-| R51–R56 | R_IS, 820 Ω 1 % | 0603 | 0603WAF8200T5E | C23253 · Basic · 816 705 | Yageo RC0603FR-07820RL (C114638) | `R_0603` |
-| R57–R62 | R_OL, 47 kΩ 1 % 0,125 W 150 V | **0805** | 0805W8F4702T5E | C17713 · Basic · 1,10 M | Yageo RC0805FR-0747KL (C126351 · Extended · 245 933) | `Device:R` / `Resistor_SMD:R_0805_2012Metric` |
-| R63–R68 | R_LED, 1 kΩ 1 % | 0603 | 0603WAF1001T5E | C21190 · Basic · 28,8 M | Yageo RC0603FR-071KL (C22548) | `R_0603` |
-| C27–C32 | C_VS, 100 nF 100 V X7R (SPEC-0038) | 0805 | Samsung CL21B104KCFNNNE | C28233 · Basic · 2 545 844 (2026-11-23) | — | `Device:C` / `Capacitor_SMD:C_0805_2012Metric` |
-| C33–C38 | C_OUT, 100 nF 100 V X7R (SPEC-0038) | 0805 | CL21B104KCFNNNE | C28233 | — | `C_0805` |
-| C39–C44 | C_IS, 100 nF 50 V X7R | 0603 | Yageo CC0603KRX7R9BB104 | C14663 · Basic · 36,5 M | Samsung CL10B104KB8NNNC (C1591) | `Device:C` / `Capacitor_SMD:C_0603_1608Metric` |
+| R45–R49 | R_SENSE, 10 kΩ 1 % 0,25 W 200 V | **1206** | UNI-ROYAL 1206W4F1002T5E | C17902 · Basic · 1,92 M | Yageo RC1206FR-0710KL (C132649) | `Device:R` / `Resistor_SMD:R_1206_3216Metric` |
+| R51–R55 | R_IS, 820 Ω 1 % | 0603 | 0603WAF8200T5E | C23253 · Basic · 816 705 | Yageo RC0603FR-07820RL (C114638) | `R_0603` |
+| R57–R61 | R_OL, 47 kΩ 1 % 0,125 W 150 V | **0805** | 0805W8F4702T5E | C17713 · Basic · 1,10 M | Yageo RC0805FR-0747KL (C126351 · Extended · 245 933) | `Device:R` / `Resistor_SMD:R_0805_2012Metric` |
+| R63–R67 | R_LED, 1 kΩ 1 % | 0603 | 0603WAF1001T5E | C21190 · Basic · 28,8 M | Yageo RC0603FR-071KL (C22548) | `R_0603` |
+| C27–C31 | C_VS, 100 nF 100 V X7R (SPEC-0038) | 0805 | Samsung CL21B104KCFNNNE | C28233 · Basic · 2 545 844 (2026-11-23) | — | `Device:C` / `Capacitor_SMD:C_0805_2012Metric` |
+| C33–C37 | C_OUT, 100 nF 100 V X7R (SPEC-0038) | 0805 | CL21B104KCFNNNE | C28233 | — | `C_0805` |
+| C39–C43 | C_IS, 100 nF 50 V X7R | 0603 | Yageo CC0603KRX7R9BB104 | C14663 · Basic · 36,5 M | Samsung CL10B104KB8NNNC (C1591) | `Device:C` / `Capacitor_SMD:C_0603_1608Metric` |
 | C45, C46 | BUS_24V a granel (C45 borde superior, C46 inferior), 4,7 µF 100 V X7R | 1210 | PSA FS32X475K101EGG | C381466 · Extended · 37 932 (línea de C2/C6/C7/C22) | Walsin 1210B475K101CT (C7471274) | `Device:C` / `Capacitor_SMD:C_1210_3225Metric` |
-| D6–D11 | LED de canal, rojo | 0603 | Hubei KENTO KT-0603R | C2286 · Basic · 5,99 M (línea de D4) | KT-0603YG (C2289 · Extended) | `Device:LED` / `LED_SMD:LED_0603_1608Metric` |
-| D12–D17 | Rueda libre, 1 kV 1 A, **montado** (DEC-0014) | SMA | MDD M7 | C95872 · Basic · 6,49 M | — | `Device:D` / `Diode_SMD:D_SMA` (en BOM y CPL desde SPEC-0034: `dnp no`, `in_bom yes`, `in_pos_files yes`) |
+| D6–D10 | LED de canal, rojo | 0603 | Hubei KENTO KT-0603R | C2286 · Basic · 5,99 M (línea de D4) | KT-0603YG (C2289 · Extended) | `Device:LED` / `LED_SMD:LED_0603_1608Metric` |
+| D12–D16 | Rueda libre, 1 kV 1 A, **montado** (DEC-0014) | SMA | MDD M7 | C95872 · Basic · 6,49 M | — | `Device:D` / `Diode_SMD:D_SMA` (en BOM y CPL desde SPEC-0034: `dnp no`, `in_bom yes`, `in_pos_files yes`) |
 
 - **Stock de las alternativas (2026-11-12):** C98220 11,8 M; C14675 10,8 M; C132649 3,33 M; C114638 147 774; C126351 245 933; C22548 13,5 M; C307542 29 234; C1591 2,34 M; C7471274 1 959; C2289 34 078; C534865 10 556.
-- **Totales:** 6 U, 6 J, 43 R, 20 C, 6 LED, 6 diodos.
+- **Totales:** 5 U, 5 J, 36 R, 17 C, 5 LED, 5 diodos.
 - **Líneas nuevas en el BOM:** C534868 (Extended), C17902, C17713, C23253 y C95872 (Basic). El resto, líneas existentes. C23253 (820 Ω, Basic) sustituye a 910 Ω (C23264, Extended) del primer cálculo: cumple igual REL-10 (§3.2) y ahorra una línea Extended (DEC-0007).
-- **Stock para 10 placas (2026-11-12):** BTT6050 60 de 1 628 ✔ (margen limitado; segunda fuente en §10). C28233 (SPEC-0038): 12 por placa, 120 de 2 545 844 el 2026-11-23 ✔; C513710 queda para C3 y C8 (alimentación). C381466: 6 por placa (con alimentación), 60 de 37 932 ✔. C8465: 7 por placa, 70 de 293 197 ✔.
+- **Stock para 10 placas (2026-11-12; v2.0 con 6 canales, se rehace con la BOM de la v3.0):** BTT6050 60 de 1 628 ✔ (margen limitado; segunda fuente en §10). C28233 (SPEC-0038): 12 por placa, 120 de 2 545 844 el 2026-11-23 ✔; C513710 queda para C3 y C8 (alimentación). C381466: 6 por placa (con alimentación), 60 de 37 932 ✔. C8465: 7 por placa, 70 de 293 197 ✔.
 - **Piezas nuevas:** ningún símbolo ni huella nuevos; la huella `esp-riego:Infineon_PG-TDSO-14_8.65x3.9mm_P1.27mm_EP2.65x6.4mm` pasa a llevar 10 vías de 0,3 / 0,6 mm en el EP (SPEC-0024, FAB-02). Fichas en Anexo A.
-- **Coste orientativo** (tramo de la cantidad real; sin cargos de piezas Extended): BTT 6 × 1,0952 $ = 6,57 $ (30 y 60 uds, tramo 30–99); bornes 0,81 $ (5 placas, tramo 1–49 con J1) / 0,65 $ (10, tramo 50–149); C45/C46 0,43 / 0,34 $; C_VS y C_OUT 12 × 0,0159 $ = 0,19 $ (C28233, SPEC-0038; con C513710, hasta SPEC-0037, eran 0,27 $); resto (resistencias, C_IS, LED) 0,24 $; D12–D17 6 × 0,0103 $ = 0,06 $ (`M7.md`, 2026-11-17). **≈ 8,4 $ por placa con 5 placas y ≈ 8,1 $ con 10** (el estudio daba 8,33 / 7,86 $).
+- **Coste orientativo de la v2.0 con 6 canales** (tramo de la cantidad real; sin cargos de piezas Extended; se rehace con la BOM de la v3.0): BTT 6 × 1,0952 $ = 6,57 $ (30 y 60 uds, tramo 30–99); bornes 0,81 $ (5 placas, tramo 1–49 con J1) / 0,65 $ (10, tramo 50–149); C45/C46 0,43 / 0,34 $; C_VS y C_OUT 12 × 0,0159 $ = 0,19 $ (C28233, SPEC-0038; con C513710, hasta SPEC-0037, eran 0,27 $); resto (resistencias, C_IS, LED) 0,24 $; D12–D16 6 × 0,0103 $ = 0,06 $ (`M7.md`, 2026-11-17). **≈ 8,4 $ por placa con 5 placas y ≈ 8,1 $ con 10** (el estudio daba 8,33 / 7,86 $).
 
 ## 10. Segunda fuente: BTT6030-2ERA (sin diseñarla)
 
 | Aspecto | Cambio |
 |---|---|
 | Pinout | 1 GND, 2 IN0, 3 DEN, 4 IS, 5 DSEL, 6 IN1, 8-10 OUT1, 12-14 OUT0, *tab* VS (ficha, Tabla 2, p. 4). **Misma huella, distinto pinout: no es intercambiable sin rehacer el *routing*.** |
-| Reparto en bordes (REL-09) | 3 canales por borde con chips de 2: un chip tendría un canal en cada borde (pistas de 4,9 A cruzando la placa), o hacen falta 4 chips (2 por borde, un canal libre en cada uno) |
+| Reparto en bordes (REL-09) | 3 canales arriba y 2 abajo con chips de 2: arriba, un chip tendría un canal en cada borde (pistas de 4,9 A cruzando la placa) o hacen falta 2 chips con un canal libre; abajo, 1 chip |
 | DSEL e IS | IS compartido por chip, elegido con DSEL. Con un **DSEL común** a los 3 chips basta 1 GPIO, y quedan 3 ADC1 libres (lee los canales pares y los impares en dos pasos). `mcu.md` §9.2 suponía 3 DSEL |
 | k_ILIS | 2240 (2360 ± 25 % a 0,5 A; 2450 ± 50 % a 50 mA; BTT30 p. 31): constante del firmware. Con R_IS = 820 Ω, 366 mV a 1 A. **No subir R_IS por encima de ≈ 1 kΩ**: el divisor de fallo pasaría de 3,1 V a 30 V |
 | Fallo y carga abierta | I_IS(FAULT) 6/15/40 mA y V_S − V_OL(OFF) 4–6 V iguales: R_SENSE y R_OL no cambian |
 | Corriente y térmica | I_L(NOM) 6 A con un canal y 4 A con los dos (P_5.5.3, p. 16); R_DS(on) ≤ 62 mΩ; I_GND_2 ≤ 12 mA. Dos canales comparten el encapsulado: rehacer §6 |
 | E_AS | 85 mJ a 4 A (P_4.1.23, BTT30 p. 7). Con la rueda libre montada no interviene (§5.1); solo cambia la energía de conmutación |
-| Coste | 3 × 2,2052 $ = 6,62 $ (igual que 6 BTT6050); con 4 chips, 8,82 $ |
+| Coste | 3 × 2,2052 $ = 6,62 $ (igual que 6 BTT6050 de la v2.0; los 5 BTT6050 de la v3.0 cuestan 5,48 $) |
 
 ## 11. Restricciones de layout
 
 | Red | Corriente | Ancho mín. | Separación | Ubicación / keepout | Notas |
 |---|---|---|---|---|---|
-| BUS_24V (tronco desde U1 hasta cada grupo de 3 BTT) | 4,57 A (4,9 A como dato de REL-05) | 2,0 mm o polígono (`Power_In`) | ≥ 0,6 mm (hasta 53 V con JP1 cerrado; IPC-2221 B2) | C45 (arriba) y C46 (abajo) a la entrada de cada grupo | Clase `Power_In` (FAB-03, `alimentacion.md` §8) |
-| BUS_24V en cada BTT (*tab* VS, pad 15) | 4,9 A por un solo canal | Polígono que une los 3 *tabs* del grupo | ≥ 0,6 mm | **≥ 300 mm² de cobre en VS por BTT** (cara superior + inferior), de él depende R_thJA = 50 K/W (Fig. 7, p. 10). Vías térmicas en el EP de **0,3 / 0,6 mm** (FAB-02), **ya en la huella** (10 por *tab*, pad 15, con pad en B.Cu y conexión sólida), a un polígono BUS_24V en la cara inferior que pone el layout | El *tab* es VS, **no GND**: las vías no van al plano de GND. Mantener el plano GND continuo bajo las señales analógicas (FAB-04); la franja del borde es zona de potencia. Pasta del EP al 65 % (14 ventanas a 0,10 mm del taladro; vías en la huella; ver `BTT6050-1ERA.md`). |
-| OUT_n (pines 10-12 del BTT → C_OUT → J pin 1) | 1 A; 4,9 A sin daño | **1,2 mm** (ΔT 38 °C a 4,9 A; 16,5 °C a 3,4 A; ≈ 1 °C a 1 A) | **≥ 1 mm** (clase `Salidas`) en pistas, polígonos y pads fuera de las huellas de la excepción; **≥ 0,6 mm dentro de las huellas U7–U12, R57–R62 y C33–C38 y en sus pads** (nota 1) | BTT a ≤ 15 mm de su borne; los tres pines OUT unidos en la placa (nota 1 de la Tabla 2, p. 4); la pista sale de la huella del BTT por el lado de los pads OUT, sin pasar entre pads | Clase `Salidas` (FAB-03). OUT va de −V_F (≈ −1 V, rueda libre) a +37 V; −57 V solo si faltara el diodo |
+| BUS_24V (tronco desde U1 hasta cada grupo de BTT: tres arriba y dos abajo) | 4,57 A (4,9 A como dato de REL-05) | 2,0 mm o polígono (`Power_In`) | ≥ 0,6 mm (hasta 53 V con JP1 cerrado; IPC-2221 B2) | C45 (arriba) y C46 (abajo) a la entrada de cada grupo | Clase `Power_In` (FAB-03, `alimentacion.md` §8) |
+| BUS_24V en cada BTT (*tab* VS, pad 15) | 4,9 A por un solo canal | Polígono que une los *tabs* del grupo (3 arriba, 2 abajo) | ≥ 0,6 mm | **≥ 300 mm² de cobre en VS por BTT** (cara superior + inferior), de él depende R_thJA = 50 K/W (Fig. 7, p. 10). Vías térmicas en el EP de **0,3 / 0,6 mm** (FAB-02), **ya en la huella** (10 por *tab*, pad 15, con pad en B.Cu y conexión sólida), a un polígono BUS_24V en la cara inferior que pone el layout | El *tab* es VS, **no GND**: las vías no van al plano de GND. Mantener el plano GND continuo bajo las señales analógicas (FAB-04); la franja del borde es zona de potencia. Pasta del EP al 65 % (14 ventanas a 0,10 mm del taladro; vías en la huella; ver `BTT6050-1ERA.md`). |
+| OUT_n (pines 10-12 del BTT → C_OUT → J pin 1) | 1 A; 4,9 A sin daño | **1,2 mm** (ΔT 38 °C a 4,9 A; 16,5 °C a 3,4 A; ≈ 1 °C a 1 A) | **≥ 1 mm** (clase `Salidas`) en pistas, polígonos y pads fuera de las huellas de la excepción; **≥ 0,6 mm dentro de las huellas U7–U11, R57–R61 y C33–C37 y en sus pads** (nota 1) | BTT a ≤ 15 mm de su borne; los tres pines OUT unidos en la placa (nota 1 de la Tabla 2, p. 4); la pista sale de la huella del BTT por el lado de los pads OUT, sin pasar entre pads | Clase `Salidas` (FAB-03). OUT va de −V_F (≈ −1 V, rueda libre) a +37 V; −57 V solo si faltara el diodo |
 | Retorno GND del borne (J pin 2 → plano) | 4,9 A | 1,2 mm o conexión directa al polígono | — | Pad THT unido a GND en las dos caras; con alivio térmico, radios con suma ≥ 1,2 mm (p. ej. 4 × 0,5 mm) o conexión sólida; ≥ 3 vías de 0,3 / 0,6 mm junto al pad | FAB-03 |
-| GND del BTT (pin 3), C_VS | 9 mA | 0,25 mm | 0,2 mm | C_VS (C27–C32) a ≤ 3 mm entre el polígono VS y el pin 3; vía a GND junto al pin 3 | — |
-| C_OUT (C33–C38) | Transitorios | 0,6 mm a OUT, GND corto | ≥ 1 mm de OUT_n a otras redes fuera de la huella; ≥ 0,6 mm entre los pads de C33–C38 (0805: 0,90 mm, nota 1) | Junto al pin 1 del borne, con su vía de GND al lado | ESD y BCI (Tabla 11, p. 48) |
-| D12–D17 (rueda libre, montados) | ≤ 1 A al apagar; impulso ≤ 56 A durante ≈ 60 µs en un corto del cable (§5.3) | Cátodo en la pista OUT_n (1,2 mm); ánodo directo al plano GND | ≥ 1 mm de OUT_n a otras redes fuera de la huella (hueco del SMA entre pads: 1,5 mm) | **Junto al borne**, entre su pin 1 (OUT_n) y el retorno GND del pin 2, para que el lazo de la rueda libre sea diodo–borne–cable–bobina y no pase por la pista del BTT; ≥ 2 vías de 0,3 / 0,6 mm a GND junto al ánodo | Cátodo (banda) = pad 1 (`M7.md`); comprobar el giro en el CPL |
-| R_OL (R57–R62) | ≤ 0,8 mA | 0,25 mm | ≥ 0,6 mm entre sus pads (0805: 0,80 mm; hasta 75 V en la desmagnetización, nota 1); ≥ 1 mm de la pista OUT_n fuera de la huella | Entre el polígono VS y OUT_n, junto al BTT | — |
-| IS_HS (pin 6 del BTT → R_SENSE) | ≤ 4,8 mA | 0,25 mm | ≥ 0,6 mm (hasta 36,7 V) | **R_SENSE (R45–R50) a ≤ 5 mm del pin 6**; tramo lo más corto posible | — |
-| IS1–IS6 (R_SENSE → GPIO4–9) | ≤ 3,3 mA | 0,25 mm | 0,2 mm | **R_IS (R51–R56) y C_IS (C39–C44) junto al pin del módulo**, con su GND al plano junto al módulo | ≤ 2,8 V en régimen. La señal viaja en corriente: la longitud no afecta. Lejos de SW y L1 del *buck* (`mcu.md` §12) |
-| IN1–IN6, OUT_DEN | µA (1,5 mA con el LED) | 0,25 mm | 0,2 mm | **R_PD (R32–R37, R44) junto al GPIO**; **R_IN y R_DEN (R26–R31, R38–R43) junto al BTT** (§6.4, p. 19) | `mcu.md` §12 |
-| LED (D6–D11, R63–R68) | 1,5 mA | 0,25 mm | 0,2 mm | Junto a su borne, visibles desde la cara superior, en la red IN_n (lado del GPIO de R_IN) | Serigrafía con el número de canal |
-| Bornes J4–J9 | 4,9 A | — | — | J4–J6 (canales 1–3) en el borde superior y J7–J9 (4–6) en el inferior, de izquierda a derecha; entrada del cable hacia fuera; pin 1 = OUT_n | REL-06, REL-09, FAB-07, FAB-09 |
+| GND del BTT (pin 3), C_VS | 9 mA | 0,25 mm | 0,2 mm | C_VS (C27–C31) a ≤ 3 mm entre el polígono VS y el pin 3; vía a GND junto al pin 3 | — |
+| C_OUT (C33–C37) | Transitorios | 0,6 mm a OUT, GND corto | ≥ 1 mm de OUT_n a otras redes fuera de la huella; ≥ 0,6 mm entre los pads de C33–C37 (0805: 0,90 mm, nota 1) | Junto al pin 1 del borne, con su vía de GND al lado | ESD y BCI (Tabla 11, p. 48) |
+| D12–D16 (rueda libre, montados) | ≤ 1 A al apagar; impulso ≤ 56 A durante ≈ 60 µs en un corto del cable (§5.3) | Cátodo en la pista OUT_n (1,2 mm); ánodo directo al plano GND | ≥ 1 mm de OUT_n a otras redes fuera de la huella (hueco del SMA entre pads: 1,5 mm) | **Junto al borne**, entre su pin 1 (OUT_n) y el retorno GND del pin 2, para que el lazo de la rueda libre sea diodo–borne–cable–bobina y no pase por la pista del BTT; ≥ 2 vías de 0,3 / 0,6 mm a GND junto al ánodo | Cátodo (banda) = pad 1 (`M7.md`); comprobar el giro en el CPL |
+| R_OL (R57–R61) | ≤ 0,8 mA | 0,25 mm | ≥ 0,6 mm entre sus pads (0805: 0,80 mm; hasta 75 V en la desmagnetización, nota 1); ≥ 1 mm de la pista OUT_n fuera de la huella | Entre el polígono VS y OUT_n, junto al BTT | — |
+| IS_HS (pin 6 del BTT → R_SENSE) | ≤ 4,8 mA | 0,25 mm | ≥ 0,6 mm (hasta 36,7 V) | **R_SENSE (R45–R49) a ≤ 5 mm del pin 6**; tramo lo más corto posible | — |
+| IS1–IS5 (R_SENSE → GPIO4–8) | ≤ 3,3 mA | 0,25 mm | 0,2 mm | **R_IS (R51–R55) y C_IS (C39–C43) junto al pin del módulo**, con su GND al plano junto al módulo | ≤ 2,8 V en régimen. La señal viaja en corriente: la longitud no afecta. Lejos de SW y L1 del *buck* (`mcu.md` §12) |
+| IN1–IN5, OUT_DEN | µA (1,5 mA con el LED) | 0,25 mm | 0,2 mm | **R_PD (R32–R36, R44) junto al GPIO**; **R_IN y R_DEN (R26–R30, R38–R42) junto al BTT** (§6.4, p. 19) | `mcu.md` §12 |
+| LED (D6–D10, R63–R67) | 1,5 mA | 0,25 mm | 0,2 mm | Junto a su borne, visibles desde la cara superior, en la red IN_n (lado del GPIO de R_IN) | Serigrafía con el número de canal |
+| Bornes J4–J8 | 4,9 A | — | — | J4–J6 (canales 1–3) en el borde superior y J7–J8 (4–5) en el inferior, de izquierda a derecha; entrada del cable hacia fuera; pin 1 = OUT_n | REL-06, REL-09, FAB-07, FAB-09 |
 | Todo el bloque | — | — | — | Fuera de la zona de la antena y a ≥ 15 mm de ella (`mcu.md` §12) | MCU-02 |
 
 **Nota 1. Excepción de separación de `Salidas` (VAL-0023-01-01).** FAB-03 pide ≥ 1 mm en `Salidas`, pero las huellas conectadas a OUT_n tienen huecos menores:
 
 | Huella | Hueco de un pad OUT_n a la red vecina | Red vecina | Tensión máxima |
 |---|---|---|---|
-| BTT (U7–U12), `esp-riego:Infineon_PG-TDSO-14…` | 0,735 mm (pads 10-12 al EP) | BUS_24V (VS) | V_DS(AZ) ≤ 75 V en la desmagnetización (Tabla 6, p. 15) |
-| BTT (U7–U12) | 0,62 mm (pads 10 y 12 a los NC 9 y 13) | Sin red (NC) | — (flotantes) |
-| R_OL (R57–R62), `R_0805_2012Metric` | 0,80 mm | BUS_24V | ≤ 75 V |
-| C_OUT (C33–C38), `C_0805_2012Metric` | 0,90 mm | GND | ≤ 57 V (OUT a −57 V en la desmagnetización) |
+| BTT (U7–U11), `esp-riego:Infineon_PG-TDSO-14…` | 0,735 mm (pads 10-12 al EP) | BUS_24V (VS) | V_DS(AZ) ≤ 75 V en la desmagnetización (Tabla 6, p. 15) |
+| BTT (U7–U11) | 0,62 mm (pads 10 y 12 a los NC 9 y 13) | Sin red (NC) | — (flotantes) |
+| R_OL (R57–R61), `R_0805_2012Metric` | 0,80 mm | BUS_24V | ≤ 75 V |
+| C_OUT (C33–C37), `C_0805_2012Metric` | 0,90 mm | GND | ≤ 57 V (OUT a −57 V en la desmagnetización) |
 
-- **Regla para el layout:** separación de `Salidas` ≥ 1 mm en general y una regla propia de **0,6 mm** cuando uno de los dos objetos es un pad de U7–U12, R57–R62 o C33–C38 o está dentro de su patio. La escribe el ingeniero de layout en las reglas de diseño; el DRC no debe tener excepciones manuales.
-- **Justificación eléctrica:** la tensión entre OUT_n y cualquier red vecina es ≤ 75 V (V_DS(AZ) máx.; cota sin la rueda libre, que con D12–D17 montados baja a ≤ 55 V: 53,3 V de Vc + V_F); IPC-2221 B2 (capa externa sin recubrir) pide 0,6 mm hasta 100 V. Los cuatro huecos cumplen (0,62–0,90 mm). Los 1 mm de FAB-03 se mantienen en pistas y polígonos, donde sí caben.
+- **Regla para el layout:** separación de `Salidas` ≥ 1 mm en general y una regla propia de **0,6 mm** cuando uno de los dos objetos es un pad de U7–U11, R57–R61 o C33–C37 o está dentro de su patio. La escribe el ingeniero de layout en las reglas de diseño; el DRC no debe tener excepciones manuales.
+- **Justificación eléctrica:** la tensión entre OUT_n y cualquier red vecina es ≤ 75 V (V_DS(AZ) máx.; cota sin la rueda libre, que con D12–D16 montados baja a ≤ 55 V: 53,3 V de Vc + V_F); IPC-2221 B2 (capa externa sin recubrir) pide 0,6 mm hasta 100 V. Los cuatro huecos cumplen (0,62–0,90 mm). Los 1 mm de FAB-03 se mantienen en pistas y polígonos, donde sí caben.
 - **Alternativa R_OL y C_OUT en 1206 (1,8 mm entre pads): descartada.** No elimina la excepción, porque la impone el BTT (encapsulado fijado por DEC-0003). En C_OUT, además, cambiaría la línea existente C28233 (Basic, compartida con C_VS; hasta SPEC-0037, C513710, compartida con C3 y C8) por una nueva, lo que no mejora el coste (DEC-0007). R_OL queda en 0805 (C17713) por coherencia con la regla.
 - La excepción la fija **DEC-0008** (punto 3), con la condición de cumplir los parámetros de fabricación de la clase de trabajo; `docs/02` v0.5 la recoge en FAB-03.
 
 ## 12. Notas para el firmware (FW-01…FW-04)
 
-- **ADC de IS1–IS6:** GPIO4–9, `attenuation: 6dB`, media de ≥ 16 muestras. I_L = V_ADC / 820 Ω × 1500 (k_ILIS; 1600 por debajo de 0,1 A). Calibración opcional por canal: con un solo canal encendido, k = (LIM_IMON − 10 mA)/I_IS.
+- **ADC de IS1–IS5:** GPIO4–8, `attenuation: 6dB`, media de ≥ 16 muestras. I_L = V_ADC / 820 Ω × 1500 (k_ILIS; 1600 por debajo de 0,1 A). Calibración opcional por canal: con un solo canal encendido, k = (LIM_IMON − 10 mA)/I_IS.
 - **DEN (OUT_DEN, GPIO38):** subirlo solo para leer (≥ 1 ms de espera y lectura), por ejemplo cada 1 s. El hardware aguanta DEN alto de forma continua (§3.2), pero así se reduce la disipación de los canales sin carga.
 - **Umbrales** (válidos con VIN_SENSE ≥ 16,5 V; por debajo, sin diagnóstico). Los de la carga y la suma salen de los límites de uso de §0:
 
@@ -445,58 +445,58 @@ Referencias provisionales: siguen a las de `mcu.md` §11 (U6, R25, C26, D5, J3, 
 | Carga presente en OFF | L | V_ADC < 0,1 V | — | — |
 
 - **Nota sobre la sobrecarga:** con una carga por salida (DEC-0014), el umbral de 450 mV solo tiene que avisar siempre con ≥ 1 A: a 1 A, la lectura mínima es 1 A / 1680 (k + 12 %) × 812 Ω − 10 mV = 473 mV. No avisa por debajo de 0,63 A: I / k_mín × 828 Ω + 10 mV < 450 mV con k − 21 % (interpolado entre 0,5 y 1 A, p. 30). Entre 0,63 y 1 A puede avisar o no; la calibración por canal estrecha la banda. Sustituye a la nota de VAL-0023-01-05 (dos válvulas por canal).
-- **Nota sobre la suma:** el umbral va sobre LIM_IMON y no sobre la suma de las IS (± 12–45 % por canal). La lectura incluye I_GND de los BTT (≤ 54 mA) y las R_OL de los canales apagados (≤ 3,8 mA), que adelantan el aviso. Con JP1 cerrado no hay LIM_IMON: la suma de las IS da solo una estimación (± 25 %).
+- **Nota sobre la suma:** el umbral va sobre LIM_IMON y no sobre la suma de las IS (± 12–45 % por canal). La lectura incluye I_GND de los BTT (≤ 45 mA) y las R_OL de los canales apagados (≤ 3,2 mA), que adelantan el aviso. Con JP1 cerrado no hay LIM_IMON: la suma de las IS da solo una estimación (± 25 %).
 - **Secuencia de carga abierta en OFF** (al empezar cada riego y, con LIM_EN alto, en los canales apagados):
   1. todos los IN a bajo; LIM_EN alto;
   2. esperar ≥ 60 ms (arranque de U1, ≈ 15 ms, más 5τ de R_OL × C_OUT); en un canal recién apagado, además, ≥ 4·L/R de su carga (desmagnetización por la rueda libre, §5.5; ≥ 200 ms si no se conoce) y t_sIS(FAULT_OL_ON_OFF) (P_7.5.23, p. 31). Mientras la carga se desmagnetiza, el canal se lee como «carga presente», no como fallo;
-  3. OUT_DEN alto, esperar ≥ 1 ms y leer IS1–6;
+  3. OUT_DEN alto, esperar ≥ 1 ms y leer IS1–5;
   4. OUT_DEN y, si no riega ningún canal, LIM_EN a bajo.
 - **Corto (LIM_FLT bajo):** todos los IN a bajo → LIM_EN bajo y alto (rearme) → 20 ms → encender uno a uno, 50 ms cada uno, solo los canales que estaban activos, vigilando LIM_FLT. El que dispara queda apagado (aviso). ≤ 5 s (REL-08).
 - **Opción «sin limitador» (JP1 cerrado):** sin LIM_FLT ni LIM_IMON; el corto se identifica por la IS saturada del canal tras el reinicio (`alimentacion.md` Anexo B). Ante una IS saturada con IN alto, apagar IN en la misma lectura (§5.3).
-- **Sin PWM** en IN1–6: solo encendido y apagado (§5.2).
-- **REL-04:** IN1–6 y OUT_DEN con `restore_mode: ALWAYS_OFF` (`mcu.md` Anexo B). Los LED siguen a IN.
+- **Sin PWM** en IN1–5: solo encendido y apagado (§5.2).
+- **REL-04:** IN1–5 y OUT_DEN con `restore_mode: ALWAYS_OFF` (`mcu.md` Anexo B). Los LED siguen a IN.
 
 ## 13. Riesgos y puntos abiertos
 
-1. **Rueda libre (REL-03):** cerrado por DEC-0014. D12–D17 montados: sin límite de inductancia ni medida de la válvula (§5). **Prototipo:** orientación de los diodos en la placa montada (cátodo = banda = pad 1, `M7.md`) y cierre de la válvula al apagar.
+1. **Rueda libre (REL-03):** cerrado por DEC-0014. D12–D16 montados: sin límite de inductancia ni medida de la válvula (§5). **Prototipo:** orientación de los diodos en la placa montada (cátodo = banda = pad 1, `M7.md`) y cierre de la válvula al apagar.
 2. **Impulso de la TVS con JP1 cerrado:** V_ADC ≤ 4,11 V durante el impulso con V_IS = V_S (inyección ≤ 0,8 mA, filtrada). Fuera de ALI-01 y solo sin U1. Aceptado como residual.
 3. **k_ILIS con V_IS alta:** aquí V_IS llega a 8–12 V en funcionamiento normal (con 1,2 kΩ serían < 1,5 V). El datasheet especifica la fuente de corriente hasta V_S − 3,5 V (P_7.5.6), pero mide k_ILIS sin fijar R_IS. **Prototipo:** comparar la lectura a 1 A con el bus a 18 V y a 30 V (diferencia ≤ 3 %).
 4. **Fugas del cable mojado:** la carga abierta en OFF falla con un aislamiento por debajo de 160–400 kΩ (§3.3, §5.4); se vería como «carga presente». La carga abierta en ON lo cubre al regar.
 5. **Stock del BTT6050:** 1 628 (2026-11-12); 10 placas consumen 60. Si baja, la segunda fuente obliga a rehacer *routing* y reparto (§10).
 6. **V_OH del GPIO con el LED:** S garantiza 2,64 V sin carga y lo da típico con 40 mA. Con 1,5 mA el margen de V_IN es ≥ 0,3 V; se comprueba en el prototipo (V_IN ≥ 2,2 V con el LED encendido).
 7. **Umbral de carga abierta en ON (18 mV):** margen de 1,4 mV frente a la carga abierta; la carga mínima de uso (80 mA) se eligió para leer ≥ 18,4 mV en el peor caso. **Prototipo:** (a) V_ADC con 218 Ω en el borne y el bus a 17,5 V (≥ 18,4 mV); (b) con el borne abierto (≤ 17 mV); (c) con la válvula del usuario, R de la bobina tras ≥ 1 h energizada en su arqueta, para comprobar que cumple los límites de §0 (no condiciona el diseño, DEC-0014). Si no hay margen: calibración por canal (§12).
-8. **Excepción de separación de `Salidas` (FAB-03):** 0,6 mm dentro de U7–U12, R57–R62 y C33–C38 (§11, nota 1). Fijada por DEC-0008: la regla se escribe en las reglas de diseño del layout.
-9. **Corto del cable con JP1 cerrado:** el BTT se enclava tras su apagado térmico; cada subida de IN, y cada rearranque por subtensión si la fuente hunde el bus por debajo de V_S(UV) = 3–4,1 V, da un impulso en D12–D17 (≤ 56 A, ≤ 62,5 µs, ≤ 0,098 A²s; §5.3). **Prototipo:** corto al final de 10 m de cable con JP1 cerrado y la fuente de 5 A: contar los impulsos en el diodo (sonda de corriente) desde que sube IN hasta que el firmware lo apaga, comprobar si el bus baja de V_S(UV) y medir la temperatura del diodo.
+8. **Excepción de separación de `Salidas` (FAB-03):** 0,6 mm dentro de U7–U11, R57–R61 y C33–C37 (§11, nota 1). Fijada por DEC-0008: la regla se escribe en las reglas de diseño del layout.
+9. **Corto del cable con JP1 cerrado:** el BTT se enclava tras su apagado térmico; cada subida de IN, y cada rearranque por subtensión si la fuente hunde el bus por debajo de V_S(UV) = 3–4,1 V, da un impulso en D12–D16 (≤ 56 A, ≤ 62,5 µs, ≤ 0,098 A²s; §5.3). **Prototipo:** corto al final de 10 m de cable con JP1 cerrado y la fuente de 5 A: contar los impulsos en el diodo (sonda de corriente) desde que sube IN hasta que el firmware lo apaga, comprobar si el bus baja de V_S(UV) y medir la temperatura del diodo.
 10. **Bobina AC alimentada en continua (válvula instalada, DEC-0011):** disipa V²/R_DC, varias veces lo que en alterna. Es un dato de la válvula, fuera de la placa (fila «Tipo de carga» de §0).
 
 ## 14. Trazabilidad
 
 | Requisito | Pieza o cálculo | Sección |
 |---|---|---|
-| REL-01 | 6 canales U7–U12 BTT6050-1ERA + J4–J9 | §2, §9 |
+| REL-01 | 5 canales U7–U11 BTT6050-1ERA + J4–J8 | §2, §9 |
 | REL-02 | Salida = BUS_24V (≤ 30 V DC); serigrafía «SALIDA = ENTRADA 18-30 V DC» y «SOLO DC, NUNCA 230 V AC» | §8 |
-| REL-03 | Entrada activa alta, V_IN ≥ 2,39 V ≥ 2,0 V (Tabla 10, p. 34). Rueda libre D12–D17 (M7) montada: E en el BTT ≤ 1,5 mJ, sin límite de L; V_RRM 1000 V; I_F(AV) 1 A; corto 0,098 A²s frente a 3,75 A²s (I_FSM); fuga ≤ 50 µA < 84 µA; cierre 2,5–3,7·L/R | §2.2, §5 |
-| REL-04 | R_PD 100 kΩ en IN1–6 y OUT_DEN: ≤ 5 mV | §2.2 |
+| REL-03 | Entrada activa alta, V_IN ≥ 2,39 V ≥ 2,0 V (Tabla 10, p. 34). Rueda libre D12–D16 (M7) montada: E en el BTT ≤ 1,5 mJ, sin límite de L; V_RRM 1000 V; I_F(AV) 1 A; corto 0,098 A²s frente a 3,75 A²s (I_FSM); fuga ≤ 50 µA < 84 µA; cierre 2,5–3,7·L/R | §2.2, §5 |
+| REL-04 | R_PD 100 kΩ en IN1–5 y OUT_DEN: ≤ 5 mV | §2.2 |
 | REL-05 | 1 carga y ≤ 1 A por salida (≥ 30 Ω a 30 V); pista `Salidas` 1,2 mm: ΔT 38 °C a 4,9 A, ≈ 1 °C a 1 A; borne 15 A; retorno GND 1,2 mm | §0, §4.2, §11 |
-| REL-06 | Pin 1 = OUT_n, pin 2 = GND en J4–J9 | §8 |
-| REL-07 | D6–D11 + R63–R68 desde IN_n, 1,5 mA, sin efecto en la carga abierta | §7 |
+| REL-06 | Pin 1 = OUT_n, pin 2 = GND en J4–J8 | §8 |
+| REL-07 | D6–D10 + R63–R67 desde IN_n, 1,5 mA, sin efecto en la carga abierta | §7 |
 | REL-08 | Limitación y apagado térmico del BTT (38 A, ≥ 150 °C, *latch*, p. 21-22) + U1; secuencia de identificación ≤ 5 s; T_J y enclavamiento a 4,57–4,9 A | §4.1, §6, §12 |
-| REL-09 | J4–J6 arriba (canales 1–3), J7–J9 abajo (4–6) | §8, §11 |
+| REL-09 | J4–J6 arriba (canales 1–3), J7–J8 abajo (4–5) | §8, §11 |
 | REL-10 | IS → R_SENSE 10 kΩ → ADC1 6 dB; V_ADC ≤ 2,32 V a 30 V (≤ 2,83 V a 36,7 V) con V_IS = V_S, sin corriente en el pin; R_OL 47 kΩ: 0,64 mA ≤ 1 mA; carga abierta en ON < 18 mV con carga de uso ≥ 80 mA; en OFF, hasta 89 kΩ; avisos de 1 A por salida y de 3,5 A en la suma | §3, §12 |
 | REL-11 | Tabla de límites de uso: tensión, tipo de carga, 1 carga, 1 A, 3,5 A, ≥ 30 Ω, ≥ 80 mA (≤ 218 Ω), ≤ 89 kΩ, fuga ≤ 0,65 mA, cable | §0, §8 |
 | ALI-12, ALI-13 | Suma ≤ 3,5 A como límite de uso; U1 (3,86–4,57 A) no actúa a 3,5 A; aviso por LIM_IMON a > 3,3 A | §0, §12 |
-| FAB-03 | `Power_In` 2,0 mm; `Salidas` 1,2 mm, ≥ 1 mm salvo 0,6 mm dentro de U7–U12, R57–R62 y C33–C38 (DEC-0008); retornos 4,9 A | §11 |
-| FAB-07 | 3 bornes de 2 polos por borde (30,5 mm) | §8 |
+| FAB-03 | `Power_In` 2,0 mm; `Salidas` 1,2 mm, ≥ 1 mm salvo 0,6 mm dentro de U7–U11, R57–R61 y C33–C37 (DEC-0008); retornos 4,9 A | §11 |
+| FAB-07 | 3 bornes de 2 polos en el borde superior (30,5 mm) y 2 en el inferior (20,3 mm) | §8 |
 | FAB-09 | Serigrafía de bornes, tensión, carga máxima por salida y suma | §8 |
 
 ## Anexo A. Datos para las fichas (`hardware/componentes/`, fuera de la zona de ing-esquematicos)
 
 | Ficha | Cambio o dato | LCSC | Datasheet | Pinout | Símbolo / huella |
 |---|---|---|---|---|---|
-| BTT6050-1ERA (actualizar) | «Uso»: U7–U12 en `salidas.kicad_sch`. Añadir: sin R_GND ni zéner en VS (§4.4); vías del EP a BUS_24V (no a GND); BTT6030 con la misma huella pero **distinto pinout**. Ficha revisada en SPEC-0024 (errata de P_7.5.2, vías del EP, stock del 2026-11-10). | C534868 | Rev. 1.00 (local) | Tabla 2, p. 4 | Existentes |
-| WJ500V-5.08-2P (actualizar) | «Uso»: J1 (alimentación) y J4–J9 en `salidas.kicad_sch` (no en `conectores.kicad_sch`); 7 por placa. Ficha corregida en SPEC-0024. | C8465 | Local | Pin 1 = OUT_n / pin 2 = GND | Existentes |
-| KT-0603R | D4, D5 y D6–D11. Ficha propia `KT-0603R.md` (SPEC-0024). Polaridad: ② del datasheet = cátodo = pad 1 (K) de `LED_0603_1608Metric` | C2286 | `datasheets/KT-0603R.pdf` (PDF de LCSC, C2286) | Cátodo = pad 1 (K), ánodo = pad 2 (A) | `Device:LED` / `LED_0603_1608Metric` |
-| M7 (actualizar) | D12–D17, **montados** por DEC-0014 (§5). Ficha `M7.md` (SPEC-0024): «función» y «Uso» pasan de DNP a montado (jr-conformidad, SPEC-0034) | C95872 | `datasheets/M7.pdf` (MDD, Rev. 2025A5) | K (banda) = pad 1, A = pad 2 | `Device:D` / `Diode_SMD:D_SMA` |
+| BTT6050-1ERA (actualizar) | «Uso»: U7–U11 en `salidas.kicad_sch`. Añadir: sin R_GND ni zéner en VS (§4.4); vías del EP a BUS_24V (no a GND); BTT6030 con la misma huella pero **distinto pinout**. Ficha revisada en SPEC-0024 (errata de P_7.5.2, vías del EP, stock del 2026-11-10). | C534868 | Rev. 1.00 (local) | Tabla 2, p. 4 | Existentes |
+| WJ500V-5.08-2P (actualizar) | «Uso»: J1 (alimentación) y J4–J8 en `salidas.kicad_sch` (no en `conectores.kicad_sch`); 7 por placa. Ficha corregida en SPEC-0024. | C8465 | Local | Pin 1 = OUT_n / pin 2 = GND | Existentes |
+| KT-0603R | D4, D5 y D6–D10. Ficha propia `KT-0603R.md` (SPEC-0024). Polaridad: ② del datasheet = cátodo = pad 1 (K) de `LED_0603_1608Metric` | C2286 | `datasheets/KT-0603R.pdf` (PDF de LCSC, C2286) | Cátodo = pad 1 (K), ánodo = pad 2 (A) | `Device:LED` / `LED_0603_1608Metric` |
+| M7 (actualizar) | D12–D16, **montados** por DEC-0014 (§5). Ficha `M7.md` (SPEC-0024): «función» y «Uso» pasan de DNP a montado (jr-conformidad, SPEC-0034) | C95872 | `datasheets/M7.pdf` (MDD, Rev. 2025A5) | K (banda) = pad 1, A = pad 2 | `Device:D` / `Diode_SMD:D_SMA` |
 | Resistencias y condensadores genéricos | C17902, C17713, C23253 (nuevas líneas Basic); el resto, existentes | — | — | — | Oficiales |
 
 ## Anexo B. Etiquetas jerárquicas de la hoja de salidas (para SPEC-0025)
@@ -504,11 +504,11 @@ Referencias provisionales: siguen a las de `mcu.md` §11 (U6, R25, C26, D5, J3, 
 | Etiqueta | Dirección (vista desde la hoja de salidas) | Hoja de origen o destino |
 |---|---|---|
 | BUS_24V | Entrada (alimentación) | Alimentación (salida de U1) |
-| IN1…IN6 | Entrada | MCU (GPIO11, 12, 13, 15, 16, 17) |
+| IN1…IN5 | Entrada | MCU (GPIO11, 12, 13, 15, 16) |
 | OUT_DEN | Entrada | MCU (GPIO38) |
-| IS1…IS6 | Salida | MCU (GPIO4–9, ADC1_CH3–CH8) |
+| IS1…IS5 | Salida | MCU (GPIO4–8, ADC1_CH3–CH7) |
 | GND | Símbolo de alimentación (global) | — |
 
 - La hoja no usa +3V3: los LED se alimentan desde los GPIO.
-- **Redes internas** (n = 1…6): `OUTn` (OUT del BTT, R_OL, C_OUT, cátodo de la rueda libre, J pin 1), `INn_HS` (R_IN → pin 4), `DENn_HS` (R_DEN → pin 5), `ISn_HS` (pin 6 → R_SENSE), `LEDn_A` (R_LED → ánodo del LED).
+- **Redes internas** (n = 1…5): `OUTn` (OUT del BTT, R_OL, C_OUT, cátodo de la rueda libre, J pin 1), `INn_HS` (R_IN → pin 4), `DENn_HS` (R_DEN → pin 5), `ISn_HS` (pin 6 → R_SENSE), `LEDn_A` (R_LED → ánodo del LED).
 - **Conexiones por canal n** (U = U6+n, J = J3+n): IN_n → R(25+n) → `INn_HS` → U pin 4; IN_n → R(31+n) → GND; IN_n → R(62+n) → `LEDn_A` → D(5+n) → GND; OUT_DEN → R(37+n) → `DENn_HS` → U pin 5; U pin 6 → `ISn_HS` → R(44+n) → IS_n; IS_n → R(50+n) → GND y C(38+n) → GND; BUS_24V → U pin 15 (VS), C(26+n) → GND, R(56+n) → `OUTn`; U pines 10, 11, 12 → `OUTn` → C(32+n) → GND, D(11+n) (montado; cátodo en `OUTn`, ánodo en GND) y J pin 1; J pin 2 → GND; U pin 3 → GND. Pines NC (1, 2, 7, 8, 9, 13, 14) con marca de no conexión. OUT_DEN → R44 → GND. C45 y C46 entre BUS_24V y GND.

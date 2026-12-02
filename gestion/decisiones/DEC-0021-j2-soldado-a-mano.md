@@ -2,8 +2,8 @@
 id: DEC-0021
 titulo: J2 (USB-C) fuera del montaje de JLCPCB, soldado a mano por el usuario
 fecha: 2026-11-30
-estado: aceptada
-modificada_por: []
+estado: modificada
+modificada_por: [DEC-0024]
 decide: usuario
 specs: []
 requisitos: [FAB-02, FAB-06]

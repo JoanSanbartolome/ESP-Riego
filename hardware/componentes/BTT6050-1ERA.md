@@ -73,7 +73,7 @@ Tabla 2, p. 4. Símbolo `esp-riego:BTT6050-1ERA`: 15 pines (4 IN, 5 DEN, 6 IS, 3
 |---|---|---|---|---|---|
 | C534868 | Extended | 1 628 | 1–9: 1,2763 · 10–29: 1,165 · 30–99: 1,0947 · 100–499: 1,0227 · 500–999: 0,9916 | 32,84 $ | 65,68 $ |
 
-6 canales por placa (`salidas.md` §9): 60 de 1 628 uds. para 10 placas (3,7 %); margen limitado (el stock bajó de 1 698 el 2026-11-05 a 1 628).
+5 canales por placa en la v3.0 (`salidas.md` §9): 50 de 1 628 uds. para 10 placas (3,1 %; 60 con los 6 de la v2.0); margen limitado (el stock bajó de 1 698 el 2026-11-05 a 1 628).
 
 ## Notas de los assets
 
@@ -85,4 +85,4 @@ El símbolo y la huella se han creado desde el datasheet: no hay versión en la 
 
 ## Uso en el proyecto
 
-DEC-0003. U7–U12 en `salidas.kicad_sch` (un canal por chip, canales 1–6; 3 por borde, REL-09). Principal; sin R_GND ni zéner en VS (§4.4); *tab* a BUS_24V con las vías de la huella.
+DEC-0003. U7–U11 en `salidas.kicad_sch` (un canal por chip, canales 1–5; 3 arriba y 2 abajo, REL-09; U12 era el canal 6 hasta la v2.0). Principal; sin R_GND ni zéner en VS (§4.4); *tab* a BUS_24V con las vías de la huella.

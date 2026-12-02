@@ -1,6 +1,6 @@
 # Bloque de alimentación: entrada, limitador y raíles (SPEC-0017)
 
-**Estado:** propuesta para validación. **Autor:** ing-esquematicos · **Fecha:** 2026-11-05. **Rev. SPEC-0038** (DEC-0018): U4 pasa a AP2114H-3.3TRG1 (§3.9); C3 y C8 siguen en 220 nF 100 V C513710 (§3.13.6; C3, decisión del usuario del 2026-11-23); D1, D2 y D3 pasan a Hongjiacheng (P1: C19077412, C19077586 y C7420364, mismas huellas). **Rev. SPEC-0018** (VAL-0018-01-03/04/05): CIN de U2 con C22, C10 → C28323, C3 → C513710. **Rev. SPEC-0019:** §7 y §8 con las piezas y huellas de SPEC-0018 (VAL-0018-02-04) y los cambios de compra de DEC-0007. **Rev. SPEC-0028:** I_GND de los BTT en §4, §10.7 cerrado y alternativa de F1 (0453010.MR). **Rev. SPEC-0034:** §1, la carga de salidas pasa a límite de uso de la suma (DEC-0014). **Rev. SPEC-0032:** §3.2, I²t del TA10 como en la ficha (VAL-0028-01-05); presupuesto de toda la placa en `arquitectura.md` §2.
+**Estado:** propuesta para validación. **Autor:** ing-esquematicos · **Fecha:** 2026-11-05. **Rev. SPEC-0044** (2026-12-02, DEC-0023): v3.0 con 5 salidas; §4 con 5 BTT (la entrada y el limitador no cambian). **Rev. SPEC-0038** (DEC-0018): U4 pasa a AP2114H-3.3TRG1 (§3.9); C3 y C8 siguen en 220 nF 100 V C513710 (§3.13.6; C3, decisión del usuario del 2026-11-23); D1, D2 y D3 pasan a Hongjiacheng (P1: C19077412, C19077586 y C7420364, mismas huellas). **Rev. SPEC-0018** (VAL-0018-01-03/04/05): CIN de U2 con C22, C10 → C28323, C3 → C513710. **Rev. SPEC-0019:** §7 y §8 con las piezas y huellas de SPEC-0018 (VAL-0018-02-04) y los cambios de compra de DEC-0007. **Rev. SPEC-0028:** I_GND de los BTT en §4, §10.7 cerrado y alternativa de F1 (0453010.MR). **Rev. SPEC-0034:** §1, la carga de salidas pasa a límite de uso de la suma (DEC-0014). **Rev. SPEC-0032:** §3.2, I²t del TA10 como en la ficha (VAL-0028-01-05); presupuesto de toda la placa en `arquitectura.md` §2.
 **Requisitos:** ALI-01…ALI-13, REL-04, REL-08 (parte del limitador), §6 de `docs/02` v0.4; DEC-0003, DEC-0004, DEC-0006 (UVLO a 13,5 V, coste del limitador y puente JP1); estudio de salidas S2–S4.
 **Precios y stock:** LCSC, consulta del 2026-11-05 (`wmsc.lcsc.com/.../product/detail?productCode=…`). El tipo Basic/Extended y el stock de montaje los confirma jr-conformidad (SPEC-0018).
 
@@ -433,18 +433,18 @@ La tolerancia del datasheet está medida con V_IN − V_OUT = 1 V (p. 7). En un 
 
 - **Serigrafía y documentación** (DEC-0006): junto a JP1, «JP1: abierto = limitador · cerrado = sin limitador». Detalle de lo que se pierde en el README de `hardware/v2`.
 
-## 4. Presupuesto de potencia (6 salidas activas)
+## 4. Presupuesto de potencia (5 salidas activas; v3.0)
 
 | Raíl | Carga | Corriente de diseño | Capacidad | Margen |
 |---|---|---|---|---|
-| **24 V (borne)** | Salidas: 3,5 A (carga instalada máx.; tope del limitador 4,57 A) + I_GND de los 6 BTT6050 (≤ 54 mA) + lógica 0,18 A + U1, divisores y zéner (2,3 mA) | **3,74 A** normal; **4,77 A** con el limitador en su máximo | Fuente: sobrecarga a ≥ 5,14 A · F1: 7,2 A (derating) · Q1: 50 A · J1: 15 A | 0,37 A (7,2 %) sobre la fuente en el peor caso |
+| **24 V (borne)** | Salidas: 3,5 A (carga instalada máx.; tope del limitador 4,57 A) + I_GND de los 5 BTT6050 (≤ 45 mA) + lógica 0,18 A + U1, divisores y zéner (2,3 mA) | **3,73 A** normal; **4,77 A** con el limitador en su máximo | Fuente: sobrecarga a ≥ 5,14 A · F1: 7,2 A (derating) · Q1: 50 A · J1: 15 A | 0,37 A (7,2 %) sobre la fuente en el peor caso |
 | **5 V** (U2 → U3) | 3,3 V: 0,45 A + 5 V de la expansión: 0,30 A | **0,75 A** | U2: 2 A (ALI-05 ≥ 1,5 A) · U3: 2,5 A | 2,7× |
 | **3,3 V** (U4) | ESP32-S3-WROOM-1: 355 mA de pico (802.11b, 20,5 dBm; WROOM-1 v1.8 tabla 6-4, p. 28) + SHT4x, LED, *pull-ups*, LED de estado y de canal (≈ 45 mA) + 3,3 V de la expansión (≤ 50 mA) | **0,45 A** | U4: ≥ 1,0 A (AP2114 p. 12) | 2,2× |
 
 Corriente del bus BUS_24V (SPEC-0028, propuesta de SPEC-0023):
 
-- **I_GND de los *high-side*:** 9 mA máx. por BTT6050 en ON (P_4.2.5, p. 8; `salidas.md` §4.4 y §6) × 6 = **54 mA**. Sale del bus por VS y vuelve a GND por el chip, así que pasa por U1 y cuenta en su umbral.
-- **Normal:** 3,5 A + 0,054 A = **3,554 A** por U1, frente al mínimo de la banda, 3,86 A (§3.13.2): margen **0,31 A (7,9 %)**; U1 no actúa con la carga instalada máxima. En el borne: 3,554 + 0,18 + 0,0023 = **3,74 A**.
+- **I_GND de los *high-side*:** 9 mA máx. por BTT6050 en ON (P_4.2.5, p. 8; `salidas.md` §4.4 y §6) × 5 = **45 mA** (54 mA con los 6 de la v2.0). Sale del bus por VS y vuelve a GND por el chip, así que pasa por U1 y cuenta en su umbral.
+- **Normal:** 3,5 A + 0,045 A = **3,545 A** por U1, frente al mínimo de la banda, 3,86 A (§3.13.2): margen **0,32 A (8,2 %)**; U1 no actúa con la carga instalada máxima. En el borne: 3,545 + 0,18 + 0,0023 = **3,73 A**.
 - **Peor caso:** sin cambio. U1 limita la suma (salidas + I_GND) a ≤ 4,57 A; con la lógica a su tope de ALI-12 (4,8 W / 24 V = 0,20 A) son **4,77 A** frente a ≥ 5,14 A de la fuente: **0,37 A (7,2 %)**.
 
 Potencia de la lógica en la entrada (ALI-12, §6):

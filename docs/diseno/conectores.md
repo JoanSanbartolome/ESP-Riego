@@ -1,6 +1,6 @@
 # Bloque de conectores: expansión EXP-02, pulsadores EXP-03 y taladros (SPEC-0031)
 
-**Autor:** ing-diseno · **Fecha:** 2026-11-15 (paso 1: §1; paso 4: el resto).
+**Autor:** ing-diseno · **Fecha:** 2026-11-15 (paso 1: §1; paso 4: el resto). **Rev. SPEC-0044** (2026-12-02, DEC-0023): v3.0 con 5 pulsadores (SW3–SW7, P0–P4; P5–P7 de U18 sin conectar) y 4 polos en el borde inferior.
 **Requisitos:** EXP-02, EXP-03, EXP-04 (conector), AMB-03, FAB-07, FAB-08, KIC-02; además REL-04, REL-08, FW-04, MCU-05 y AMB-01.
 **Decisiones:** DEC-0011 (sin entrada de pulsos; pulsadores), DEC-0012 (D9: expansión I²C con TCA9535 + ADS1115; conector de `viabilidad-expansion.md` §10) y DEC-0013 (pulsadores con TCA9554).
 **Hoja:** `hardware/v2/conectores.kicad_sch` (A3). **Campos y stock:** `hardware/componentes/campos-conectores.csv` y `stock-conectores.csv` (JLCPCB, 2026-11-15).
@@ -15,7 +15,7 @@ GPIO48 I2C_EXP_SCL ─ R74 100 ─┴─ R72 2,2 k a +3V3_EXP ─ U16 I/O2 ─�
 GPIO35 EXP_INT ─┬─ R77 10 k a +3V3, FAULT de U14 y U15 ─ R75 470 ─ U17 I/O1 ─ J10-9
 GPIO36 EXP_EN ──┴─ R78 100 k a GND ─────────────────── R76 470 ─ U17 I/O2 ─ J10-10
                                      J10-2, 4, 6, 8 = GND · U16 VBUS = +3V3_EXP · U17 VBUS = +5V_EXP
-GPIO41/42 (bus de la placa, R24/R25) ─ U18 TCA9554 (0x20) ─ P0…P5 ─ SW3…SW8 a GND (salidas 1…6)
+GPIO41/42 (bus de la placa, R24/R25) ─ U18 TCA9554 (0x20) ─ P0…P4 ─ SW3…SW7 a GND (salidas 1…5); P5–P7 sin conectar
 GPIO39 BTN_INT ─ R79 10 k a +3V3 ─ INT de U18 · C52 en VDD de U18
 ```
 
@@ -29,7 +29,7 @@ GPIO39 BTN_INT ─ R79 10 k a +3V3 ─ INT de U18 · C52 en VDD de U18
 | Serie y *pull-ups* | R71–R78 | 2,2 kΩ, 100 Ω, 470 Ω, 10 kΩ y 100 kΩ, Basic | — | EXP-02, REL-04 |
 | Expansor de los pulsadores | U18 | TI TCA9554PWR, 0x20 (C477924 · Extended) | TI PCA9554PWR (C2873588), misma huella | EXP-03 |
 | *Pull-up* de INT y desacoplo | R79, C52 | 10 kΩ (C25804), 100 nF (C14663), Basic | — | EXP-03 |
-| Pulsadores | SW3–SW8 | XKB TS-1187A-B-A-B (C318884 · Basic; línea de SW1/SW2) | TS-1187A-C-E-B (C318887) | EXP-03 |
+| Pulsadores | SW3–SW7 | XKB TS-1187A-B-A-B (C318884 · Basic; línea de SW1/SW2) | TS-1187A-C-E-B (C318887) | EXP-03 |
 | Taladros M3 | H1–H4 | `MountingHole_3.2mm_M3_Pad_Via`, fuera del BOM | — | FAB-08 |
 
 Resultados clave:
@@ -52,10 +52,10 @@ Restricciones de layout (filas para `docs/diseno/restricciones.csv`; justificaci
 | I2C_EXP_SDA / SCL (GPIO47/48 → R73/R74) y EXP_SDA_J / EXP_SCL_J (→ U16 → J10-5/7) | 3 mA | 0,2 mm | ≥ 0,5 mm a redes de 24 V | U16 a ≤ 5 mm de J10; R71–R74 entre U16 y el módulo, junto a J10; sobre plano de GND continuo | Lejos de `Salidas` y del nodo SW del buck |
 | EXP_INT / EXP_EN (GPIO35/36 → R75/R76) y EXP_INT_J / EXP_EN_J (→ U17 → J10-9/10) | < 1 mA | 0,2 mm | 0,2 mm | U17 a ≤ 5 mm de J10; R77, R78 y los FAULT de U14/U15 en el lado del MCU de R75/R76 | — |
 | GND de J10 (pines 2, 4, 6 y 8) | 0,35 A | — | — | Cada pin con su vía al plano | Retorno de la lógica, no de potencia |
-| J10 | — | — | ≥ 2,5 mm de patio a J1 y a J7 | Borde inferior, entre J1 y J7–J9 (FAB-07); ranura de la guía hacia el borde | Que la brida del cable no tape los bornes |
+| J10 | — | — | ≥ 2,5 mm de patio a J1 y a J7 | Borde inferior, entre J1 y J7–J8 (FAB-07); ranura de la guía hacia el borde | Que la brida del cable no tape los bornes |
 | H1–H4 | — | — | Sin piezas ni cobre de otras redes en Ø 8 mm (cabeza M3 y arandela) | Centro a 4 mm de los dos bordes de su esquina; 8 mm de cada borde reservados por esquina | FAB-08; anillo sin red (§4) |
-| SW3–SW8 | — | — | ≥ 6 mm de cada tecla a piezas de más de 5 mm de alto | Fila en el **centro** de la placa, de izquierda a derecha salidas 1–6, paso 12,7 mm (mínimo 10,16), serigrafía «1»…«6» | EXP-03, FAB-07; solo se alcanzan con la caja abierta |
-| BTN1–BTN6 | µA | 0,2 mm | 0,2 mm | U18 a ≤ 10 mm de la fila; pistas ≤ 40 mm sobre plano de GND | Entradas con *pull-up* interno de 100 kΩ: cortas y lejos del nodo SW del buck |
+| SW3–SW7 | — | — | ≥ 6 mm de cada tecla a piezas de más de 5 mm de alto | Fila en el **centro** de la placa, de izquierda a derecha salidas 1–5, paso 12,7 mm (mínimo 10,16), serigrafía «1»…«5» | EXP-03, FAB-07; solo se alcanzan con la caja abierta |
+| BTN1–BTN5 | µA | 0,2 mm | 0,2 mm | U18 a ≤ 10 mm de la fila; pistas ≤ 40 mm sobre plano de GND | Entradas con *pull-up* interno de 100 kΩ: cortas y lejos del nodo SW del buck |
 | I2C_SDA / SCL (rama hasta U18) | ≤ 0,7 mA | 0,25 mm | 0,2 mm | Rama del bus de la placa (R24/R25 en MCU) hasta U18; ≤ 10 cm de pista añadida | C_bus total ≤ 70 pF a 100 kHz (§3.3) |
 | +3V3 de U18 y BTN_INT | < 1 mA | 0,25 mm | 0,2 mm | C52 a ≤ 2 mm del pin 16 de U18; R79 junto a U18 | — |
 
@@ -77,7 +77,7 @@ Fuentes:
 - **TS:** `hardware/componentes/TS-1187A-B-A-B.md`: 50 mA y 12 V; contacto ≤ 100 mΩ.
 - **Precios:** `jlc.py`, 2026-11-15, tramo de la cantidad real. *Economic PCBA*: 3,07 $ por pieza Extended distinta y pedido; 0,0016 $ por unión SMT (`viabilidad-expansion.md` §6). Ninguna pieza Extended de este apartado es «preferida».
 
-## 1. Lectura de los 6 pulsadores (EXP-03): comparación del paso 1
+## 1. Lectura de los pulsadores (EXP-03): comparación del paso 1 (v2.0, con 6)
 
 > **Decidido (DEC-0013, 2026-11-15): opción B'', TCA9554PWR.** El esquema elegido está en §3. La comparación del paso 1 se conserva con una corrección del paso 3: el TCA9554 **sí** lleva *pull-up* interno de 100 kΩ en cada E/S (SCPS233E pp. 16 y 25); la comparación lo confundió con el TCA9534. B'' queda sin los 6 *pull-ups* externos y con el coste corregido en §1.5–1.6.
 
@@ -133,7 +133,7 @@ Fuentes:
 3. arranca desarmado y se arma en reposo;
 4. con el primer nivel estable tras el reposo, conmuta el *switch* del canal (un `script` con parámetro), y se desarma.
 
-Hay que bajar el *log* de `sensor` a `INFO` para que 100 lecturas por segundo no llenen el registro. ADC1 funciona con el Wi-Fi activo (S §4.2.2.1, p. 59). Las lecturas de IS1–IS6, VIN_SENSE y LIM_IMON comparten el ADC1 sin conflicto: ESPHome las hace de una en una.
+Hay que bajar el *log* de `sensor` a `INFO` para que 100 lecturas por segundo no llenen el registro. ADC1 funciona con el Wi-Fi activo (S §4.2.2.1, p. 59). Las lecturas de IS1–IS5, VIN_SENSE y LIM_IMON comparten el ADC1 sin conflicto: ESPHome las hace de una en una.
 
 **Pines:** usa GPIO10. Quedan **GPIO18, 37 y 39**; GPIO37 sigue disponible para un DSEL. Se pierde la reserva de ADC1; con la BTT6030 se liberarían 3 canales (`mcu.md` §9.2).
 
@@ -147,7 +147,7 @@ Hay que bajar el *log* de `sensor` a `INFO` para que 100 lecturas por segundo no
 **Esquema:**
 
 - **TI PCA9554PWR** (8 E/S, TSSOP-16) junto a la fila de pulsadores, con A2–A0 a GND, dirección **0x20**. No choca con el SHT40 (0x44), que es lo único que hay en ese bus.
-- P0–P5: un pulsador cada una, a GND. Los *pull-ups* internos de 100 kΩ (PCA p. 15) evitan resistencias externas. P6 y P7, sin conectar: también llevan *pull-up* interno.
+- P0–P4 (v3.0; P0–P5 con 6 salidas): un pulsador cada una, a GND. Los *pull-ups* internos de 100 kΩ (PCA p. 15) evitan resistencias externas. P5, P6 y P7, sin conectar: también llevan *pull-up* interno.
 - 100 nF en VCC.
 - **INT** (drenador abierto, PCA p. 1) a **GPIO39**, con 10 kΩ a +3V3: es una de las dos funciones que admite ese pin, y su WPU no estorba.
 
@@ -287,7 +287,7 @@ Ecuaciones (1)–(3) de SLVS841G, pp. 16–17 (la (1), I_OS máx., en la p. 16; 
 
 - **U18 TI TCA9554PWR** (C477924), TSSOP-16, alimentado de +3V3 con C52 100 nF junto a VDD (16). SDA (15) y SCL (14) al bus de la placa (`I2C_SDA`/`I2C_SCL`, GPIO41/42; *pull-ups* R24/R25 de la hoja MCU, sin duplicar).
 - **A2–A0 (3, 2, 1) a GND → dirección 0x20** (TCA p. 19). En el bus de la placa solo está el SHT40 (0x44): sin choque. El TCA9535 del módulo también usa 0x20–0x27, pero va en el bus de expansión.
-- **P0–P5 (4, 5, 6, 7, 9 y 10) → SW3–SW8, de la E/S a GND**: SW3 = salida 1 … SW8 = salida 6 (redes BTN1–BTN6). Cada E/S configurada como entrada tiene un *pull-up* interno de 100 kΩ típ. (TCA p. 16; p. 25: «*no need for an external pull-up*»). P6 y P7 (11, 12) sin conectar: su *pull-up* interno las mantiene en un nivel definido.
+- **P0–P4 (4, 5, 6, 7 y 9) → SW3–SW7, de la E/S a GND**: SW3 = salida 1 … SW7 = salida 5 (redes BTN1–BTN5). Cada E/S configurada como entrada tiene un *pull-up* interno de 100 kΩ típ. (TCA p. 16; p. 25: «*no need for an external pull-up*»). P5, P6 y P7 (10, 11, 12) sin conectar: su *pull-up* interno las mantiene en un nivel definido (TCA p. 16 y p. 25). P5 llevaba SW8 (salida 6) hasta la v2.0 (DEC-0023).
 - **INT (13) → BTN_INT → GPIO39**, con **R79 10 kΩ a +3V3**. INT es de drenador abierto: es una de las funciones que admite GPIO39 (`mcu.md` §9.1), y su WPU de 45 kΩ queda en paralelo con R79 sin efecto.
 - Al encender, las E/S del TCA9554 son entradas (TCA p. 1). Los pulsadores no actúan sobre las salidas sin el firmware.
 
@@ -321,15 +321,15 @@ Datos: placa de 100 × 70 mm (hasta SPEC-0037; FAB-08 pasa a 100 × 100 mm con D
 | Borde | Contenido (FAB-07) | Suma | Útil | Margen |
 |---|---|---|---|---|
 | Superior | J4–J6 (salidas 1–3): 3 × 10,66 mm de patio (cuerpos de 10,16 mm) + 2 huecos de 1 mm | **34,0 mm** | 84 mm | 50 mm |
-| Inferior | J1 (entrada, 10,66) + 2,5 + J10 (21,36; cuerpo de 20,35 ± 0,40) + 2,5 + J7–J9 (salidas 4–6, 3 × 10,66) + 2 huecos de 1 mm | **71,0 mm** | 84 mm | 13 mm |
+| Inferior | J1 (entrada, 10,66) + 2,5 + J10 (21,36; cuerpo de 20,35 ± 0,40) + 2,5 + J7–J8 (salidas 4–5, 2 × 10,66) + 1 hueco de 1 mm (4 polos de salida; v3.0, DEC-0023) | **59,3 mm** | 84 mm | 24,7 mm (13 mm con J9 en la v2.0) |
 | Lateral de la antena | U5 con la antena fuera del borde (*keepout* de 21 mm de ancho, `mcu.md` §12) + ≥ 15 mm de objetivo hasta J2 + J2 USB-C (≈ 9 mm) | ≈ 45 mm | 54 mm | ≈ 9 mm |
 | Lateral opuesto | Isla del SHT40 (≈ 12 mm, `sensores.md` §6) | ≈ 12 mm | 54 mm | ≈ 42 mm |
 
-- **Inferior:** los 2,5 mm a cada lado de J10 separan las señales del conector de los bornes de 24 V y dejan sitio a la brida. El orden J1 · J10 · J7–J9 es el de `viabilidad-expansion.md` §10.7; el *floorplan* puede cambiarlo si así acorta BUS_24V.
+- **Inferior:** los 2,5 mm a cada lado de J10 separan las señales del conector de los bornes de 24 V y dejan sitio a la brida. El orden J1 · J10 · J7–J8 es el de `viabilidad-expansion.md` §10.7; el *floorplan* puede cambiarlo si así acorta BUS_24V.
 - **Laterales:** USB-C y antena pueden ir en laterales distintos (el USB-C cabe también junto a la isla del sensor). Lo decide el *floorplan*; los dos repartos caben.
 - Esta cifra del borde inferior sustituye a la estimación de `estudio-salidas.md` §1.8.
 
-**Centro:** la fila SW3–SW8 a 12,7 mm de paso mide 5 × 12,7 + 7,5 = 71 mm (con el mínimo de 10,16 mm, 58 mm) y cabe en los 84 mm entre las zonas de los taladros. Va en la franja central, entre las dos bandas de bornes y *high-side*, por donde también pasan el bus de 24 V y los planos (DEC-0011): los pulsadores son SMD en la cara superior y el bus puede ir por la inferior bajo ellos. U18 va junto a la fila.
+**Centro:** la fila SW3–SW7 a 12,7 mm de paso mide 5 × 12,7 + 7,5 = 71 mm (con el mínimo de 10,16 mm, 58 mm) y cabe en los 84 mm entre las zonas de los taladros. Va en la franja central, entre las dos bandas de bornes y *high-side*, por donde también pasan el bus de 24 V y los planos (DEC-0011): los pulsadores son SMD en la cara superior y el bus puede ir por la inferior bajo ellos. U18 va junto a la fila.
 
 ## 5. Restricciones de layout: justificación
 
@@ -338,9 +338,9 @@ La tabla está en §0.
 - **+5V_EXP y +3V3_EXP:** los anchos cubren el límite máximo de U14 y U15 (0,44 y 0,15 A) dentro de la clase `Default`; 0,3 mm en +5V_EXP por margen. C48/C49 entre IN y GND, junto al pin (TPS p. 25).
 - **ILIM:** el límite depende de la corriente por R_ILIM; una pista corta evita acoplamientos (TPS p. 25).
 - **I²C de expansión y ESD:** U16/U17 a ≤ 5 mm de J10 para que la descarga no recorra la placa; 0,5 mm a 24 V por la capacidad del cable y la tensión del bus (`viabilidad-expansion.md` §10.7).
-- **J10:** en el borde inferior, entre la entrada y los bornes 4–6 (FAB-07), con la ranura hacia fuera para que el cable salga por el borde.
+- **J10:** en el borde inferior, entre la entrada y los bornes 4–5 (FAB-07), con la ranura hacia fuera para que el cable salga por el borde.
 - **Taladros:** §4.
-- **Pulsadores:** paso de 12,7 mm para pulsar uno sin tocar el vecino (tecla de Ø 2 mm); 6 mm hasta piezas altas (bornes de 14 mm, condensadores de granel) para el dedo. BTN1–BTN6 son entradas de alta impedancia (100 kΩ): cortas, sobre plano y lejos del nodo SW del buck.
+- **Pulsadores:** paso de 12,7 mm para pulsar uno sin tocar el vecino (tecla de Ø 2 mm); 6 mm hasta piezas altas (bornes de 14 mm, condensadores de granel) para el dedo. BTN1–BTN5 son entradas de alta impedancia (100 kΩ): cortas, sobre plano y lejos del nodo SW del buck.
 - **Rama I²C hasta U18:** fija el C_bus de §3.3.
 
 ## 6. Símbolos, huellas y modelos 3D
@@ -351,7 +351,7 @@ La tabla está en §0.
 | U16, U17 | `Power_Protection:USBLC6-2SC6` | `Package_TO_SOT_SMD:SOT-23-6` | Oficial |
 | U18 | `Interface_Expansion:TCA9554PW` | `Package_SO:TSSOP-16_4.4x5mm_P0.65mm` | Oficial |
 | J10 | `Connector_Generic:Conn_02x05_Odd_Even` | `Connector_IDC:IDC-Header_2x05_P2.54mm_Horizontal` | Oficial (SPEC-0038) |
-| SW3–SW8 | `Switch:SW_Push` | `esp-riego:SW_Push_1P1T_XKB_TS-1187A` | Propio (SPEC-0021) |
+| SW3–SW7 | `Switch:SW_Push` | `esp-riego:SW_Push_1P1T_XKB_TS-1187A` | Propio (SPEC-0021) |
 | R, C | `Device:R`, `Device:C` | `R_0603_1608Metric`, `C_0603_1608Metric` | Oficial |
 | H1–H4 | `Mechanical:MountingHole` | `MountingHole:MountingHole_3.2mm_M3_Pad_Via` | — (fuera del BOM) |
 
@@ -385,7 +385,7 @@ La tabla está en §0.
 | Requisito | Pieza o cálculo | Sección |
 |---|---|---|
 | EXP-02 | J10 BH254R-10P con I²C (GPIO47/48), EXP_INT (35), EXP_EN (36), +3V3_EXP (U15, ≤ 50 mA), +5V_EXP (U14, ≤ 0,30 A) y GND; ESD U16/U17 | §2 |
-| EXP-03 | SW3–SW8 leídos por U18 TCA9554 (0x20) en el bus de la placa, INT en GPIO39 (DEC-0013); fila en el centro | §1, §3, §4 |
+| EXP-03 | SW3–SW7 leídos por U18 TCA9554 (0x20) en el bus de la placa, INT en GPIO39 (DEC-0013); fila en el centro | §1, §3, §4 |
 | EXP-04 | Conector fijado con el informe de SPEC-0006 (arquitectura 1, DEC-0012) | §2 |
 | AMB-03 | Sonda externa opcional en el bus de expansión: +3V3_EXP, SDA y SCL en J10 | §2.2 |
 | FAB-07 | Bornes y J10 en los bordes superior e inferior; laterales para antena, USB-C y sensor; pulsadores en el centro | §4 |
@@ -409,6 +409,6 @@ La tabla está en §0.
 | EXP_EN | Entrada | MCU (GPIO36) | `/EXP_EN` = {U5-29, R76-1, R78-1} |
 | +5V, +3V3, GND | Símbolos de alimentación globales | — | — |
 
-- **Redes internas:** +5V_EXP {U14-6, C50-1, J10-1, U17-5}; +3V3_EXP {U15-6, C51-1, J10-3, R71-1, R72-1, U16-5}; EXP_SDA_J {J10-5, R71-2, R73-2, U16-1, U16-6}; EXP_SCL_J {J10-7, R72-2, R74-2, U16-3, U16-4}; EXP_INT_J {J10-9, R75-2, U17-1, U17-6}; EXP_EN_J {J10-10, R76-2, U17-3, U17-4}; ILIM_5V {U14-5, R69-1}; ILIM_3V3 {U15-5, R70-1}; BTN1…BTN6 {SWn-1, U18 P0…P5}. U18-11 y U18-12 sin conectar.
+- **Redes internas:** +5V_EXP {U14-6, C50-1, J10-1, U17-5}; +3V3_EXP {U15-6, C51-1, J10-3, R71-1, R72-1, U16-5}; EXP_SDA_J {J10-5, R71-2, R73-2, U16-1, U16-6}; EXP_SCL_J {J10-7, R72-2, R74-2, U16-3, U16-4}; EXP_INT_J {J10-9, R75-2, U17-1, U17-6}; EXP_EN_J {J10-10, R76-2, U17-3, U17-4}; ILIM_5V {U14-5, R69-1}; ILIM_3V3 {U15-5, R70-1}; BTN1…BTN5 {SWn-1, U18 P0…P4}. U18-10, U18-11 y U18-12 sin conectar.
 - **En la hoja:** las etiquetas y los símbolos de alimentación van en el extremo de los pines, sin cables (SPEC-0028): EN e IN de U14 y de U15 llevan cada uno su +5V o +3V3, y los GND 2-4-6-8 de J10 (J10 está girado 180°: pares a la izquierda) y A0-A1-A2 de U18, su GND, girados hacia fuera del pin. La hoja se regenera con `hoja.py extraer` + `generar`, y esta tabla se comprueba con `hoja.py netlist hardware/v2 --plan docs/diseno/conectores.md --seccion "Anexo A"`.
 - **En la raíz:** la hoja «Conectores» tiene los 7 pines en su borde izquierdo, unidos con etiquetas locales a los de la hoja MCU y, en I2C_SDA/SCL, también a los de Sensores. En la hoja MCU, `EXP_IO2` pasa a `EXP_EN` (salida) y el pin de GPIO37 a `BTN_INT` (entrada, GPIO39); GPIO37 queda sin conectar. Se quitaron las 5 no conexiones provisionales de la hoja MCU. La PCB se ha resincronizado: `/MCU/EXP_IO2` → `/EXP_EN` y U5-32 pasa a `/BTN_INT`; U5-30 (GPIO37) queda sin red.

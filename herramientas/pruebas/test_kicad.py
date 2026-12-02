@@ -64,12 +64,18 @@ def tearDownModule():
     shutil.rmtree(TMP, ignore_errors=True)
 
 
+def reglas_v2_0():
+    """Reglas de colocación de la placa de 6 salidas (etiqueta V2_SEIS_SALIDAS): las colocaciones b2, b3 y b4 y las
+    PCB anteriores a la v3.0 llevan el canal 6 (U12, J9), y desde SPEC-0044 las reglas vigentes son las de 5 canales."""
+    return de_commit(V2_SEIS_SALIDAS, "docs/diseno/colocacion-reglas.csv")
+
+
 def reglas_sin_j10():
-    """Reglas de colocación sin B04 y B07 (J10 horizontal al ras, DEC-0017): hardware/v2 lleva aún la huella vertical
-    de J10, así que las colocaciones de los pasos 1-5 se evalúan sin esas dos reglas (SPEC-0037, paso 6)."""
+    """Reglas de colocación de la v2.0 sin B04 y B07 (J10 horizontal al ras, DEC-0017): hardware/v2 llevaba aún la
+    huella vertical de J10, así que las colocaciones de los pasos 1-5 se evalúan sin esas dos reglas (SPEC-0037, paso 6)."""
     destino = TMP / "reglas_sin_j10.csv"
     if not destino.exists():
-        filas = (REPO / "docs" / "diseno" / "colocacion-reglas.csv").read_text(encoding="utf-8").splitlines()
+        filas = reglas_v2_0().read_text(encoding="utf-8").splitlines()
         destino.write_text("\n".join(f for f in filas if not f.startswith(("B04;", "B07;"))) + "\n", encoding="utf-8")
     return destino
 
@@ -87,24 +93,29 @@ def de_commit(commit, ruta):
 
 V2_J10_VERTICAL = "d0705a7"   # último commit de hardware/v2 antes de SPEC-0038 (J10 BH254V-10P, huella vertical)
 V2_ANTES_B4 = "c362082"       # último commit de hardware/v2 antes de SPEC-0040 (100 × 70 mm, sin colocar)
+V2_SEIS_SALIDAS = "v2.0"      # etiqueta de la placa de 6 salidas, antes de la v3.0 (SPEC-0044, DEC-0023)
 
 
-def v2_j10_vertical():
-    """Copia de hardware/v2 tal como estaba en V2_J10_VERTICAL, con las librerías de la copia de la batería al lado:
-    las colocaciones b2 y b3 de SPEC-0037 se hicieron con J10 vertical, y desde SPEC-0038 hardware/v2 lo lleva
-    horizontal (sus patios ya no son los mismos)."""
-    destino = TMP / f"v2-{V2_J10_VERTICAL}" / "v2"
+def v2_de(commit):
+    """Copia de hardware/v2 tal como estaba en un commit o etiqueta, con las librerías de la copia de la batería al lado."""
+    destino = TMP / f"v2-{commit}" / "v2"
     if not destino.exists():
-        r = subprocess.run(["git", "-C", str(REPO), "ls-tree", "-r", "--name-only", V2_J10_VERTICAL, "hardware/v2"],
+        r = subprocess.run(["git", "-C", str(REPO), "ls-tree", "-r", "--name-only", commit, "hardware/v2"],
                            capture_output=True, text=True)
         if r.returncode or not r.stdout.strip():
-            raise RuntimeError(f"git ls-tree {V2_J10_VERTICAL} hardware/v2: {r.stderr.strip()}")
+            raise RuntimeError(f"git ls-tree {commit} hardware/v2: {r.stderr.strip()}")
         for ruta in r.stdout.split():
             archivo = destino / Path(ruta).relative_to("hardware/v2")
             archivo.parent.mkdir(parents=True, exist_ok=True)
-            archivo.write_bytes(de_commit_bytes(V2_J10_VERTICAL, ruta))
+            archivo.write_bytes(de_commit_bytes(commit, ruta))
         shutil.copytree(BASE / "libraries", destino.parent / "libraries")
     return destino
+
+
+def v2_j10_vertical():
+    """hardware/v2 en V2_J10_VERTICAL: las colocaciones b2 y b3 de SPEC-0037 se hicieron con J10 vertical, y desde
+    SPEC-0038 hardware/v2 lo lleva horizontal (sus patios ya no son los mismos)."""
+    return v2_de(V2_J10_VERTICAL)
 
 
 def de_commit_bytes(commit, ruta):
@@ -142,12 +153,12 @@ def copia(nombre, origen=None):
 
 
 def v2_antes_b4():
-    """Copia de hardware/v2 con la PCB de V2_ANTES_B4: contorno de 100 × 70 mm y huellas sin colocar. Las pruebas
-    de colocacion.py y de verificar.py que siembran posiciones se escribieron sobre esa PCB; desde SPEC-0040 la de
-    hardware/v2 lleva b4, 100 × 100 mm y la isla del SHT40."""
+    """hardware/v2 de la v2.0 (6 salidas, con las clases de red de SPEC-0041) con la PCB de V2_ANTES_B4: contorno de
+    100 × 70 mm y huellas sin colocar. Las pruebas de colocacion.py y de verificar.py que siembran posiciones se
+    escribieron sobre esa PCB; desde SPEC-0040 la de hardware/v2 lleva la colocación, y desde SPEC-0044, 5 canales."""
     destino = BASE / "v2_antes_b4"
     if not destino.exists():
-        shutil.copytree(BASE / "v2", destino)
+        shutil.copytree(v2_de(V2_SEIS_SALIDAS), destino)
         (destino / "esp-riego.kicad_pcb").write_bytes(de_commit_bytes(V2_ANTES_B4, "hardware/v2/esp-riego.kicad_pcb"))
     return destino
 
@@ -560,12 +571,12 @@ class Hoja(unittest.TestCase):
         self.assertIn("cable (60.96, 54.61)–(66.04, 54.61) cruza D5", malas)
 
     def test_campos_subhoja(self):
-        """La subhoja «Canal» (6 instancias) usa la tabla de Salidas: sin diferencias, y una de más se detecta."""
+        """La subhoja «Canal» (5 instancias) usa la tabla de Salidas: sin diferencias, y una de más se detecta."""
         archivos = campos.archivos_de([BASE / "v2"])
         tablas = campos.tablas_por_defecto(archivos)
         self.assertIs(tablas["canal.kicad_sch"], tablas["salidas.kicad_sch"])
         r = campos.revisar(archivos, tablas)
-        self.assertEqual((r["piezas"], r["tabla"]), (197, []))
+        self.assertEqual((r["piezas"], r["tabla"]), (182, []))
         tablas["salidas.kicad_sch"]["U99"] = {"Value": "X"}
         r = campos.revisar(archivos, tablas)
         self.assertEqual(r["tabla"], ["canal.kicad_sch, salidas.kicad_sch: en la tabla y no en la hoja: U99"])
@@ -605,7 +616,7 @@ class Hoja(unittest.TestCase):
         r = verificar(proy)
         self.assertEqual(r["erc"]["errores"], 0, r["erc"])
         puntos = {x["punto"]: x for x in comprobar.resumen(proy)["puntos"]}
-        self.assertIn("199 piezas", puntos["esquema.campos"]["detalle"][0])          # una pieza por instancia
+        self.assertIn("184 piezas", puntos["esquema.campos"]["detalle"][0])          # una pieza por instancia
         self.assertEqual(puntos["esquema.cruces"]["estado"], "OK", puntos["esquema.cruces"])
         self.assertIn("prueba_canal.kicad_sch: R901 fuera de un recuadro", puntos["esquema.recuadros"]["detalle"])
         # extraer conserva las refs de cada instancia y las subhojas; generar desde ahí da la misma netlist
@@ -637,7 +648,7 @@ class Hoja(unittest.TestCase):
         k = texto.index('(page "', i)
         _comun.escribir(raiz, texto[:k] + '(page "3")' + texto[texto.index(")", k) + 1:])   # MCU detrás de Salidas
         texto = _comun.leer(salidas)
-        for n in range(1, 7):
+        for n in range(1, 6):
             i = texto.index(f'(property "Sheetname" "Canal{n}"')
             k = texto.index('(page "', i)
             texto = texto[:k] + f'(page "{n + 6}")' + texto[texto.index(")", k) + 1:]    # instancias al final
@@ -645,7 +656,7 @@ class Hoja(unittest.TestCase):
         antes = huella_md5(proy)
         codigo, salida, _ = correr("hoja", "paginas", proy)
         self.assertEqual(codigo, 1)
-        self.assertIn("/MCU/: 3 → 9", salida)
+        self.assertIn("/MCU/: 3 → 8", salida)
         self.assertIn("/Salidas/Canal1/: 7 → 3", salida)
         self.assertEqual(antes, huella_md5(proy), "sin -o no escribe")
         codigo, salida, error = correr("hoja", "paginas", proy, "-o", proy)
@@ -653,9 +664,9 @@ class Hoja(unittest.TestCase):
         self.assertIn("en 2 archivos", salida)
         self.assertEqual(correr("hoja", "paginas", proy)[0], 0)
         paginas = lambda ruta: re.findall(r'"Sheetname" "(\w+)".*?\(page "(\d+)"\)', _comun.leer(ruta), re.S)  # noqa: E731
-        self.assertEqual(paginas(salidas), [(f"Canal{n}", str(n + 2)) for n in range(1, 7)])
-        self.assertEqual(paginas(raiz), [("Salidas", "2"), ("MCU", "9"), ("Alimentacion", "10"), ("Conectores", "11"),
-                                         ("Sensores", "12")])
+        self.assertEqual(paginas(salidas), [(f"Canal{n}", str(n + 2)) for n in range(1, 6)])
+        self.assertEqual(paginas(raiz), [("Salidas", "2"), ("MCU", "8"), ("Alimentacion", "9"), ("Conectores", "10"),
+                                         ("Sensores", "11")])
         r = verificar(proy)
         self.assertEqual(r["erc"]["total"], 0, r["erc"])
         self.assertEqual(r["paridad"]["total"], 0, r["paridad"])
@@ -782,7 +793,7 @@ class Hoja(unittest.TestCase):
         _comun.escribir(raiz, _comun.leer(raiz).replace('(pin "I2C_SCL" input', '(pin "I2C_SCL" output', 1))  # la descripción manda
         codigo, salida, error = correr("hoja", "raiz", desc, "--proyecto", proy, "-o", raiz)
         self.assertEqual(codigo, 0, salida + error)
-        self.assertIn("5 hojas, 54 pines de hoja, 54 etiquetas o NC · avisos 0", salida)
+        self.assertIn("5 hojas, 50 pines de hoja, 50 etiquetas o NC · avisos 0", salida)
         self.assertEqual(hoja.extraer_raiz(raiz), d)
         self.assertEqual(pines(raiz), pines(BASE / "v2" / "esp-riego.kicad_sch"))
         codigo, salida, error = correr("hoja", "netlist", BASE / "v2", proy)              # mismas redes, con sus nombres
@@ -1145,11 +1156,11 @@ class Contorno(unittest.TestCase):
         d = copia("contorno_placa")
         pcb = d / "esp-riego.kicad_pcb"
         mismo = TMP / "contorno_mismo.kicad_pcb"
-        c, o, e = correr("colocar", pcb, REPO / "docs" / "diseno" / "colocacion-b4.csv", "-o", mismo)
+        c, o, e = correr("colocar", pcb, REPO / "docs" / "diseno" / "colocacion-b5.csv", "-o", mismo)
         self.assertEqual(c, 0, e)
         self.assertIn("taladros movidos: ninguno", o)
-        self.assertEqual(mismo.read_bytes(), pcb.read_bytes())          # b4 ya está aplicada: nada cambia
-        c, o, e = correr("colocar", pcb, REPO / "docs" / "diseno" / "colocacion-b4.csv", "--placa", "100x85", "-o", pcb)
+        self.assertEqual(mismo.read_bytes(), pcb.read_bytes())          # b5 ya está aplicada: nada cambia
+        c, o, e = correr("colocar", pcb, REPO / "docs" / "diseno" / "colocacion-b5.csv", "--placa", "100x85", "-o", pcb)
         self.assertEqual(c, 0, e)
         o = self.medir(d)
         self.assertRegex(o, r"100\.00 × 85\.00 mm")
@@ -1220,8 +1231,33 @@ class ColocacionCriterios(unittest.TestCase):
         self.assertGreaterEqual(p["alto"], 1.0)                    # JLCPCB: 1,0 mm de alto mínimo
         self.assertGreaterEqual(p["trazo_ref"], max(0.15, p["alto"] / 6))   # 0,15 mm y 1:6
         calor = {o[0]: r["mm"] for r in reglas if r["tipo"] == "calor" for o in colocacion.expandir(r["piezas"])}
-        self.assertTrue({"U1", "U2", "U4", "U7", "U12", "L1", "Q1", "D3", "F1"} <= set(calor))   # DEC-0016 (3)
+        self.assertTrue({"U1", "U2", "U4", "U7", "U11", "L1", "Q1", "D3", "F1"} <= set(calor))   # DEC-0016 (3)
         self.assertTrue(any(r["tipo"] == "precio" and r["tam"] == (100, 100) for r in reglas))
+
+    def test_ras_min_max(self):
+        """`ras` con `valor` = MIN-MAX (DEC-0024): A01 pide la antena de U5 a 2,5–3,0 mm del borde; con U5 en su sitio
+        de b5 se cumple, y devuelto al ras (2,55 mm hacia fuera, como en la b5 aprobada) A01 marca 0,15 mm."""
+        reglas, _ = colocacion.leer_reglas(self.REGLAS)
+        a01 = {r["id"]: r for r in reglas}["A01"]
+        self.assertEqual((a01["tipo"], a01["min"], a01["mm"]), ("ras", 2.5, 3))
+        mala = TMP / "reglas_ras.csv"
+        for valor, minimo in (("2.5-3", 2.5), ("0.5", 0.0), ("3-2.5", None)):
+            mala.write_text("id;tipo;piezas;objetivo;valor;nivel;origen;nota\n"
+                            f"X1;ras;U5/antena;lateral;{valor};obligatoria;DEC-0024;\n", encoding="utf-8")
+            if minimo is None:
+                with self.assertRaises(_comun.Fallo, msg=valor):
+                    colocacion.leer_reglas(mala)
+            else:
+                self.assertEqual(colocacion.leer_reglas(mala)[0][0]["min"], minimo, valor)
+        _, det = self.evaluar(None)
+        self.assertNotRegex(det, r"(?m)^obligatoria\tregla\tA01\t")
+        u5 = next(l for l in (REPO / "docs" / "diseno" / "colocacion-b5.csv").read_text(encoding="utf-8").splitlines()
+                  if l.startswith("U5,")).split(",")
+        u5[1] = f"{float(u5[1]) - 2.55:g}"
+        tabla = TMP / "colc_u5_al_ras.csv"
+        tabla.write_text(self.CAB + ",".join(u5) + "\n", encoding="utf-8")
+        _, det = self.evaluar(tabla)
+        self.assertRegex(det, r"(?m)^obligatoria\tregla\tA01\t[^\t]*\tU5/antena 0\.1[45] \(izq\)")
 
     def test_seis_fallos(self):
         bien, mal = TMP / "colc_bien.csv", TMP / "colc_mal.csv"
@@ -1302,9 +1338,9 @@ class ColocacionPaso5(unittest.TestCase):
     con su coste, lazos de potencia, longitud del USB, pasillos entre bloques y capacidad de los pasillos, margen del
     cobre de disipación con lo que ocupa cada anillo, cifras que incumplen por redondeo y referencias con vuelta atrás.
     Usa las colocaciones entregadas, sacadas de su commit: colocacion-b2.csv (paso 4, 80a7b8f) incumple las
-    reglas nuevas y colocacion-b3.csv (paso 5, 36b804c) no."""
+    reglas nuevas y colocacion-b3.csv (paso 5, 36b804c) no; las reglas son las de la v2.0 (6 salidas, A01 al ras)."""
     V2 = property(lambda self: v2_j10_vertical())
-    REGLAS = REPO / "docs" / "diseno" / "colocacion-reglas.csv"
+    REGLAS = property(lambda self: reglas_v2_0())
     B2 = property(lambda self: de_commit("80a7b8f", "docs/diseno/colocacion-b2.csv"))
     B3 = property(lambda self: de_commit("36b804c", "docs/diseno/colocacion-b3.csv"))
 
@@ -1391,7 +1427,7 @@ class ColocacionPaso6(unittest.TestCase):
     fuera de F03 y contado en los rieles; las reglas de altura (P05, E08, L01) siguen contando J10 (8,9 mm).
     colocacion-b3.csv (36b804c; J10 vertical a 2,5 mm) incumple B04 y B07; colocacion-b4.csv lleva J10 con giro 270."""
     V2 = property(lambda self: v2_j10_vertical())
-    REGLAS = REPO / "docs" / "diseno" / "colocacion-reglas.csv"
+    REGLAS = property(lambda self: reglas_v2_0())
     B3 = property(lambda self: de_commit("36b804c", "docs/diseno/colocacion-b3.csv"))
     B4 = REPO / "docs" / "diseno" / "colocacion-b4.csv"
 

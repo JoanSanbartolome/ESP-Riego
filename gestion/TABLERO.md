@@ -2,15 +2,9 @@
 
 <!-- Generado por herramientas/gestion.py: no editar a mano. -->
 
-Specs por estado: propuesta 0 · abierta 1 · cerrada 40 · descartada 4.
+Specs por estado: propuesta 0 · abierta 0 · cerrada 41 · descartada 4.
 
-## Abiertas (1)
-
-| Spec | Título | Fase | Responsable | Rama | Validación | Creada | Cerrada |
-|---|---|---|---|---|---|---|---|
-| [SPEC-0044](specs/SPEC-0044-v3-0-quitar-el-canal-6.md) | v3.0: quitar el canal 6 | 4 | ing-diseno | `spec/SPEC-0044-v3-0-quitar-el-canal-6` | — | 2026-12-02 | — |
-
-## Cerradas (40)
+## Cerradas (41)
 
 | Spec | Título | Fase | Responsable | Rama | Validación | Creada | Cerrada |
 |---|---|---|---|---|---|---|---|
@@ -54,6 +48,7 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 40 · descartada 4.
 | [SPEC-0041](specs/SPEC-0041-clases-de-red-y-reglas-de.md) | Clases de red y reglas de diseño | 4 | ing-diseno | `spec/SPEC-0041-clases-de-red-y-reglas-de` | VAL-0041-02 (APROBADO) | 2026-11-30 | 2026-12-01 |
 | [SPEC-0042](specs/SPEC-0042-restricciones-py-por-tramos.md) | restricciones.py por tramos | 4 | ing-diseno | `spec/SPEC-0042-restricciones-py-por-tramos` | VAL-0042-01 (APROBADO_CON_OBSERVACIONES) | 2026-12-01 | 2026-12-01 |
 | [SPEC-0043](specs/SPEC-0043-requisitos-de-la-v3-0-con.md) | Requisitos de la v3.0 con 5 salidas | 4 | coordinador | `spec/SPEC-0043-requisitos-de-la-v3-0-con` | VAL-0043-01 (APROBADO_CON_OBSERVACIONES) | 2026-12-02 | 2026-12-02 |
+| [SPEC-0044](specs/SPEC-0044-v3-0-quitar-el-canal-6.md) | v3.0: quitar el canal 6 | 4 | ing-diseno | `spec/SPEC-0044-v3-0-quitar-el-canal-6` | VAL-0044-01 (APROBADO_CON_OBSERVACIONES) | 2026-12-02 | 2026-12-02 |
 
 ## Descartadas (4)
 
@@ -88,13 +83,14 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 40 · descartada 4.
 | [SPEC-0041](specs/SPEC-0041-clases-de-red-y-reglas-de.md) | 4 | 667 149 | 218 | 81 |
 | [SPEC-0042](specs/SPEC-0042-restricciones-py-por-tramos.md) | 2 | 539 323 | 170 | 59 |
 | [SPEC-0043](specs/SPEC-0043-requisitos-de-la-v3-0-con.md) | 1 | 125 459 | 28 | 4 |
+| [SPEC-0044](specs/SPEC-0044-v3-0-quitar-el-canal-6.md) | 3 | 514 683 | 342 | 57 |
 
 ## Coste por agente
 
 | Agente | Arranques | Tokens | Acciones | Min |
 |---|---|---|---|---|
-| ing-diseno | 36 | 8 533 477 | 2 646 | 942 |
-| ing-validacion | 34 | 4 723 183 | 1 239 | 294 |
+| ing-diseno | 38 | 8 822 651 | 2 907 | 989 |
+| ing-validacion | 35 | 4 948 692 | 1 320 | 304 |
 | jr-conformidad | 10 | 951 708 | 328 | 49 |
 
 ## Decisiones
@@ -121,9 +117,10 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 40 · descartada 4.
 | [DEC-0018](decisiones/DEC-0018-ahorros-del-estudio-de-coste.md) | Ahorros del estudio de coste: se mantiene Q1 y se aplican P1–P5 | aceptada | usuario | 2026-11-23 |
 | [DEC-0019](decisiones/DEC-0019-desglose-fase-4-caja-y-cobre.md) | Desglose del resto de la fase 4, caja después de la PCB y cobre de 1 oz provisional | modificada | usuario | 2026-11-24 |
 | [DEC-0020](decisiones/DEC-0020-guarda-lee-los-scripts.md) | La guarda lee los scripts de python y node antes de ejecutarlos | aceptada | usuario | 2026-11-24 |
-| [DEC-0021](decisiones/DEC-0021-j2-soldado-a-mano.md) | J2 (USB-C) fuera del montaje de JLCPCB, soldado a mano por el usuario | aceptada | usuario | 2026-11-30 |
+| [DEC-0021](decisiones/DEC-0021-j2-soldado-a-mano.md) | J2 (USB-C) fuera del montaje de JLCPCB, soldado a mano por el usuario | modificada | usuario | 2026-11-30 |
 | [DEC-0022](decisiones/DEC-0022-interpretacion-de-fab-04.md) | Interpretación de FAB-04 y enfoque de capas del rutado | aceptada | usuario | 2026-12-01 |
 | [DEC-0023](decisiones/DEC-0023-v3-cinco-salidas.md) | v3.0 con 5 salidas: se quita el canal 6 | aceptada | usuario | 2026-12-02 |
+| [DEC-0024](decisiones/DEC-0024-u5-a-2-5-mm-del-borde.md) | U5 a 2,5 mm del borde, sin rieles | aceptada | usuario | 2026-12-02 |
 
 ## Informes de validación
 
@@ -190,4 +187,5 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 40 · descartada 4.
 | [VAL-0041-02](informes/VAL-0041-02.md) | SPEC-0041 | APROBADO | `339ce9a` | 2026-12-01 |
 | [VAL-0042-01](informes/VAL-0042-01.md) | SPEC-0042 | APROBADO_CON_OBSERVACIONES | `5e0daa2` | 2026-12-01 |
 | [VAL-0043-01](informes/VAL-0043-01.md) | SPEC-0043 | APROBADO_CON_OBSERVACIONES | `65d1721` | 2026-12-02 |
+| [VAL-0044-01](informes/VAL-0044-01.md) | SPEC-0044 | APROBADO_CON_OBSERVACIONES | `9110522` | 2026-12-02 |
 

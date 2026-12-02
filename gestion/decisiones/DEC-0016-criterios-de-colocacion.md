@@ -3,7 +3,7 @@ id: DEC-0016
 titulo: Criterios de colocación y tamaño de la placa como variable
 fecha: 2026-11-19
 estado: modificada
-modificada_por: [DEC-0019]
+modificada_por: [DEC-0019, DEC-0024]
 decide: usuario
 specs: [SPEC-0037]
 requisitos: [FAB-01, FAB-02, FAB-05, FAB-08, FAB-09, MCU-02, AMB-02]

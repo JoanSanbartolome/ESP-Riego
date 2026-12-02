@@ -5,9 +5,9 @@
 	(uuid "b2b62449-02fe-4ec7-aed7-f9ece07509d0")
 	(paper "A4")
 	(title_block
-		(title "ESP-Riego v2")
-		(date "2026-11-17")
-		(rev "2.0-dev")
+		(title "ESP-Riego v3.0")
+		(date "2026-12-02")
+		(rev "3.0")
 		(company "Joan San Bartolomé Ferri")
 		(comment 1 "Sensores: temperatura y humedad (SHT40)")
 	)
