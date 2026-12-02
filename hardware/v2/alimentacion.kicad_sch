@@ -5,9 +5,9 @@
 	(uuid "69d60bc0-c48b-4589-8c49-44876dfd288f")
 	(paper "A3")
 	(title_block
-		(title "ESP-Riego v2")
-		(date "2026-11-18")
-		(rev "2.0-dev")
+		(title "ESP-Riego v3.0")
+		(date "2026-12-02")
+		(rev "3.0")
 		(company "Joan San Bartolomé Ferri")
 		(comment 1 "Alimentación: protecciones, limitador, buck y 3,3 V")
 	)

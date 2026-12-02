@@ -20,6 +20,8 @@ Pregunta (usuario, 2026-11-19): ¿qué cuesta menos en tokens para iterar la col
 
 Colocaciones de cada paso: b (paso 2) en el commit `abbcc5e`, b2 (paso 4) en `80a7b8f` y b3 (paso 5) en `36b804c`, como `docs/diseno/colocacion-bN.csv` y `.png` (`git show <commit>:<ruta>`); b4 (paso 6), en `colocacion-b4.csv`.
 
+**v3.0 (SPEC-0044, DEC-0023):** b4 sin el canal 6 da 0 obligatorias y 52 objetivos (PUNTOS 5620). La propuesta b5 (`colocacion-b5.csv` y `.png`) lleva la cadena de entrada J1 → F1 → Q1 → D2 al hueco del borde inferior, separa U10 y U11 y acerca R3, R5 y C46: 0 obligatorias, 46 objetivos, PUNTOS 5023. Se aplica a `hardware/v2` cuando el usuario aprueba la imagen.
+
 Solo de colocar (pasos 2, 4 y 6, contando lo que en el paso 5 corresponde a recolocar):
 - en los pasos 2 y 4, unos 7–12 k tokens por iteración;
 - cada iteración en texto lee un informe de ≤ 30 líneas, menos de 1 k tokens;

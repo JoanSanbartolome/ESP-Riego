@@ -67,3 +67,4 @@ Nivel **completo** (esquema y PCB; DEC-0005), al final del paso 2.
 |---|---|---|---|---|---|---|
 | 2026-12-02 | coordinador | Crea la spec (propuesta) | | | | |
 | 2026-12-02 | coordinador | Abre la spec |  |  |  |  |
+| 2026-12-02 | ing-diseno | paso 1: v3.0 sin el canal 6 en esquema, PCB y documentación; propuesta b5 | 01-ing-diseno |  | 149 | 24 |

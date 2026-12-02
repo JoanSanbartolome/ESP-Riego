@@ -43,7 +43,7 @@
 
 # IS_HS (pin 6 del BTT → R_SENSE): ≥ 0,6 mm, hasta 36,7 V (salidas.md §11, fila IS_HS).
 (rule "IS_HS: 0,6 mm"
-	(condition "A.NetName == '/Salidas/Canal1/IS_HS' || A.NetName == '/Salidas/Canal2/IS_HS' || A.NetName == '/Salidas/Canal3/IS_HS' || A.NetName == '/Salidas/Canal4/IS_HS' || A.NetName == '/Salidas/Canal5/IS_HS' || A.NetName == '/Salidas/Canal6/IS_HS'")
+	(condition "A.NetName == '/Salidas/Canal1/IS_HS' || A.NetName == '/Salidas/Canal2/IS_HS' || A.NetName == '/Salidas/Canal3/IS_HS' || A.NetName == '/Salidas/Canal4/IS_HS' || A.NetName == '/Salidas/Canal5/IS_HS'")
 	(constraint clearance (min 0.6mm)))
 
 # Redes de más de 30 V con Vc = 53,3 V en VIN_PROT (alimentacion.md §8; IPC-2221 B2, 31–100 V: 0,6 mm;
@@ -66,10 +66,10 @@
 	(constraint clearance (min 0.2mm)))
 
 # Anillo de los pads THT de componentes: ≥ 0,18 mm (JLCPCB «PCB Capabilities», PTH annular ring, 2 capas y 1 oz:
-# mínimo absoluto 0,18 mm). Las vías y las vías térmicas de las huellas (0,3 / 0,6 en U2, U5 y U7–U12; 0,5 / 0,8 en
+# mínimo absoluto 0,18 mm). Las vías y las vías térmicas de las huellas (0,3 / 0,6 en U2, U5 y U7–U11; 0,5 / 0,8 en
 # H1–H4) siguen la regla de vías del tablero (FAB-02, 0,15 mm; JLCPCB: corona = taladro + 0,1 mm).
 (rule "Anillo de los pads THT: 0,18 mm"
-	(condition "A.Type == 'Pad' && !(A.memberOfFootprint('H1') || A.memberOfFootprint('H2') || A.memberOfFootprint('H3') || A.memberOfFootprint('H4') || A.memberOfFootprint('U2') || A.memberOfFootprint('U5') || A.memberOfFootprint('U7') || A.memberOfFootprint('U8') || A.memberOfFootprint('U9') || A.memberOfFootprint('U10') || A.memberOfFootprint('U11') || A.memberOfFootprint('U12'))")
+	(condition "A.Type == 'Pad' && !(A.memberOfFootprint('H1') || A.memberOfFootprint('H2') || A.memberOfFootprint('H3') || A.memberOfFootprint('H4') || A.memberOfFootprint('U2') || A.memberOfFootprint('U5') || A.memberOfFootprint('U7') || A.memberOfFootprint('U8') || A.memberOfFootprint('U9') || A.memberOfFootprint('U10') || A.memberOfFootprint('U11'))")
 	(constraint annular_width (min 0.18mm)))
 
 # Taladros M3 (H1–H4): sin cobre de otras redes en Ø 8 mm (conectores.md §0 y §4; FAB-08). Pad de Ø 6,4 mm:
@@ -84,10 +84,10 @@
 	(constraint clearance (min 1mm)))
 
 # Excepción de Salidas (DEC-0008; FAB-03; salidas.md §11, nota 1): 0,6 mm cuando uno de los dos objetos es un pad de
-# U7–U12 (BTT6050), R57–R62 (R_OL) o C33–C38 (C_OUT). Huecos de la huella: 0,62–0,90 mm, con ≤ 75 V entre OUT_n y la
+# U7–U11 (BTT6050), R57–R61 (R_OL) o C33–C37 (C_OUT). Huecos de la huella: 0,62–0,90 mm, con ≤ 75 V entre OUT_n y la
 # red vecina (IPC-2221 B2 pide 0,6 mm hasta 100 V). DEC-0008 añade «o está dentro de su patio»: en el DRC no se
 # escribe así porque intersectsCourtyard alcanza a toda la pista o todo el plano que toca el patio (VAL-0041-01-01);
 # lo que hay de otra red junto a OUT_n dentro de esos patios son pads, que la regla ya cubre.
-(rule "Salidas: 0,6 mm en los pads de U7-U12, R57-R62 y C33-C38"
-	(condition "A.NetClass == 'Salidas' && ((A.Type == 'Pad' && (A.memberOfFootprint('U7') || A.memberOfFootprint('U8') || A.memberOfFootprint('U9') || A.memberOfFootprint('U10') || A.memberOfFootprint('U11') || A.memberOfFootprint('U12') || A.memberOfFootprint('R57') || A.memberOfFootprint('R58') || A.memberOfFootprint('R59') || A.memberOfFootprint('R60') || A.memberOfFootprint('R61') || A.memberOfFootprint('R62') || A.memberOfFootprint('C33') || A.memberOfFootprint('C34') || A.memberOfFootprint('C35') || A.memberOfFootprint('C36') || A.memberOfFootprint('C37') || A.memberOfFootprint('C38'))) || (B.Type == 'Pad' && (B.memberOfFootprint('U7') || B.memberOfFootprint('U8') || B.memberOfFootprint('U9') || B.memberOfFootprint('U10') || B.memberOfFootprint('U11') || B.memberOfFootprint('U12') || B.memberOfFootprint('R57') || B.memberOfFootprint('R58') || B.memberOfFootprint('R59') || B.memberOfFootprint('R60') || B.memberOfFootprint('R61') || B.memberOfFootprint('R62') || B.memberOfFootprint('C33') || B.memberOfFootprint('C34') || B.memberOfFootprint('C35') || B.memberOfFootprint('C36') || B.memberOfFootprint('C37') || B.memberOfFootprint('C38'))))")
+(rule "Salidas: 0,6 mm en los pads de U7-U11, R57-R61 y C33-C37"
+	(condition "A.NetClass == 'Salidas' && ((A.Type == 'Pad' && (A.memberOfFootprint('U7') || A.memberOfFootprint('U8') || A.memberOfFootprint('U9') || A.memberOfFootprint('U10') || A.memberOfFootprint('U11') || A.memberOfFootprint('R57') || A.memberOfFootprint('R58') || A.memberOfFootprint('R59') || A.memberOfFootprint('R60') || A.memberOfFootprint('R61') || A.memberOfFootprint('C33') || A.memberOfFootprint('C34') || A.memberOfFootprint('C35') || A.memberOfFootprint('C36') || A.memberOfFootprint('C37'))) || (B.Type == 'Pad' && (B.memberOfFootprint('U7') || B.memberOfFootprint('U8') || B.memberOfFootprint('U9') || B.memberOfFootprint('U10') || B.memberOfFootprint('U11') || B.memberOfFootprint('R57') || B.memberOfFootprint('R58') || B.memberOfFootprint('R59') || B.memberOfFootprint('R60') || B.memberOfFootprint('R61') || B.memberOfFootprint('C33') || B.memberOfFootprint('C34') || B.memberOfFootprint('C35') || B.memberOfFootprint('C36') || B.memberOfFootprint('C37'))))")
 	(constraint clearance (min 0.6mm)))

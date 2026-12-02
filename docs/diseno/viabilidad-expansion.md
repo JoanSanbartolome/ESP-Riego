@@ -1,5 +1,7 @@
 # Viabilidad del módulo de expansión de canales y conector EXP-02 (SPEC-0006)
 
+> **v3.0 (DEC-0023, SPEC-0044):** este documento describe la v2.0 con 6 salidas (canal 6: U12, J9, D17, SW8, IN6 e IS6). La placa vigente tiene 5; sus cifras se conservan como registro y, donde dependen del número de canales, son cota alta.
+
 **Estado:** propuesta para la decisión D9 del usuario. **Autor:** ing-diseno · **Fecha:** 2026-11-15. **Rev. VAL-0006-01** (2026-11-15): barreras de REL-04 y conexiones de los TPS2553 para SPEC-0031 (§10.6), lista de piezas por variante, R_ILIM_B = 220 kΩ por el caso del USB (§10.3), OE de la arquitectura 3, márgenes de I²C en los dos sentidos y 4.º módulo (§10.4), precio del Waveshare.
 **Requisitos:** EXP-02, EXP-04; además ALI-12, ALI-13, REL-03…REL-05, REL-10, FAB-07 de `docs/02` v0.6; DEC-0003, DEC-0004, DEC-0011. **Rev. SPEC-0034 (2026-11-17):** §0, §1, §2.3 y §12.2, la corriente de las válvulas pasa a los límites de uso (DEC-0014, REL-11 y EXP-05 de `docs/02` v0.7).
 **Precios y stock:** API de JLCPCB (`herramientas/kicad/jlc.py`, también `--buscar`), consulta del **2026-11-15**, en el tramo de la cantidad real del pedido. Todos los precios usados y todos los códigos citados, con cantidad y tramo: `hardware/componentes/stock-expansion.csv`. Lista de piezas de cada arquitectura y variante (código × cantidad por módulo, tipo, uniones y precio de los dos tramos), de la que salen los totales de §8: `hardware/componentes/bom-expansion.csv`. Tarifas de montaje: JLCPCB *Economic PCBA*, artículo actualizado el 2026-10-22 (fuentes, §10).

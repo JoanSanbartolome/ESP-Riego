@@ -1,6 +1,6 @@
 # Bloque de sensores: temperatura y humedad del aire de la caseta (SPEC-0029)
 
-**Autor:** ing-diseno · **Fecha:** 2026-11-14. **Rev. SPEC-0028** (2026-11-16): U13 pasa a SHT40-AD1B-R2 (VAL-0029-01-03). **Rev. SPEC-0034** (2026-11-17): el caso de carga del calentamiento es la suma de 3,5 A de ALI-12; las 6 salidas a 0,25 A quedan como ejemplo (DEC-0014).
+**Autor:** ing-diseno · **Fecha:** 2026-11-14. **Rev. SPEC-0028** (2026-11-16): U13 pasa a SHT40-AD1B-R2 (VAL-0029-01-03). **Rev. SPEC-0034** (2026-11-17): el caso de carga del calentamiento es la suma de 3,5 A de ALI-12; las 6 salidas a 0,25 A quedan como ejemplo (DEC-0014). **Rev. SPEC-0044** (2026-12-02, DEC-0023): v3.0 con 5 salidas; los ejemplos de §5.1 con 6 salidas quedan como cota alta (con 5 hay un BTT menos).
 **Requisitos:** AMB-01, AMB-02, KIC-02; además FAB-02, FAB-03, FAB-07, FW-03 y MCU-05.
 **Stock:** `hardware/componentes/stock-sensores.csv` (JLCPCB, 2026-11-14, paso 1 de SPEC-0029).
 
@@ -32,7 +32,7 @@ Resultados clave:
 - **Dirección:** 0x44, en el bus de la placa (GPIO41/42) junto con U18 TCA9554 en 0x20, el expansor de los pulsadores (DEC-0013; `conectores.md` §3.3); la expansión va en otro bus (GPIO47/48): sin choque (§3).
 - **Consumo:** 0,5 mA máx. midiendo y 2,2 µA de media a 1 medida/s; cuadra con los 0,5 mA de `mcu.md` §8.2. Calentador **sin usar** (§4).
 - **Autocalentamiento:** 2 mK a 1 medida/s; 0,49 K si se midiera sin parar: el firmware mide cada ≥ 10 s (§4.3).
-- **Aislamiento (AMB-02):** isla en el borde lateral, rodeada de ranuras con un solo puente y sin planos. Estimación: la isla sigue al **≈ 30 %** del calentamiento de la placa (frente al ≈ 100 % sin ranuras): **≈ 1,3 K en reposo y ≈ 7 K con la suma de 3,5 A de ALI-12** (caso de carga; ≈ 3 K, por ejemplo, con 6 salidas a 0,25 A). La diferencia (≈ 5,7 K; ≈ 1,7 K en el ejemplo) supera ± 0,5 °C: lo previsible es que haga falta la corrección **según las salidas activas** de AMB-02/FW-03, y **hay que recalcular la HR** con la temperatura corregida (§5, §8).
+- **Aislamiento (AMB-02):** isla en el borde lateral, rodeada de ranuras con un solo puente y sin planos. Estimación: la isla sigue al **≈ 30 %** del calentamiento de la placa (frente al ≈ 100 % sin ranuras): **≈ 1,3 K en reposo y ≈ 7 K con la suma de 3,5 A de ALI-12** (caso de carga; ≈ 3 K, por ejemplo, con 6 salidas a 0,25 A en la v2.0, algo menos con las 5 de la v3.0). La diferencia (≈ 5,7 K; ≈ 1,7 K en el ejemplo) supera ± 0,5 °C: lo previsible es que haga falta la corrección **según las salidas activas** de AMB-02/FW-03, y **hay que recalcular la HR** con la temperatura corregida (§5, §8).
 - **Isla dibujada (SPEC-0040):** 7,2 × 11,0 mm en el borde izquierdo, ranura de 1,2 mm y un puente de 3,0 × 6,3 mm hacia abajo, junto al borde; más pequeña que los ≈ 10 × 12 mm pedidos (J2, U17 y la columna R75–R78 la cierran), aceptada por el usuario el 2026-11-30. Fracción recalculada **f ≈ 0,36** (0,29 con 10 × 12) (§6.5).
 - **Huella sin pad central** (oficial `…_NoCentralPad`); la instancia de la PCB enlaza el modelo 3D de respaldo (`sincronizar.py`, §7).
 - **Referencias:** U13 y **C47**. El paso 1 propuso C46, pero C46 ya existe en la hoja de salidas (4,7 µF a granel): se corrige `campos-sensores.csv`.
@@ -45,7 +45,7 @@ Restricciones de layout (filas listas para `docs/diseno/restricciones.csv`; just
 | Isla y puente (sin planos) | — | — | — | Área de regla en **F.Cu y B.Cu** sobre la isla y el puente: sin relleno de cobre ni vías; pistas permitidas. Se suma el *keepout* F.Cu de la huella bajo el sensor | AMB-02; SHT §5.3, p. 16 («no copper under the sensor other than at the pin pads») |
 | I2C_SDA, I2C_SCL (tramo hasta U13) | ≤ 0,7 mA | 0,25 mm (`Default`) | 0,2 mm | Por el puente; **≥ 20 mm de pista** entre el borde del plano y los pads de U13; sin vías en la isla | No ensanchar: el cobre es el 70 % de la fuga térmica (§5.2). Refina la fila I2C de `mcu.md` §12 |
 | +3V3, GND (tramo hasta U13) | ≤ 0,5 mA | 0,25 mm (`Default`) | 0,2 mm | Una pista de cada por el puente, **sin plano**; C47 a ≤ 2 mm entre los pads 3 (VDD) y 4 (VSS), en la isla | Mismo criterio de longitud que el I²C |
-| Distancias de la isla | — | — | — | Borde de la isla a **≥ 20 mm** de L1/U2 (buck), U4 (LDO), U1/Q1/F1 (limitador y entrada) y U7–U12 (*high-side*); a **≥ 15 mm** de U5 y de su zona de antena (`mcu.md` §12) | Objetivo del autor, no requisito: el *floorplan* puede justificar menos (§6.3) |
+| Distancias de la isla | — | — | — | Borde de la isla a **≥ 20 mm** de L1/U2 (buck), U4 (LDO), U1/Q1/F1 (limitador y entrada) y U7–U11 (*high-side*); a **≥ 15 mm** de U5 y de su zona de antena (`mcu.md` §12) | Objetivo del autor, no requisito: el *floorplan* puede justificar menos (§6.3) |
 | U13 (orientación) | — | — | — | Cara superior, apertura hacia arriba y frente a las rejillas de la caja; sin barniz, etiquetas ni adhesivos sobre la isla. Las referencias de U13 y C47 y la marca del pin 1 de U13 se quedan sobre la isla (T11/T13 de DEC-0016; usuario, 2026-11-30); ninguna serigrafía aparte de la de las huellas de U13 y C47 (VAL-0040-01-03) | AMB-02; SHT §2.3, p. 7 (contaminación). La rejilla la fija la caja (decisión D5) |
 
 ## 1. Datos de partida
@@ -57,7 +57,7 @@ Restricciones de layout (filas listas para `docs/diseno/restricciones.csv`; just
 | Bus de expansión | GPIO47/48, otro bus (SPEC-0031) | `mcu.md` §9.2 |
 | Placa | 100 × 100 mm (DEC-0016), 2 capas, 1,6 mm, 1 oz; planos de GND en las dos caras (FAB-04) | FAB-01, FAB-04, FAB-08 |
 | Ambiente de diseño | +50 °C en la caseta + ≥ 10 °C dentro de la caja | `docs/02` §5; checklist de esquema |
-| Verificación | ± 0,5 °C y ± 3 % HR frente a una referencia en la caseta, en reposo y tras 1 h con las 6 salidas, con la corrección de AMB-02 | `docs/02` §6 |
+| Verificación | ± 0,5 °C y ± 3 % HR frente a una referencia en la caseta, en reposo y tras 1 h con las 5 salidas, con la corrección de AMB-02 | `docs/02` §6 |
 
 ## 2. Variante (AMB-01)
 
@@ -118,12 +118,12 @@ Restricciones de layout (filas listas para `docs/diseno/restricciones.csv`; just
 | Estado | Piezas | Potencia | Fuente |
 |---|---|---|---|
 | Reposo | U5 Wi-Fi conectado (≈ 100 mA × 3,3 V, supuesto) 0,33 W; U4 (5,1 − 3,3) × 0,1 A = 0,18 W; U2 ≈ 0,12 W (0,5 W de salida con η ≈ 80 % a carga baja, supuesto) | **≈ 0,63 W** | `alimentacion.md` §10 |
-| Ejemplo: 6 salidas a 0,25 A (1,5 A) | Reposo + 6 × (24 V × 4,7 mA + 0,25² × 0,06 Ω) = 0,69 W en los BTT + U1 ≈ 0,10 W + Q1 1,5² × 0,026 = 0,06 W | ≈ 1,5 W | `salidas.md` §6; `alimentacion.md` §10 |
-| **Caso de carga: suma de 3,5 A** (ALI-12, límite de uso; reparto del ensayo de §6, 1 + 1 + 4 × 0,375 A) | Reposo + BTT 1,8 W + U1 0,55 W + Q1 0,32 W + F1 0,09 W | **≈ 3,4 W** (cota alta) | `salidas.md` §0 y §6 |
+| Ejemplo de la v2.0: 6 salidas a 0,25 A (1,5 A); con las 5 de la v3.0 a 0,25 A, 5 × (24 V × 4,7 mA + 0,25² × 0,06 Ω) = 0,58 W en los BTT y ≈ 1,4 W en total | Reposo + 6 × (24 V × 4,7 mA + 0,25² × 0,06 Ω) = 0,69 W en los BTT + U1 ≈ 0,10 W + Q1 1,5² × 0,026 = 0,06 W | ≈ 1,5 W | `salidas.md` §6; `alimentacion.md` §10 |
+| **Caso de carga: suma de 3,5 A** (ALI-12, límite de uso; reparto del ensayo de §6, 1 + 1 + 4 × 0,375 A con 6 salidas; con las 5 de la v3.0, 1 + 1 + 3 × 0,5 A: un BTT menos en reposo, la cifra queda como cota alta) | Reposo + BTT 1,8 W + U1 0,55 W + Q1 0,32 W + F1 0,09 W | **≈ 3,4 W** (cota alta) | `salidas.md` §0 y §6 |
 
 Calentamiento medio de la placa sobre el aire de la caja: ΔT_placa = P / (h · A), con A = 2 × 100 × 70 mm² = 0,014 m² (contorno hasta SPEC-0037; con los 100 × 100 mm de DEC-0016 son 0,020 m² y 5,0 K/W, así que las cifras de esta sección son una cota alta) y h = 10 W/m²K (convección natural y radiación; supuesto, rango 7–15) → 7,1 K/W:
 
-- reposo: **≈ 4,5 K**; suma de 3,5 A (caso de carga): **≈ 24 K**; ejemplo de 6 salidas a 0,25 A: ≈ 10,5 K.
+- reposo: **≈ 4,5 K**; suma de 3,5 A (caso de carga): **≈ 24 K**; ejemplo de 6 salidas a 0,25 A (v2.0; cota alta con 5): ≈ 10,5 K.
 - Con planos en las dos caras, el cobre reparte el calor: k·t = 0,3 × 1,6 mm + 2 × 385 × 35 µm = 0,027 W/K y la longitud de reparto es √(k·t / 2h) = √(0,027 / 20) ≈ **37 mm**. En 100 × 70 mm (hasta SPEC-0037), y también en 100 × 100 mm, la placa es casi isoterma: **la distancia sola no aísla; lo hacen las ranuras**.
 
 ### 5.2 Isla y puente
@@ -138,7 +138,7 @@ Fracción del calentamiento de la placa que llega a la isla: f = G_puente / (G_p
   - Sin ranuras, el sensor sigue a la placa: f ≈ 1.
   - Isla de 6 × 8 mm: G_isla = 0,96 mW/K → f = 0,50. Por eso se pide ≈ 10 × 12 mm.
 
-Calentamiento previsto de la isla (± 50 %, por h y por el reparto real): **≈ 1,3 K en reposo** y **≈ 7 K con la suma de 3,5 A** (caso de carga, ensayo de §6); ≈ 3,0 K en el ejemplo de 6 salidas a 0,25 A. Error de HR sin recalcular: a 25 °C y 50 % HR, 3 K → 41,9 % HR y 7 K → 33,3 % HR (§8).
+Calentamiento previsto de la isla (± 50 %, por h y por el reparto real): **≈ 1,3 K en reposo** y **≈ 7 K con la suma de 3,5 A** (caso de carga, ensayo de §6); ≈ 3,0 K en el ejemplo de 6 salidas a 0,25 A (v2.0; cota alta con 5). Error de HR sin recalcular: a 25 °C y 50 % HR, 3 K → 41,9 % HR y 7 K → 33,3 % HR (§8).
 
 ### 5.3 Conclusiones para el diseño
 
@@ -205,7 +205,7 @@ Cotas medidas en `hardware/v2` con `python herramientas/kicad/contorno.py medir 
 
 - `i2c` `bus_placa` (SDA 41, SCL 42, **100 kHz**, compartido con U18 TCA9554 en 0x20; DEC-0013, `mcu.md` Anexo B) y `sensor: sht4x` con `address: 0x44`, `precision: High`, `heater_max_duty: 0.0` y `update_interval` ≥ 10 s (60 s recomendado; §4.3).
 - **Corrección de AMB-02**, en este orden:
-  1. T_aire = T_sensor − ΔT, con ΔT fijo o ΔT(n) según el número n de salidas activas (o según la temperatura interna del ESP32), calibrado contra la referencia en reposo y tras 1 h con las 6 salidas.
+  1. T_aire = T_sensor − ΔT, con ΔT fijo o ΔT(n) según el número n de salidas activas (o según la temperatura interna del ESP32), calibrado contra la referencia en reposo y tras 1 h con las 5 salidas.
   2. HR_aire = HR_sensor · e_s(T_sensor) / e_s(T_aire), con e_s(T) = 6,112 · exp(17,62 · T / (243,12 + T)) hPa (Magnus, constantes de Sonntag 1990 sobre agua, −45…60 °C). Conserva la humedad absoluta.
   3. *Offset* de HR medido en la misma calibración, si hace falta para ± 3 %.
 - Tras cambiar el número de salidas, la isla tarda en asentarse: τ ≈ C_isla / G ≈ (1,6 mm × 1,2 cm² × 1,9 J/cm³K ≈ 0,37 J/K) / 3,4 mW/K ≈ **110 s**. El firmware aplica ΔT(n) con ese filtro de primer orden o deja de publicar ~5 τ (≈ 10 min); el valor se ajusta en el prototipo.
@@ -241,7 +241,7 @@ Cotas medidas en `hardware/v2` con `python herramientas/kicad/contorno.py medir 
 ## Anexo A. Datos para las fichas
 
 - `SHT4x.md`: la variante queda fijada (SHT40-AD1B-R2 desde SPEC-0028; antes SHT40-AD1B-R3) y la instancia enlaza el modelo de respaldo (§7). La ficha se actualizó en SPEC-0028.
-- C14663 ya tiene la línea de C25 (`mcu.md` §11) y de C39–C44 (`campos-salidas.csv`).
+- C14663 ya tiene la línea de C25 (`mcu.md` §11) y de C39–C43 (`campos-salidas.csv`).
 
 ## Anexo B. Etiquetas jerárquicas de la hoja de sensores
 

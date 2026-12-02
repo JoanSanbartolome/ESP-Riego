@@ -1,7 +1,7 @@
 ---
 mpn: TCA9554PWR
 fabricante: Texas Instruments
-funcion: expansor I²C de 8 E/S con salida de interrupción, TSSOP-16: lectura de los 6 pulsadores manuales (U18, DEC-0013)
+funcion: expansor I²C de 8 E/S con salida de interrupción, TSSOP-16: lectura de los 5 pulsadores manuales (U18, DEC-0013; 6 hasta la v2.0)
 lcsc: C477924
 tipo_jlcpcb: extended
 stock_consultado: 2026-11-15
@@ -35,7 +35,7 @@ Por eso el proyecto no monta pull-ups externos en los pulsadores (DEC-0013 corre
 | Pin | Nombre | Función |
 |---|---|---|
 | 1, 2, 3 | A0, A1, A2 | Dirección; a VCC o a GND directos |
-| 4, 5, 6, 7 | P0 a P3 | E/S (P0-P5: SW3-SW8) |
+| 4, 5, 6, 7 | P0 a P3 | E/S (P0-P4: SW3-SW7) |
 | 8 | GND | Masa |
 | 9, 10, 11, 12 | P4 a P7 | E/S |
 | 13 | INT | Interrupción, activa baja, drenador abierto |
@@ -58,4 +58,4 @@ Por eso el proyecto no monta pull-ups externos en los pulsadores (DEC-0013 corre
 
 ## Uso en el proyecto
 
-SPEC-0031: U18 de `conectores.kicad_sch`, en el bus I²C de la placa (GPIO41/42), dirección 0x20, INT a GPIO39 (BTN_INT), SW3-SW8 en P0-P5 (DEC-0013).
+SPEC-0031: U18 de `conectores.kicad_sch`, en el bus I²C de la placa (GPIO41/42), dirección 0x20, INT a GPIO39 (BTN_INT), SW3-SW7 en P0-P4 (DEC-0013); P5-P7 sin conectar (SPEC-0044, DEC-0023).

@@ -19,4 +19,4 @@ Consulta de JLCPCB: **2026-11-15**, con `herramientas/kicad/jlc.py` (datos compl
 | C48, C49, C52 | CC0603KRX7R9BB104 | YAGEO | C14663 | Basic · 34 350 521 | — |
 | C26, C50 | CL10A475KO8NNNC | Samsung Electro-Mechanics | C19666 | Basic · 3 455 686 | — |
 | C51 | CL10A105KB8NNNC | Samsung Electro-Mechanics | C15849 | Basic · 13 248 851 | — |
-| SW3–SW8 | TS-1187A-B-A-B | XKB Connection | C318884 | Basic · 852 414 | `TS-1187A-B-A-B.md` |
+| SW3–SW7 | TS-1187A-B-A-B | XKB Connection | C318884 | Basic · 852 414 | `TS-1187A-B-A-B.md` |

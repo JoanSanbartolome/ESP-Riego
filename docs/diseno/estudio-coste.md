@@ -1,5 +1,7 @@
 # Estudio de coste efectivo de ESP-Riego v2 (SPEC-0037, paso 6)
 
+> **v3.0 (DEC-0023, SPEC-0044):** este documento describe la v2.0 con 6 salidas (canal 6: U12, J9, D17, SW8, IN6 e IS6). La placa vigente tiene 5; sus cifras se conservan como registro y, donde dependen del número de canales, son cota alta.
+
 **Autor:** ing-diseno · **Fecha:** 2026-11-20 · **Estado:** propuesta; lo que cambia un requisito o una decisión lo decide el usuario (columna «Decide»). **Rev. VAL-0037-01** (2026-11-23, DEC-0018): P4 queda como «LDO a elegir en SPEC-0038», P3 sin C8, P5 retirada; ahorros recalculados; procedimiento de b4 en §8.10. **Rev. SPEC-0038** (2026-11-23, jr-conformidad): P1 aplicada, U4 → AP2114H-3.3TRG1 (P4 con cifra), C3 se queda en 220 nF (usuario, DEC-0018), J10 BH254R-10P; BOM y coste recalculados en §0, §2 y §9. §1, §3–§6 conservan las cifras del 2026-11-20.
 **Entradas:** BOM de `hardware/v2` (187 piezas montables, 53 líneas, campos de `hardware/componentes/campos-*.csv`), colocación `docs/diseno/colocacion-b4.csv` (100 × 100 mm), DEC-0007, DEC-0016, DEC-0017.
 **Precios y stock:** API de JLCPCB (`herramientas/kicad/jlc.py`), consulta del 2026-11-20 (2026-11-23 en §0, §2 y §9); precio unitario del tramo de 5 y de 50 placas. Línea a línea: `docs/diseno/estudio-coste-bom.csv` (2026-11-23, con la columna `montaje`). BOM y CPL de prueba con los THT «a mano»: `fabricacion/v2.0-prueba/`.
