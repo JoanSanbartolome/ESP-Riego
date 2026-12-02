@@ -70,8 +70,8 @@ Una regla por fila, sacada del texto de un DEC o de sus secciones «Tras …», 
 | conectores | Pulsadores leídos por un TCA9554PWR (C477924) en 0x20, a GND con sus *pull-ups* internos de 100 kΩ e INT en GPIO39 con 10 kΩ a +3V3; respaldo PCA9554PWR (C2873588). | DEC-0013 | EXP-03, FW-04 |
 | colocación | Criterios por orden: fabricación de la clase más barata de JLCPCB, serigrafía legible, diseño térmico en la distribución y tamaño como variable. | DEC-0016 | FAB-02, FAB-05, FAB-09, AMB-02, MCU-02 |
 | colocación | Placa de 100 × 100 mm, que no crece; la caja (D5) se diseña cuando la PCB esté terminada. | DEC-0016, DEC-0019 | FAB-08 |
-| colocación | Cuerpo de cada pieza a ≥ 2,5 mm del borde, salvo J2, el extremo de la antena de U5 y J10, al ras. | DEC-0016, DEC-0017 | FAB-07 |
-| colocación | La antena de U5 va completamente dentro de la placa, en el borde lateral, con su zona libre de cobre. | DEC-0016 | MCU-02 |
+| colocación | Cuerpo de cada pieza a ≥ 2,5 mm del borde, salvo J2 y J10, al ras; U5, con la antena, a 2,5–3,0 mm del borde lateral. | DEC-0016, DEC-0017, DEC-0024 | FAB-07, MCU-02 |
+| colocación | La antena de U5 va completamente dentro de la placa, en el borde lateral, con su zona libre de cobre en todas las capas hasta el borde. | DEC-0016, DEC-0024 | MCU-02 |
 | colocación | Cobre de disipación con +10 % de margen (U1, U4, Q1 y BTT6050) y +5 % en U2. | DEC-0016 | AMB-02 |
 | colocación | El TCA9554 va junto a la fila de pulsadores, en el centro de la placa. | DEC-0013 | EXP-03 |
 | colocación | Resto de la fase 4, por orden: aplicar b4 a la PCB con la imagen aprobada; clases de red y `.kicad_dru`; rutado (potencia y salidas, analógica, señales y planos); cierre con DRC 0, paridad 0 y 3D. | DEC-0019 | FAB-02, FAB-03, FAB-08, KIC-04 |
@@ -82,7 +82,7 @@ Una regla por fila, sacada del texto de un DEC o de sus secciones «Tras …», 
 | fabricación | Cobre de 1 oz, provisional: el rutado hace el diseño térmico y propone 2 oz, con su coste, si no basta. | DEC-0019 | FAB-01 |
 | fabricación | FAB-04 se lee como plano de GND continuo bajo el buck y las señales analógicas: B.Cu es GND salvo los polígonos BUS_24V bajo los BTT y el cobre de U4; F.Cu lleva el rutado y rellenos de GND cosidos. | DEC-0022 | FAB-04 |
 | fabricación | Los THT (J1, J3, J4–J9 y J10) quedan fuera del montaje de JLCPCB: los compra y los suelda el usuario. | DEC-0018 | FAB-06 |
-| fabricación | Sin rieles; para U5, al ras del borde, se confirma en la revisión DFM antes del pedido. | DEC-0019, DEC-0021 | FAB-02 |
+| fabricación | Sin rieles: ninguna pieza que monta JLCPCB queda a menos de 2,5 mm del borde. | DEC-0019, DEC-0021, DEC-0024 | FAB-02 |
 | fabricación | J2 (USB-C) queda fuera del montaje de JLCPCB: lo suelda el usuario. | DEC-0021 | FAB-06 |
 
 **Nota 1.** El push de `main` tras cada merge está autorizado por el manual (`gestion/README.md`, paso 8, desde SPEC-0026) sin un DEC que lo recoja; el usuario no lo considera necesario (2026-11-24).
