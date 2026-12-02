@@ -76,3 +76,4 @@ Nivel **completo** (esquema y PCB; DEC-0005), al final del paso 2.
 | 2026-12-02 | coordinador | Abre la spec |  |  |  |  |
 | 2026-12-02 | ing-diseno | paso 1: v3.0 sin el canal 6 en esquema, PCB y documentación; propuesta b5 | 01-ing-diseno |  | 149 | 24 |
 | 2026-12-02 | ing-diseno | paso 2: b5 aplicada y U5 a 2,7 mm del borde (DEC-0024) | 02-ing-diseno | 289174 | 112 | 23 |
+| 2026-12-02 | ing-validacion | VAL-0044-01 — APROBADO_CON_OBSERVACIONES | VAL-0044-01 | 225509 | 81 | 10 |
