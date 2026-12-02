@@ -73,3 +73,4 @@ Nivel **ligero** (BOM y documentación de coste; DEC-0005).
 |---|---|---|---|---|---|---|
 | 2026-12-02 | coordinador | Crea la spec (propuesta) | | | | |
 | 2026-12-02 | coordinador | Abre la spec |  |  |  |  |
+| 2026-12-02 | jr-conformidad | paso 1: BOM v3.0, tipo, stock y precios del 2026-12-02 | 01-jr-conformidad | 119683 | 52 | 6 |

@@ -4,7 +4,7 @@ fabricante: Infineon Technologies
 funcion: interruptor inteligente *high-side* de 2 canales, 24 V, 30 mΩ por canal, con medida de corriente multiplexada (salidas, DEC-0003)
 lcsc: C534865
 tipo_jlcpcb: extended
-stock_consultado: 2026-11-10
+stock_consultado: 2026-12-02
 datasheet: https://www.infineon.com/assets/row/public/documents/10/49/infineon-btt6030-2era-datasheet-en.pdf
 datasheet_espejo: https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Infineon-Technologies-BTT6030-2ERA_C534865.pdf
 datasheet_local: datasheets/BTT6030-2ERA.pdf (Rev. 1.00, 2019-03-09, 1,6 MB, idéntica byte a byte a la de infineon.com, revisión vigente comprobada el 2026-11-05)
@@ -62,13 +62,13 @@ Tabla 2, p. 4.
 | BTT6050-1ERA | C534868 | 1 canal, 50 mΩ; principal |
 | BSP752R | C112644 | 1 canal, sin medida de corriente |
 
-## Aprovisionamiento (JLCPCB/LCSC, consulta 2026-11-10)
+## Aprovisionamiento (JLCPCB/LCSC, consulta 2026-12-02, `jlc.py`)
 
 | Código | Tipo | Stock | Precio unitario por tramo (USD) | 5 placas (15 uds) | 10 placas (30 uds) |
 |---|---|---|---|---|---|
-| C534865 | Extended | 10 571 | 1–9: 2,978 · 10–29: 2,5018 · 30–99: 2,204 · 100–499: 1,8997 | 37,53 $ | 66,12 $ |
+| C534865 | Extended | 9 969 | 1–9: 2,2365 · 10–29: 2,0382 · 30–99: 1,9137 · 100–499: 1,7876 | 30,57 $ | 57,41 $ |
 
-(Supuesto: 3 circuitos de 2 canales para 6 salidas.)
+(Supuesto: 3 circuitos de 2 canales para 5 salidas en la v3.0, con medio circuito sin usar; 3 para 6 en la v2.0.)
 
 ## Notas de los assets
 

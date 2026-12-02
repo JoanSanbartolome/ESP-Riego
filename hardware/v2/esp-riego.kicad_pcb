@@ -225,6 +225,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "86118696-7125-4914-8dc9-7298cd01b15f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "37635704"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "de15ec81-f580-4d54-a693-ea3f90f62874")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e8feacb6-3268-435e-b979-2709402668a8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/c9828000-d422-45db-98fd-ff424230ec62/444c473b-735c-498b-aa23-4c337b1ff501")
 		(sheetname "/Salidas/Canal2/")
 		(sheetfile "canal.kicad_sch")
@@ -407,6 +440,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "973b4a69-6629-4164-810f-964c74f24edd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "8017440"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "662964f8-623a-42e7-a61e-ec83e7c1684b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0ded8be2-4404-45df-816a-da0ca4772042")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -644,6 +710,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f39fe383-c8b1-43e2-abb4-e8cda58b7fd3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "627384"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "87a6025c-fdef-4826-af37-575f56ad7184")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e6889b79-5c61-45df-bbce-edaa3a512a47")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/2e8fa142-64be-434e-ad3a-3ba85cc03eef")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -818,6 +917,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d2f214eb-2b2d-4e51-9576-ea96fc737b58")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "543605"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "011e5779-0acb-4a3e-ac2f-a61ac5f85348")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f5c45771-2b26-4147-a2e9-19b3edc94733")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -1333,6 +1465,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "03770fe1-0392-4fda-b0e4-ee7503e81158")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "216981"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fff0036b-0121-47c2-b6ff-6227676d98f5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c99f7a6e-6111-4724-b7c1-4559d8d815ec")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/c9828000-d422-45db-98fd-ff424230ec62/1f7b82dc-6296-46a6-9841-491371b7c505")
 		(sheetname "/Salidas/Canal2/")
 		(sheetfile "canal.kicad_sch")
@@ -1662,6 +1827,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5a6e694d-e9de-4cc2-b70c-85f5b7530c9a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "33214802"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "87830f16-844f-4fbd-b2cd-b3d56d3c0497")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0d2b8f9e-6d6d-4c52-a641-3e97ff73173a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/ed7b3144-bb7d-45ee-94d0-b42e78066208/ba439297-fc1f-4282-91a3-c5cb06294181")
 		(sheetname "/Salidas/Canal4/")
 		(sheetfile "canal.kicad_sch")
@@ -1844,6 +2042,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9900574f-99f3-406c-9cb9-2dbeeed10758")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "37635704"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6005e8a1-781b-434a-998c-b4f247c57f78")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4b8f035b-d07f-4602-9c0e-a67cb22b242b")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -2032,6 +2263,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "87885d46-9137-4776-820a-96a4cc844a78")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "32209"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4dc98ecc-5276-4a4b-b4aa-7011d99aa679")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9acb414a-3599-4693-b0d6-afa4454ba48c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/9546df97-d37d-4333-ab86-caa3e12294e8")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -2214,6 +2478,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "de9ee8c7-c7e9-469a-b4d3-f829c37ed9d9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "34624126"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b81a43dc-f766-4feb-a638-35487f61c87a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "aad86b70-9278-4638-aaaf-ba11b69226b4")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -2402,6 +2699,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "06ce5b68-3450-4384-a601-c693ba468892")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "3562727"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "65ed5b06-4e9d-42df-9251-052d617fdfc5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "adad6728-2b89-4392-8f9c-bcfade18c22b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/ed7b3144-bb7d-45ee-94d0-b42e78066208/2497ffbe-2ddc-4546-9e9a-60a843780d49")
 		(sheetname "/Salidas/Canal4/")
 		(sheetfile "canal.kicad_sch")
@@ -2576,6 +2906,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended (preferida)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "78c57302-9701-459e-8111-c04444669ab7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "46367"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c6f03c8d-b5ff-43e6-bd96-2cedce55f5b1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ef51435d-2902-47db-89d2-82c3609019d4")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -2892,6 +3255,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9c4b7b4a-6ad7-4221-9714-9d9e5227815e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "37635704"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "249018b4-645e-4274-944b-12aab75f0e95")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1883ecf0-e151-44a6-9a00-aee265205d4f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/b123bf84-d86b-41a8-9087-1cf08147494c")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -3074,6 +3470,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "218b79d9-a5e9-4f5d-8320-d76aa23a65c9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "3562727"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8fc0e2ff-76ef-42a7-a87c-d0086bbcf6c6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7c44aec0-0c18-463d-94f2-7069d1c38ec1")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -3262,6 +3691,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ebdcf185-02a3-43fc-8ed0-e36d2356bf53")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "37635704"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3fac68d7-821b-42bb-a75b-a31c61cb35d7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a740db3d-fccd-4606-abb9-b6fa312221d0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/2e360523-1f2e-4401-823b-4a3065ef0afa/444c473b-735c-498b-aa23-4c337b1ff501")
 		(sheetname "/Salidas/Canal3/")
 		(sheetfile "canal.kicad_sch")
@@ -3444,6 +3906,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8c54a326-322f-4595-8910-d347042bbe3e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "12897351"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "09f65846-144d-4ae3-be76-632025461caa")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d0a226b5-bf5e-4562-840e-672c84f0f2a9")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -3632,6 +4127,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "26a85cfd-3116-4d56-bb47-f5e7182524e4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "6125161"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "09fe38ac-692b-478a-b0a4-0ea7a8a219ae")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "06933c7c-e09c-451f-a4a3-ab05cfed5970")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/987ffad0-70d7-4e7d-851f-74d5a02fa72c/82f863d7-5427-49c9-a0e7-5defcf030b59")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
@@ -3814,6 +4342,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "78ec7dd5-decc-4ab3-b78e-d6f1ccc68a0c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "15841742"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "02695d57-a6ff-4c58-acb2-31e61c04dbed")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "23628466-0f22-44f3-b610-b38c936252ec")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -4002,6 +4563,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ab834d4e-d72f-49d9-96a9-604f52cf8a6e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "15987848"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "994b13b5-608a-4ec7-829d-51929e2315b2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e76a3d14-da01-48b5-9d1f-a600ed1b004b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/2e360523-1f2e-4401-823b-4a3065ef0afa/03e1cf17-ac2b-49dd-8648-bfb5a47d6a7d")
 		(sheetname "/Salidas/Canal3/")
 		(sheetfile "canal.kicad_sch")
@@ -4176,6 +4770,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "69e1d5f5-e04d-4a56-b1a7-3708498417bc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "5225645"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "05db1182-18a8-4da9-a794-0645b9a8d996")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f5270f46-9aa5-4577-86eb-bc053c8f595e")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -4489,6 +5116,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dafa36cb-4c3e-4de7-a2e0-d2e9275bc60f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "3342273"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8f47ce1a-e941-49be-a68e-8d70fcf52533")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bb96ffd1-85ce-4887-ac1d-16915c976b96")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -5055,6 +5715,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "639852d7-86e8-4bc3-940e-ce6303841e5c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "37635704"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4d3f8803-4cdd-44b6-a286-bead4843fa1b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c6e496e6-6a4b-44c9-8f42-dd96b4fa3d92")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/702d70ec-db6e-44d8-99ba-d99ecd7e9a03/444c473b-735c-498b-aa23-4c337b1ff501")
 		(sheetname "/Salidas/Canal1/")
 		(sheetfile "canal.kicad_sch")
@@ -5240,6 +5933,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b314c1c4-0f8b-4fa2-af6a-3c4fed3eced0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "34624126"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3b56a261-f55d-4834-bff1-316cf449f99b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f6e8b19f-992f-4bfb-871f-65ce304cafd2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/702d70ec-db6e-44d8-99ba-d99ecd7e9a03/97651899-10bd-4a3c-acbe-e1d0ef897a90")
 		(sheetname "/Salidas/Canal1/")
 		(sheetfile "canal.kicad_sch")
@@ -5412,6 +6138,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4b99e683-c9ac-45ad-a736-6fa08dcd25a0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "216981"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5d3e01f0-2905-4761-8c06-224980f60783")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "237ab52d-38cc-478a-988b-079f514d4cef")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -5741,6 +6500,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "89481609-45d0-4690-b274-9e8fe095e1f9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "21686"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c889337d-8b6d-4d42-9af6-4eeb4451a42b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8d4d1577-d0df-4687-9491-5d9aba70e5d5")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -6123,6 +6915,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4d62cb0f-f474-470b-8383-d4284d246c7f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "1818809"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "26890729-7953-4090-8eab-282ee1c27097")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "21df302a-ffac-4e35-b4a8-d584e17c9514")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/702d70ec-db6e-44d8-99ba-d99ecd7e9a03/abb4d76b-3d16-4332-b85f-77865e84f674")
 		(sheetname "/Salidas/Canal1/")
 		(sheetfile "canal.kicad_sch")
@@ -6308,6 +7133,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a6f08b74-44d9-4982-b405-4c5a6047720f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "37635704"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bab638c3-7d14-4058-a753-798b59c71764")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6e2bacc3-db5a-4997-975a-21822ac5c150")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/26102513-361f-4afb-a47d-54501af2abff")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -6480,6 +7338,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fff9824c-2380-4a59-9b21-028d7b6aec2f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "1487"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ec0e63b2-98f4-4006-b223-079ccf117a50")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6ba7fa80-2b61-43bd-b212-5630e3f6204f")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -7057,6 +7948,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "507fb2be-a02b-48e0-aa31-bdf9d0596c70")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "580704"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0bbea008-6453-4bc4-886f-ea15adb9feac")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "557b732c-1ffb-4afe-a628-092ac8fc554f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/2e360523-1f2e-4401-823b-4a3065ef0afa/04968627-9968-4513-804c-d95ec37255e6")
 		(sheetname "/Salidas/Canal3/")
 		(sheetfile "canal.kicad_sch")
@@ -7239,6 +8163,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eb421b4a-c687-450c-ae73-1805fd313a0f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "3562727"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4bb8df6b-a1cc-4d93-8c10-beaeacf26dcd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f419715f-ce85-47b1-adb2-f33fffead338")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -7427,6 +8384,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c73e0a67-4221-4777-9c5f-340797a1b497")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "12897351"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1d48d5f7-0242-486c-ade3-92ea45455306")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "56d28449-41ae-40d0-a237-34fc13dbd1d8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/f35208bc-3074-4a95-9125-8cc49111e506/a153f988-da5a-4f03-998d-2f07d128fa4a")
 		(sheetname "/Conectores/")
 		(sheetfile "conectores.kicad_sch")
@@ -7601,6 +8591,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2155e966-a94d-4d26-9132-f9eb5a267eba")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "543605"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "93c4c3e4-58d2-48d4-9f22-e3582b311e00")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c1f98d1b-06ea-45ec-9e78-51af821d19f8")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -8118,6 +9141,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "753ea86a-86ae-4d27-8aec-7f26c2f40059")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "5225645"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7583a17f-4168-48ac-a665-cb4b8e1e3f58")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c60d1b11-44e5-4f24-8e01-9c27f1f6dc2a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/7eab2d02-e79e-4900-bb20-48a2da2d1a55/767cb17e-675c-4462-97b4-8a635064cbdf")
 		(sheetname "/Salidas/Canal5/")
 		(sheetfile "canal.kicad_sch")
@@ -8418,6 +9474,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "83eb0fa7-6f7f-46fa-b2d3-124b13d94f10")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "1487"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1a1660d7-0b1f-48f1-a1b1-b9211b10e07f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "252662f2-251a-4b07-bd6e-037a6f2b2180")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -8982,6 +10071,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5b600a26-7fc7-4663-a392-9d3aaa305128")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "1487"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "65481af1-48ee-4e4d-a9f0-2a3fbb86c045")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f2157da0-34f5-435b-8f1e-9110b224cf13")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -9559,6 +10681,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "91ed7926-d755-4c57-917f-ab21dd8d4682")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "3115084"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8834a8ba-71cb-4f28-b006-32f30a0e9865")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e75481b5-71cc-4e8d-a818-fdd1b3bc4a7e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/f35208bc-3074-4a95-9125-8cc49111e506/37a882fa-b36e-42ad-bbf3-c12cd0cb03d4")
 		(sheetname "/Conectores/")
 		(sheetfile "conectores.kicad_sch")
@@ -9741,6 +10896,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c429c738-74e8-4c7b-8f98-bc0172b272d8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "17216951"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "52741125-afdd-4387-9dd6-0dd31e692481")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8c702128-26fe-4fe5-a2e3-aecf8d237c60")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -9929,6 +11117,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bb7a4a8e-32d1-42f3-909d-e3e79b95c306")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "580704"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f8cb673b-50b9-4575-b300-077d60cc18d7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "716578fa-5531-4e2e-8e02-fc2a552ea294")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/702d70ec-db6e-44d8-99ba-d99ecd7e9a03/04968627-9968-4513-804c-d95ec37255e6")
 		(sheetname "/Salidas/Canal1/")
 		(sheetfile "canal.kicad_sch")
@@ -10114,6 +11335,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6d97d35f-ec10-40b8-8ec8-c16b93b096d2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "1432759"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9d5b95a2-fcdd-431f-9a37-c550c235df07")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c8b22feb-bcf6-46df-ad5e-f33ada15bed7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/7eab2d02-e79e-4900-bb20-48a2da2d1a55/a64547a6-de51-4771-9a48-000d7b84dc25")
 		(sheetname "/Salidas/Canal5/")
 		(sheetfile "canal.kicad_sch")
@@ -10290,6 +11544,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ee32a19e-9902-4ec0-8809-b5f6c07a6837")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "15971"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "35229918-3640-40f2-af40-8afb63d33a17")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b63a8c5b-947e-4ec2-a4a0-767d32933dbb")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -10534,6 +11821,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6f220123-7992-4678-8ad0-a174f2065324")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "34624126"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6666d047-6093-473c-8414-468c551a6e48")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f908902f-e335-482e-afc6-8070df11b35f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/f0a88aff-0136-490d-a2da-3a9ffc815a71")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -10716,6 +12036,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5b72941f-91c9-48bd-9471-f825b0c170e6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "1432759"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7af8b7e9-c90c-4b7d-83f6-9d87eb491a25")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f6b291a6-5498-4b82-9dc3-cf3489aa7b87")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -10904,6 +12257,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "de95cb0c-3fe6-4770-848a-61a2bd7e1a6c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "1432759"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4dd9aa32-b7fe-418b-8cbb-49b4dfd06940")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ea796bb6-5cd1-4ee6-9628-0f27c489d27a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/ed7b3144-bb7d-45ee-94d0-b42e78066208/a64547a6-de51-4771-9a48-000d7b84dc25")
 		(sheetname "/Salidas/Canal4/")
 		(sheetfile "canal.kicad_sch")
@@ -11086,6 +12472,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e3e9775f-9d1b-4bf6-bc96-58952d6d1835")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "32209"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3604ab3a-381b-47d1-8e95-1b370fd7ce65")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4742713c-d745-4547-9c4d-7ad14ff2fb35")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -11274,6 +12693,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ceea21ee-c304-40e5-bea5-50f06e4f6e45")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "15987848"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c5c4e357-bc08-4fd3-b611-87fe0808ea71")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4c865c1f-8e1a-46c9-8706-12497d51ac00")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/c9828000-d422-45db-98fd-ff424230ec62/03e1cf17-ac2b-49dd-8648-bfb5a47d6a7d")
 		(sheetname "/Salidas/Canal2/")
 		(sheetfile "canal.kicad_sch")
@@ -11448,6 +12900,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c6b25d1d-bb80-4f51-a44a-03b3607ee948")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "543605"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "75ca5560-e930-4e0c-a5b6-c134c2c175b4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "946cbb3e-1a79-4d46-8c0a-292a82e0ea28")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -11973,6 +13458,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "64ea832b-01f2-437c-813e-4a966a49cdd8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "32209"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fcd688da-8b33-480f-802c-235794af8071")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dad516e1-1d33-4b54-8517-266b7d7244fe")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/426cc08d-c6d2-4b68-aa09-44b13596ff43")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -12155,6 +13673,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8a4c8524-f93f-486e-a6c2-7103b7c3cd32")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "37635704"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dc092598-1768-41af-9dc3-b0c9373e236e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c8463b2d-d8e1-4e75-b42f-052622ec4815")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -12343,6 +13894,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6d0c3dac-ca75-4538-a50e-712a1bb73202")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "37635704"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1a16db74-971e-4431-b0e0-22b286ba9fd1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4d70c36a-801e-412e-a6c1-9edc727e1003")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/ee6ccb61-dee6-4f67-a1e5-d8aba1c897d6")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -12515,6 +14099,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "85cc4ed3-9bb9-4f86-bfa6-1fa36c37d54d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "216981"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a520314b-171e-4ccc-9b99-d13030ec1828")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ee3e834f-1826-414c-b15a-8f0bd3127e0e")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -12834,6 +14451,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "430388f2-2b66-4e92-b7b3-4ec4802fa77b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "216981"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e24dc1da-805b-45d8-982a-b02e166a86eb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ffea0205-394b-48b0-a545-4cc42badb83f")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -13355,6 +15005,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3e47aa94-248a-483d-ace1-d18ebc0c2f22")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "15841742"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cac9e639-01fb-4e66-9b32-04dd1bb65373")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fd845b43-3e8f-454d-9329-99496c9f8404")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/987ffad0-70d7-4e7d-851f-74d5a02fa72c/5d018b6e-8892-4190-95c9-c6203c65da5b")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
@@ -13537,6 +15220,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cb1d0444-c892-4c27-9b02-7ce5e2a949dc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "4353"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4d06a006-618d-44b5-9c71-7e13213bb46b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e6714775-259d-4d88-a63d-3c4f64f36a20")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -13881,6 +15597,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ad26917f-f9a8-43fb-b919-e4436f0e9868")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "21686"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "be036f19-1d2f-4d5a-bd4d-646e2660ee2c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a3cc0e22-0a85-4840-8416-d486a63698dc")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -14263,6 +16012,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "30e08476-67e5-473d-8ca4-4105f53292f7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "3562727"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eded1f38-1cdd-4251-a435-1e46ca67f5f6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a712eaac-ad64-463a-a069-a53f6a838490")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/ed7b3144-bb7d-45ee-94d0-b42e78066208/04ae3ee0-0c49-4aa2-b82a-405100db0c16")
 		(sheetname "/Salidas/Canal4/")
 		(sheetfile "canal.kicad_sch")
@@ -14445,6 +16227,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1e01089d-d8ec-4693-b297-771933bd63f4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "15987848"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7643d99e-197f-4132-8934-6e5f52d8dbbe")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "27bdc148-8590-4b23-8c56-97731f715fc3")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -14633,6 +16448,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4bd11268-6e7f-45a8-b648-90dfae8a8a65")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "1818809"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "26cf8c9b-58a9-4ae2-ae49-b570a0a442e2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "395303de-2980-4cd9-9d51-9d780bb51a66")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/ed7b3144-bb7d-45ee-94d0-b42e78066208/abb4d76b-3d16-4332-b85f-77865e84f674")
 		(sheetname "/Salidas/Canal4/")
 		(sheetfile "canal.kicad_sch")
@@ -14815,6 +16663,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6e4a75bd-ba91-4530-b82e-e0b74ecd2a41")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "3562727"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3c59b4e6-ec5e-42bf-a9ae-4ac852bbf088")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "48e0a90e-a7fa-4caa-b8ed-9365db79fa5d")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -15003,6 +16884,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "806ad098-4348-4385-bf5e-201c66bdf7ba")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "37635704"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b82f4292-9588-44c9-bbb7-7cdd25537d5f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9620837a-2328-47b9-b78d-d93e0b5d4998")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/cfe7fa94-1781-4f6c-91bb-39fdc2767662")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -15188,6 +17102,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d3ca60aa-5231-448a-baec-7b4266bdd30d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "1818809"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "39b5d205-2bd1-4703-bca5-daf599e599f7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0ab681de-01b3-4443-9791-a1a2b4383ccb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/c9828000-d422-45db-98fd-ff424230ec62/abb4d76b-3d16-4332-b85f-77865e84f674")
 		(sheetname "/Salidas/Canal2/")
 		(sheetfile "canal.kicad_sch")
@@ -15370,6 +17317,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cd8d835a-c6e7-4129-9468-15442d7919dd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "8017440"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0afa9577-56da-4765-8da7-945dac4be107")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "84753589-a077-47ae-a491-7231d0df2fb5")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -15607,6 +17587,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9b9d7dfd-43d9-42d7-82e3-6338b9dcaabd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "33214802"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c7b14e7c-8f9f-451e-b0a6-8fdb49ba52ce")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ee7b3d64-163d-45f4-b5c6-79a138fbcb27")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/1bc5114d-8fe3-4451-a24b-aadbd7259993")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -15789,6 +17802,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "13931b99-301b-4fb9-8f83-a3864c355bda")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "2787492"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "afff2fd2-7ebc-480e-b6d8-aa0914effacb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7cbe8a59-1f45-4fed-9621-1c855d92cd86")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -15977,6 +18023,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3ba5ab29-4ac0-4f4e-ae8a-84f7c475d9af")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "15987848"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "551031a7-bca5-4f94-811b-c5f37509c21c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "22f08d1d-6cae-451b-8664-906c7886caa9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/774b5bcc-8848-4113-8163-8e5ffa0d6d07")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -16159,6 +18238,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6738b2b9-4d5a-43b6-a598-bccbbc6af80a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "34624126"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "16a9f44b-f6e9-4c8b-9974-cab6b0c9749f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a92b79b9-ab36-4e4d-9832-7d66ec7f79ae")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -16347,6 +18459,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ab467f93-a7e3-4672-9e26-57623f757b36")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "37635704"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9080a392-d260-4cbc-b8c4-82261b43d96b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "126357ac-3328-4c77-9c9d-c6ecb05267f7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/ed7b3144-bb7d-45ee-94d0-b42e78066208/444c473b-735c-498b-aa23-4c337b1ff501")
 		(sheetname "/Salidas/Canal4/")
 		(sheetfile "canal.kicad_sch")
@@ -16521,6 +18666,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3361f893-a4c1-410a-9d71-5b03c74aae6c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "5225645"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "809f59f1-d885-42fd-ada6-4f94366b72cf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c09df75e-323f-4d52-9b82-bd67f2a140b2")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -16837,6 +19015,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "92ebd69d-0e1f-44fb-8558-18e8eaeed8b3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "75594"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0ff95b22-98b3-4b72-b83f-4298320e78d9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7c1a4681-4eac-4565-8d35-8df31bd924e5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/987ffad0-70d7-4e7d-851f-74d5a02fa72c/116bc893-53d7-4ae3-a39b-48b25745755a")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
@@ -17118,6 +19329,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7eabe86b-3ff0-4d97-94a2-22a8143b0979")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "127"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ecedee7a-b073-484e-b296-686345378fea")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fcc12f85-6369-4e94-8c69-3e80d74ddcf9")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -17781,6 +20025,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "19af4293-02b5-459d-8a1f-6ab3c359b55b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "3562727"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "429a26e1-2f8a-4e73-81b3-d0893c5ea390")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9b9c8bb1-b437-44e8-9c01-7cc82ebe082f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/7eab2d02-e79e-4900-bb20-48a2da2d1a55/2497ffbe-2ddc-4546-9e9a-60a843780d49")
 		(sheetname "/Salidas/Canal5/")
 		(sheetfile "canal.kicad_sch")
@@ -17963,6 +20240,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b9890e41-b42c-478b-917e-da8eb987751b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "3342273"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "90d1e7b6-d4db-4e15-864c-85d0a76a8bd1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a448602e-91aa-41f2-8ae7-5050edf20fcf")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -18151,6 +20461,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bedc5556-673b-4689-874f-1282904bd87a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "1181333"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bbacd853-775e-4fbf-95dd-ab2e24bb16a2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2c7fde6b-7f09-4b7d-8cdb-f8a164b0483a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/786ade75-4fc8-4c00-90f2-b8ea2e728b18")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -18333,6 +20676,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7d0ab181-becb-4d4e-98e0-446991a303f9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "3562727"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3b8d0087-4804-45d3-97f9-1f7d83f7f60c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4f702832-e180-494c-8afe-163a387bf7ea")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -18521,6 +20897,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "87f50355-a8e0-4313-9b95-dedd9ec8f896")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "32209"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2a098300-cf08-4963-9137-426157790153")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "69c2046b-6d54-4919-b537-88f4d4340ee5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/b2895ff8-2f8d-4e6b-83ce-aa2f0dde3d8a")
 		(sheetname "/Salidas/")
 		(sheetfile "salidas.kicad_sch")
@@ -18703,6 +21112,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0708f7a9-0a5d-4be8-9756-9f90c826a254")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "34624126"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "71b426aa-8dc3-44e1-b9df-abb6fac5012e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a8ff3e0a-3538-4df6-acaf-7cf963798d81")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -18891,6 +21333,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e6b6cf7a-6290-48e9-9376-443dca10054f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "37635704"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "71ce9c4c-1629-4c3e-9d1c-e7cac9d657ef")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "923aad1e-4e6a-4ef7-94a7-68189b4b7dcc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/987ffad0-70d7-4e7d-851f-74d5a02fa72c/c8bab483-231c-43d7-a2a2-d6c935b42460")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
@@ -19073,6 +21548,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b2985bff-1acf-48b8-a2f1-3725025c1cc3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "3115084"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "74c83776-ab15-421d-825f-e14c33d6d2d5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5bc0e312-647a-4561-8a9a-49a90b97595a")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -19386,6 +21894,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "85a93f9d-f626-4dab-b29a-d6ddfbb38d53")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "34624126"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5f3777a4-5b6d-44c3-9a11-e91d184a00a0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1bd6663c-243c-4404-8d54-789571590a98")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/2e360523-1f2e-4401-823b-4a3065ef0afa/97651899-10bd-4a3c-acbe-e1d0ef897a90")
 		(sheetname "/Salidas/Canal3/")
 		(sheetfile "canal.kicad_sch")
@@ -19560,6 +22101,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended (preferida)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "26fc51e4-2c33-4626-bb0f-8304ca60f0dd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "367124"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "16ef4e64-add8-4d51-9a3b-f3efc9cd50be")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e5f155c1-7033-49d2-aab5-52d483669b90")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -19865,6 +22439,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9c052b36-f339-4922-9c73-252dc3f309b3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "3924"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9ff17deb-35dc-4571-9efa-034818c3b066")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4e58173c-ce5c-46f6-9425-e8ccdfb4edbb")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -20273,6 +22880,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "256e2005-c9da-47b0-a8c9-4cf437a8f9f0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "37635704"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2b17d5a0-f9ba-45b3-82d9-445959da55f2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "796658a1-5952-4322-a9cb-77aed8f9b98e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/f35208bc-3074-4a95-9125-8cc49111e506/f0db97dc-a041-422b-9ebc-40495b5daf9e")
 		(sheetname "/Conectores/")
 		(sheetfile "conectores.kicad_sch")
@@ -20458,6 +23098,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ef5de8aa-3b21-4042-a4c2-441cf7b0ed1c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "1432759"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4c11aad7-caba-4967-b75e-c4fb67a0a277")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "aee14363-7f93-449e-999a-8452ace05d46")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/702d70ec-db6e-44d8-99ba-d99ecd7e9a03/a64547a6-de51-4771-9a48-000d7b84dc25")
 		(sheetname "/Salidas/Canal1/")
 		(sheetfile "canal.kicad_sch")
@@ -20632,6 +23305,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "581a7c07-0bf1-47e0-bf0a-e7f95288dceb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "543605"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ae9c5af6-4516-4a27-b00c-0a9c58f4f7d4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "75ffa88d-efea-4581-9d25-19e7d69189e3")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -21157,6 +23863,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f91a8238-d41d-4a9f-bb81-47076ce8b947")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "9187"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2eb918ca-29fc-498e-a0bd-3a81230d7164")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "80496329-bd05-4489-a3db-a7799509f5ae")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/5b36dd48-979f-47fb-aa69-6ebe6e3240e5")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -21339,6 +24078,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6e97414b-2fdf-4b29-b6e5-dec25c9b8089")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "34211"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "832da7aa-1bd8-4f1a-aebd-ddc331d666cf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "472ae316-18b1-46bf-9490-060d4786dbad")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -21721,6 +24493,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "61f60cb2-a8bf-448b-b209-303cdef948f7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "37635704"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ab051721-3660-41d8-b647-a1b555ceb98e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "28f4a4b8-35f1-46d2-8b6e-19817289da41")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/702d70ec-db6e-44d8-99ba-d99ecd7e9a03/319f3e48-1d07-4dfc-ac42-fabbdd6854f0")
 		(sheetname "/Salidas/Canal1/")
 		(sheetfile "canal.kicad_sch")
@@ -22031,6 +24836,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d8de87c4-75b2-430b-ae5a-fce93354aa3c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "580704"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "674253d2-f675-478f-93d4-d2e8d3de150f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "07690794-52a5-4019-8f1f-3908d098e285")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/ed7b3144-bb7d-45ee-94d0-b42e78066208/04968627-9968-4513-804c-d95ec37255e6")
 		(sheetname "/Salidas/Canal4/")
 		(sheetfile "canal.kicad_sch")
@@ -22205,6 +25043,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "73f17a33-f85e-4fff-a871-b8ec52fc42f5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "543605"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8a82461e-3bcd-46c8-8c03-9ec826f3c3b3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c1087f20-f49e-4005-ba8b-d8475da907b3")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -22719,6 +25590,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f96ead49-7599-490e-8736-b656fd7f3441")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "543605"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "38239cbf-0ebd-4cc0-a2d1-66465b710f42")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9a8788c3-901c-4eec-b980-fba69150f602")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -23244,6 +26148,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "74219b48-0c6b-4aeb-a20b-760d63ac8d12")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "32209"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c2072dae-f29b-4ba0-bbeb-13e1997c1f82")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8d65af3a-2486-48a2-a499-08c52f5d856e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/f48b720a-a67e-43ab-9a80-2346574349df")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -23429,6 +26366,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "176a3991-32d8-4c63-953f-f102a4961dbd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "3562727"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "23cb9f8c-1b7d-4e26-a010-383682098d96")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0d0d31a9-01dd-4ea9-bbbd-4d8c819b2790")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/702d70ec-db6e-44d8-99ba-d99ecd7e9a03/2497ffbe-2ddc-4546-9e9a-60a843780d49")
 		(sheetname "/Salidas/Canal1/")
 		(sheetfile "canal.kicad_sch")
@@ -23611,6 +26581,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "275facc7-dbe8-40ca-a04c-b0d79ec2bd88")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "34211"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "19a6510e-8700-4ba3-9f5e-facd54a6f8b3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "56418af6-3f8a-40e6-aa46-77c96d1c280c")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -23993,6 +26996,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ab6e2f09-27fe-4e3b-8ceb-bda4ceb209cf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "15225210"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6590d680-6573-47b5-8cc7-caa532ddc1fc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "96b503c9-b4d7-4e81-af80-fb7511c10530")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/987ffad0-70d7-4e7d-851f-74d5a02fa72c/015d634f-09ff-4d86-aabd-de2469253ce9")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
@@ -24175,6 +27211,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9f79af98-da26-4099-b9d0-1b1d00f09a72")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "33214802"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6c162094-019d-4c10-8a27-7381d84310be")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "014f0614-3dfe-40ec-8f56-61796ceb67f1")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -24479,6 +27548,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f13ed5d4-3295-4769-9efe-ffe869324f90")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "543605"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "60a77d6b-0789-40d7-ab2f-0fca8b1c37f2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "14923f55-a254-45c6-b8ca-00e37ccbb7c9")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -25004,6 +28106,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2858e07c-06de-4a6b-94fc-100374425e55")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "3562727"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "613b1f42-7eb6-4b30-bc0b-a797d6789908")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9ff8fadd-8167-46ab-bbc1-b9183caa757f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/2e360523-1f2e-4401-823b-4a3065ef0afa/2497ffbe-2ddc-4546-9e9a-60a843780d49")
 		(sheetname "/Salidas/Canal3/")
 		(sheetfile "canal.kicad_sch")
@@ -25189,6 +28324,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cbe98b47-6ded-447a-a8c5-26e4610458f0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "1119771"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fb6f667f-f3c1-435b-a163-3c316d7816fa")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "412ba01c-4ecb-4e39-8361-2871213f1d70")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/b05a3e4a-8b52-4f77-a922-98eedc29c78c")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -25361,6 +28529,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f2be6366-c0e8-4bae-8e7a-d7dac74a7564")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "1487"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "692170f2-14f1-466d-a1dc-c73c752c5690")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "52504f56-51c3-4365-a3aa-af945f18d276")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -25938,6 +29139,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "327d0895-0170-4acf-9be5-9b27c0a0fe2d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "9776"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d5367fb4-c619-4a41-980a-400ae3b7b936")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c001c77e-1414-446b-85fd-c257b316322f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/f35208bc-3074-4a95-9125-8cc49111e506/509ea0c2-79d7-4570-823d-54219dde41d1")
 		(sheetname "/Conectores/")
 		(sheetfile "conectores.kicad_sch")
@@ -26477,6 +29711,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "902302c0-a158-4e55-b8e3-a615c572b119")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "8017440"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "67fc47fb-c8d7-4c45-abc3-703a9e7ed640")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "87d3172e-3230-43af-905f-974ceada1a47")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/987ffad0-70d7-4e7d-851f-74d5a02fa72c/5da2e250-70ab-4741-8439-9174788567b6")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
@@ -26708,6 +29975,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ad17fd62-ca98-424b-ba5b-a060404212e6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "8017440"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d24b1aa2-6911-4b7e-9084-82991c2b3fcd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b34a1f25-730d-48b0-b0cf-21770a55cd5e")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -26945,6 +30245,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d9eb70aa-099a-435e-88ff-2947af0909e1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "11079352"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a0a49fd3-1a16-4f0a-975b-f594f997853f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d7c4dec7-151e-4fcf-a524-de6fb1b74958")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/2540516a-38da-4132-834d-ed9a6786ef3a")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -27119,6 +30452,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "da7d2cd2-cb01-4971-ada6-acc72755d06d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "5225645"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d661fec9-19be-4cbf-b9ef-a2b634108de1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "21ccf542-c951-4aaf-803f-7a777334a867")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -27435,6 +30801,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2de5b6a1-f69c-4214-9252-e5d58865c4c3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "33214802"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "88e163c2-b985-44e6-add8-b14d5079dc21")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "57fa7370-34c1-4b7d-9eef-064d5560b3a6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/c9828000-d422-45db-98fd-ff424230ec62/ba439297-fc1f-4282-91a3-c5cb06294181")
 		(sheetname "/Salidas/Canal2/")
 		(sheetfile "canal.kicad_sch")
@@ -27617,6 +31016,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "289bb2a5-68c7-46f9-b76e-f5c7abeb37ee")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "37635704"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "647cc189-070d-42ef-895e-ac6f127363d3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e5ae75c2-cf4f-404f-a3e4-d85d29765c53")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -27805,6 +31237,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7ca3a883-85b6-46dd-b33d-45b9c47be2a3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "34624126"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f6a74d66-b4e0-43b5-84d5-3312e8b3c2ae")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7c339923-43d2-4a89-b7b9-a8f221d40840")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/987ffad0-70d7-4e7d-851f-74d5a02fa72c/79c5364c-c4f2-4e2b-9ea1-01ccce45ec84")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
@@ -27987,6 +31452,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8227beb7-35e5-4705-98ff-d27a0fc117a2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "15987848"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "85b9d5e8-9277-4ec2-a864-74ecb9821ae8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9ba0d016-52ff-4512-9705-9a9dadef6838")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -28175,6 +31673,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f5b8a884-864c-4a6b-ac3d-8fcc655ebd54")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "34624126"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f90ca42f-c7dc-435a-b16e-ade20581f953")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "53074c7b-1d22-49f2-bb99-71669ab2d812")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/ed7b3144-bb7d-45ee-94d0-b42e78066208/97651899-10bd-4a3c-acbe-e1d0ef897a90")
 		(sheetname "/Salidas/Canal4/")
 		(sheetfile "canal.kicad_sch")
@@ -28347,6 +31878,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a3e5bbd3-7fa2-4349-a7db-cf4b3799f501")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "1487"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "45c9ecea-619a-4c1d-95d0-5e944707de6a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "85608590-8948-4ea9-b290-e6240d026f3a")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -28924,6 +32488,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4b079890-62a2-4b4f-8604-fd922b7a271a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "8017440"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1540f5ad-28b7-411d-8d5d-2212ec6628ed")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0f0702c5-c680-472c-b517-b2f16f5e0b57")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/ed7b3144-bb7d-45ee-94d0-b42e78066208/3f4bc004-9177-4dbb-80bf-aaa5925ae80b")
 		(sheetname "/Salidas/Canal4/")
 		(sheetfile "canal.kicad_sch")
@@ -29158,6 +32755,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bdcf922c-1900-4ba4-9bab-3c295c7a249f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "859582"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "36ef6e77-fd53-41f9-9676-2aaf48629ca7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1ce363aa-6da4-4e25-a64d-0faf1afbd938")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/f35208bc-3074-4a95-9125-8cc49111e506/7ee94845-a09a-441b-82b3-8bb29097358b")
 		(sheetname "/Conectores/")
 		(sheetfile "conectores.kicad_sch")
@@ -29334,6 +32964,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a6ff293c-9256-4deb-a0eb-979834ee0eed")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "50244"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "36a3e412-be51-4f0d-a761-623025492332")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3f264bd6-5ea9-41a1-abce-7eba3f49d927")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -29659,6 +33322,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0d7f4e0d-015d-41c8-8b2b-281535ad97b6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "15987848"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d1446996-8376-4295-a7a0-a29396c4b336")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4022622c-4ffb-431c-b9b2-0e22db1a3f78")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/b500b8ae-c460-4414-ac28-3b3461d5b9ff")
 		(sheetname "/Salidas/")
 		(sheetfile "salidas.kicad_sch")
@@ -29958,6 +33654,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7236a831-384b-49f8-a70c-315c1df1b6fc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "9886"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "78ebc701-dbfa-420c-a7a2-666a073efc65")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "02706c0f-bd55-4190-aa86-1ec4669a850a")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -30262,6 +33991,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a6e45dea-e9ee-427b-b2a7-ac521a004ff8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "765808"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e9d42c8f-8312-4f46-9c79-cb5312798956")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8ba17d71-fd60-42cd-b492-14ba124efae4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/f35208bc-3074-4a95-9125-8cc49111e506/5ef6fe9a-4e15-477b-a59e-56ec99b07219")
 		(sheetname "/Conectores/")
 		(sheetfile "conectores.kicad_sch")
@@ -30444,6 +34206,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "354eef3f-f96c-41f3-8659-f105011f5a6b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "2787492"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6b18ee8a-0604-46fe-980e-f814702b74ae")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e0e6ff84-a174-4742-83f2-f3e5deb8fb1d")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -30632,6 +34427,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9f9863ee-a82e-4962-aefb-0b6eaf4b1b07")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "34624126"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "988fc3da-2ea9-4e97-851c-6f7dd415bc0f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "42678179-fcc1-46ef-a0ba-072a9ed42a9f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/0ea6b13d-dc40-42e2-9024-999082c81c64")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -30808,6 +34636,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "03fe24aa-b08a-4faa-89c0-eed80a67c41b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "1797"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0908e52d-0e34-486f-bbe5-f7bec9d43b41")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "82d7e8be-c6be-4179-b354-4f1b915dc828")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -31678,6 +35539,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "34e35bfd-826d-4f81-9f6a-45dacd7d681d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "1432759"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f31ba307-9775-4eff-81f8-15894cc70d0b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bc7261e5-56ee-4d79-87d4-6b281c35b22f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/c9828000-d422-45db-98fd-ff424230ec62/a64547a6-de51-4771-9a48-000d7b84dc25")
 		(sheetname "/Salidas/Canal2/")
 		(sheetfile "canal.kicad_sch")
@@ -31860,6 +35754,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "12102623-ac89-4d40-be1a-2d3f51ff3485")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "580704"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bd04d2ae-1f4d-4898-b706-596e01993768")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "58605afb-0a73-459a-a292-598493d81472")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -32048,6 +35975,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ff2273d0-0a5a-4e03-9bcb-d6ed6a7b8fe8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "34624126"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c4b80a48-deff-417e-b409-0a1a6f96306d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b3c3539c-b3ce-42ab-8a6e-039b77a5079c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/7eab2d02-e79e-4900-bb20-48a2da2d1a55/97651899-10bd-4a3c-acbe-e1d0ef897a90")
 		(sheetname "/Salidas/Canal5/")
 		(sheetfile "canal.kicad_sch")
@@ -32230,6 +36190,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a2ba6e44-b5e0-4066-8ed3-c75b854cfcbe")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "3342273"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fba13c7f-da13-4b50-a28e-46aa0d571493")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2e67c2e2-a22d-466c-b0b2-c3b364b79919")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -32418,6 +36411,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "caa8a79a-b6aa-41fc-9b02-71ecf0bc9df5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "4465362"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8b781aaa-9fcd-4f8d-9ee1-90bd674e69bc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4cee3890-ad5a-42aa-a793-efb3fea55ddb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/f35208bc-3074-4a95-9125-8cc49111e506/2b276c09-ab70-449e-9c90-a8f88489edd8")
 		(sheetname "/Conectores/")
 		(sheetfile "conectores.kicad_sch")
@@ -32600,6 +36626,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "67d92da5-288d-4f8f-bc0d-899fd7bdb1c9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "34624126"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "02099551-1117-465f-9c85-d789e8494d07")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0080a165-ca22-4228-a63c-a5565c53e28e")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -32788,6 +36847,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d6c04fd2-1464-4778-86e2-7f8f025f22e6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "17216951"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4d883b65-7b8e-4f88-b0ca-4ea1b4497cc8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "046080a9-2258-416a-a962-25c2c6b0826a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/987ffad0-70d7-4e7d-851f-74d5a02fa72c/07e36c12-2060-4287-ad7a-a184d348688c")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
@@ -32970,6 +37062,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f6b21727-fbd5-420b-9a7c-0b731b88b1fc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "33214802"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3309e076-4064-4014-9d92-1553eae156a6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6311cb7f-95cd-438b-8c69-46916d5982a0")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -33158,6 +37283,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "08e36edb-4d5d-402a-a82c-ffd20dad8fcc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "37635704"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "af5d6d63-b136-460e-9424-4efc17a9ecf4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c484d09d-7238-416c-bbc2-577411ada1f0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/987ffad0-70d7-4e7d-851f-74d5a02fa72c/9a6ab195-ced5-46b3-bf62-50a67b8dd8bb")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
@@ -33340,6 +37498,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f6b63d72-8522-4223-9caa-5f172fb30311")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "1818809"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "96ca4c87-c9fb-4086-ac3f-8c578e531c0c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1f61f0d8-8a59-46f7-be59-c205ff1736ea")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -33528,6 +37719,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "01f42a4c-c392-48b3-b088-9878515af65d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "34624126"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1b9059be-0f4f-49b5-9b74-9a12f3efb84b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "afdb16e6-b4bb-4837-9819-2f5b4022ac8c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/c9828000-d422-45db-98fd-ff424230ec62/97651899-10bd-4a3c-acbe-e1d0ef897a90")
 		(sheetname "/Salidas/Canal2/")
 		(sheetfile "canal.kicad_sch")
@@ -33710,6 +37934,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e1aa565c-1196-436a-b52c-34d0bcca95af")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "8017440"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f8e5eba9-39b1-4265-8246-ebb7c30b5a61")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "785903a3-21fd-4504-8f79-4f4d7cda7e0f")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -33944,6 +38201,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "afb7fb95-f8e6-4ad1-9650-7819aee017c0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "21686"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "70b90774-dbdb-48b2-9285-60b4748b0375")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b82dcf59-a404-4a75-89bd-5f5006ce8b31")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -34326,6 +38616,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "45356485-45e2-4b3f-8aec-610f65a77e7b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "15987848"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5bcc65ff-78a9-4499-b70b-3e07ba1cb940")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9efe3cff-95ef-4fec-aa10-00897e6b8dc4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/80920b3e-8df9-4663-ae0b-084d4527a05b")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -34511,6 +38834,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "daf3fa31-1a25-4359-a140-bd73df6f5ae9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "15987848"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "34cf3f48-f7f5-4ac9-bb7d-6083e7d1319b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e04a8816-e4f4-476f-8727-fbeec27997c6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/6ffc9b3b-cfa3-4be4-9b04-4ad8b070b396")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -34693,6 +39049,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9c746b97-229d-46b2-98cb-e68c353df1d8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "30293"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0288f481-6349-4887-9c3d-20982312262b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0fbd6747-b793-4f37-8c34-cb51de5443b6")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -35030,6 +39419,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ad40afc5-e18e-4bee-9e07-6d4ee6c98e08")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "47835"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8e1ad423-e01b-493e-be86-e777c7f10067")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7656518f-14a2-45f7-a717-f9a54304f23f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/0e181b98-b654-47f3-a7e5-685c180a9723")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -35204,6 +39626,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "30d6fb65-9be0-44d1-8984-ba4072d47e74")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "368673"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e4dbab24-45d4-4727-ab87-00b326e80c97")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dcf8b803-4863-4411-a1bd-c0c530ab9f0f")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -35646,6 +40101,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ca6546ad-9879-4513-bd1f-3acf8ae74cd7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "3342273"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "68940b37-e4f2-4711-b09b-3830a2d9fac0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "04d2df6f-9877-4404-9fd6-38b93bd3e732")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/3f3887b7-6c8e-4ce0-90c4-fc22c9f8278e")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -35828,6 +40316,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bf84a907-6752-411b-a574-0e169f59eb7c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "37635704"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1bb49a2a-5939-421b-8248-04b8a8149fdc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b2a7ff6e-54a3-43da-8c90-10fb4eb9226c")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -36016,6 +40537,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "830103aa-f1ea-4a87-8729-0ff3d16ffb98")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "32209"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e91fe62e-be41-4863-afbf-3544d3f0705f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5dc6595d-d045-40f7-9684-e87c8ca33fab")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/fd5f7932-f1df-4b35-990a-3571bfd9ff80")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -36198,6 +40752,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3fea137b-e064-43e1-bdac-e7175a8a586d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "47835"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c474b38d-5874-4fd1-8656-7792eeff1700")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "de2b47a0-0528-45db-934e-0c2970defda9")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -36386,6 +40973,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "93b0f283-4f54-42df-9b39-a96a232ae407")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "37635704"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f3a0b962-155f-4916-ab8c-a89e47ee04a1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d086d63b-ad42-4af4-b2fe-15cc8887a10d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/7eab2d02-e79e-4900-bb20-48a2da2d1a55/319f3e48-1d07-4dfc-ac42-fabbdd6854f0")
 		(sheetname "/Salidas/Canal5/")
 		(sheetfile "canal.kicad_sch")
@@ -36571,6 +41191,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "80fbe0ab-6439-4227-b7ba-8f6fa5a50320")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "34624126"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "155c5b5b-d20b-4d22-a878-da16c64d94b9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "90634bdb-915c-484e-9e2b-81f7216b4b3c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/b2d75e0f-dd76-4772-a9b4-9783f94e26ce")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -36753,6 +41406,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0efadc70-99e8-40b7-ba94-cb3594306bfe")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "15987848"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "563a9e4f-9850-4244-8073-68dc6faee6cc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0192ad8f-a049-4322-8cc1-f5a016f0df41")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -37176,6 +41862,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f35185fd-b75a-4f82-8042-60c6ccf5aaad")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "7338"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "31dcef75-9542-4213-aa80-0d702dcbbe34")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6b27970b-d4e3-45d8-bad7-97aed2f89893")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/f35208bc-3074-4a95-9125-8cc49111e506/cba3e8bb-4cfd-44ce-99d8-cd381d7881e5")
 		(sheetname "/Conectores/")
 		(sheetfile "conectores.kicad_sch")
@@ -37595,6 +42314,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "62cb1bc6-fb82-4d03-9748-5abd54c6d02d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "4465362"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ff5db396-d3a7-42d7-9699-7917816c69a0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1905e6fe-b3c1-451a-a286-822610c5fbc6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/987ffad0-70d7-4e7d-851f-74d5a02fa72c/c4198047-df3a-4d62-b6b8-2bbb439fb1f0")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
@@ -37777,6 +42529,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "951c216c-4049-4f51-bf7e-c3d26a4a9e1d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "15225210"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "87e70d08-2ba2-403d-b76f-7c8ee1d8fcbb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "358fb63f-03ec-4399-a984-1219671d8028")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -37965,6 +42750,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2e4cccfc-cd12-421e-a2d2-3fd979a7a8ba")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "4465362"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b6ac8990-189b-4070-9d31-cc1f1aa54cf8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "177b8566-3db0-422a-9c1c-2046c8ff1ea4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/f35208bc-3074-4a95-9125-8cc49111e506/099e417c-2438-4111-9ef2-8ed1a2b3aaca")
 		(sheetname "/Conectores/")
 		(sheetfile "conectores.kicad_sch")
@@ -38147,6 +42965,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a2a79c9a-d7c1-4fc8-a956-45f6078568a2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "580704"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "54784c54-dfab-45b1-829d-aeb029dc332d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7ab0ed51-c206-4d9c-8f28-233437a173c6")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -38335,6 +43186,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "beb0e353-27f3-4588-a009-dcbf041d130b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "1818809"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a1388c4d-29df-47b5-bdf7-5b26294db820")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3fb8ce5a-30b6-482b-b99e-90523c6f8898")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/7eab2d02-e79e-4900-bb20-48a2da2d1a55/abb4d76b-3d16-4332-b85f-77865e84f674")
 		(sheetname "/Salidas/Canal5/")
 		(sheetfile "canal.kicad_sch")
@@ -38520,6 +43404,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "12cc43e5-2a52-4b34-90f1-9c682aa7f3e2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "3989"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b76c9a1f-2719-4d72-96bd-bf74413fdd2b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "40841a67-e6a8-460c-9ebb-943e77712b37")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/fef7f257-bee5-49fd-bd23-60977ea1ad4f")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -38702,6 +43619,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9a1b9325-7dc2-4d6e-80ef-029c9f9fa676")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "8017440"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9f69dd67-dd85-44c0-84e3-2de4a11af496")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8e7782dd-9b2d-4271-b7cd-d06041911490")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -38939,6 +43889,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "25badc59-4dc4-4fb3-a6d3-6170d3c34967")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "33214802"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a1a26dcd-d022-467d-b826-82c231e6d531")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "16de0a0f-801d-4628-b05e-1f0f164406e7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/2e360523-1f2e-4401-823b-4a3065ef0afa/ba439297-fc1f-4282-91a3-c5cb06294181")
 		(sheetname "/Salidas/Canal3/")
 		(sheetfile "canal.kicad_sch")
@@ -39121,6 +44104,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "da85c5ba-6669-415d-b48f-543e2a8e40a4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "4218222"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7ce3a777-904e-460b-9a7a-fd7bda9d52c6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3beb435c-5647-47a8-a2d7-5dc0eaca1e0b")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -39309,6 +44325,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8353d56b-d639-4800-8f94-d19a70bbf923")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "34624126"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e75098d2-aa44-4a5e-9cca-2279d4aac6f2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b14a1005-106d-47ec-8b12-a501de1f370d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/8735d035-dc3f-43ae-a10a-6d41004c8e58")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -39491,6 +44540,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "806a823d-7693-402c-b1db-d8abc73bdb3e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "6125161"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0b60b564-1985-4a14-adac-961c5b8d2270")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4df6252a-8145-472c-b617-4d0036c4fbe6")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -39679,6 +44761,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "69da101f-86a5-4b69-bef4-ab518c61cbbe")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "3562727"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8949540e-6328-4603-8b4c-ca68e1e6fdcf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fdda6642-ca0b-410c-b7ee-33ce1ffef769")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/c9828000-d422-45db-98fd-ff424230ec62/04ae3ee0-0c49-4aa2-b82a-405100db0c16")
 		(sheetname "/Salidas/Canal2/")
 		(sheetfile "canal.kicad_sch")
@@ -39861,6 +44976,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "43a15b93-21b2-4fa7-9355-da3f3abd196b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "11079352"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7e6fdbdf-d6fc-4a4c-9c82-62aeee31a937")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "79162380-8b38-490e-acbc-c2760bc56f88")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -40049,6 +45197,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e8d82928-509f-42bd-8376-f42f2416acf8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "1181333"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f51bc5ab-3df3-4db0-a9a6-a873e8a97138")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a34e22d7-62bb-493b-8f22-3c65c4d6cccd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/e57715cb-0977-47a1-bac8-c401306e93bd")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -40234,6 +45415,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b7ad0e88-81cd-4d77-a126-dbfb9da7b716")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "15225210"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b962f854-8320-4ff0-b36c-cecc3a08be84")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fa05ad8b-8b8e-4764-a16d-d81733d7d2c8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/ec2eaeb4-8419-4196-aad3-2f046cb508bc")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -40408,6 +45622,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a7659e41-f0dd-4593-a3ea-495907ac4193")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "5225645"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "955fd384-a346-4402-a75e-e0056abdc172")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d2622e9f-b998-46d9-833e-fcdd5848dbf9")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -40711,6 +45958,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eed8a1ce-9e22-4b7b-afc1-d63926b1bec3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "216981"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b0c4d3b3-9f17-4870-9859-42273ba3669c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "708d3c60-f512-4490-a4ef-a3c36146b4a9")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -41035,6 +46315,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "34f16de2-1d66-439b-9fa4-00096c43c7bc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "11318"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7d9b93f9-4a2f-433d-b20b-016157f31da7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f6ea0e30-957e-47ac-a7e1-43e0a2dd1386")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/d4edc991-66e8-430c-b64d-d9eea6f467f2/70e4979c-f678-477f-b92b-3f86a39d6931")
 		(sheetname "/Sensores/")
 		(sheetfile "sensores.kicad_sch")
@@ -41345,6 +46658,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "66d40d7e-0c32-4379-aacb-2a484a975421")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "33214802"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "73e3e081-8458-4999-a6c1-299482a52454")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4b42b4c8-a686-40e0-a0d4-ed6967186d2e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/987ffad0-70d7-4e7d-851f-74d5a02fa72c/799ee173-aa3a-4a10-a1e0-37a879167af3")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
@@ -41527,6 +46873,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c1aef8e4-7033-4b8f-b28e-7fc2b142b06a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "34624126"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8606ecc0-7201-4e3d-aa4f-b1c87b802e2a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6e3c1dbe-d941-462d-81c3-d592ffc6e735")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -41715,6 +47094,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7977c22e-47fc-4d6c-9808-603307f5998a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "15987848"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "02c1ca32-88bf-4e09-91a5-d658947f7905")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8bdc6440-6283-4140-8ba0-558a1f3b0743")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/702d70ec-db6e-44d8-99ba-d99ecd7e9a03/03e1cf17-ac2b-49dd-8648-bfb5a47d6a7d")
 		(sheetname "/Salidas/Canal1/")
 		(sheetfile "canal.kicad_sch")
@@ -41889,6 +47301,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended (preferida)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8070ea11-a0e8-43df-9202-07abcdac34e7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "455851"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d978ceec-4768-457d-a4de-521dcaf054fa")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f8d3e4f6-71ed-4a3a-b9e0-4387d06c7180")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -42215,6 +47660,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c6893c08-e4d4-4a4f-888f-df3e5e9cbe10")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "37635704"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "57fd55d8-b49d-4b18-85b1-9882f363c93c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fc2664ea-1a89-40da-abf0-9ecafaa98351")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/2e360523-1f2e-4401-823b-4a3065ef0afa/319f3e48-1d07-4dfc-ac42-fabbdd6854f0")
 		(sheetname "/Salidas/Canal3/")
 		(sheetfile "canal.kicad_sch")
@@ -42522,6 +48000,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dad707c2-4d0f-4ba1-9010-e9d81e90e4ff")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "332"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a813267d-0b85-430c-b18f-fef9326e2067")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f1fd1bf5-a5ae-4bc3-b4b0-d54498ff9321")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -42999,6 +48510,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cfc0d0a2-e0be-4753-84e5-0321bb5804c6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "37635704"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "57c55298-c21b-44a4-aa72-3af64376a5ef")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ba542f7d-ae99-4a4a-a5f2-42b6c3dad937")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/5cf549fa-cdda-4b60-b3d5-f532cede75fb/7eab2d02-e79e-4900-bb20-48a2da2d1a55/444c473b-735c-498b-aa23-4c337b1ff501")
 		(sheetname "/Salidas/Canal5/")
 		(sheetfile "canal.kicad_sch")
@@ -43184,6 +48728,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "abf7bbb5-80b0-434e-bd89-1f8b6d09e65a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "34624126"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f26a3530-9f6e-4a25-bb61-7382fd524f41")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3e72e184-3334-4f1f-9fc1-4b7caa756764")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/f35208bc-3074-4a95-9125-8cc49111e506/9f87d32c-36c8-402f-9984-afdf34c8c9af")
 		(sheetname "/Conectores/")
 		(sheetfile "conectores.kicad_sch")
@@ -43366,6 +48943,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Basic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3e87ab42-a257-492e-aa96-c14fe3b03d7b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "4563292"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f45ab2e1-fa97-4aee-8c36-4edb1e15cfbb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2ccc57bd-a646-45f3-bb09-f551454ccef0")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -43733,6 +49343,39 @@
 				)
 			)
 		)
+		(property "Tipo" "Extended"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f0468dba-5c94-4aea-b297-cade71fe6a20")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "216981"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d1e84966-1df0-4593-86e9-61e20095d6b2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "94788bf9-76e9-4da3-993c-59d521a03f68")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/98fdbb84-7446-4f29-968c-46df8ec1e517/6f78fdea-cd84-4824-87b6-5209cfe28e46")
 		(sheetname "/Alimentacion/")
 		(sheetfile "alimentacion.kicad_sch")
@@ -44059,6 +49702,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tipo" "Extended (preferida)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "57c0a2cd-6574-4669-a5a7-0f54c43676c5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "127617"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "187fd1bf-a092-416a-91d3-8ee6b885f56e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fecha" "2026-12-02"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b7d56cbd-9aed-400e-8a1b-2ed5bb635eca")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
