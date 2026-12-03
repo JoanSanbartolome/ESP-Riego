@@ -64,6 +64,14 @@ def tearDownModule():
     shutil.rmtree(TMP, ignore_errors=True)
 
 
+def sin_rutado(carpeta):
+    """SPEC-0046: hardware/v2 va rutada; quita de la copia pistas, vías y zonas de cobre (rutado.py --limpiar)."""
+    vacio = TMP / "rutado_vacio.json"
+    vacio.write_text("{}", encoding="utf-8")
+    codigo, _, error = correr("rutado", "aplicar", carpeta, vacio, "-o", Path(carpeta) / "esp-riego.kicad_pcb", "--limpiar")
+    assert codigo == 0, error
+
+
 def reglas_v2_0():
     """Reglas de colocación de la placa de 6 salidas (etiqueta V2_SEIS_SALIDAS): las colocaciones b2, b3 y b4 y las
     PCB anteriores a la v3.0 llevan el canal 6 (U12, J9), y desde SPEC-0044 las reglas vigentes son las de 5 canales."""
@@ -1198,12 +1206,15 @@ class Contorno(unittest.TestCase):
         cada punto conserva su distancia al borde más cercano (la isla, junto al inferior, sube con él)."""
         d = copia("contorno_placa")
         pcb = d / "esp-riego.kicad_pcb"
-        mismo = TMP / "contorno_mismo.kicad_pcb"
-        c, o, e = correr("colocar", pcb, REPO / "docs" / "diseno" / "colocacion-b5.csv", "-o", mismo)
+        mismo, actual = TMP / "contorno_mismo.kicad_pcb", TMP / "contorno_actual.csv"
+        c, o, e = correr("colocar", pcb, "--exportar", actual)     # SPEC-0046: hardware/v2 ya no está en b5
+        self.assertEqual(c, 0, e)
+        actual.write_text(actual.read_text(encoding="utf-8") + "PLACA,100,100,,\n", encoding="utf-8")
+        c, o, e = correr("colocar", pcb, actual, "-o", mismo)
         self.assertEqual(c, 0, e)
         self.assertIn("taladros movidos: ninguno", o)
-        self.assertEqual(mismo.read_bytes(), pcb.read_bytes())          # b5 ya está aplicada: nada cambia
-        c, o, e = correr("colocar", pcb, REPO / "docs" / "diseno" / "colocacion-b5.csv", "--placa", "100x85", "-o", pcb)
+        self.assertEqual(mismo.read_bytes(), pcb.read_bytes())          # la colocación ya está aplicada: nada cambia
+        c, o, e = correr("colocar", pcb, actual, "--placa", "100x85", "-o", pcb)
         self.assertEqual(c, 0, e)
         o = self.medir(d)
         self.assertRegex(o, r"100\.00 × 85\.00 mm")
@@ -1679,6 +1690,8 @@ class Disparo(unittest.TestCase):
             self.assertRegex(salida, rf"(?m)^OK +{re.escape(caso)} ")
         self.assertIn("rule 'USB: 0,5 mm a otras redes'", detalle.read_text(encoding="utf-8"))
         self.assertTrue((salida_dir / "v2_usb_0.4" / "esp-riego.kicad_pcb").is_file())
+        copia_caso = (salida_dir / "v2_usb_0.4" / "esp-riego.kicad_pcb").read_text(encoding="utf-8")
+        self.assertEqual(copia_caso.count("(segment"), 2)    # SPEC-0046: el caso parte de la placa sin rutado
         self.assertEqual(antes, huella_md5(BASE), "disparo.py ha tocado el proyecto que lee")
         codigo, salida, _ = correr("disparo", BASE / "v2", casos, "out1_*")      # filtro y sin -o
         self.assertEqual((codigo, salida.splitlines()[0]), (0, "2 casos · fallan 0"))
@@ -1702,6 +1715,7 @@ class Comprobar(unittest.TestCase):
 
     def test_detecta_lo_que_se_rompe(self):
         proy = copia("v2_rota")
+        sin_rutado(proy)        # SPEC-0046: layout.restricciones es N/A sin pistas
         (proy / "huerfana.kicad_sch").write_text('(kicad_sch (version 20260306) (uuid "x") (paper "A4"))', encoding="utf-8")
         pcb = proy / "esp-riego.kicad_pcb"
         texto = _comun.leer(pcb).rstrip()
@@ -1816,6 +1830,7 @@ class Mutaciones(unittest.TestCase):
 
     def test_layout_zonas(self):
         self.guardar(self.pcb)
+        sin_rutado(self.v2)     # SPEC-0046: cuenta solo las zonas de la prueba
         texto = _comun.leer(self.pcb).rstrip()
         zonas = ('\t(zone (net "GND") (layers "F.Cu" "B.Cu") (uuid "11111111-1111-1111-1111-111111111111")\n'
                  '\t\t(polygon (pts (xy 0 0) (xy 10 0) (xy 10 10) (xy 0 10)))\n'
@@ -1865,6 +1880,7 @@ class Mutaciones(unittest.TestCase):
     def test_layout_restricciones(self):
         tabla = self.v2 / "restricciones.csv"
         self.guardar(self.pcb, tabla)
+        sin_rutado(self.v2)     # SPEC-0046: la PCB de la prueba parte sin pistas
         tabla.write_text("Red;Corriente;Ancho mín.;Separación;Vía\nGND;1 A;0,5;0,2;0,3/0,6\n", encoding="utf-8")
         self.assertEqual(self.punto("layout.restricciones")[0], "N/A")     # tabla, pero aún sin pistas
         texto = _comun.leer(self.pcb).rstrip()
@@ -2077,15 +2093,17 @@ class Rutado(unittest.TestCase):
             "zonas": [{"red": "+3V3", "capa": "B", "puntos": [[121.5, 103], [146, 103], [146, 125], [121.5, 125]]}]}),
             encoding="utf-8")
         antes = huella_md5(BASE)
-        codigo, salida, error = correr("rutado", "aplicar", copia / "v2", desc, "-o", pcb)
-        self.assertEqual(codigo, 0, error)
-        self.assertIn("1 tramos de pista, 1 vías y 1 zonas añadidas; zonas rellenadas", salida)
+        codigo, salida, error = correr("rutado", "aplicar", copia / "v2", desc, "-o", pcb, "--limpiar")
+        self.assertEqual(codigo, 0, error)      # SPEC-0046: hardware/v2 ya va rutada; la prueba parte de la placa sin rutado
+        self.assertIn("1 tramos de pista, 1 vías y 1 zonas añadidas (antes, rutado quitado); zonas rellenadas", salida)
         codigo, salida, error = correr("rutado", "cobre", copia / "v2")
         self.assertEqual(codigo, 1, error)
         self.assertLessEqual(len(salida.strip().splitlines()), 30)
-        f, b = map(int, re.search(r"(?m)^FALTA U4 .*F +(\d+) · B +(\d+) .*/ 440 por cara", salida).groups())
-        self.assertGreaterEqual(b, 440, salida)       # la isla de B.Cu llega; F.Cu, sin cobre, no
+        m = re.search(r"(?m)^OK +U4 .*F +(\d+) · B +(\d+) · total +(\d+) / 440 \(400 × 1.1; Q05, Q13\)", salida)
+        self.assertIsNotNone(m, salida)              # DEC-0025: U4 cuenta F.Cu + B.Cu
+        f, b, total = map(int, m.groups())
         self.assertLess(f, 440, salida)
+        self.assertGreaterEqual(total, 440, salida)
         self.assertRegex(salida, r"(?m)^FALTA U7 .*/ 330 \(300 × 1.1; Q01, Q13\)")
         codigo, salida, _ = correr("rutado", "aplicar", copia / "v2", desc, "-o", pcb, "--limpiar")
         self.assertEqual(codigo, 0)

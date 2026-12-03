@@ -269,7 +269,7 @@ def main():
     a.add_argument("json", nargs="+")
     a.add_argument("-o", required=True, help=".kicad_pcb de salida (o carpeta)")
     a.add_argument("--limpiar", action="store_true", help="quita antes todo el rutado y las zonas de cobre")
-    c = sub.add_parser("cobre", help="cobre de disipación de cada fuente de calor, por cara")
+    c = sub.add_parser("cobre", help="cobre de disipación de cada fuente de calor en F.Cu y B.Cu")
     c.add_argument("proyecto")
     c.add_argument("--reglas")
     c.add_argument("--detalle")

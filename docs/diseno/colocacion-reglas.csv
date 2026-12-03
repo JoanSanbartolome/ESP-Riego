@@ -93,7 +93,7 @@ Q01;calor;U7-U11;300;0.34;obligatoria;DEC-0016 (3) · salidas.md §6 (0,34 W a 1
 Q02;calor;Q1;250;0.68;obligatoria;DEC-0016 (3) · alimentacion.md §5 y §8 (0,68 W a 5,1 A, polígono ≥ 2,5 cm², R_thJA 50 °C/W con 1 in²);
 Q03;calor;U1;300;0.55;obligatoria;DEC-0016 (3) · alimentacion.md §5 (0,55 W a 3,5 A, 1,11 W a 4,57 A, R_θJA 50 °C/W) y §8 (EP al plano GND con vías);300 mm²: cifra de esta tabla (misma R_θJA de 50 K/W que el BTT con 300 mm², el documento no da el área)
 Q04;calor;U2;300;0.51;obligatoria;DEC-0016 (3) · alimentacion.md §3.6 y §5 (0,51 W, R_θJA ≈ 50 °C/W en 2 capas, SNVSBF0C fig. 8-3, p. 22);300 mm²: cifra de esta tabla, como Q03
-Q05;calor;U4;400;0.81;obligatoria;DEC-0016 (3) · alimentacion.md §3.9, §5 y §8 (0,81 W a 0,45 A, ≥ 4 cm² de cobre por cara en la pestaña, con vías, R_θJA ≤ 60 °C/W);
+Q05;calor;U4;400;0.81;obligatoria;DEC-0016 (3) y DEC-0025 · alimentacion.md §3.9, §5 y §8 (0,81 W a 0,45 A, ≥ 4 cm² de cobre en la pestaña sumando F.Cu y B.Cu de +3V3 unidos por vías, 1 oz, R_θJA supuesta 60 °C/W, T_J medida en el prototipo);
 Q06;calor;F1;0;0.19;objetivo;DEC-0016 (3) · alimentacion.md §5 (0,19 W a 5,1 A);Sin área propia: disipa en el polígono de Power_In
 Q07;calor;L1;0;0.05;objetivo;DEC-0016 (3) · alimentacion.md §3.6 y §7 (0,75 A, DCR 60 mΩ);0,75² × 0,06 = 0,034 W + núcleo ≈ 0,05 W: estimación de esta tabla
 Q08;calor;D3;0;0;objetivo;DEC-0016 (3) · alimentacion.md §3.13 (D3 solo conduce en los transitorios negativos al cortar);0 W continuos: cuenta para la distancia al SHT40 (Q11)

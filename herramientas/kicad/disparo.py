@@ -9,7 +9,8 @@ Casos (JSON, formato en el README): {"franja": [x1, y, x2], "tabla": "restriccio
 {"elementos": [...], "drc": [tipos], "restricciones": [Elemento, ...], "hueco_min": mm, "regla": "texto"}}}.
 `drc`: tipos esperados (sin unconnected_items ni *_dangling; sin la clave, no se pasa el DRC). `restricciones`:
 filas de la tabla (por el comienzo de «Elemento») que deben fallar, y ninguna más. La tabla va relativa al JSON
-(o --tabla). Antes de los casos se comprueba la PCB de partida (DRC 0 y ninguna fila que falle). Cada caso va
+(o --tabla). Antes de los casos se comprueba la PCB de partida (DRC 0 y ninguna fila que falle). Cada caso parte de
+la placa sin pistas, vías ni zonas de cobre (quedan las áreas de regla) y va
 en <carpeta>/<proyecto>_<caso>, con ../libraries; sin -o, en una temporal que se borra. Sale con 1 si algún caso
 no da lo esperado.
 """
@@ -220,6 +221,8 @@ def correr(origen, nombre_pcb, trabajo, nombre, caso, franja, tabla_ruta):
     shutil.copytree(origen, dest, ignore=shutil.ignore_patterns("*-backups", ".mcp-backups", "*.lck", "~*"))
     pcb = dest / f"{nombre_pcb}.kicad_pcb"
     b = pcbnew.LoadBoard(str(pcb))
+    for x in list(b.GetTracks()) + [z for z in b.Zones() if not z.GetIsRuleArea()]:
+        b.Delete(x)     # el caso parte de la placa sin rutado: pistas, vías y zonas de cobre (quedan las áreas de regla)
     notas, redes = [], []
     for item in caso["elementos"]:
         nota, rs = poner(b, item, franja)

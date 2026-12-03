@@ -15,8 +15,5 @@ metadata:
 - Cifras junto a una pieza: texto con `"justify": "left"` a 2,54 mm bajo el `Value`, como un campo más. Por qué: con `left bottom` el superíndice («I²C») tocaba el `Value`. Fuente: SPEC-0035.
 - USBLC6 (pines 1-6 y 3-4 en la misma red) y pines de una red que encierran otra (TPS2116 VIN1/MODE con PR1 en medio): sin cruces solo con un lazo por fuera y la red encerrada dentro, en su propio recuadro. Por qué: es la única forma que no cruza cables. Fuente: SPEC-0035.
 - Símbolo propio con pines abajo: ≥ 10 mm entre los nombres de los laterales y los de abajo. Por qué: ILIM tapaba FAULT. Fuente: SPEC-0031.
-- En `hardware/libraries/ESP-Riego.kicad_wks`, `${COMMENT1}` va a 3,5 mm en negrita en una casilla de ≈ 145 mm: unos 50 caracteres, menos en mayúsculas. Por qué: más largo se sale de la casilla. Fuente: SPEC-0014.
 - Las referencias «libres» que da una spec pueden estar en uso: se comprueba el máximo real en las hojas. Por qué: C46 estaba en uso. Fuente: SPEC-0029.
 - Quitar un DNP: `sincronizar.py` quita `dnp` y `exclude_from_bom`, pero conserva el `exclude_from_pos_files` de la huella (avisa): se quita a mano y se comprueba con `kicad-cli pcb export pos --exclude-dnp`. Por qué: la pieza no saldría en el CPL. Fuente: SPEC-0034; `sincronizar.py` l. 124.
-- Pruebas de `comprobar.py librerias.fichas`: se muta un código que solo esté en una ficha. Por qué: si el código aparece también en una ficha de bloque, la prueba se rompe. Fuente: SPEC-0029.
-- En una prueba de SVG, dos textos iguales se mezclan: se usan textos distintos. Por qué: la prueba los confunde al medir. Fuente: SPEC-0035.
