@@ -32,7 +32,7 @@ La PCB de la v3.0 (`hardware/v2`, b5) con la potencia y las salidas rutadas seg�
     - lazo de conmutación del buck (U2, L1, C7, C8, C11, C12, C22) y raíles +5V y +3V3 hasta los pines de entrada y salida de U3 y U4, con su desacoplo;
     - cara inferior según DEC-0022: plano GND y los polígonos BUS_24V bajo cada fila de BTT con las vías térmicas de su EP, el cobre de las pestañas de U4 y Q1, y el cosido de vías junto a J1, D2, U1, U2 y el retorno de cada borne;
     - en F.Cu, solo los rellenos de GND que necesiten estas redes; el relleno y el cosido de toda la placa van en la spec siguiente;
-    - cobre de disipación medido sobre la PCB rutada: ≥ 300 mm² + 10 % en cada BTT6050, ≥ 4 cm² por cara en U4, y lo que piden `alimentacion.md` §5 y §8 para U1, Q1 y U2 (+5 % en U2). Si con 1 oz no se llega, se propone 2 oz con su coste (DEC-0019) y el paso se entrega `parcial`;
+    - cobre de disipación medido sobre la PCB rutada: ≥ 300 mm² + 10 % en cada BTT6050, ≥ 4,4 cm² entre las dos caras en U4 (DEC-0025), y lo que piden `alimentacion.md` §5 y §8 para U1, Q1 y U2 (+5 % en U2). Si con 1 oz no se llega, se propone 2 oz con su coste (DEC-0019) y el paso se entrega `parcial`;
     - imagen del rutado (F.Cu, B.Cu y las dos juntas) en `docs/diseno/rutado-potencia.png`.
 - Excluye:
   - señales analógicas (VIN_SENSE, LIM_IMON, IS1–IS5), I2C, USB, UART, GPIO y botones; las pistas de señal de los BTT (IN_n, DEN, IS_n);

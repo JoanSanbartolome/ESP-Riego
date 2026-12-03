@@ -72,7 +72,7 @@ Una regla por fila, sacada del texto de un DEC o de sus secciones «Tras …», 
 | colocación | Placa de 100 × 100 mm, que no crece; la caja (D5) se diseña cuando la PCB esté terminada. | DEC-0016, DEC-0019 | FAB-08 |
 | colocación | Cuerpo de cada pieza a ≥ 2,5 mm del borde, salvo J2 y J10, al ras; U5, con la antena, a 2,5–3,0 mm del borde lateral. | DEC-0016, DEC-0017, DEC-0024 | FAB-07, MCU-02 |
 | colocación | La antena de U5 va completamente dentro de la placa, en el borde lateral, con su zona libre de cobre en todas las capas hasta el borde. | DEC-0016, DEC-0024 | MCU-02 |
-| colocación | Cobre de disipación con +10 % de margen (U1, U4, Q1 y BTT6050) y +5 % en U2. | DEC-0016 | AMB-02 |
+| colocación | Cobre de disipación con +10 % de margen (U1, U4, Q1 y BTT6050) y +5 % en U2. En U4, ≥ 4,4 cm² sumando F.Cu y B.Cu unidos por vías, con 1 oz; su T_J se mide en el prototipo. | DEC-0016, DEC-0025 | AMB-02, ALI-07 |
 | colocación | El TCA9554 va junto a la fila de pulsadores, en el centro de la placa. | DEC-0013 | EXP-03 |
 | colocación | Resto de la fase 4, por orden: aplicar b4 a la PCB con la imagen aprobada; clases de red y `.kicad_dru`; rutado (potencia y salidas, analógica, señales y planos); cierre con DRC 0, paridad 0 y 3D. | DEC-0019 | FAB-02, FAB-03, FAB-08, KIC-04 |
 | coste | Cambios de pieza sin consulta si hacen la placa más fácil o más barata de fabricar sin empeorar ninguna especificación; se anotan en el documento del bloque. | DEC-0007 | — |
