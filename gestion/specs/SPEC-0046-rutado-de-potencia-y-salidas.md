@@ -79,3 +79,4 @@ Nivel **completo** (layout de potencia, con márgenes térmicos justos; DEC-0005
 | 2026-12-03 | ing-diseno | paso 1: anchos de las ramas de BUS_24V (D3 y C6 a 2,0 mm) y VIN_PROT (0,25 mm) | 01-ing-diseno | 212092 | 53 | 13 |
 | 2026-12-03 | ing-diseno | paso 2 (parcial): rutado.py; U4 no llega a 440 mm² por cara con 1 oz | 02-ing-diseno | 121671 | 82 | 23 |
 | 2026-12-03 | ing-diseno | paso 2: potencia y salidas rutadas; cobre de las 9 fuentes con 1 oz; C9/BOOT sin rutar | 03-ing-diseno | 327135 | 175 | 120 |
+| 2026-12-03 | ing-diseno | paso 2b: BOOT y SW de C9 rutados; C9, L1 y C12 movidos (DEC-0026) | 04-ing-diseno | 47959 | 25 | 11 |
