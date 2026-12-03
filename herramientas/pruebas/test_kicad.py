@@ -46,7 +46,7 @@ import jlc  # noqa: E402
 import restricciones  # noqa: E402
 
 HERRAMIENTAS = ["jlc", "campos", "hoja", "sincronizar", "colocar", "colocacion", "vista", "huella", "restricciones", "comprobar",
-                "dibujo", "contorno", "disparo"]
+                "dibujo", "contorno", "disparo", "rutado"]
 BTT6050 = "Infineon_PG-TDSO-14_8.65x3.9mm_P1.27mm_EP2.65x6.4mm"
 TMP = BASE = None
 
@@ -2062,6 +2062,38 @@ class Mutaciones(unittest.TestCase):
         self.assertEqual(comprobar.refs_citadas(comprobar.seccion_huellas(lista)),
                          {"U7", "U8", "U9", "U10", "U11", "U12", "R44"})
         self.assertEqual(comprobar.seccion_huellas("Cambian D4 y U6 por el estilo."), "")
+
+
+class Rutado(unittest.TestCase):
+    """rutado.py (SPEC-0046): aplicar pistas, vías y zonas a una copia y medir el cobre de disipación."""
+
+    def test_aplicar_y_cobre(self):
+        copia = TMP / "rutado"
+        shutil.copytree(BASE / "v2", copia / "v2")
+        shutil.copytree(BASE / "libraries", copia / "libraries")
+        pcb, desc = copia / "v2" / "esp-riego.kicad_pcb", TMP / "rutado.json"
+        desc.write_text(json.dumps({
+            "pistas": [["GND", 0.5, "F", [[120.0, 128.0], [124.0, 128.0]]]], "vias": [["GND", 124.0, 128.0]],
+            "zonas": [{"red": "+3V3", "capa": "B", "puntos": [[121.5, 103], [146, 103], [146, 125], [121.5, 125]]}]}),
+            encoding="utf-8")
+        antes = huella_md5(BASE)
+        codigo, salida, error = correr("rutado", "aplicar", copia / "v2", desc, "-o", pcb)
+        self.assertEqual(codigo, 0, error)
+        self.assertIn("1 tramos de pista, 1 vías y 1 zonas añadidas; zonas rellenadas", salida)
+        codigo, salida, error = correr("rutado", "cobre", copia / "v2")
+        self.assertEqual(codigo, 1, error)
+        self.assertLessEqual(len(salida.strip().splitlines()), 30)
+        f, b = map(int, re.search(r"(?m)^FALTA U4 .*F +(\d+) · B +(\d+) .*/ 440 por cara", salida).groups())
+        self.assertGreaterEqual(b, 440, salida)       # la isla de B.Cu llega; F.Cu, sin cobre, no
+        self.assertLess(f, 440, salida)
+        self.assertRegex(salida, r"(?m)^FALTA U7 .*/ 330 \(300 × 1.1; Q01, Q13\)")
+        codigo, salida, _ = correr("rutado", "aplicar", copia / "v2", desc, "-o", pcb, "--limpiar")
+        self.assertEqual(codigo, 0)
+        desc.write_text(json.dumps({"pistas": [["NO_EXISTE", 0.5, "F", [[120, 128], [124, 128]]]]}), encoding="utf-8")
+        codigo, salida, error = correr("rutado", "aplicar", copia / "v2", desc, "-o", pcb)
+        self.assertNotEqual(codigo, 0)
+        self.assertIn("NO_EXISTE", salida + error)
+        self.assertEqual(antes, huella_md5(BASE), "rutado.py ha tocado lo que lee")
 
 
 if __name__ == "__main__":

@@ -20,3 +20,4 @@ metadata:
 - ESPHome: `curl -sL https://esphome.io/components/<x>/` y se lee el `<main>`. Por qué: WebFetch falla por límite de uso. Fuente: SPEC-0031.
 - *Pull-ups* de I²C: la sección «Pull-Up Resistor Calculation» de cualquier expansor de TI (TCA9535 p. 27). Por qué: sirvió para los *pull-ups* del bus de expansión. Fuente: SPEC-0006.
 - Búsquedas por fuerza bruta de valores (escaleras de resistencias): ≤ 13 valores por tramo. Por qué: 25^5 combinaciones no terminan en 5 min. Fuente: SPEC-0006.
+- JLCPCB no publica el recargo de 2 oz (*Copper Weight* y *charged extra*, act. 2026-11-10; solo exige pista/separación ≥ 0,16 mm): el precio sale del presupuesto del pedido, que lo pide el usuario. R_θJA de SOT-223 frente al área de cobre: onsemi NCP1117 Rev. 31, fig. 21, p. 8 (`onsemi.com/download/data-sheet/pdf/ncp1117-d.pdf`; el enlace de Mouser da HTML). Por qué: buscar ambos costó 6 consultas. Fuente: SPEC-0046 paso 2.

@@ -606,6 +606,8 @@ Referencias **definitivas**: las de `hardware/v2/alimentacion.kicad_sch` (SPEC-0
 4. **U4 AP2114H (SPEC-0038):**
    - la deriva térmica solo es típica (± 30 ppm/°C): ± 2,3 % frente a ± 3 %;
    - R_θJA con cobre sin publicar: los 60 °C/W son los del SOT-223 con ≥ 4 cm² (como para el TLV1117LV, U4 hasta SPEC-0037). Se mide T_J en el prototipo con el Wi-Fi al 100 % (prueba de §6);
+   - **cobre en el rutado (SPEC-0046, paso 2):** `rutado.py cobre`, anillo de √A/2, con zonas de prueba sin rutar el resto: F.Cu 168 mm² (máximo teórico 602 si F.Cu fuera solo +3V3: lo impiden los pasillos de IS1–IS5, USB y VBUS a x 113–128, U3, C22, TP2 y los GND de C14–C21) y B.Cu 532 (isla +3V3 de x 121,5–146, y 103–125). Con 1 oz no se llega a 440 mm² por cara (Q05 × Q13). 2 oz no cambia el área medida;
+   - **referencia de R_θJA con cobre:** onsemi NCP1117 Rev. 31, fig. 21, p. 8 (SOT-223, cuadrado de cobre por una cara, 2 oz): 400 mm² → ≈ 76 °C/W; 625 mm² → ≈ 71; 900 mm² → ≈ 69. Con 76 °C/W, T_J = 60 + 0,81 × 76 ≈ 122 °C (3 °C hasta 125). Los 60 °C/W de §3.9 salen de una placa JEDEC de 4 capas (TLV1117LV, 62,9) y son optimistas en 2 capas;
    - arranque con limitación de retroceso (50 mA en corto, p. 12, nota 2): se comprueba en el prototipo con la expansión conectada.
 5. **R8 (24,9 kΩ al 0,1 %):** resuelto por DEC-0007: Yageo C136967 (14 042 en JLCPCB, 2026-11-06).
 6. **Condensadores de salida de U3:** 44 µF nominales frente a los ≈ 100 µF que sugiere el datasheet si hay bloqueo inverso (§3.8).
