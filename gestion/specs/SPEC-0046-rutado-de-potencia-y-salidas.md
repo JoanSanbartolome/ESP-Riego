@@ -76,3 +76,4 @@ Nivel **completo** (layout de potencia, con márgenes térmicos justos; DEC-0005
 |---|---|---|---|---|---|---|
 | 2026-12-03 | coordinador | Crea la spec (propuesta) | | | | |
 | 2026-12-03 | coordinador | Abre la spec |  |  |  |  |
+| 2026-12-03 | ing-diseno | paso 1: anchos de las ramas de BUS_24V (D3 y C6 a 2,0 mm) y VIN_PROT (0,25 mm) | 01-ing-diseno | 212092 | 53 | 13 |
