@@ -2,7 +2,13 @@
 
 <!-- Generado por herramientas/gestion.py: no editar a mano. -->
 
-Specs por estado: propuesta 0 · abierta 0 · cerrada 42 · descartada 4.
+Specs por estado: propuesta 0 · abierta 1 · cerrada 42 · descartada 4.
+
+## Abiertas (1)
+
+| Spec | Título | Fase | Responsable | Rama | Validación | Creada | Cerrada |
+|---|---|---|---|---|---|---|---|
+| [SPEC-0046](specs/SPEC-0046-rutado-de-potencia-y-salidas.md) | Rutado de potencia y salidas | 4 | ing-diseno | `spec/SPEC-0046-rutado-de-potencia-y-salidas` | — | 2026-12-03 | — |
 
 ## Cerradas (42)
 
