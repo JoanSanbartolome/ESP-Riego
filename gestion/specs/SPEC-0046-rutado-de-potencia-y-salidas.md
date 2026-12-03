@@ -36,7 +36,7 @@ La PCB de la v3.0 (`hardware/v2`, b5) con la potencia y las salidas rutadas seg�
     - imagen del rutado (F.Cu, B.Cu y las dos juntas) en `docs/diseno/rutado-potencia.png`.
 - Excluye:
   - señales analógicas (VIN_SENSE, LIM_IMON, IS1–IS5), I2C, USB, UART, GPIO y botones; las pistas de señal de los BTT (IN_n, DEN, IS_n);
-  - mover piezas, salvo un ajuste de ≤ 1 mm que el rutado necesite, citado en el parte con su motivo, y C3 (y C1 y C2 si cabe) junto a IN e IN_SYS de U1 (SLVSE94G p. 38; decisión del usuario del 2026-12-03), con las piezas que estorben y la evaluación de `colocacion.py` sin fallos obligatorios;
+  - mover piezas, salvo un ajuste de ≤ 1 mm que el rutado necesite, citado en el parte con su motivo, y C3 (y C1 y C2 si cabe) junto a IN e IN_SYS de U1 (SLVSE94G p. 38; decisión del usuario del 2026-12-03); C9 en vertical junto a los pines 7–8 de U2 y L1 1 mm, para rutar BOOT y SW (decisión del usuario del 2026-12-03), con las piezas que estorben y la evaluación de `colocacion.py` sin fallos obligatorios;
   - cambiar reglas del `.kicad_dru` o clases de red, salvo un error que se encuentre, que va a PENDIENTE.
 
 ## Entradas
