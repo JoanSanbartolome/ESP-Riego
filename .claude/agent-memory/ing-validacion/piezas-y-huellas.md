@@ -4,7 +4,6 @@ description: Lo que no dice la checklist de librerías al validar símbolos, hue
 metadata:
   type: reference
 ---
-
 - Polaridad de un LED: con el PDF de cada MPN, no con el de la familia (el KT-0603R numera al revés que el KT-0603YG); en PDF chinos, la barra ancha de la «T» de la vista inferior queda del lado del cátodo, y la ficha tiene que decir qué extremo de la marca es el cátodo. Por qué: el pad 1 de `LED_0603` es el cátodo. Fuente: VAL-0021-01, VAL-0022-01.
 - `Device:D_TVS` es bidireccional (A1/A2): una TVS unidireccional (SMBJxxA) va con `Diode:SM6Txx A` (pin 1 = K) o `D_Zener`; en listas con piezas oficiales se mira también el símbolo heredado de las fichas viejas. Por qué: VAL-0015-01 lo pasó por alto. Fuente: VAL-0018-01.
 - Huellas oficiales de TI con EP (`Texas_HTSOP-8…ThermalVias`): pad de 0,5 < patilla de 0,51, máscara y pasta del EP pequeñas y vías `*.Mask` bajo la pasta; en huellas de potencia se mira `zone_connect` (el de la huella manda sobre la zona) y los restos de la oficial (`Value` de la huella, `ki_fp_filters` del símbolo). Por qué: se apartan del *land pattern* vigente. Fuente: VAL-0018-01, VAL-0018-02.

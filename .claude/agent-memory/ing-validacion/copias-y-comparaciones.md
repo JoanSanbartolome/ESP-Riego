@@ -4,7 +4,6 @@ description: Trampas al comparar netlists, PCB, colocaciones y migraciones sobre
 metadata:
   type: reference
 ---
-
 - Cada colocación de prueba se evalúa con `colocacion.py`, `colocar.py`, `_comun.py` y `colocacion-reglas.csv` de su commit (`git show <commit>:…` en una carpeta aparte). Por qué: con las reglas nuevas, las antiguas incumplen reglas que no existían. Fuente: VAL-0037-01; `herramientas/pruebas/test_kicad.py` (`de_commit`). Copia de una etiqueta o commit: `git archive` lo bloquea la guarda; `git show <ref>:hardware/v2/<archivo> > <tmp>/v2/<archivo>` archivo por archivo (`git ls-tree -r --name-only <ref> hardware/v2`), con `mkdir` en una orden aparte. Por qué: perdí dos intentos. Fuente: VAL-0044-01.
 - `colocacion.py extraer` redondea el patio a 0,1 mm (un 0603 sale 1,5 y mide 1,45): un hueco al límite se mide con `GetCourtyard().BBox()` de `pcbnew`, y una regla `≥` con el valor exacto no salta (F01). Por qué: si no, se da por fallo lo que cumple. Fuente: VAL-0037-01; `colocacion.py` l. 570.
 - En el `.kicad_pcb`, pads y textos de una huella van en sus coordenadas locales y el ángulo del pad es absoluto: a ejes de placa se gira con el giro de la huella, y frente a la librería se le resta. Por qué: la tabla de `colocar.py` está en ejes de la placa. Fuente: VAL-0009-01, VAL-0037-01.

@@ -82,3 +82,4 @@ Nivel **completo** (layout de potencia, con márgenes térmicos justos; DEC-0005
 | 2026-12-03 | ing-diseno | paso 2b: BOOT y SW de C9 rutados; C9, L1 y C12 movidos (DEC-0026) | 04-ing-diseno | 47959 | 25 | 11 |
 | 2026-12-03 | ing-validacion | VAL-0046-01 — RECHAZADO (1 A, 3 M, 4 B) | VAL-0046-01 | 310965 | 85 | 22 |
 | 2026-12-04 | ing-diseno | paso 3: cosido de J1 y bornes, C2/C45/C46 a 2 mm, rutado.py cobre solo unido, 3×3 vías en U1, Q13 anotada, F SW | 05-ing-diseno | 198441 | 73 | 22 |
+| 2026-12-04 | ing-validacion | VAL-0046-02 — APROBADO_CON_OBSERVACIONES | VAL-0046-02 |  | 20 | 5 |

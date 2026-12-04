@@ -4,7 +4,6 @@ description: Cómo leer datasheets difíciles (tablas desordenadas, fuentes codi
 metadata:
   type: reference
 ---
-
 - Tablas que `pdftotext` desordena (TI, ESP32-S3 tabla 2-1, Hongjiacheng, figuras del M7) o PDF sin texto útil (fuentes chinas, PROFET clásicas de Infineon en LCSC: BSP752R, BTS428L2): se renderiza la página (`pdftoppm -r 200` o PyMuPDF con `clip`) y se lee la imagen. Por qué: las columnas salen mezcladas o vacías. Fuente: VAL-0005-01, VAL-0020-01, VAL-0034-01, VAL-0037-01, VAL-0038-01.
 - Dibujos escaneados (hojas de una imagen): `fitz.Pixmap(doc, xref)`, a PDF y render con `set_rotation(270)` y recorte; `file` puede dar mal el número de páginas y `pypdf` lo da bien. Por qué: es la forma de leer cotas de esas hojas. Fuente: VAL-0005-01, VAL-0015-01.
 - Con `python -I` se ignora `PYTHONIOENCODING`: `sys.stdout.reconfigure(encoding="utf-8")` en el script o `-X utf8`. Por qué: «µ», «Ω» o «±» rompen la salida. Fuente: VAL-0004-01, VAL-0018-01.
@@ -15,5 +14,4 @@ metadata:
 - Datasheets antiguos de BCD/Diodes (AP2114H): la tabla sin negrita vale solo a 25 °C (nota 3, «over temperature by design»), y la cifra en caliente se escala con la figura de temperatura. Por qué: la caída a 125 °C no está en la tabla. Fuente: VAL-0038-01; `hardware/componentes/datasheets/AP2114H-3.3TRG1.pdf`.
 - Cuando un estudio cita una tabla de «valores típicos», se busca en el texto un «must» o «required». Por qué: en el LMR36520 (p. 20) el mínimo de entrada es obligatorio. Fuente: VAL-0037-01.
 - El stock cambia en días: se vuelve a consultar con `jlc.py` el de las piezas de la placa que cite el estudio. Por qué: el fusible C44479 pasó de 22 770 a 0 en 10 días. Fuente: VAL-0006-01.
-- TPS2663 (SLVSE94G rev. G, ti.com, 59 pp., página impresa = página del PDF): tabla de comparación p. 2, §8.3.4 (OVP, 34,3 V) p. 20, *Package Option Addendum* pp. 43-45 y *Pack Materials* p. 47; el PDF pesa 5,7 MB y no está en local. Por qué: los documentos citaban §8.3.4 en la p. 19. Fuente: VAL-0036-01.
-- SLVSE94G (TPS2663) ya bajado de ti.com en una sesión: p. 38 §9.6.1 (C de IN_SYS junto al pin; camino de potencia para 2 × la plena carga, «must»), p. 39 fig. 9-18 (EP con 3 × 3 vías, plano GND en las dos caras), p. 6 I_Q(ON) 1,7 mA máx. Por qué: se citan en `alimentacion.md` §8 y en las filas de U1. Fuente: VAL-0046-01.
+- TPS2663 (SLVSE94G rev. G, ti.com, 59 pp., página impresa = página del PDF): tabla de comparación p. 2, §8.3.4 (OVP, 34,3 V) p. 20, *Package Option Addendum* pp. 43-45 y *Pack Materials* p. 47; el PDF pesa 5,7 MB y no está en local. También p. 6 (I_Q(ON) 1,7 mA máx.), p. 38 §9.6.1 (C de IN_SYS junto al pin; camino de potencia para 2 × la plena carga, «must») y p. 39 fig. 9-18 (EP con 3 × 3 vías). Por qué: los documentos citaban §8.3.4 en la p. 19. Fuente: VAL-0036-01, VAL-0046-01.
