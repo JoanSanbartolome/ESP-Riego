@@ -94,13 +94,13 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 43 · descartada 4.
 | [SPEC-0044](specs/SPEC-0044-v3-0-quitar-el-canal-6.md) | 3 | 514 683 | 342 | 57 |
 | [SPEC-0045](specs/SPEC-0045-bom-coste-y-stock-de-la.md) | 3 | 438 292 | 160 | 21 |
 | [SPEC-0046](specs/SPEC-0046-rutado-de-potencia-y-salidas.md) | 7 | 1 218 263 | 513 | 216 |
-| [SPEC-0047](specs/SPEC-0047-rutado-de-senales-analogica-y-planos.md) | 1 | 254 843 | 93 | 67 |
+| [SPEC-0047](specs/SPEC-0047-rutado-de-senales-analogica-y-planos.md) | 2 | 451 373 | 245 | 172 |
 
 ## Coste por agente
 
 | Agente | Arranques | Tokens | Acciones | Min |
 |---|---|---|---|---|
-| ing-diseno | 45 | 10 162 092 | 3 476 | 1 255 |
+| ing-diseno | 46 | 10 358 622 | 3 628 | 1 360 |
 | ing-validacion | 38 | 5 400 966 | 1 465 | 336 |
 | jr-conformidad | 11 | 1 071 391 | 380 | 55 |
 
@@ -135,9 +135,10 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 43 · descartada 4.
 | [DEC-0025](decisiones/DEC-0025-cobre-de-u4-sumando-caras.md) | Cobre de U4 sumando las dos caras, con 1 oz | aceptada | usuario | 2026-12-03 |
 | [DEC-0026](decisiones/DEC-0026-ajustes-de-colocacion-sin-consulta.md) | Ajustes de pocos milímetros sin consultar al usuario | aceptada | usuario | 2026-12-03 |
 | [DEC-0027](decisiones/DEC-0027-cobre-de-q1-en-b-cu.md) | Cobre de Q1 en B.Cu como excepción al plano GND | aceptada | usuario | 2026-12-03 |
-| [DEC-0028](decisiones/DEC-0028-cruces-bajo-el-par-usb.md) | Cruces del par USB con puentes cortos en B.Cu | aceptada | usuario | 2026-12-04 |
-| [DEC-0029](decisiones/DEC-0029-gpio-analogicas-y-ajustes-para-el-rutado.md) | GPIO de las analógicas y ajustes de colocación para el rutado | aceptada | usuario | 2026-12-04 |
+| [DEC-0028](decisiones/DEC-0028-cruces-bajo-el-par-usb.md) | Cruces del par USB con puentes cortos en B.Cu | modificada | usuario | 2026-12-04 |
+| [DEC-0029](decisiones/DEC-0029-gpio-analogicas-y-ajustes-para-el-rutado.md) | GPIO de las analógicas y ajustes de colocación para el rutado | modificada | usuario | 2026-12-04 |
 | [DEC-0030](decisiones/DEC-0030-b-cu-bajo-analogicas-y-pistas-largas.md) | Puentes de B.Cu bajo las analógicas y pistas largas de B.Cu | aceptada | usuario | 2026-12-04 |
+| [DEC-0031](decisiones/DEC-0031-filtros-en-su-origen-y-puentes-de-in4-in5.md) | Filtros de las analógicas en su origen y puentes de IN4/IN5 de 3,5 mm | aceptada | usuario | 2026-12-04 |
 
 ## Informes de validación
 

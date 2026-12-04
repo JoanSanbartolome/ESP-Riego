@@ -2,8 +2,8 @@
 id: DEC-0029
 titulo: GPIO de las analógicas y ajustes de colocación para el rutado
 fecha: 2026-12-04
-estado: aceptada
-modificada_por: []
+estado: modificada
+modificada_por: [DEC-0031]
 decide: usuario
 specs: [SPEC-0047]
 requisitos: [MCU-05, FAB-04, MCU-02]
