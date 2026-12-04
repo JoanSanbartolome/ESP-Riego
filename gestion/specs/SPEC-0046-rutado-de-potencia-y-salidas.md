@@ -2,15 +2,15 @@
 id: SPEC-0046
 titulo: Rutado de potencia y salidas
 fase: 4
-estado: abierta
+estado: cerrada
 responsable: ing-diseno
 revisor: ing-validacion
 rama: spec/SPEC-0046-rutado-de-potencia-y-salidas
 requisitos: [FAB-01, FAB-02, FAB-03, FAB-04, REL-05, ALI-12, MCU-02, AMB-02]
 depende_de: []
 creada: 2026-12-03
-cerrada:
-validacion:
+cerrada: 2026-12-04
+validacion: VAL-0046-02
 ---
 
 # SPEC-0046 · Rutado de potencia y salidas
@@ -83,3 +83,4 @@ Nivel **completo** (layout de potencia, con márgenes térmicos justos; DEC-0005
 | 2026-12-03 | ing-validacion | VAL-0046-01 — RECHAZADO (1 A, 3 M, 4 B) | VAL-0046-01 | 310965 | 85 | 22 |
 | 2026-12-04 | ing-diseno | paso 3: cosido de J1 y bornes, C2/C45/C46 a 2 mm, rutado.py cobre solo unido, 3×3 vías en U1, Q13 anotada, F SW | 05-ing-diseno | 198441 | 73 | 22 |
 | 2026-12-04 | ing-validacion | VAL-0046-02 — APROBADO_CON_OBSERVACIONES | VAL-0046-02 |  | 20 | 5 |
+| 2026-12-04 | coordinador | Cierra la spec | VAL-0046-02 (APROBADO_CON_OBSERVACIONES) |  |  |  |
