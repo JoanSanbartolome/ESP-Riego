@@ -104,3 +104,4 @@ Nivel **completo** (layout con analógica, USB y márgenes térmicos justos; DEC
 | 2026-12-04 | coordinador | Crea la spec (abierta) | | | | |
 | 2026-12-04 | coordinador | Abre la spec |  |  |  |  |
 | 2026-12-04 | coordinador | Rehace el alcance antes de encargar: plan de rutado y 4 pasos, con lo que ya se sabe (DEC-0028) |  |  |  |  |
+| 2026-12-04 | ing-diseno | plan de rutado (paso 1): F1–F3 y propuesta D1–D5 | 01-ing-diseno | 254843 | 93 | 67 |
