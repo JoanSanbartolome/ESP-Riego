@@ -134,6 +134,7 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 43 · descartada 4.
 | [DEC-0025](decisiones/DEC-0025-cobre-de-u4-sumando-caras.md) | Cobre de U4 sumando las dos caras, con 1 oz | aceptada | usuario | 2026-12-03 |
 | [DEC-0026](decisiones/DEC-0026-ajustes-de-colocacion-sin-consulta.md) | Ajustes de pocos milímetros sin consultar al usuario | aceptada | usuario | 2026-12-03 |
 | [DEC-0027](decisiones/DEC-0027-cobre-de-q1-en-b-cu.md) | Cobre de Q1 en B.Cu como excepción al plano GND | aceptada | usuario | 2026-12-03 |
+| [DEC-0028](decisiones/DEC-0028-cruces-bajo-el-par-usb.md) | Cruces del par USB con puentes cortos en B.Cu | aceptada | usuario | 2026-12-04 |
 
 ## Informes de validación
 
