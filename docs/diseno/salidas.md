@@ -76,7 +76,7 @@ Resultados clave:
 | Carga por salida | Una carga (bobina DC), como parámetro: de la resistencia mínima que da 1 A a 30 V a la carga mínima que detecta el diagnóstico (límites de uso de §0). Sin válvula de referencia | REL-05, REL-11, DEC-0014 |
 | Parámetro de la placa | 1 A continuo por salida; suma de las activas ≤ 3,5 A; pista, borne y retorno para 4,9 A | REL-05, ALI-12, DEC-0004 |
 | Cable de campo | ≥ 10 m (prueba de corto de §6) | `docs/02` §6 |
-| Pines | IN1–5: GPIO11, 12, 13, 15, 16; OUT_DEN: GPIO38; IS1–5: GPIO4–8 (ADC1_CH3–CH7) | `mcu.md` §9.2 |
+| Pines | IN1–5: GPIO11, 12, 13, 15, 16; OUT_DEN: GPIO38; IS1–5: GPIO10, 9, 3, 4 y 5 (ADC1_CH9, CH8, CH2, CH3 y CH4; DEC-0029) | `mcu.md` §9.2 |
 | GPIO | V_OH ≥ 0,8·VDD = 2,64 V; fuga ≤ 50 nA; máximo VDD + 0,3 V; VDD = 3,211–3,389 V | S tabla 5-4, p. 65; `mcu.md` §1 |
 | ADC1 | ATTEN2 (6 dB): 0–1600 mV, ± 10 mV; ATTEN3 (12 dB): 0–2900 mV, ± 50 mV (con 100 nF en el pin) | S tabla 5-6, p. 66 |
 | Ambiente | 50 °C + 10 °C en la caja = **60 °C**; mínimo −10 °C (resistencia mínima de la carga) | §5 de `docs/02`, checklist de esquema |
@@ -408,7 +408,7 @@ Referencias provisionales: siguen a las de `mcu.md` §11 (U6, R25, C26, D5, J3, 
 | D12–D16 (rueda libre, montados) | ≤ 1 A al apagar; impulso ≤ 56 A durante ≈ 60 µs en un corto del cable (§5.3) | Cátodo en la pista OUT_n (1,2 mm); ánodo directo al plano GND | ≥ 1 mm de OUT_n a otras redes fuera de la huella (hueco del SMA entre pads: 1,5 mm) | **Junto al borne**, entre su pin 1 (OUT_n) y el retorno GND del pin 2, para que el lazo de la rueda libre sea diodo–borne–cable–bobina y no pase por la pista del BTT; ≥ 2 vías de 0,3 / 0,6 mm a GND junto al ánodo | Cátodo (banda) = pad 1 (`M7.md`); comprobar el giro en el CPL |
 | R_OL (R57–R61) | ≤ 0,8 mA | 0,25 mm | ≥ 0,6 mm entre sus pads (0805: 0,80 mm; hasta 75 V en la desmagnetización, nota 1); ≥ 1 mm de la pista OUT_n fuera de la huella | Entre el polígono VS y OUT_n, junto al BTT | — |
 | IS_HS (pin 6 del BTT → R_SENSE) | ≤ 4,8 mA | 0,25 mm | ≥ 0,6 mm (hasta 36,7 V) | **R_SENSE (R45–R49) a ≤ 5 mm del pin 6**; tramo lo más corto posible | — |
-| IS1–IS5 (R_SENSE → GPIO4–8) | ≤ 3,3 mA | 0,25 mm | 0,2 mm | **R_IS (R51–R55) y C_IS (C39–C43) junto al pin del módulo**, con su GND al plano junto al módulo | ≤ 2,8 V en régimen. La señal viaja en corriente: la longitud no afecta. Lejos de SW y L1 del *buck* (`mcu.md` §12) |
+| IS1–IS5 (R_SENSE → GPIO10, 9, 3, 4 y 5; U5-18, 17, 15, 4 y 5; DEC-0029) | ≤ 3,3 mA | 0,25 mm | 0,2 mm | **R_IS (R51–R55) y C_IS (C39–C43) junto al pin del módulo**, con su GND al plano junto al módulo | ≤ 2,8 V en régimen. La señal viaja en corriente: la longitud no afecta. Lejos de SW y L1 del *buck* (`mcu.md` §12) |
 | IN1–IN5, OUT_DEN | µA (1,5 mA con el LED) | 0,25 mm | 0,2 mm | **R_PD (R32–R36, R44) junto al GPIO**; **R_IN y R_DEN (R26–R30, R38–R42) junto al BTT** (§6.4, p. 19) | `mcu.md` §12 |
 | LED (D6–D10, R63–R67) | 1,5 mA | 0,25 mm | 0,2 mm | Junto a su borne, visibles desde la cara superior, en la red IN_n (lado del GPIO de R_IN) | Serigrafía con el número de canal |
 | Bornes J4–J8 | 4,9 A | — | — | J4–J6 (canales 1–3) en el borde superior y J7–J8 (4–5) en el inferior, de izquierda a derecha; entrada del cable hacia fuera; pin 1 = OUT_n | REL-06, REL-09, FAB-07, FAB-09 |
@@ -430,7 +430,7 @@ Referencias provisionales: siguen a las de `mcu.md` §11 (U6, R25, C26, D5, J3, 
 
 ## 12. Notas para el firmware (FW-01…FW-04)
 
-- **ADC de IS1–IS5:** GPIO4–8, `attenuation: 6dB`, media de ≥ 16 muestras. I_L = V_ADC / 820 Ω × 1500 (k_ILIS; 1600 por debajo de 0,1 A). Calibración opcional por canal: con un solo canal encendido, k = (LIM_IMON − 10 mA)/I_IS.
+- **ADC de IS1–IS5:** GPIO10, 9, 3, 4 y 5 (DEC-0029), `attenuation: 6dB`, media de ≥ 16 muestras. I_L = V_ADC / 820 Ω × 1500 (k_ILIS; 1600 por debajo de 0,1 A). Calibración opcional por canal: con un solo canal encendido, k = (LIM_IMON − 10 mA)/I_IS.
 - **DEN (OUT_DEN, GPIO38):** subirlo solo para leer (≥ 1 ms de espera y lectura), por ejemplo cada 1 s. El hardware aguanta DEN alto de forma continua (§3.2), pero así se reduce la disipación de los canales sin carga.
 - **Umbrales** (válidos con VIN_SENSE ≥ 16,5 V; por debajo, sin diagnóstico). Los de la carga y la suma salen de los límites de uso de §0:
 
@@ -506,7 +506,7 @@ Referencias provisionales: siguen a las de `mcu.md` §11 (U6, R25, C26, D5, J3, 
 | BUS_24V | Entrada (alimentación) | Alimentación (salida de U1) |
 | IN1…IN5 | Entrada | MCU (GPIO11, 12, 13, 15, 16) |
 | OUT_DEN | Entrada | MCU (GPIO38) |
-| IS1…IS5 | Salida | MCU (GPIO4–8, ADC1_CH3–CH7) |
+| IS1…IS5 | Salida | MCU (GPIO10, 9, 3, 4 y 5; ADC1_CH9, CH8, CH2, CH3 y CH4; DEC-0029) |
 | GND | Símbolo de alimentación (global) | — |
 
 - La hoja no usa +3V3: los LED se alimentan desde los GPIO.

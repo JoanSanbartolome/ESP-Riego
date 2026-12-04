@@ -119,3 +119,4 @@ Nivel **completo** (layout con analógica, USB y márgenes térmicos justos; DEC
 | 2026-12-04 | coordinador | Rehace el alcance antes de encargar: plan de rutado y 4 pasos, con lo que ya se sabe (DEC-0028) |  |  |  |  |
 | 2026-12-04 | ing-diseno | plan de rutado (paso 1): F1–F3 y propuesta D1–D5 | 01-ing-diseno | 254843 | 93 | 67 |
 | 2026-12-04 | coordinador | El usuario aprueba el plan con D1–D5 (DEC-0029, DEC-0030); se añade el paso 2 para aplicar DEC-0029 y los pasos de rutado pasan a 3–5 |  |  |  |  |
+| 2026-12-04 | ing-diseno | paso 2: GPIO de DEC-0029, U6, R20↔R21, SW3–SW7 y contornos D3; filtros pendientes de N01 | 02-ing-diseno | 196530 | 152 | 105 |

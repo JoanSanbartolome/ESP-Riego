@@ -471,8 +471,8 @@ Potencia de la lógica en la entrada (ALI-12, §6):
 
 | Señal | Pin propuesto | Tipo | Nota |
 |---|---|---|---|
-| VIN_SENSE | GPIO1 (ADC1_CH0) | Analógica, 6 dB | k = 21,534; aviso < 17 V y > 31 V |
-| LIM_IMON | GPIO2 (ADC1_CH1) | Analógica, 6 dB | 0,279 V/A (27,9 µA/A × 10 kΩ) |
+| VIN_SENSE | GPIO7 (ADC1_CH6; GPIO1 hasta SPEC-0047, DEC-0029) | Analógica, 6 dB | k = 21,534; aviso < 17 V y > 31 V |
+| LIM_IMON | GPIO6 (ADC1_CH5; GPIO2 hasta SPEC-0047, DEC-0029) | Analógica, 6 dB | 0,279 V/A (27,9 µA/A × 10 kΩ) |
 | LIM_EN | GPIO21 | Salida, activa alta | R5 de 10 kΩ a GND; sin *pull-up* al reset |
 | LIM_FLT | GPIO14 | Entrada, activa baja | R6 de 10 kΩ a +3V3 |
 
@@ -562,16 +562,23 @@ Referencias **definitivas**: las de `hardware/v2/alimentacion.kicad_sch` (SPEC-0
 | U2_BOOT (U2-7 → C9) | Carga de CBOOT, mA | 0,25 mm | ≥ 0,6 mm (BOOT = SW + VCC ≤ 53,3 + 5,0 = 58,3 V; VCC = 5 V, p. 21; IPC-2221 B2, 51–100 V). En los pads de U2, la de la huella: 0,45 mm del pin 7 al EP. Frente a SW solo hay 5 V, pero la regla no lo distingue | C9 junto a los pines 7 y 8 de U2 | Lazo BOOT–SW mínimo (VAL-0041-01-02) |
 | Q1_G (Q1-1, D1, R1) | 0,38 mA a Vc (§3, fila R1, D1) | 0,25 mm | ≥ 0,6 mm frente a GND y a las redes de la lógica (Q1_G = VIN_PROT − V_Z ≤ 53,3 − 14,25 = 39,1 V; D1, V_Z mín., p. 2; IPC-2221 B2, 31–50 V). Frente a VIN_PROT y VIN_F, ≤ 15,75 V; las cubre la clase `Power_In` | R1 y D1 junto a la puerta | Las huellas de Q1, D1 y R1 cumplen 0,6 mm entre pads (DRC 0) (VAL-0041-01-02) |
 | +5V_BUCK (L1 → C11/C12 → U3 VIN1), +5V (U3 VOUT) | 0,75 A (diseño); 1,5 A | 0,6 mm (`Power`) | 0,2 mm | — | FB (R7/R8) tomada en C11/C12, lejos de SW y de L1 |
-| VBUS → U3 VIN2 | 0,75 A (0,5 A solo con la lógica; 0,75 A con la expansión, `mcu.md` §12) | 0,6 mm (`Power`) | 0,2 mm | Desde el USB-C (bloque MCU) | Misma restricción en `mcu.md` §12 |
+| VBUS → U3 VIN2 | 0,75 A (0,5 A solo con la lógica; 0,75 A con la expansión, `mcu.md` §12) | 0,6 mm (`Power`) de J2 a C15; de C15 a U3-6, el cuello de la fila siguiente | 0,2 mm | Desde el USB-C (bloque MCU) | Misma restricción en `mcu.md` §12 |
+| VBUS: cuello en U3-6 (VIN2) | 0,75 A | **0,25 mm**, en ≤ 3 mm | 0,2 mm | De C15 a U3-6, con entrada por el este, entre U3 y +5V_BUCK (`rutado-plan.md` §5) | Los pads de U3 (0,3 mm a 0,5 mm de paso, entre +5V y +5V_BUCK) no dejan llegar con 0,6 mm. Cálculo en la nota «Cuello de VBUS» (DEC-0029) |
 | +3V3 (U4 → módulo) | 0,45 A; 1 A máx. | 0,5 mm | 0,2 mm | — | Pestaña de U4: ≥ 4 cm² de cobre entre F.Cu y B.Cu, unidos por vías (DEC-0025; T_J ≤ 109 °C, §3.9; sin ese cobre, 164 °C). C19 a ≤ 3 mm de VOUT |
 | Q1 (pestaña = drenador, VIN_F) | 5,1 A | Polígono ≥ 2,5 cm² (R_thJA = 50 °C/W con 1 in², p. 1) | ≥ 0,6 mm | — | R1 y D1 junto a la puerta |
 | U1 EP, U2 EP | — | Pad térmico al plano GND con vías | — | U1 junto a la salida hacia las salidas; U2 lejos de la antena y del SHT4x | SLVSE94G p. 39; SNVSBF0C §8.5. **U1:** la huella no trae vías; el layout pone en el EP (2,7 × 2,7 mm) vías de **0,3 / 0,6 mm** (FAB-02) al plano GND, en la matriz de SLVSE94G p. 39 (referencia: la variante oficial `_ThermalVias` usa 3 × 3). **U2:** la huella `esp-riego` ya trae 8 vías de 0,3 / 0,6 mm |
 | VCC de U2 (U2-6 → C10), IN_SYS de U1 (→ C3) | mA | 0,25 mm | 0,2 mm | C10 y C3 junto a su pin, retorno corto a PGND/GND del CI | C10 y C3 pasan a 0805 (§3.6, §3.13.6) |
 | ILIM (U1-10 → R2), dVdT (U1-9 → C4), IMON (U1-13 → R3) | µA | 0,25 mm | 0,2 mm | R2, C4 y R3 junto a su pin, con retorno corto al GND de U1 | R2 sin acoplamiento a SW (SLVSE94G §9.6.1) |
 | EN_BUCK (R9/R10/C13 → U2-3) | µA | 0,25 mm | ≥ 0,6 mm entre el lado VIN_PROT de R9 y el resto | R10 y C13 junto a U2 | Nodo de alta impedancia: lejos de SW |
-| VIN_SENSE (R14/R15 → C20 → GPIO), LIM_IMON (R4 → C5 → GPIO) | µA | 0,25 mm | 0,2 mm (≥ 0,6 mm en el lado VIN_PROT de R14) | C20 y C5 junto al pin del módulo | Lejos de SW, de L1 y de las salidas. Sin cortes del plano debajo (FAB-04) |
+| VIN_SENSE (R14/R15 → C20 → GPIO), LIM_IMON (R4 → C5 → GPIO) | µA | 0,25 mm | 0,2 mm (≥ 0,6 mm en el lado VIN_PROT de R14) | C20 y C5 junto al pin del módulo (U5-7 y U5-6, DEC-0029) | Lejos de SW, de L1 y de las salidas. Sin cortes del plano debajo (FAB-04). LIM_IMON va en B.Cu ≈ 9 mm a la salida de U1, bajo F VIN_PROT, continua, que le sirve de referencia (DEC-0030, D5) |
 | LIM_EN, LIM_FLT | — | 0,25 mm | 0,2 mm | — | R5 junto a U1-12 (SHDN) |
 | U2 + L1 + C11/C12 | — | — | — | *Keepout*: ≥ 15 mm del SHT4x y fuera de la zona de la antena | MCU-02, AMB-02 |
+
+**Cuello de VBUS en U3-6** (SPEC-0047, DEC-0029). VBUS va a 0,6 mm de J2 a C15 y llega al pin 6 de U3 (VIN2) con un tramo de 0,25 mm y ≤ 3 mm:
+
+- **Corriente:** IPC-2221, pista externa, 1 oz (35 µm = 1,378 mil): A = 9,84 mil × 1,378 mil = 13,6 mil²; I(ΔT = 10 °C) = 0,048 · 10^0,44 · 13,6^0,725 = **0,88 A ≥ 0,75 A** (margen 17 %). La fórmula es para una pista larga: un tramo de 3 mm entre cobre de 0,6 mm y el pad de U3 se calienta menos.
+- **Caída:** R = ρ · L / S = 1,72·10⁻⁸ Ω·m / (0,25 mm × 0,035 mm) = 1,97 mΩ/mm; × 3 mm = 5,9 mΩ → **4,4 mV y 3,3 mW** a 0,75 A. Frente a los 45 mV de R_ON de U3 (§3.8), despreciable.
+- **Comprobación:** `restricciones.csv` mide el tronco J2 → C26 → C15 y la rama a U6-5 a 0,6 mm (filas con `Tramo`) y toda la red a 0,25 mm (fila del cuello). La longitud ≤ 3 mm se revisa en el rutado.
 
 **Ramas de BUS_24V y VIN_PROT** (SPEC-0046; VAL-0042-01-02):
 

@@ -37,7 +37,7 @@ Resultados clave:
 - **EXP-02** es el conector de `viabilidad-expansion.md` §10 sin cambios de diseño, con las referencias definitivas (§2). EXP_IO2 pasa a **EXP_EN** (salida, R78 de 100 kΩ, REL-04).
 - **U14:** límite de 343–440 mA (≥ 0,30 A); **U15:** 104–146 mA (≥ 50 mA), con R al 1 % (SLVS841G pp. 16–17, ec. (1)–(3)).
 - **Pulsadores (DEC-0013):** TCA9554 en el bus de la placa, 0x20, sin choque con el SHT40 (0x44). Las E/S llevan *pull-up* interno de 100 kΩ (SCPS233E pp. 16 y 25): **sin *pull-ups* externos**. INT en GPIO39. Bus de la placa a 100 kHz (§3).
-- **GPIO:** quedan libres GPIO10, 18 y 37 (`mcu.md` §9.2).
+- **GPIO:** quedan libres GPIO1, 2, 8, 17, 18 y 37 (`mcu.md` §9.2; DEC-0029).
 - **Bordes (FAB-07, §4):** con 8 mm reservados en cada esquina para los taladros, el borde superior usa 34 de 84 mm y el inferior 71 de 84 mm.
 - **Coste del bloque:** ≈ 2,2 $ en piezas (tramo de 10 uds) más dos líneas Extended nuevas de SMT (TPS2553 y TCA9554, 6,14 $ por pedido): **≈ 3,6 $ por placa con 5 uds y ≈ 3,0 $ con 10**. J10 es THT soldado por el usuario (FAB-06).
 - **Pieza nueva:** símbolo `esp-riego:TPS2553DBVR` (KiCad 10 no lo trae; §6). El resto, oficiales.

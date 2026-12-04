@@ -13,6 +13,9 @@ cobre: cobre de la red del pad mayor de cada fuente `calor` en F.Cu y B.Cu, en e
 (método de colocacion.py evaluar, Q01–Q05; compartido a medias), frente a A × margen (por cara si la regla
 lo dice). Solo cuenta el cobre unido al pad mayor (islas de cada capa unidas por vías y pads THT de la red).
 Código 1 si alguna fuente no llega.
+margen: python herramientas/kicad/rutado.py margen hardware/v2 --redes IS1,IS2,VIN_SENSE [--excluir-vias 0.6]
+  (o --json plan.json --capa User.1): eje al borde del relleno GND de B.Cu menos medio ancho, cada 0,05 mm;
+  código 1 si algún tramo queda por debajo de --minimo (0,75 mm, FAB-04).
 """
 import argparse
 import json
@@ -260,6 +263,169 @@ def medir_cobre(board, pcbnew, modelo, reglas):
     return fuentes
 
 
+def _segmentos_borde(poly):
+    """Aristas (mm) de los contornos y agujeros de un SHAPE_POLY_SET sin fracturar."""
+    segs = []
+    for i in range(poly.OutlineCount()):
+        cadenas = [poly.Outline(i)] + [poly.Hole(i, j) for j in range(poly.HoleCount(i))]
+        for ch in cadenas:
+            n = ch.PointCount()
+            for k in range(n):
+                a, b = ch.CPoint(k), ch.CPoint((k + 1) % n)
+                segs.append((a.x / 1e6, a.y / 1e6, b.x / 1e6, b.y / 1e6))
+    return segs
+
+
+class _Borde:
+    """Distancia de un punto al borde de un polígono, con las aristas en una rejilla de celdas de 1 mm."""
+    def __init__(self, segs, radio):
+        self.radio, self.celdas = radio, {}
+        for s in segs:
+            x0, x1 = sorted((s[0], s[2]))
+            y0, y1 = sorted((s[1], s[3]))
+            for cx in range(math.floor(x0 - radio), math.floor(x1 + radio) + 1):
+                for cy in range(math.floor(y0 - radio), math.floor(y1 + radio) + 1):
+                    self.celdas.setdefault((cx, cy), []).append(s)
+
+    def distancia(self, x, y):
+        mejor = self.radio
+        for ax, ay, bx, by in self.celdas.get((math.floor(x), math.floor(y)), ()):
+            dx, dy = bx - ax, by - ay
+            l2 = dx * dx + dy * dy
+            t = 0.0 if l2 == 0 else max(0.0, min(1.0, ((x - ax) * dx + (y - ay) * dy) / l2))
+            mejor = min(mejor, math.hypot(x - ax - t * dx, y - ay - t * dy))
+        return mejor
+
+
+def _local(nombre):
+    return nombre.rstrip("/").split("/")[-1]
+
+
+def medir_margen(board, pcbnew, trazos, red_gnd="GND", paso=0.05, excluir=None):
+    """Margen de cada trazo (dict g, w, p en mm) sobre el relleno de `red_gnd` en B.Cu: distancia del eje al
+    borde del relleno menos medio ancho (negativa si el eje queda fuera). `excluir`: [(x, y, r)] sin medir."""
+    gnd = pcbnew.SHAPE_POLY_SET()
+    for z in board.Zones():
+        if (not z.GetIsRuleArea() and _local(z.GetNetname()) == red_gnd and z.IsOnLayer(pcbnew.B_Cu)
+                and z.HasFilledPolysForLayer(pcbnew.B_Cu)):
+            gnd.BooleanAdd(z.GetFilledPolysList(pcbnew.B_Cu))
+    if gnd.OutlineCount() == 0:
+        raise Fallo(f"no hay relleno de {red_gnd} en B.Cu (¿zonas sin rellenar? --rellenar)")
+    gnd.Unfracture()
+    borde = _Borde(_segmentos_borde(gnd), 3.0)
+    excluir = excluir or []
+    res = {}
+    for t in trazos:
+        r = res.setdefault(t["g"], {"L": 0.0, "puntos": [], "excluido": 0.0})
+        w2 = t["w"] / 2
+        for (x0, y0), (x1, y1) in zip(t["p"], t["p"][1:]):
+            L = math.hypot(x1 - x0, y1 - y0)
+            n = max(1, int(math.ceil(L / paso)))
+            r["L"] += L
+            for i in range(n + 1):
+                x, y = x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n
+                if any(math.hypot(x - ex, y - ey) < er for ex, ey, er in excluir):
+                    r["excluido"] += L / n if i else 0.0
+                    continue
+                d = borde.distancia(x, y)
+                dentro = gnd.Contains(pcbnew.VECTOR2I(_nm(x), _nm(y)))
+                r["puntos"].append(((d if dentro else -d) - w2, x, y, L / n if i else 0.0))
+    return res
+
+
+def _trazos_de_redes(board, pcbnew, redes, capa):
+    """Pistas de las redes (nombre local) en una capa, como trazos de dos puntos; arcos en 8 tramos."""
+    trazos, vias = [], []
+    for t in board.GetTracks():
+        red = _local(t.GetNetname())
+        if red not in redes:
+            continue
+        if t.GetClass() == "PCB_VIA":
+            vias.append((red, t.GetPosition().x / 1e6, t.GetPosition().y / 1e6))
+            continue
+        if not t.IsOnLayer(capa):
+            continue
+        a, b = t.GetStart(), t.GetEnd()
+        pts = [(a.x / 1e6, a.y / 1e6), (b.x / 1e6, b.y / 1e6)]
+        if t.GetClass() == "PCB_ARC":
+            c, r = t.GetCenter(), t.GetRadius() / 1e6
+            a0 = math.atan2(a.y - c.y, a.x - c.x)
+            ang = math.radians(t.GetAngle().AsDegrees()) if hasattr(t, "GetAngle") else 0.0
+            pts = [(c.x / 1e6 + r * math.cos(a0 + ang * k / 8), c.y / 1e6 + r * math.sin(a0 + ang * k / 8))
+                   for k in range(9)]
+        trazos.append({"g": red, "w": t.GetWidth() / 1e6, "p": pts})
+    return trazos, vias
+
+
+def cmd_margen(args):
+    con_python_kicad(__file__)
+    import pcbnew
+    import wx
+    wx.Log.EnableLogging(False)
+    origen = _pcb(args.proyecto)
+    with tempfile.TemporaryDirectory() as tmp:
+        copia = Path(tmp) / origen.name
+        shutil.copy2(origen, copia)
+        for ext in (".kicad_pro", ".kicad_dru"):
+            if origen.with_suffix(ext).is_file():
+                shutil.copy2(origen.with_suffix(ext), copia.with_suffix(ext))
+        board = pcbnew.LoadBoard(str(copia))
+        if args.rellenar:
+            pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+        excluir = []
+        if args.json:
+            try:
+                d = json.loads(Path(args.json).read_text(encoding="utf-8"))
+            except (OSError, ValueError) as e:
+                raise Fallo(f"{args.json}: {e}")
+            trazos = [{"g": t.get("g", "?"), "w": float(t.get("w", args.ancho)), "p": t["p"]}
+                      for t in d.get("trazos", []) if not args.capa or t.get("capa") == args.capa]
+            if args.ancho_fijo:
+                for t in trazos:
+                    t["w"] = args.ancho
+            origen_txt = f"{Path(args.json).name}" + (f", capa {args.capa}" if args.capa else "")
+        else:
+            redes = {_local(r) for r in args.redes.split(",") if r.strip()}
+            trazos, vias = _trazos_de_redes(board, pcbnew, redes, pcbnew.F_Cu)
+            excluir = [(x, y, args.excluir_vias) for _, x, y in vias] if args.excluir_vias > 0 else []
+            faltan = sorted(redes - {t["g"] for t in trazos})
+            origen_txt = f"pistas de F.Cu de {len(redes)} redes" + (f" (sin pistas: {', '.join(faltan)})" if faltan else "")
+        if not trazos:
+            raise Fallo("no hay trazos que medir (--redes o --json/--capa)")
+        res = medir_margen(board, pcbnew, trazos, args.gnd, args.paso, excluir)
+    minimo, tol = args.minimo, 0.005
+    lineas = [f"margen sobre {args.gnd} de B.Cu (eje al borde del relleno menos medio ancho) · {origen_txt} · "
+              f"mínimo {minimo:g} mm · paso {args.paso:g} mm" + (f" · sin medir a < {args.excluir_vias:g} mm de "
+                                                                 "sus vías" if excluir else "")]
+    detalle, malas = [], 0
+    for g in sorted(res):
+        r = res[g]
+        if not r["puntos"]:
+            lineas.append(f"{g:<12} {r['L']:6.1f} mm · todo excluido")
+            continue
+        m = min(r["puntos"])
+        corto = sum(p[3] for p in r["puntos"] if p[0] < minimo - tol)
+        malas += corto > 0
+        lineas.append(f"{'OK   ' if corto == 0 else 'FALTA'} {g:<12} {r['L']:6.1f} mm · mín. {m[0]:5.2f} en "
+                      f"({m[1]:.2f}; {m[2]:.2f}) · por debajo de {minimo:g}: {corto:4.2f} mm"
+                      + (f" · excluido {r['excluido']:.2f} mm" if r["excluido"] else ""))
+        tramo = []
+        for p in r["puntos"] + [(math.inf, 0, 0, 0)]:
+            if p[0] < minimo - tol:
+                tramo.append(p)
+                continue
+            if tramo:
+                detalle.append(f"{g}\t({tramo[0][1]:.2f}; {tramo[0][2]:.2f}) → ({tramo[-1][1]:.2f}; {tramo[-1][2]:.2f})"
+                               f"\tmín. {min(q[0] for q in tramo):.3f}\tL {sum(q[3] for q in tramo):.2f} mm")
+                tramo = []
+    lineas.append(f"trazos por debajo del mínimo: {malas} de {len(res)}" + (" (tramos en --detalle)" if malas else ""))
+    if args.detalle:
+        lineas_det = lineas + ["", "red\tdesde → hasta\tmargen mín. (mm)\tlongitud"] + detalle
+        Path(args.detalle).write_text("\n".join(lineas_det) + "\n", encoding="utf-8")
+    emitir(lineas)
+    return 1 if malas else 0
+
+
 def cmd_aplicar(args):
     con_python_kicad(__file__)
     import pcbnew
@@ -322,8 +488,23 @@ def main():
     c.add_argument("proyecto")
     c.add_argument("--reglas")
     c.add_argument("--detalle")
+    m = sub.add_parser("margen", help="margen de GND de B.Cu bajo pistas de F.Cu (analógicas) o trazos de un JSON")
+    m.add_argument("proyecto")
+    g = m.add_mutually_exclusive_group(required=True)
+    g.add_argument("--redes", help="redes separadas por comas (nombre local): sus pistas de F.Cu")
+    g.add_argument("--json", help="JSON con «trazos» [{g, capa, w, p: [[x, y], …]}] (plan de rutado)")
+    m.add_argument("--capa", help="con --json, solo los trazos de esa capa (p. ej. User.1)")
+    m.add_argument("--ancho", type=float, default=0.25, help="ancho si el trazo no lo trae (mm; 0,25)")
+    m.add_argument("--ancho-fijo", action="store_true", help="con --json, usa --ancho para todos los trazos")
+    m.add_argument("--minimo", type=float, default=0.75, help="margen pedido (mm; 0,75, FAB-04)")
+    m.add_argument("--paso", type=float, default=0.05, help="paso de muestreo (mm; 0,05)")
+    m.add_argument("--gnd", default="GND", help="red del plano de referencia en B.Cu (GND)")
+    m.add_argument("--excluir-vias", type=float, default=0.0,
+                   help="con --redes, no mide a menos de R mm de las vías de la red (puentes)")
+    m.add_argument("--rellenar", action="store_true", help="rellena las zonas antes de medir")
+    m.add_argument("--detalle", help="archivo con los tramos por debajo del mínimo")
     args = ap.parse_args()
-    return cmd_aplicar(args) if args.orden == "aplicar" else cmd_cobre(args)
+    return {"aplicar": cmd_aplicar, "cobre": cmd_cobre, "margen": cmd_margen}[args.orden](args)
 
 
 if __name__ == "__main__":

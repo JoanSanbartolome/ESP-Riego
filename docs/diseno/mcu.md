@@ -1,6 +1,6 @@
 # Bloque MCU: módulo, USB-C, arranque, UART, LED y tabla de GPIO (SPEC-0020)
 
-**Estado:** **Rev. SPEC-0044 (2026-12-02, DEC-0023): v3.0 con 5 canales; GPIO9 y GPIO17 (IS6 e IN6) quedan libres, §0 y §9.2. Paso 2 (DEC-0024): U5 con la antena a 2,5–3,0 mm del borde, §0, §3, §12, §13 y §14.** Propuesta para validación. **Autor:** ing-esquematicos · **Fecha:** 2026-11-05. **Rev. VAL-0020-01** (2026-11-06): referencias renumeradas (C23–C26), DEN común fijado por DEC-0007, observaciones 02–07. **Rev. SPEC-0022** (2026-11-07): esquema dibujado (`hardware/v2/mcu.kicad_sch`); huellas `esp-riego:` y stock de SPEC-0021; cambios de compra de DEC-0007 (C23 → C15849, D5 → KT-0603R; U6 se queda en ST, §4); IS de SPEC-0023 (§9.2, Anexo B). **Rev. VAL-0022-01** (2026-11-07): I_mín de D5 en el peor caso (§7) y ficha y polaridad del KT-0603R (§11, Anexo A). **Rev. SPEC-0031** (2026-11-15): EXP-01 retirado (DEC-0011; GPIO37 libre); GPIO36 pasa a EXP_EN, salida con *pull-down* (`viabilidad-expansion.md` §10.6); GPIO39 pasa a BTN_INT, INT del expansor de los pulsadores (DEC-0013); bus de la placa a 100 kHz.
+**Estado:** **Rev. SPEC-0047 paso 2 (2026-12-04, DEC-0029): analógicas en GPIO3–7, 9 y 10 (pines 4–7 y 15–18 del módulo); GPIO3 como entrada de IS3; quedan libres GPIO1, 2, 8, 17, 18 y 37; §0, §5.2, §9, §12 y Anexo B.** **Rev. SPEC-0044 (2026-12-02, DEC-0023): v3.0 con 5 canales; GPIO9 y GPIO17 (IS6 e IN6) quedan libres, §0 y §9.2. Paso 2 (DEC-0024): U5 con la antena a 2,5–3,0 mm del borde, §0, §3, §12, §13 y §14.** Propuesta para validación. **Autor:** ing-esquematicos · **Fecha:** 2026-11-05. **Rev. VAL-0020-01** (2026-11-06): referencias renumeradas (C23–C26), DEN común fijado por DEC-0007, observaciones 02–07. **Rev. SPEC-0022** (2026-11-07): esquema dibujado (`hardware/v2/mcu.kicad_sch`); huellas `esp-riego:` y stock de SPEC-0021; cambios de compra de DEC-0007 (C23 → C15849, D5 → KT-0603R; U6 se queda en ST, §4); IS de SPEC-0023 (§9.2, Anexo B). **Rev. VAL-0022-01** (2026-11-07): I_mín de D5 en el peor caso (§7) y ficha y polaridad del KT-0603R (§11, Anexo A). **Rev. SPEC-0031** (2026-11-15): EXP-01 retirado (DEC-0011; GPIO37 libre); GPIO36 pasa a EXP_EN, salida con *pull-down* (`viabilidad-expansion.md` §10.6); GPIO39 pasa a BTN_INT, INT del expansor de los pulsadores (DEC-0013); bus de la placa a 100 kHz.
 **Requisitos:** MCU-01…MCU-07, ALI-07 (comprobación de U4: AP2114H-3.3TRG1 desde SPEC-0038; TLV1117LV hasta SPEC-0037), REL-04, REL-10 (pines de IS), AMB-01, EXP-02 y EXP-03 (pines).
 **Precios y stock:** LCSC, consulta del 2026-11-05 (`wmsc.lcsc.com/.../product/detail?productCode=…`); C2913198 y los cambios de compra de DEC-0007 revisados el 2026-11-06. Tipo Basic/Extended y stock de JLCPCB: SPEC-0021 (2026-11-06) y API de JLCPCB (2026-11-07) para C2286, C15849 y C2687116.
 
@@ -28,7 +28,7 @@
 
 Resultados clave:
 
-- **GPIO (MCU-05):** caben las 7 entradas analógicas en ADC1 (VIN_SENSE, LIM_IMON e IS1–IS5), sin usar GPIO3. Las salidas van solo en pines sin *pull-up* ni pulso alto en el arranque. Hay **un DEN común** a los 5 canales (§9.2, fijado por DEC-0007). Quedan **5 pines libres: GPIO9, 10, 17, 18 y 37** (GPIO9 y 17 eran IS6 e IN6 en la v2.0; DEC-0023); GPIO39 lleva el INT de los pulsadores (DEC-0013). La variante con un DEN por canal (§9.3) queda descartada: ocupa los 28 pines.
+- **GPIO (MCU-05):** caben las 7 entradas analógicas en ADC1 (VIN_SENSE, LIM_IMON e IS1–IS5) en GPIO3–7, 9 y 10, los pines 4–7 y 15–18 del módulo, del lado por el que llegan sus pistas (DEC-0029); GPIO3 solo como entrada (§5.2). Las salidas van solo en pines sin *pull-up* ni pulso alto en el arranque. Hay **un DEN común** a los 5 canales (§9.2, fijado por DEC-0007). Quedan **6 pines libres: GPIO1, 2, 8, 17, 18 y 37** (DEC-0029; GPIO9 y 17 eran IS6 e IN6 en la v2.0, DEC-0023); GPIO39 lleva el INT de los pulsadores (DEC-0013). La variante con un DEN por canal (§9.3) queda descartada: ocupa los 28 pines.
 - **REL-04:** con el *chip* en reset, en el arranque y en el modo de descarga, los pines de IN, DEN y LIM_EN están en alta impedancia o a nivel bajo. Las resistencias de *pull-down* fijan el nivel bajo (≤ 5 mV frente a V_IN(L) ≤ 0,8 V). El OTA y los reinicios por software se cubren desde el firmware (§10).
 - **EN:** con la rampa más lenta del raíl de 3,3 V (*soft-start* del buck de 6 ms y τ mínimo), EN está a ≤ 0,16·VDD (0,159 con C15849) cuando VDD llega a 3,0 V: el *chip* sigue en reset hasta que el raíl es estable (§5).
 - **3,3 V (ALI-07):** 0,43 A de pico (0,45 A de diseño), con 1 A de capacidad. Con U4 AP2114H (SPEC-0038), la caída es ≤ 0,41 V, y el margen es de 1,13 V con el buck y de 0,66 V con USB a 4,40 V. T_J = 109 °C a 60 °C de ambiente. Pico de Wi-Fi: ≤ 50 mV de caída. Cumple (§8.3).
@@ -144,8 +144,11 @@ J2 SBU1/SBU2 sin conectar · J2 SHIELD a GND · U6 pin 2 a GND
 - R17 = 10 kΩ de GPIO0 a +3V3 y SW2 de GPIO0 a GND. **Sin condensador** en GPIO0 (HDG §1.3.9, p. 15: *pull-up* recomendado; un condensador grande puede dejar el *chip* en descarga).
 - Descarga: mantener BOOT, pulsar y soltar RESET. GPIO0 se muestrea con t_H ≥ 3 ms (WROOM-1 tabla 4-2, p. 14) y GPIO46 está a 0 por su *pull-down* interno: arranque conjunto de descarga (tabla 4-3, p. 14).
 - Por USB no hacen falta los pulsadores: el controlador USB-Serial/JTAG reinicia el *chip* en modo de descarga.
-- **GPIO3, GPIO45 y GPIO46, sin conectar:**
-  - GPIO3 no tiene efecto con los eFuse por defecto (WROOM-1 tabla 4-5, p. 16);
+- **GPIO3, entrada analógica de IS3 (DEC-0029).** Como *strapping* solo elige la fuente del JTAG si se quema `EFUSE_STRAP_JTAG_SEL`; con los eFuse por defecto no tiene efecto (WROOM-1 tabla 4-5, p. 16). MCU-05 lo admite como entrada. Condiciones:
+  - solo entrada (ADC1_CH2); no se usa como salida;
+  - el firmware no quema `EFUSE_STRAP_JTAG_SEL` (Anexo B);
+  - su nivel al arrancar no importa: con OUT_DEN bajo, IS3 está en alta impedancia y R_IS (R53, 820 Ω) deja el pin a GND (`salidas.md` §3).
+- **GPIO45 y GPIO46, sin conectar:**
   - GPIO45 a 0 → VDD_SPI = 3,3 V, la tensión de la flash (tabla 4-4, p. 15). Si estuviera alto, la flash de 3,3 V recibiría 1,8 V y no arrancaría;
   - GPIO46 a 0 hace falta para la descarga.
 
@@ -230,7 +233,7 @@ Datos: S tabla 2-1 (pp. 16-17), tabla 2-2 (pp. 18-19) y §4.2.2.1 (p. 59); HDG t
 4. **GPIO19/20:** reservados al USB (MCU-03). GPIO35–37 están disponibles porque no hay PSRAM octal (§2).
 5. **Pines restringidos (18, 39, 40):** solo como entradas, señales de drenador abierto con *pull-up* o el LED (§7).
 
-Pines disponibles: hay 36 GPIO (0–21 y 35–48). Sin los 8 reservados (0, 3, 19, 20, 43, 44, 45 y 46) quedan **28**. Se usan **23** (25 en la v2.0).
+Pines disponibles: hay 36 GPIO (0–21 y 35–48). Sin los 7 reservados (0, 19, 20, 43, 44, 45 y 46) y con GPIO3 solo como entrada (DEC-0029) quedan **29**. Se usan **23** (25 en la v2.0) y quedan 6 libres.
 
 ### 9.2 Asignación (variante A: DEN común, fijada por DEC-0007)
 
@@ -239,16 +242,16 @@ Estado: **Z** = alta impedancia, sin *pull* interno · **WPU/WPD** = *pull-up* o
 | GPIO | Pin del módulo | Señal | Bloque | Dir. | ADC1 | Reset (EN bajo) y arranque | Flasheo | Elemento externo |
 |---|---|---|---|---|---|---|---|---|
 | 0 | 27 | BOOT | MCU | E | — | WPU (arranque) | Bajo con BOOT pulsado | R17 10 kΩ a +3V3, SW2 a GND |
-| 1 | 39 | VIN_SENSE | Alimentación | A | CH0 | Z, L↓ | Z | R14/R15, C20 (`alimentacion.md` §3.10) |
-| 2 | 38 | LIM_IMON | Alimentación | A | CH1 | Z, L↓ | Z | R4 10 kΩ, C5 100 nF |
-| 3 | 15 | — (arranque, sin conectar) | — | — | (CH2) | Z | Z | Ninguno |
-| 4 | 4 | IS1 | Salidas | A | CH3 | Z, L↓ | Z | R_SENSE 10 kΩ (salidas) + R_IS 820 Ω y C_IS 100 nF junto al pin; sin diodo (REL-10, `salidas.md` §3) |
-| 5 | 5 | IS2 | Salidas | A | CH4 | Z, L↓ | Z | ídem |
-| 6 | 6 | IS3 | Salidas | A | CH5 | Z, L↓ | Z | ídem |
-| 7 | 7 | IS4 | Salidas | A | CH6 | Z, L↓ | Z | ídem |
-| 8 | 12 | IS5 | Salidas | A | CH7 | Z, L↓ | Z | ídem |
-| 9 | 17 | — (libre; ADC1 de reserva; IS6 hasta la v2.0) | — | — | CH8 | Z, L↓ | Z | — |
-| 10 | 18 | — (libre; ADC1 de reserva) | — | — | CH9 | Z, L↓ | Z | — |
+| 1 | 39 | — (libre; ADC1 de reserva; VIN_SENSE hasta SPEC-0047) | — | — | CH0 | Z, L↓ | Z | — |
+| 2 | 38 | — (libre; ADC1 de reserva; LIM_IMON hasta SPEC-0047) | — | — | CH1 | Z, L↓ | Z | — |
+| 3 | 15 | IS3 (solo entrada; *strapping* sin efecto con los eFuse por defecto, §5.2; DEC-0029) | Salidas | A | CH2 | Z | Z | R_SENSE 10 kΩ (salidas) + R_IS 820 Ω y C_IS 100 nF junto al pin; sin diodo (REL-10, `salidas.md` §3) |
+| 4 | 4 | IS4 | Salidas | A | CH3 | Z, L↓ | Z | ídem |
+| 5 | 5 | IS5 | Salidas | A | CH4 | Z, L↓ | Z | ídem |
+| 6 | 6 | LIM_IMON | Alimentación | A | CH5 | Z, L↓ | Z | R4 10 kΩ, C5 100 nF |
+| 7 | 7 | VIN_SENSE | Alimentación | A | CH6 | Z, L↓ | Z | R14/R15, C20 (`alimentacion.md` §3.10) |
+| 8 | 12 | — (libre; ADC1 de reserva; IS5 hasta SPEC-0047) | — | — | CH7 | Z, L↓ | Z | — |
+| 9 | 17 | IS2 | Salidas | A | CH8 | Z, L↓ | Z | ídem que IS3 |
+| 10 | 18 | IS1 | Salidas | A | CH9 | Z, L↓ | Z | ídem que IS3 |
 | 11 | 19 | IN1 | Salidas | S, activa alta | — | Z, L↓ | Z | R_IN 10 kΩ + **R_PD 100 kΩ** a GND + LED de canal (1 kΩ + KT-0603R, 1,5 mA; `salidas.md` §7) |
 | 12 | 20 | IN2 | Salidas | S | — | Z, L↓ | Z | ídem |
 | 13 | 21 | IN3 | Salidas | S | — | Z, L↓ | Z | ídem |
@@ -275,14 +278,14 @@ Estado: **Z** = alta impedancia, sin *pull* interno · **WPU/WPD** = *pull-up* o
 | 47 | 24 | I2C_EXP_SDA | Conectores | E/S (drenador abierto) | — | Z | Z | R73 100 Ω en serie; R71 2,2 kΩ a +3V3_EXP en el lado del conector; U16 → J10-5 |
 | 48 | 25 | I2C_EXP_SCL | Conectores | S (drenador abierto) | — | Z | Z | R74 100 Ω; R72 2,2 kΩ a +3V3_EXP; U16 → J10-7 |
 
-- Analógicas: 7 de los 9 canales de ADC1 sin GPIO3. Quedan de reserva GPIO9 (ADC1_CH8) y GPIO10 (ADC1_CH9).
-- Libres: GPIO9 (cualquier uso; ADC1_CH8), GPIO10 (cualquier uso; ADC1_CH9), GPIO17 (cualquier uso, también salida), GPIO18 (solo entrada) y GPIO37 (cualquier uso, también salida). GPIO9 y GPIO17 quedan sin conectar en el esquema (U5-17 y U5-10). GPIO39 lleva BTN_INT (DEC-0013).
+- Analógicas: 7 de los 10 canales de ADC1, en los pines 4–7 y 15–18 del módulo, del lado por el que llegan sus pistas (DEC-0029; `rutado-plan.md` §0). Quedan de reserva GPIO1, 2 y 8 (ADC1_CH0, CH1 y CH7).
+- Libres: GPIO1, 2 y 8 (cualquier uso; ADC1_CH0, CH1 y CH7), GPIO17 (cualquier uso, también salida), GPIO18 (solo entrada) y GPIO37 (cualquier uso, también salida). GPIO1, 2, 8 y 17 quedan sin conectar en el esquema (U5-39, 38, 12 y 10). GPIO39 lleva BTN_INT (DEC-0013).
 - Atenuación del ADC: VIN_SENSE y LIM_IMON a 6 dB (`alimentacion.md`). IS1–IS5 también a 6 dB (`salidas.md` §3.2): V_ADC ≤ 2,32 V a 30 V en fallo (≤ 3,1 V, REL-10), acotado por el divisor R_SENSE/R_IS sin diodo; a 6 dB el fallo satura la lectura (4095). Máximo del pin: VDD + 0,3 V (S tabla 5-4).
 - **Dos buses I²C** (el ESP32-S3 tiene dos controladores):
   - un fallo, un corto o la capacidad del cable de expansión no bloquea el SHT4x (AMB-01);
   - cada bus lleva sus propias resistencias de *pull-up*;
   - los dos van a **100 kHz**: el de la placa porque el TCA9554 de los pulsadores alarga la pista hasta el centro (t_r ≈ 0,28 µs con ≈ 70 pF, `conectores.md` §3.3; DEC-0013) y el de expansión por el cable (`viabilidad-expansion.md` §10.4).
-- **Los números de GPIO de esta tabla son fijos para SPEC-0022 y para el YAML.** Si el layout pide permutarlos, se cambia antes este documento.
+- **Los números de GPIO de esta tabla son fijos para el esquema y para el YAML.** Si el layout pide permutarlos, se cambia antes este documento (así lo hizo DEC-0029 en SPEC-0047).
 
 **Por qué un DEN común (DEC-0007 cambia el «IN, DEN e IS por canal» de la spec por «IN e IS por canal, DEN común»):**
 
@@ -389,18 +392,18 @@ Referencias definitivas, las de la hoja `hardware/v2/mcu.kicad_sch` (SPEC-0022);
 | GND de U5 (pines 1, 40 y EPAD 41) | 0,45 A | Plano | — | EPAD con las 12 vías de 0,3/0,6 de `esp-riego:ESP32-S3-WROOM-1` al plano | Poca pasta en el EPAD (WROOM-1 p. 41). Las vías quedan abiertas por arriba y a 0,10 mm de la pasta: aceptar o pedir vías tapadas en fabricación (VAL-0021-01-03) |
 | EN (U5-3, R16, C23, SW1) | µA | 0,25 mm | 0,2 mm | C23 y R16 junto al pin 3; pista de EN lo más corta posible (HDG p. 8) | Lejos de SW del buck y de la antena |
 | GPIO0 (R17, SW2) | µA | 0,25 mm | 0,2 mm | R17 junto al módulo | Sin condensadores en GPIO0 |
-| USB_D+ / USB_D− (J2 → U6 → R20/R21 → GPIO20/19) | mA | Par diferencial de 90 Ω ± 10 % si es viable en 2 capas; si no, 0,25–0,3 mm, en paralelo y con la misma longitud (± 1 mm) | 0,2 mm dentro del par; ≥ 0,5 mm a otras señales | U6 a ≤ 5 mm de J2; R20/R21 junto a U5; recorrido corto (≤ 40 mm), sin vías y con plano de GND continuo debajo (HDG §1.4.8, p. 30) | 12 Mb/s: la impedancia no es crítica con ese recorrido. Lejos de la antena |
-| VBUS (J2 → U6-5 → C26 → U3 VIN2) | 0,75 A (0,5 A solo con la lógica; 0,75 A con la expansión) | 0,6 mm (`Power`) | 0,2 mm | C26 junto a J2; VBUS hasta el TPS2116 (hoja de alimentación) | Misma restricción en `alimentacion.md` §8 |
+| USB_D+ / USB_D− (J2 → U6 → R20/R21 → GPIO20/19) | mA | Par diferencial de 90 Ω ± 10 % si es viable en 2 capas; si no, 0,25–0,3 mm, en paralelo y con la misma longitud (± 1 mm) | 0,2 mm dentro del par; ≥ 0,5 mm a otras señales | U6 a ≤ 5 mm de J2; R20/R21 junto a U5; recorrido corto (≤ 40 mm), sin vías y con plano de GND continuo debajo (HDG §1.4.8, p. 30), salvo los puentes de B.Cu de ≤ 3 mm que lo cruzan (DEC-0028; `rutado-plan.md` §4: C1 analógicas, C2 VBUS y CC1, C3 IN4/IN5, C6 bajo el cuerpo de U6). U6 girado 180° y R20 (D+) al este de R21 (D−): el par llega a los pines 14 y 13 sin cruzarse (DEC-0029) | 12 Mb/s: la impedancia no es crítica con ese recorrido. Lejos de la antena |
+| VBUS (J2 → U6-5 → C26 → U3 VIN2) | 0,75 A (0,5 A solo con la lógica; 0,75 A con la expansión) | 0,6 mm (`Power`); cuello de 0,25 × ≤ 3 mm de C15 a U3-6 (0,88 A ≥ 0,75 A) | 0,2 mm | C26 junto a J2; VBUS hasta el TPS2116 (hoja de alimentación). U6-5 llega al tronco por un puente de B.Cu de ≤ 3 mm bajo D+ (C2, DEC-0028) | Misma restricción y cálculo del cuello en `alimentacion.md` §8 |
 | CC1, CC2 (R18, R19) | µA | 0,25 mm | 0,2 mm | Junto a J2 | — |
 | SHIELD de J2 | ESD | Pestañas a GND con vías | — | J2 en el borde lateral, accesible desde fuera (FAB-07) | Lejos de la antena |
 | UART (TXD0/RXD0 → J3) | mA | 0,25 mm | 0,2 mm | R22 junto al módulo; J3 lejos de la antena (HDG p. 28) | Rodeadas de GND con vías (HDG §1.4.6) |
-| VIN_SENSE, LIM_IMON, IS1–IS5 | µA | 0,25 mm | 0,2 mm (≥ 0,6 mm en el lado de 24 V de los divisores) | Condensadores del ADC junto al pin del módulo | Lejos de SW, L1 y las salidas; sin cortes del plano debajo (FAB-04) |
+| VIN_SENSE, LIM_IMON, IS1–IS5 | µA | 0,25 mm | 0,2 mm (≥ 0,6 mm en el lado de 24 V de los divisores) | Condensadores del ADC junto al pin del módulo: VIN_SENSE en U5-7, LIM_IMON en U5-6 e IS1–IS5 en U5-18, 17, 15, 4 y 5 (DEC-0029) | Lejos de SW, L1 y las salidas; sin cortes del plano debajo (FAB-04). Excepciones: puentes de ≤ 3 mm bajo el par USB (DEC-0028) y cruces D4 (DEC-0030). LIM_IMON va en B.Cu ≈ 9 mm a la salida de U1, bajo F VIN_PROT, que es continua y le sirve de referencia (DEC-0030, D5) |
 | IN1–IN5, OUT_DEN, LIM_EN | µA | 0,25 mm | 0,2 mm | R_PD en el lado del GPIO; R_IN y R_DEN junto al *high-side* (BTT §6.4, p. 19) | Sin restricciones de impedancia |
 | I2C_SDA/SCL (placa) | mA | 0,25 mm | 0,2 mm | R24/R25 junto al módulo; pista hasta el SHT4x por el puente entre las ranuras de AMB-02 y rama hasta U18, en el centro (`conectores.md` §5) | Pistas estrechas por el puente térmico (AMB-02); C_bus ≤ 70 pF |
 | I2C_EXP_SDA/SCL, EXP_INT, EXP_EN | mA | 0,25 mm | 0,2 mm | Hasta J10, en el borde inferior (FAB-07); R73–R76 junto a la ESD (U16, U17), a ≤ 5 mm de J10 (`conectores.md` §5) | — |
 | BTN_INT | µA | 0,25 mm | 0,2 mm | R79 junto a U18 o al módulo | — |
 | LED_STATUS (R23, D5) | ≤ 1,8 mA | 0,25 mm | 0,2 mm | D5 visible desde la cara superior | Serigrafía «STATUS» junto a D5: es rojo como D4 y los LED de canal (§7) |
-| GPIO3, 45 y 46 | — | — | — | Sin pistas ni piezas | Pines de arranque sin conectar (§5.2) |
+| GPIO45 y 46 | — | — | — | Sin pistas ni piezas | Pines de arranque sin conectar (§5.2). GPIO3 lleva IS3 (fila de las analógicas; DEC-0029) |
 
 **Fila USB en `restricciones.csv` (SPEC-0041, VAL-0041-01-04).** Hay dos diferencias con esta tabla:
 
@@ -415,12 +418,12 @@ Referencias definitivas, las de la hoja `hardware/v2/mcu.kicad_sch` (SPEC-0022);
 | MCU-02 | Antena en el borde lateral, en una esquina, con su extremo a 2,5–3,0 mm del borde (DEC-0024; apartamiento de la HDG §1.4.7, §3); zona libre de la HDG Fig. 26 hasta el borde; objetivo de ≥ 15 mm del buck y de las salidas (no es requisito de la HDG) | §3, §12 |
 | MCU-03 | J2 + U6 USBLC6-2SC6 + R18/R19 5,1 kΩ; GPIO19/20 | §4 |
 | MCU-04 | SW1 + R16/C23 (10 kΩ / 1 µF C15849; EN ≤ 0,159·VDD con el raíl a 3,0 V); SW2 + R17 en GPIO0 | §5 |
-| MCU-05 | Tabla de GPIO: 8 analógicas en ADC1 sin GPIO3; ninguna salida en los pines de arranque, en GPIO18/39/40/43/44 ni en GPIO19/20; GPIO35–36 en uso porque no hay PSRAM octal; GPIO39 solo como entrada (BTN_INT) | §9 |
+| MCU-05 | Tabla de GPIO: 7 analógicas en ADC1, GPIO3 solo como entrada (IS3, DEC-0029); ninguna salida en los pines de arranque, en GPIO18/39/40/43/44 ni en GPIO19/20; GPIO35–36 en uso porque no hay PSRAM octal; GPIO39 solo como entrada (BTN_INT) | §9 |
 | MCU-06 | J3 (3V3, TX, RX, GND) + R22 | §6 |
 | MCU-07 | D5 (KT-0603R, rojo) + R23 en GPIO40; serigrafía «STATUS» | §7, §12 |
 | ALI-07 | U4 AP2114H: 0,45 A / ≥ 1 A; margen de caída ≥ 0,66 V (0,145 V en el cambio de U3); T_J 109 °C; caída del pico de Wi-Fi ≤ 50 mV | §8.3; `alimentacion.md` §3.9 |
 | REL-04 | Pines de control en Z o a nivel bajo en todas las fases; R_PD de 100 kΩ (≤ 5 mV), también en EXP_EN (R78); OTA y reinicios por firmware | §10 |
-| REL-10 (pines) | IS1–IS5 en ADC1_CH3–CH7 con DEN común | §9.2 |
+| REL-10 (pines) | IS1–IS5 en ADC1_CH9, CH8, CH2, CH3 y CH4 (GPIO10, 9, 3, 4 y 5; DEC-0029) con DEN común | §9.2 |
 | AMB-01, EXP-02, EXP-03 (pines) | I²C de la placa (41/42, a 100 kHz); I²C de expansión (47/48), EXP_INT (35), EXP_EN (36); BTN_INT (39) | §9.2 |
 
 ## 14. Riesgos y puntos abiertos
@@ -454,9 +457,10 @@ Referencias definitivas, las de la hoja `hardware/v2/mcu.kicad_sch` (SPEC-0022);
   - `ota: on_begin` y `on_shutdown`: apagar IN1–5, OUT_DEN y LIM_EN; escribir 0 en las salidas del TCA9535 de cada módulo y después bajar EXP_EN;
   - al arrancar, escribir 0 en los expansores de los módulos antes de subir EXP_EN: con EXP_EN alto tras un reset de CPU, el TCA9535 conservaría sus salidas y el limitador del módulo seguiría habilitado (`viabilidad-expansion.md` §10.6).
 - **ADC:**
-  - VIN_SENSE y LIM_IMON a 6 dB (`alimentacion.md` Anexo B);
-  - IS1–IS5 (GPIO4–8) a 6 dB, media de ≥ 16 muestras: I_L = V_ADC / 820 Ω × 1500 (k_ILIS; 1600 por debajo de 0,1 A). Leer con OUT_DEN alto (≥ 1 ms). Umbrales y secuencias en `salidas.md` §12;
-  - todos en ADC1, válidos con el Wi-Fi activo.
+  - VIN_SENSE (GPIO7) y LIM_IMON (GPIO6) a 6 dB (`alimentacion.md` Anexo B);
+  - IS1–IS5 (GPIO10, 9, 3, 4 y 5; DEC-0029) a 6 dB, media de ≥ 16 muestras: I_L = V_ADC / 820 Ω × 1500 (k_ILIS; 1600 por debajo de 0,1 A). Leer con OUT_DEN alto (≥ 1 ms). Umbrales y secuencias en `salidas.md` §12;
+  - todos en ADC1, válidos con el Wi-Fi activo;
+  - IS3 en GPIO3, pin de *strapping*: ESPHome avisa al compilar; se pone `ignore_strapping_warning: true` en su `pin:` y el firmware no quema `EFUSE_STRAP_JTAG_SEL` (§5.2).
 - **I²C:** `i2c` con dos buses: `bus_placa` (SDA 41, SCL 42, **100 kHz**) para el SHT40 (0x44) y el TCA9554 de los pulsadores (0x20), y `bus_exp` (SDA 47, SCL 48, 100 kHz). Calentador del SHT4x apagado.
 - **Pulsadores (EXP-03, DEC-0013):** componente `pca9554` en `bus_placa` con `address: 0x20` e `interrupt_pin: GPIO39` (BTN_INT); un `binary_sensor` por pulsador (P0–P4 = salidas 1–5, `inverted: true`, antirrebote) que conmuta el *switch* de su canal, con el tiempo máximo de FW-04 (`conectores.md` §3.4).
 - **EXP_INT** (GPIO35): `binary_sensor` activo bajo o interrupción del expansor del módulo; ignorarlo el primer segundo (filtro de FAULT de U14/U15, `viabilidad-expansion.md` §10.3).

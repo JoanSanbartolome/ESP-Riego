@@ -12,7 +12,7 @@
 - Raíz con el estilo de DEC-0015: las hojas unidas por cables dentro de un recuadro con título, una etiqueta local por red sobre su cable (conserva los nombres de red `/VBUS`, `/IN1`… de la PCB), cifras clave junto a cada hoja y 3 líneas de nota. Flujo de izquierda a derecha: entrada y campo (Alimentacion, Conectores, Sensores) → MCU → Salidas.
 - Netlist idéntica a la de `main` al abrir la spec, por grupos de pines y por nombre de red (0 diferencias): la revisión global no cambia el circuito. La PCB no se resincroniza (paridad 0).
 - Presupuesto (§2): la lógica consume **4,32 W ≤ 4,8 W** en la entrada con el 5 V de la expansión a 0,30 A; la entrada llega a **4,77 A ≤ 5,1 A** con el limitador en su máximo. 3,3 V: 0,42 A (diseño 0,45 A) frente a 1 A de U4; 5 V: 0,72 A (diseño 0,75 A) frente a 2 A de U2.
-- GPIO (§3): 30 de 36 conectados, 25 de función más BOOT, USB y UART; las 8 analógicas en ADC1; ninguna salida en 0, 3, 45 o 46; GPIO19/20 solo al USB. La tabla sale de la netlist pin a pin y coincide con `mcu.md` §9.2.
+- GPIO (§3): 30 de 36 conectados, 25 de función más BOOT, USB y UART; las 7 analógicas en ADC1 (GPIO3–7, 9 y 10; DEC-0029); ninguna salida en 0, 3, 45 o 46; GPIO19/20 solo al USB. La tabla sale de la netlist pin a pin y coincide con `mcu.md` §9.2.
 - Revisión global (§4): pines de arranque, estado seguro (REL-04), polaridades, ESD de los conectores de campo y test points, sin defectos. Dos observaciones sin cambio de circuito (§4.6).
 
 **Piezas principales por bloque** (lista completa en cada `docs/diseno/<bloque>.md`; BOM con coste en `fabricacion/v2.0-sch/bom.csv`, de jr-conformidad)
@@ -117,16 +117,16 @@ Generada de la netlist del proyecto integrado, pin a pin del módulo U5; señal 
 | GPIO | Pin | Señal | Bloque | Dir. | ADC1 | Red (netlist) | Otros pines de la red (netlist) | MCU-05 |
 |---|---|---|---|---|---|---|---|---|
 | 0 | 27 | BOOT | MCU | E | — | /MCU/BOOT | R17-2, SW2-1 | ✔ arranque (BOOT) |
-| 1 | 39 | VIN_SENSE | Alimentación | A | CH0 | /VIN_SENSE | C20-1, R14-2, R15-1 | ✔ ADC1 |
-| 2 | 38 | LIM_IMON | Alimentación | A | CH1 | /LIM_IMON | C5-1, R4-2 | ✔ ADC1 |
-| 3 | 15 | — | — | — | — | — | — | sin conectar (arranque) |
-| 4 | 4 | IS1 | Salidas | A | CH3 | /IS1 | C39-1, R45-2, R51-1 | ✔ ADC1 |
-| 5 | 5 | IS2 | Salidas | A | CH4 | /IS2 | C40-1, R46-2, R52-1 | ✔ ADC1 |
-| 6 | 6 | IS3 | Salidas | A | CH5 | /IS3 | C41-1, R47-2, R53-1 | ✔ ADC1 |
-| 7 | 7 | IS4 | Salidas | A | CH6 | /IS4 | C42-1, R48-2, R54-1 | ✔ ADC1 |
-| 8 | 12 | IS5 | Salidas | A | CH7 | /IS5 | C43-1, R49-2, R55-1 | ✔ ADC1 |
-| 9 | 17 | — | — | — | — | — | — | sin conectar (libre, ADC1_CH8; IS6 hasta la v2.0) |
-| 10 | 18 | — | — | — | — | — | — | sin conectar (libre, ADC1_CH9) |
+| 1 | 39 | — | — | — | — | — | — | sin conectar (libre, ADC1_CH0; VIN_SENSE hasta SPEC-0047) |
+| 2 | 38 | — | — | — | — | — | — | sin conectar (libre, ADC1_CH1; LIM_IMON hasta SPEC-0047) |
+| 3 | 15 | IS3 | Salidas | A (solo entrada) | CH2 | /IS3 | C41-1, R47-2, R53-1 | ✔ ADC1; *strapping* sin efecto con los eFuse por defecto (DEC-0029) |
+| 4 | 4 | IS4 | Salidas | A | CH3 | /IS4 | C42-1, R48-2, R54-1 | ✔ ADC1 |
+| 5 | 5 | IS5 | Salidas | A | CH4 | /IS5 | C43-1, R49-2, R55-1 | ✔ ADC1 |
+| 6 | 6 | LIM_IMON | Alimentación | A | CH5 | /LIM_IMON | C5-1, R4-2 | ✔ ADC1 |
+| 7 | 7 | VIN_SENSE | Alimentación | A | CH6 | /VIN_SENSE | C20-1, R14-2, R15-1 | ✔ ADC1 |
+| 8 | 12 | — | — | — | — | — | — | sin conectar (libre, ADC1_CH7; IS5 hasta SPEC-0047) |
+| 9 | 17 | IS2 | Salidas | A | CH8 | /IS2 | C40-1, R46-2, R52-1 | ✔ ADC1 |
+| 10 | 18 | IS1 | Salidas | A | CH9 | /IS1 | C39-1, R45-2, R51-1 | ✔ ADC1 |
 | 11 | 19 | IN1 | Salidas | S, activa alta | — | /IN1 | R26-1, R32-1, R63-1 | ✔ |
 | 12 | 20 | IN2 | Salidas | S, activa alta | — | /IN2 | R27-1, R33-1, R64-1 | ✔ |
 | 13 | 21 | IN3 | Salidas | S, activa alta | — | /IN3 | R28-1, R34-1, R65-1 | ✔ |
@@ -153,7 +153,7 @@ Generada de la netlist del proyecto integrado, pin a pin del módulo U5; señal 
 | 47 | 24 | I2C_EXP_SDA | Conectores | E/S (OD) | — | /I2C_EXP_SDA | R73-1 | ✔ |
 | 48 | 25 | I2C_EXP_SCL | Conectores | S (OD) | — | /I2C_EXP_SCL | R74-1 | ✔ |
 
-- MCU-05: analógicas (8) solo en GPIO1–10; ninguna salida en 0, 3, 45 o 46; GPIO19/20 solo a R20/R21 → U6 → J2; GPIO35–37 se usan porque el N8 no lleva PSRAM octal (`mcu.md` §2). ✔
+- MCU-05: analógicas (7) solo en GPIO1–10 (GPIO3 como entrada de IS3, DEC-0029); ninguna salida en 0, 3, 45 o 46; GPIO19/20 solo a R20/R21 → U6 → J2; GPIO35–37 se usan porque el N8 no lleva PSRAM octal (`mcu.md` §2). ✔
 - Coincide señal a señal con `mcu.md` §9.2. **FW-02:** `firmware/` aún no existe; el YAML se escribirá desde esta tabla.
 
 ## 4. Revisión global (fase 3 del plan)
@@ -163,7 +163,7 @@ Generada de la netlist del proyecto integrado, pin a pin del módulo U5; señal 
 | Punto | Evidencia | Resultado |
 |---|---|---|
 | GPIO0 | /MCU/BOOT = {U5-27, R17-2, SW2-1}; R17 10 kΩ a +3V3; ningún condensador | ✔ |
-| GPIO3, GPIO45, GPIO46 | `unconnected-(U5-IO3-Pad15)`, `…IO45-Pad26`, `…IO46-Pad16`: sin pistas ni piezas (WPD interno de 45 y 46 → flash a 3,3 V y arranque normal) | ✔ |
+| GPIO45, GPIO46 (GPIO3 lleva IS3 desde DEC-0029) | `unconnected-(U5-IO45-Pad26)`, `…IO46-Pad16`: sin pistas ni piezas (WPD interno de 45 y 46 → flash a 3,3 V y arranque normal) | ✔ |
 | EN | /MCU/EN = {U5-3, R16-2 (10 kΩ a +3V3), C23-1 (1 µF a GND), SW1-1}; RC de `mcu.md` §5.1 | ✔ |
 
 ### 4.2 Salidas, limitador y expansión apagados en el reset y el flasheo (REL-04)
