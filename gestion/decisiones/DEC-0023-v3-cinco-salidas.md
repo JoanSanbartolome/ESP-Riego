@@ -2,8 +2,8 @@
 id: DEC-0023
 titulo: v3.0 con 5 salidas: se quita el canal 6
 fecha: 2026-12-02
-estado: aceptada
-modificada_por: []
+estado: modificada
+modificada_por: [DEC-0029]
 decide: usuario
 specs: []
 requisitos: [REL-01, REL-05, REL-06, REL-09, EXP-03, FAB-07, ALI-12]

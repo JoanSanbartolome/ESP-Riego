@@ -94,12 +94,13 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 43 · descartada 4.
 | [SPEC-0044](specs/SPEC-0044-v3-0-quitar-el-canal-6.md) | 3 | 514 683 | 342 | 57 |
 | [SPEC-0045](specs/SPEC-0045-bom-coste-y-stock-de-la.md) | 3 | 438 292 | 160 | 21 |
 | [SPEC-0046](specs/SPEC-0046-rutado-de-potencia-y-salidas.md) | 7 | 1 218 263 | 513 | 216 |
+| [SPEC-0047](specs/SPEC-0047-rutado-de-senales-analogica-y-planos.md) | 1 | 254 843 | 93 | 67 |
 
 ## Coste por agente
 
 | Agente | Arranques | Tokens | Acciones | Min |
 |---|---|---|---|---|
-| ing-diseno | 44 | 9 907 249 | 3 383 | 1 188 |
+| ing-diseno | 45 | 10 162 092 | 3 476 | 1 255 |
 | ing-validacion | 38 | 5 400 966 | 1 465 | 336 |
 | jr-conformidad | 11 | 1 071 391 | 380 | 55 |
 
@@ -119,7 +120,7 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 43 · descartada 4.
 | [DEC-0010](decisiones/DEC-0010-agentes-en-opus.md) | Agentes en Opus o inferior, nunca en Fable 5.2 | aceptada | usuario | 2026-11-12 |
 | [DEC-0011](decisiones/DEC-0011-sin-pulsos-pulsadores-conector-y-valvulas.md) | Sin entrada de pulsos, pulsadores manuales, conector con SPEC-0006 y válvulas instaladas | modificada | usuario | 2026-11-13 |
 | [DEC-0012](decisiones/DEC-0012-expansion-i2c.md) | D9, módulo de expansión por I²C con TCA9535 y ADS1115 | modificada | usuario | 2026-11-15 |
-| [DEC-0013](decisiones/DEC-0013-pulsadores-tca9554.md) | Lectura de los 6 pulsadores con un TCA9554 en el bus I²C de la placa | aceptada | usuario | 2026-11-15 |
+| [DEC-0013](decisiones/DEC-0013-pulsadores-tca9554.md) | Lectura de los 6 pulsadores con un TCA9554 en el bus I²C de la placa | modificada | usuario | 2026-11-15 |
 | [DEC-0014](decisiones/DEC-0014-salidas-con-limites-nominales.md) | Salidas con límites de uso propios, una válvula por salida y rueda libre montada | aceptada | usuario | 2026-11-17 |
 | [DEC-0015](decisiones/DEC-0015-esquema-legible.md) | Esquema legible con el aspecto del esquema del TFG | aceptada | usuario | 2026-11-17 |
 | [DEC-0016](decisiones/DEC-0016-criterios-de-colocacion.md) | Criterios de colocación y tamaño de la placa como variable | modificada | usuario | 2026-11-19 |
@@ -129,12 +130,14 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 43 · descartada 4.
 | [DEC-0020](decisiones/DEC-0020-guarda-lee-los-scripts.md) | La guarda lee los scripts de python y node antes de ejecutarlos | aceptada | usuario | 2026-11-24 |
 | [DEC-0021](decisiones/DEC-0021-j2-soldado-a-mano.md) | J2 (USB-C) fuera del montaje de JLCPCB, soldado a mano por el usuario | modificada | usuario | 2026-11-30 |
 | [DEC-0022](decisiones/DEC-0022-interpretacion-de-fab-04.md) | Interpretación de FAB-04 y enfoque de capas del rutado | modificada | usuario | 2026-12-01 |
-| [DEC-0023](decisiones/DEC-0023-v3-cinco-salidas.md) | v3.0 con 5 salidas: se quita el canal 6 | aceptada | usuario | 2026-12-02 |
+| [DEC-0023](decisiones/DEC-0023-v3-cinco-salidas.md) | v3.0 con 5 salidas: se quita el canal 6 | modificada | usuario | 2026-12-02 |
 | [DEC-0024](decisiones/DEC-0024-u5-a-2-5-mm-del-borde.md) | U5 a 2,5 mm del borde, sin rieles | aceptada | usuario | 2026-12-02 |
 | [DEC-0025](decisiones/DEC-0025-cobre-de-u4-sumando-caras.md) | Cobre de U4 sumando las dos caras, con 1 oz | aceptada | usuario | 2026-12-03 |
 | [DEC-0026](decisiones/DEC-0026-ajustes-de-colocacion-sin-consulta.md) | Ajustes de pocos milímetros sin consultar al usuario | aceptada | usuario | 2026-12-03 |
 | [DEC-0027](decisiones/DEC-0027-cobre-de-q1-en-b-cu.md) | Cobre de Q1 en B.Cu como excepción al plano GND | aceptada | usuario | 2026-12-03 |
 | [DEC-0028](decisiones/DEC-0028-cruces-bajo-el-par-usb.md) | Cruces del par USB con puentes cortos en B.Cu | aceptada | usuario | 2026-12-04 |
+| [DEC-0029](decisiones/DEC-0029-gpio-analogicas-y-ajustes-para-el-rutado.md) | GPIO de las analógicas y ajustes de colocación para el rutado | aceptada | usuario | 2026-12-04 |
+| [DEC-0030](decisiones/DEC-0030-b-cu-bajo-analogicas-y-pistas-largas.md) | Puentes de B.Cu bajo las analógicas y pistas largas de B.Cu | aceptada | usuario | 2026-12-04 |
 
 ## Informes de validación
 

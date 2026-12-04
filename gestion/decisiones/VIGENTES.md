@@ -61,7 +61,7 @@ Una regla por fila, sacada del texto de un DEC o de sus secciones «Tras …», 
 | salidas | Separación de 0,6 mm en la clase `Salidas` cuando un objeto es un pad de U7–U11, R57–R61 o C33–C37 o está en su patio, y 1 mm en el resto, escrita en las reglas de diseño. | DEC-0008, DEC-0023 | FAB-03 |
 | salidas | C27–C31 y C33–C37 son de 100 nF 100 V Basic (C28233). | DEC-0018, DEC-0023 | REL-10 |
 | MCU | LED de estado D5 rojo (KT-0603R, C2286), con la serigrafía «STATUS». | DEC-0008 | MCU-07 |
-| MCU | GPIO39 es `BTN_INT`, y GPIO9, 10, 17, 18 y 37 quedan libres. | DEC-0013, DEC-0023 | MCU-05 |
+| MCU | GPIO39 es `BTN_INT`. Analógicas en ADC1: IS1 GPIO10, IS2 GPIO9, IS3 GPIO3 (solo entrada), IS4 GPIO4, IS5 GPIO5, LIM_IMON GPIO6 y VIN_SENSE GPIO7. GPIO1, 2, 8, 17, 18 y 37 quedan libres. | DEC-0013, DEC-0023, DEC-0029 | MCU-05 |
 | sensores | El SHT40 (0x44) y el TCA9554 (0x20) comparten el bus I²C de la placa a 100 kHz, con el riesgo de bloqueo aceptado. | DEC-0013 | AMB-01 |
 | conectores | Bornes de salida de 2 polos (OUT_n y GND). | DEC-0003 | FAB-07 |
 | conectores | Expansión por I²C con TCA9535 y ADS1115 en el módulo, cuyo diseño queda fuera de la v2. | DEC-0012 | EXP-02, EXP-04 |
@@ -81,7 +81,7 @@ Una regla por fila, sacada del texto de un DEC o de sus secciones «Tras …», 
 | coste | Coste aceptado del bloque del limitador: ≈ 8,9 $ por placa en tandas de 5. | DEC-0006 | ALI-13 |
 | fabricación | Reglas de la clase estándar de 2 capas de JLCPCB, con su página y fecha; si FAB-02 es más estricto, manda FAB-02. | DEC-0016 | FAB-02 |
 | fabricación | Cobre de 1 oz, provisional: el rutado hace el diseño térmico y propone 2 oz, con su coste, si no basta. | DEC-0019 | FAB-01 |
-| fabricación | FAB-04 se lee como plano de GND continuo bajo el buck y las señales analógicas: B.Cu es GND, con pocas pistas y cortas, salvo los polígonos BUS_24V bajo los BTT y el cobre de U4 y de Q1 (VIN_F), lejos del buck y de las señales analógicas; F.Cu lleva el rutado y rellenos de GND cosidos. El par USB va en F.Cu, y las redes que lo cruzan pasan bajo él con un puente de B.Cu de ≤ 3 mm, en perpendicular, o bajo el cuerpo de R20, R21 o U6. | DEC-0022, DEC-0027, DEC-0028 | FAB-04 |
+| fabricación | FAB-04 se lee como plano de GND continuo bajo el buck y las señales analógicas: B.Cu es GND, con pocas pistas y cortas, salvo los polígonos BUS_24V bajo los BTT y el cobre de U4 y de Q1 (VIN_F), lejos del buck y de las señales analógicas; F.Cu lleva el rutado y rellenos de GND cosidos. El par USB va en F.Cu, y las redes que lo cruzan pasan bajo él con un puente de B.Cu de ≤ 3 mm, en perpendicular, o bajo el cuerpo de R20, R21 o U6. Una red que cruza una analógica fuera del par salta a B.Cu en perpendicular, en ≤ 3 mm y con vías fuera de su banda de margen, solo en los cruces del plan de rutado. B.Cu de más de 10 mm solo en la salida de U1 (LIM_*, bajo VIN_PROT) y en la autopista bajo U5 (≤ 8 pistas, fuera de la antena y del pad de GND de U5, cosida a ambos lados). | DEC-0022, DEC-0027, DEC-0028, DEC-0030 | FAB-04 |
 | fabricación | Los THT (J1, J3, J4–J8 y J10) quedan fuera del montaje de JLCPCB: los compra y los suelda el usuario. | DEC-0018, DEC-0023 | FAB-06 |
 | fabricación | Sin rieles: ninguna pieza que monta JLCPCB queda a menos de 2,5 mm del borde. | DEC-0019, DEC-0021, DEC-0024 | FAB-02 |
 | fabricación | J2 (USB-C) queda fuera del montaje de JLCPCB: lo suelda el usuario. | DEC-0021 | FAB-06 |
