@@ -1,6 +1,6 @@
 # Estado
 
-Actualizado el 2026-12-02, al cerrar SPEC-0045. Lo reescribe el coordinador en cada cierre. El histórico está en git, en el registro de cada spec y, hasta el 2026-11-11, en `logs/coordinador/`.
+Actualizado el 2026-12-04, al cerrar SPEC-0046. Lo reescribe el coordinador en cada cierre. El histórico está en git, en el registro de cada spec y, hasta el 2026-11-11, en `logs/coordinador/`.
 
 ## Siguiente
 
@@ -13,13 +13,21 @@ Una spec cada vez, porque comparten carpeta.
 1. Desglose de la fase 4, aprobado (DEC-0019):
    - ~~aplicar b4 a la PCB~~ (SPEC-0040);
    - ~~clases de red y `.kicad_dru`~~ (SPEC-0041): 4 clases en el `.kicad_pro`, `.kicad_dru` con su origen en cada regla, áreas de regla de la antena (todas las capas) y de la isla y el puente (F.Cu y B.Cu, hasta y = 146,5), y `docs/diseno/restricciones.csv` (48 filas);
-   - rutado, sobre la v3.0, en una o dos specs, con el diseño térmico de 1 oz (D6). `restricciones.py` ya admite tramos y separación por red, y `disparo.py` prueba las reglas (SPEC-0042). Antes de rutar la alimentación: ancho de las ramas de BUS_24V a D3 y C6, que ninguna tabla da (VAL-0042-01-02, M); y las de VIN_PROT a R9, R14, D1, TP1 e IN_SYS. Enfoque del rutado explicado al usuario el 2026-12-01 (B.Cu como plano de GND salvo BUS_24V bajo los BTT y las pestañas de U4 y Q1; FAB-04 leído como «continuo bajo el buck y las analógicas»), aprobado por el usuario y registrado en DEC-0022. Bajo el puente de la isla quedan 1,8 mm entre U16 y H4 para las 4 pistas del SHT40: la transición a B.Cu, justo debajo de y = 146,5 (VAL-0040-01-05);
+   - ~~rutado de potencia y salidas~~ (SPEC-0046): entrada, protección, BUS_24V, OUT1–OUT5, buck y raíles de 5 V y 3,3 V, con cosido; imagen `docs/diseno/rutado-potencia.png` aprobada. Cobre con 1 oz (DEC-0025: U4 suma F.Cu y B.Cu) y Q1 con isla VIN_F en B.Cu (DEC-0027). Movimientos pequeños sin consulta: DEC-0026;
+   - **siguiente: rutado de la parte analógica, señales y planos** (spec por abrir cuando el usuario lo pida). Lo que hay que tener en cuenta:
+     - IS4 sale de la muesca de R48 por una franja GND de 1,15–1,3 mm entre «B +3V3 U4» y «B BUS abajo»: rutarla por el centro (VAL-0046-01-07);
+     - VIN_SENSE no cruza la isla +3V3 de B.Cu (queda la franja GND bajo y = 126,6);
+     - VBUS (U3-6 y C15) solo sale con una pista de 0,25 mm entre +5V y +5V_BUCK y un puente corto en B.Cu; PR1 baja por x = 140,45 entre C16 y C17;
+     - bajo el puente de la isla del SHT40 quedan 1,8 mm entre U16 y H4 para sus 4 pistas, con la transición a B.Cu justo debajo de y = 146,5 (VAL-0040-01-05);
+     - al terminar, volver a medir el cobre con `rutado.py cobre`: márgenes justos en U4 (455/440) y U7 (339/330);
    - cierre.
-2. D5 (caja): se diseña con la PCB terminada. D6: 1 oz, provisional hasta el diseño térmico.
+2. D5 (caja): se diseña con la PCB terminada. D6: 1 oz (DEC-0025).
 
 **Reglas vigentes:** `decisiones/VIGENTES.md` (SPEC-0039); se comprueba con `gestion.py comprobar`. **Modelo de los agentes (DEC-0010):** Opus o inferior, nunca Fable 5.2. La validación ligera se lanza con `model: sonnet`.
 
-## Diseño tras SPEC-0044
+## Diseño tras SPEC-0046
+
+- Potencia y salidas rutadas (SPEC-0046, VAL-0046-02): ERC 0, DRC 0 con 255 sin conectar (analógica y señales), paridad 0; `rutado.py cobre` 9/9 contando solo el cobre unido al pad (U4 455/440, Q1 326/275, U1 441/330, U2 556/315, BTT ≥ 339/330). `colocacion.py evaluar` da Q13 U1 326/330, aceptada: tras rutar manda el cobre medido (nota en Q13). Herramienta nueva: `rutado.py` (aplicar desde JSON y medir cobre).
 
 - PCB de `hardware/v2` en la v3.0 (5 salidas, 182 huellas) con b5 aplicada: 0 obligatorias, 41 objetivos, PUNTOS 4519; U5 con la antena a 2,7 mm del borde y sin rieles (DEC-0024). Imagen en `docs/diseno/colocacion-b5.png`; b4 queda como la colocación de la v2.0. Antes, con b4: 100 × 100 mm, taladros M3, papel A3 e isla del SHT40 de 7,2 × 11 mm con ranuras de 1,2 mm y puente de 3 mm hacia abajo (`sensores.md` §6.5). Isla y referencias de U13 y C47 sobre ella aceptadas por el usuario el 2026-11-30. Sin rutar.
 
@@ -32,7 +40,7 @@ Una spec cada vez, porque comparten carpeta.
 ## Pendiente del usuario
 
 - Imagen final de b5 enseñada al usuario al cerrar SPEC-0044 (U5 2,55 mm hacia dentro, 35 piezas recolocadas).
-- En el prototipo: que las válvulas instaladas caben en REL-11 (`salidas.md` §13.10); T_J de U4 (60 °C/W con cobre es una suposición); arranque con *fold-back* de U4.
+- En el prototipo: que las válvulas instaladas caben en REL-11 (`salidas.md` §13.10); T_J de U4 con el Wi-Fi al 100 %: si pasa de 110 °C, 2 oz o recolocar en la siguiente revisión (DEC-0025); arranque con *fold-back* de U4.
 
 ## Para el layout (fase 4)
 
@@ -48,7 +56,8 @@ Una spec cada vez, porque comparten carpeta.
 
 ## Mantenimiento
 
-- `verificar.py hardware/v2`: ERC 0, DRC 0 con 415 sin conectar y paridad 0 (SPEC-0044). Las pruebas de colocaciones antiguas leen las reglas de la etiqueta `v2.0` (`reglas_v2_0()` en `test_kicad.py`).
+- `verificar.py hardware/v2`: ERC 0, DRC 0 con 255 sin conectar y paridad 0 (SPEC-0046).
+- VAL-0046-01, propuestas `[auto]`: medir por erosión el ancho de los tramos que van por polígono (hoy salen «sin datos» en `restricciones.py`); vías de cosido a ≤ N mm de los pads que pide la tabla; zonas de B.Cu ≠ GND frente a las excepciones de FAB-04. `[juicio]`: camino sobre GND de cada señal analógica hasta U5. La cabecera de `checklists/layout.md` dice «v10» y el historial llega a v11. Las pruebas de colocaciones antiguas leen las reglas de la etiqueta `v2.0` (`reglas_v2_0()` en `test_kicad.py`).
 - VAL-0044-01, B: el `origen` de R01 cita aún DEC-0017 y no DEC-0024, DEC-0021 y DEC-0018 (02); el ejemplo de `herramientas/kicad/README.md` («Formatos») usa rangos de 6 canales (03). Checklists: falta un punto `[auto]` que compare la PCB exportada con la tabla aplicada.
 - VAL-0045-01, fichas con cantidades o stock atrasados (no afectan al rutado): `WJ500V-5.08-2P.md` (tabla de 7 bornes) y `TS-1187A-B-A-B.md` (2 uds; son 7) (01, M); `USBLC6-2SC6.md`, `TPS2663.md` (antes de elegir RGER o RGET), `SHT4x.md` y `TYPE-C-31-M-12.md` (02); `estudio-coste.md` §3 cita «U11 418 mm²» del parte equivocado (03). Para `jr-conformidad` en la fase 5, con el stock del pedido.
 - VAL-0042-01, B: un grupo sin cifra en «Separación por red» no tiene prueba (01); `salidas.md` §11 dice «3 tabs» y, si se regenera el CSV desde ella, vuelve el ancho de 3 mm (03). Propuesta `[auto]`: avisar si el primer número de «Ancho mín.» o «Separación» no va seguido de «mm».
