@@ -11,7 +11,8 @@ aplicar: añade pistas, vías y zonas de los JSON, rellena las zonas y escribe s
    "conexion": "solida"|"alivio", "grosor_min", "alivio": [hueco, radio], "nombre"}]}
 cobre: cobre de la red del pad mayor de cada fuente `calor` en F.Cu y B.Cu, en el anillo de √A/2 del patio
 (método de colocacion.py evaluar, Q01–Q05; compartido a medias), frente a A × margen (por cara si la regla
-lo dice). Código 1 si alguna fuente no llega.
+lo dice). Solo cuenta el cobre unido al pad mayor (islas de cada capa unidas por vías y pads THT de la red).
+Código 1 si alguna fuente no llega.
 """
 import argparse
 import json
@@ -158,6 +159,53 @@ def _poly_red(board, pcbnew, red, capa):
     return s
 
 
+def _unido(board, pcbnew, red, pad, polys):
+    """Del cobre de `red` por capa (dict {"F": poly, "B": poly}), solo las islas unidas a `pad`: las capas se
+    unen por las vías y los pads THT de la red (VAL-0046-01-04, DEC-0025 «unidos por vías»)."""
+    capas = {"F": pcbnew.F_Cu, "B": pcbnew.B_Cu}
+    padre = {}
+
+    def raiz(x):
+        while padre.setdefault(x, x) != x:
+            padre[x] = padre[padre[x]]
+            x = padre[x]
+        return x
+
+    def donde(k, pt):
+        s = polys[k]
+        for i in range(s.OutlineCount()):
+            if s.Contains(pt, i):
+                return (k, i)
+        return None
+
+    pasantes = [t for t in board.GetTracks() if t.GetNetname() == red and t.GetClass() == "PCB_VIA"]
+    pasantes += [p for fp in board.GetFootprints() for p in fp.Pads()
+                 if p.GetNetname() == red and p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH]
+    for o in pasantes:
+        ids = [d for k, ly in capas.items() if o.IsOnLayer(ly) for d in [donde(k, o.GetPosition())] if d]
+        for a, b in zip(ids, ids[1:]):
+            padre[raiz(a)] = raiz(b)
+    semillas = set()
+    for k, ly in capas.items():
+        if not pad.IsOnLayer(ly):
+            continue
+        forma = pcbnew.SHAPE_POLY_SET()
+        pad.TransformShapeToPolygon(forma, ly, 0, pcbnew.FromMM(0.005), pcbnew.ERROR_INSIDE)
+        for i in range(polys[k].OutlineCount()):
+            s = polys[k].UnitSet(i)
+            s.BooleanIntersection(forma)
+            if s.Area() > 0:
+                semillas.add(raiz((k, i)))
+    res = {}
+    for k in capas:
+        s = pcbnew.SHAPE_POLY_SET()
+        for i in range(polys[k].OutlineCount()):
+            if raiz((k, i)) in semillas:
+                s.BooleanAdd(polys[k].UnitSet(i))
+        res[k] = s
+    return res
+
+
 def medir_cobre(board, pcbnew, modelo, reglas):
     """Fuentes con área de las reglas `calor`: cobre de su red en F.Cu y B.Cu dentro de su anillo."""
     import colocacion as col
@@ -181,15 +229,16 @@ def medir_cobre(board, pcbnew, modelo, reglas):
             reg.BooleanIntersection(modelo["contorno_poly"])
             m, id_m = margen.get(ref, (1.0, "—"))
             fuentes.append({"ref": ref, "red": pad.GetNetname(), "A": r["aux"], "regla": r["id"], "margen": m,
-                            "regla_margen": id_m, "region": reg,
+                            "regla_margen": id_m, "region": reg, "pad": pad,
                             "por_cara": "por cara" in (r["origen"] + " " + r["nota"]).lower()})
     cache = {}
     for f_ in fuentes:
-        for capa, nombre in ((pcbnew.F_Cu, "F"), (pcbnew.B_Cu, "B")):
-            clave = (f_["red"], nombre)
-            if clave not in cache:
-                cache[clave] = _poly_red(board, pcbnew, f_["red"], capa)
-            s = pcbnew.SHAPE_POLY_SET(cache[clave])
+        if f_["red"] not in cache:
+            cache[f_["red"]] = {"F": _poly_red(board, pcbnew, f_["red"], pcbnew.F_Cu),
+                                "B": _poly_red(board, pcbnew, f_["red"], pcbnew.B_Cu)}
+        unido = _unido(board, pcbnew, f_["red"], f_.pop("pad"), cache[f_["red"]])
+        for nombre in ("F", "B"):
+            s = pcbnew.SHAPE_POLY_SET(unido[nombre])
             s.BooleanIntersection(f_["region"])
             f_[nombre] = s.Area() / 1e12
             f_["poly" + nombre] = s
@@ -249,7 +298,7 @@ def cmd_cobre(args):
 
     col.cargar(_pcb(args.proyecto), extra=extra)
     malas = [f_ for f_ in res["f"] if not f_["llega"]]
-    lineas = [f"cobre de disipación (mm², anillo de √A/2 del patio, lo compartido a medias) · {len(res['f'])} fuentes · "
+    lineas = [f"cobre de disipación unido al pad (mm², anillo de √A/2 del patio, lo compartido a medias) · {len(res['f'])} fuentes · "
               f"no llegan {len(malas)}"]
     for f_ in res["f"]:
         estado = "OK   " if f_["llega"] else "FALTA"

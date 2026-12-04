@@ -2088,14 +2088,22 @@ class Rutado(unittest.TestCase):
         shutil.copytree(BASE / "v2", copia / "v2")
         shutil.copytree(BASE / "libraries", copia / "libraries")
         pcb, desc = copia / "v2" / "esp-riego.kicad_pcb", TMP / "rutado.json"
+        zona = {"red": "+3V3", "capa": "B", "puntos": [[121.5, 103], [146, 103], [146, 125], [121.5, 125]]}
         desc.write_text(json.dumps({
             "pistas": [["GND", 0.5, "F", [[120.0, 128.0], [124.0, 128.0]]]], "vias": [["GND", 124.0, 128.0]],
-            "zonas": [{"red": "+3V3", "capa": "B", "puntos": [[121.5, 103], [146, 103], [146, 125], [121.5, 125]]}]}),
-            encoding="utf-8")
+            "zonas": [zona]}), encoding="utf-8")
         antes = huella_md5(BASE)
         codigo, salida, error = correr("rutado", "aplicar", copia / "v2", desc, "-o", pcb, "--limpiar")
         self.assertEqual(codigo, 0, error)      # SPEC-0046: hardware/v2 ya va rutada; la prueba parte de la placa sin rutado
         self.assertIn("1 tramos de pista, 1 vías y 1 zonas añadidas (antes, rutado quitado); zonas rellenadas", salida)
+        codigo, salida, error = correr("rutado", "cobre", copia / "v2")
+        self.assertEqual(codigo, 1, error)      # VAL-0046-01-04: la isla de B.Cu sin vías no está unida a la pestaña
+        self.assertRegex(salida, r"(?m)^FALTA U4 .*· B +0 · total .*/ 440 \(400 × 1.1; Q05, Q13\)")
+        desc.write_text(json.dumps({"rejillas": [["+3V3", 135.15, 112.6, 136.15, 115.6, 1.0]], "zonas": [zona]}),
+                        encoding="utf-8")       # 8 vías en la pestaña de U4 unen la isla
+        codigo, salida, error = correr("rutado", "aplicar", copia / "v2", desc, "-o", pcb, "--limpiar")
+        self.assertEqual(codigo, 0, error)
+        self.assertIn("0 tramos de pista, 8 vías y 1 zonas añadidas", salida)
         codigo, salida, error = correr("rutado", "cobre", copia / "v2")
         self.assertEqual(codigo, 1, error)
         self.assertLessEqual(len(salida.strip().splitlines()), 30)
