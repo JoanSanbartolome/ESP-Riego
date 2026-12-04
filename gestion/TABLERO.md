@@ -2,15 +2,9 @@
 
 <!-- Generado por herramientas/gestion.py: no editar a mano. -->
 
-Specs por estado: propuesta 0 · abierta 1 · cerrada 42 · descartada 4.
+Specs por estado: propuesta 0 · abierta 0 · cerrada 43 · descartada 4.
 
-## Abiertas (1)
-
-| Spec | Título | Fase | Responsable | Rama | Validación | Creada | Cerrada |
-|---|---|---|---|---|---|---|---|
-| [SPEC-0046](specs/SPEC-0046-rutado-de-potencia-y-salidas.md) | Rutado de potencia y salidas | 4 | ing-diseno | `spec/SPEC-0046-rutado-de-potencia-y-salidas` | — | 2026-12-03 | — |
-
-## Cerradas (42)
+## Cerradas (43)
 
 | Spec | Título | Fase | Responsable | Rama | Validación | Creada | Cerrada |
 |---|---|---|---|---|---|---|---|
@@ -56,6 +50,7 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 42 · descartada 4.
 | [SPEC-0043](specs/SPEC-0043-requisitos-de-la-v3-0-con.md) | Requisitos de la v3.0 con 5 salidas | 4 | coordinador | `spec/SPEC-0043-requisitos-de-la-v3-0-con` | VAL-0043-01 (APROBADO_CON_OBSERVACIONES) | 2026-12-02 | 2026-12-02 |
 | [SPEC-0044](specs/SPEC-0044-v3-0-quitar-el-canal-6.md) | v3.0: quitar el canal 6 | 4 | ing-diseno | `spec/SPEC-0044-v3-0-quitar-el-canal-6` | VAL-0044-01 (APROBADO_CON_OBSERVACIONES) | 2026-12-02 | 2026-12-02 |
 | [SPEC-0045](specs/SPEC-0045-bom-coste-y-stock-de-la.md) | BOM, coste y stock de la v3.0 | 4 | jr-conformidad | `spec/SPEC-0045-bom-coste-y-stock-de-la` | VAL-0045-01 (APROBADO_CON_OBSERVACIONES) | 2026-12-02 | 2026-12-02 |
+| [SPEC-0046](specs/SPEC-0046-rutado-de-potencia-y-salidas.md) | Rutado de potencia y salidas | 4 | ing-diseno | `spec/SPEC-0046-rutado-de-potencia-y-salidas` | VAL-0046-02 (APROBADO_CON_OBSERVACIONES) | 2026-12-03 | 2026-12-04 |
 
 ## Descartadas (4)
 
@@ -92,13 +87,14 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 42 · descartada 4.
 | [SPEC-0043](specs/SPEC-0043-requisitos-de-la-v3-0-con.md) | 1 | 125 459 | 28 | 4 |
 | [SPEC-0044](specs/SPEC-0044-v3-0-quitar-el-canal-6.md) | 3 | 514 683 | 342 | 57 |
 | [SPEC-0045](specs/SPEC-0045-bom-coste-y-stock-de-la.md) | 3 | 438 292 | 160 | 21 |
+| [SPEC-0046](specs/SPEC-0046-rutado-de-potencia-y-salidas.md) | 7 | 1 218 263 | 513 | 216 |
 
 ## Coste por agente
 
 | Agente | Arranques | Tokens | Acciones | Min |
 |---|---|---|---|---|
-| ing-diseno | 39 | 8 999 951 | 2 975 | 999 |
-| ing-validacion | 36 | 5 090 001 | 1 360 | 309 |
+| ing-diseno | 44 | 9 907 249 | 3 383 | 1 188 |
+| ing-validacion | 38 | 5 400 966 | 1 465 | 336 |
 | jr-conformidad | 11 | 1 071 391 | 380 | 55 |
 
 ## Decisiones
@@ -126,9 +122,12 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 42 · descartada 4.
 | [DEC-0019](decisiones/DEC-0019-desglose-fase-4-caja-y-cobre.md) | Desglose del resto de la fase 4, caja después de la PCB y cobre de 1 oz provisional | modificada | usuario | 2026-11-24 |
 | [DEC-0020](decisiones/DEC-0020-guarda-lee-los-scripts.md) | La guarda lee los scripts de python y node antes de ejecutarlos | aceptada | usuario | 2026-11-24 |
 | [DEC-0021](decisiones/DEC-0021-j2-soldado-a-mano.md) | J2 (USB-C) fuera del montaje de JLCPCB, soldado a mano por el usuario | modificada | usuario | 2026-11-30 |
-| [DEC-0022](decisiones/DEC-0022-interpretacion-de-fab-04.md) | Interpretación de FAB-04 y enfoque de capas del rutado | aceptada | usuario | 2026-12-01 |
+| [DEC-0022](decisiones/DEC-0022-interpretacion-de-fab-04.md) | Interpretación de FAB-04 y enfoque de capas del rutado | modificada | usuario | 2026-12-01 |
 | [DEC-0023](decisiones/DEC-0023-v3-cinco-salidas.md) | v3.0 con 5 salidas: se quita el canal 6 | aceptada | usuario | 2026-12-02 |
 | [DEC-0024](decisiones/DEC-0024-u5-a-2-5-mm-del-borde.md) | U5 a 2,5 mm del borde, sin rieles | aceptada | usuario | 2026-12-02 |
+| [DEC-0025](decisiones/DEC-0025-cobre-de-u4-sumando-caras.md) | Cobre de U4 sumando las dos caras, con 1 oz | aceptada | usuario | 2026-12-03 |
+| [DEC-0026](decisiones/DEC-0026-ajustes-de-colocacion-sin-consulta.md) | Ajustes de pocos milímetros sin consultar al usuario | aceptada | usuario | 2026-12-03 |
+| [DEC-0027](decisiones/DEC-0027-cobre-de-q1-en-b-cu.md) | Cobre de Q1 en B.Cu como excepción al plano GND | aceptada | usuario | 2026-12-03 |
 
 ## Informes de validación
 
@@ -197,4 +196,6 @@ Specs por estado: propuesta 0 · abierta 1 · cerrada 42 · descartada 4.
 | [VAL-0043-01](informes/VAL-0043-01.md) | SPEC-0043 | APROBADO_CON_OBSERVACIONES | `65d1721` | 2026-12-02 |
 | [VAL-0044-01](informes/VAL-0044-01.md) | SPEC-0044 | APROBADO_CON_OBSERVACIONES | `9110522` | 2026-12-02 |
 | [VAL-0045-01](informes/VAL-0045-01.md) | SPEC-0045 | APROBADO_CON_OBSERVACIONES | `931d58e` | 2026-12-02 |
+| [VAL-0046-01](informes/VAL-0046-01.md) | SPEC-0046 | RECHAZADO | `00d5351` | 2026-12-03 |
+| [VAL-0046-02](informes/VAL-0046-02.md) | SPEC-0046 | APROBADO_CON_OBSERVACIONES | `cf2bf22` | 2026-12-04 |
 

@@ -72,15 +72,16 @@ Una regla por fila, sacada del texto de un DEC o de sus secciones «Tras …», 
 | colocación | Placa de 100 × 100 mm, que no crece; la caja (D5) se diseña cuando la PCB esté terminada. | DEC-0016, DEC-0019 | FAB-08 |
 | colocación | Cuerpo de cada pieza a ≥ 2,5 mm del borde, salvo J2 y J10, al ras; U5, con la antena, a 2,5–3,0 mm del borde lateral. | DEC-0016, DEC-0017, DEC-0024 | FAB-07, MCU-02 |
 | colocación | La antena de U5 va completamente dentro de la placa, en el borde lateral, con su zona libre de cobre en todas las capas hasta el borde. | DEC-0016, DEC-0024 | MCU-02 |
-| colocación | Cobre de disipación con +10 % de margen (U1, U4, Q1 y BTT6050) y +5 % en U2. | DEC-0016 | AMB-02 |
+| colocación | Cobre de disipación con +10 % de margen (U1, U4, Q1 y BTT6050) y +5 % en U2. En U4, ≥ 4,4 cm² sumando F.Cu y B.Cu unidos por vías, con 1 oz; su T_J se mide en el prototipo. | DEC-0016, DEC-0025 | AMB-02, ALI-07 |
 | colocación | El TCA9554 va junto a la fila de pulsadores, en el centro de la placa. | DEC-0013 | EXP-03 |
+| colocación | Sin consultar al usuario: desplazar o girar hasta 3 mm un pasivo de desacoplo, *bootstrap*, filtro o realimentación hacia su pin, o la pieza vecina que estorbe, para cumplir el datasheet, las restricciones o una regla de colocación; con cada pieza en el parte, sin obligatorias nuevas en `colocacion.py evaluar` y visible en la imagen del rutado. CI, conectores, elementos de fabricación y piezas del *floorplan* (más de 1 mm), más de 3 mm o lo que cambie coste, requisitos o decisiones se siguen consultando. | DEC-0026 | FAB-02 |
 | colocación | Resto de la fase 4, por orden: aplicar b4 a la PCB con la imagen aprobada; clases de red y `.kicad_dru`; rutado (potencia y salidas, analógica, señales y planos); cierre con DRC 0, paridad 0 y 3D. | DEC-0019 | FAB-02, FAB-03, FAB-08, KIC-04 |
 | coste | Cambios de pieza sin consulta si hacen la placa más fácil o más barata de fabricar sin empeorar ninguna especificación; se anotan en el documento del bloque. | DEC-0007 | — |
 | coste | Se aplican P1 (D1–D3 de hongjiacheng), P2 (THT a mano), P3 (C27–C31 y C33–C37 a 100 nF) y P4 (U4 AP2114H); P5 se retira. | DEC-0018, DEC-0023 | ALI-03, ALI-04, ALI-07, FAB-06 |
 | coste | Coste aceptado del bloque del limitador: ≈ 8,9 $ por placa en tandas de 5. | DEC-0006 | ALI-13 |
 | fabricación | Reglas de la clase estándar de 2 capas de JLCPCB, con su página y fecha; si FAB-02 es más estricto, manda FAB-02. | DEC-0016 | FAB-02 |
 | fabricación | Cobre de 1 oz, provisional: el rutado hace el diseño térmico y propone 2 oz, con su coste, si no basta. | DEC-0019 | FAB-01 |
-| fabricación | FAB-04 se lee como plano de GND continuo bajo el buck y las señales analógicas: B.Cu es GND salvo los polígonos BUS_24V bajo los BTT y el cobre de U4; F.Cu lleva el rutado y rellenos de GND cosidos. | DEC-0022 | FAB-04 |
+| fabricación | FAB-04 se lee como plano de GND continuo bajo el buck y las señales analógicas: B.Cu es GND salvo los polígonos BUS_24V bajo los BTT y el cobre de U4 y de Q1 (VIN_F), lejos del buck y de las señales analógicas; F.Cu lleva el rutado y rellenos de GND cosidos. | DEC-0022, DEC-0027 | FAB-04 |
 | fabricación | Los THT (J1, J3, J4–J8 y J10) quedan fuera del montaje de JLCPCB: los compra y los suelda el usuario. | DEC-0018, DEC-0023 | FAB-06 |
 | fabricación | Sin rieles: ninguna pieza que monta JLCPCB queda a menos de 2,5 mm del borde. | DEC-0019, DEC-0021, DEC-0024 | FAB-02 |
 | fabricación | J2 (USB-C) queda fuera del montaje de JLCPCB: lo suelda el usuario. | DEC-0021 | FAB-06 |

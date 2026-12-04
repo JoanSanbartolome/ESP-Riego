@@ -2,15 +2,15 @@
 id: SPEC-0046
 titulo: Rutado de potencia y salidas
 fase: 4
-estado: abierta
+estado: cerrada
 responsable: ing-diseno
 revisor: ing-validacion
 rama: spec/SPEC-0046-rutado-de-potencia-y-salidas
 requisitos: [FAB-01, FAB-02, FAB-03, FAB-04, REL-05, ALI-12, MCU-02, AMB-02]
 depende_de: []
 creada: 2026-12-03
-cerrada:
-validacion:
+cerrada: 2026-12-04
+validacion: VAL-0046-02
 ---
 
 # SPEC-0046 · Rutado de potencia y salidas
@@ -32,11 +32,11 @@ La PCB de la v3.0 (`hardware/v2`, b5) con la potencia y las salidas rutadas seg�
     - lazo de conmutación del buck (U2, L1, C7, C8, C11, C12, C22) y raíles +5V y +3V3 hasta los pines de entrada y salida de U3 y U4, con su desacoplo;
     - cara inferior según DEC-0022: plano GND y los polígonos BUS_24V bajo cada fila de BTT con las vías térmicas de su EP, el cobre de las pestañas de U4 y Q1, y el cosido de vías junto a J1, D2, U1, U2 y el retorno de cada borne;
     - en F.Cu, solo los rellenos de GND que necesiten estas redes; el relleno y el cosido de toda la placa van en la spec siguiente;
-    - cobre de disipación medido sobre la PCB rutada: ≥ 300 mm² + 10 % en cada BTT6050, ≥ 4 cm² por cara en U4, y lo que piden `alimentacion.md` §5 y §8 para U1, Q1 y U2 (+5 % en U2). Si con 1 oz no se llega, se propone 2 oz con su coste (DEC-0019) y el paso se entrega `parcial`;
+    - cobre de disipación medido sobre la PCB rutada: ≥ 300 mm² + 10 % en cada BTT6050, ≥ 4,4 cm² entre las dos caras en U4 (DEC-0025), y lo que piden `alimentacion.md` §5 y §8 para U1, Q1 y U2 (+5 % en U2). Si con 1 oz no se llega, se propone 2 oz con su coste (DEC-0019) y el paso se entrega `parcial`;
     - imagen del rutado (F.Cu, B.Cu y las dos juntas) en `docs/diseno/rutado-potencia.png`.
 - Excluye:
   - señales analógicas (VIN_SENSE, LIM_IMON, IS1–IS5), I2C, USB, UART, GPIO y botones; las pistas de señal de los BTT (IN_n, DEN, IS_n);
-  - mover piezas, salvo un ajuste de ≤ 1 mm que el rutado necesite, citado en el parte con su motivo;
+  - mover piezas, salvo un ajuste de ≤ 1 mm que el rutado necesite o los de DEC-0026, citados en el parte con su motivo, y C3 (y C1 y C2 si cabe) junto a IN e IN_SYS de U1 (SLVSE94G p. 38; decisión del usuario del 2026-12-03); C9 en vertical junto a los pines 7–8 de U2 y L1 1 mm, para rutar BOOT y SW (decisión del usuario del 2026-12-03), con las piezas que estorben y la evaluación de `colocacion.py` sin fallos obligatorios;
   - cambiar reglas del `.kicad_dru` o clases de red, salvo un error que se encuentre, que va a PENDIENTE.
 
 ## Entradas
@@ -76,3 +76,11 @@ Nivel **completo** (layout de potencia, con márgenes térmicos justos; DEC-0005
 |---|---|---|---|---|---|---|
 | 2026-12-03 | coordinador | Crea la spec (propuesta) | | | | |
 | 2026-12-03 | coordinador | Abre la spec |  |  |  |  |
+| 2026-12-03 | ing-diseno | paso 1: anchos de las ramas de BUS_24V (D3 y C6 a 2,0 mm) y VIN_PROT (0,25 mm) | 01-ing-diseno | 212092 | 53 | 13 |
+| 2026-12-03 | ing-diseno | paso 2 (parcial): rutado.py; U4 no llega a 440 mm² por cara con 1 oz | 02-ing-diseno | 121671 | 82 | 23 |
+| 2026-12-03 | ing-diseno | paso 2: potencia y salidas rutadas; cobre de las 9 fuentes con 1 oz; C9/BOOT sin rutar | 03-ing-diseno | 327135 | 175 | 120 |
+| 2026-12-03 | ing-diseno | paso 2b: BOOT y SW de C9 rutados; C9, L1 y C12 movidos (DEC-0026) | 04-ing-diseno | 47959 | 25 | 11 |
+| 2026-12-03 | ing-validacion | VAL-0046-01 — RECHAZADO (1 A, 3 M, 4 B) | VAL-0046-01 | 310965 | 85 | 22 |
+| 2026-12-04 | ing-diseno | paso 3: cosido de J1 y bornes, C2/C45/C46 a 2 mm, rutado.py cobre solo unido, 3×3 vías en U1, Q13 anotada, F SW | 05-ing-diseno | 198441 | 73 | 22 |
+| 2026-12-04 | ing-validacion | VAL-0046-02 — APROBADO_CON_OBSERVACIONES | VAL-0046-02 |  | 20 | 5 |
+| 2026-12-04 | coordinador | Cierra la spec | VAL-0046-02 (APROBADO_CON_OBSERVACIONES) |  |  |  |

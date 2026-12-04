@@ -4,7 +4,6 @@ description: Fallos de cálculo y de coherencia entre documentos que no recogen 
 metadata:
   type: feedback
 ---
-
 - Huecos y puentes entre redes se calculan con la tensión de *clamping* (Vc), no con la continua. Por qué: fue el hallazgo VAL-0017-01-01. Fuente: VAL-0017-01.
 - Tolerancias que el datasheet da solo en puntos (TPS2663: I_OL a 3, 4,02, 9 y 30 kΩ): se mira cómo las lleva el autor a la R elegida; un filtro RC al ADC se compara con la condición de medida del datasheet (ESP32-S3: 100 nF en el pin). Por qué: tomarlas sin interpolar ni acotar fue un fallo, y otro filtro cambia el error. Fuente: VAL-0017-01.
 - Costes: se reconstruye la lista por canal o por variante hasta cuadrar al céntimo; sin lista por variante, los totales solo se aproximan. Por qué: los totales ocultan piezas olvidadas. Fuente: VAL-0005-01, VAL-0006-01.
