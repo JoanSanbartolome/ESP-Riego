@@ -2,7 +2,13 @@
 
 <!-- Generado por herramientas/gestion.py: no editar a mano. -->
 
-Specs por estado: propuesta 0 · abierta 0 · cerrada 43 · descartada 4.
+Specs por estado: propuesta 0 · abierta 1 · cerrada 43 · descartada 4.
+
+## Abiertas (1)
+
+| Spec | Título | Fase | Responsable | Rama | Validación | Creada | Cerrada |
+|---|---|---|---|---|---|---|---|
+| [SPEC-0047](specs/SPEC-0047-rutado-de-senales-analogica-y-planos.md) | Rutado de señales, analógica y planos | 4 | ing-diseno | `spec/SPEC-0047-rutado-de-senales-analogica-y-planos` | — | 2026-12-04 | — |
 
 ## Cerradas (43)
 
