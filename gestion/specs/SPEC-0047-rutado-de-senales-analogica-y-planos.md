@@ -127,3 +127,4 @@ Nivel **completo** (layout con analógica, USB y márgenes térmicos justos; DEC
 | 2026-12-04 | coordinador | El usuario decide los filtros en su origen y puentes de IN4/IN5 de ≤ 3,5 mm (DEC-0031); el paso 2 sigue con la misma instancia |  |  |  |  |
 | 2026-12-07 | ing-diseno | paso 2 (cont.): filtros en su origen (DEC-0031), plan v0.2 y rutado.py margen corregido | 02-ing-diseno | 221964 | 140 | 48 |
 | 2026-12-07 | coordinador | El usuario decide puentes de IN2–IN5 de ≤ 3,6 mm y ramales de IS1/IS2 sobre BUS_24V (DEC-0032), aprueba la colocación y pide esquinas a 45° (DEC-0033) |  |  |  |  |
+| 2026-12-07 | ing-diseno | paso 3 (1.ª parte): analógicas, par USB y GND/+3V3/EN de U5; rutado.py angulos | 03-ing-diseno | 272392 | 75 | 21 |

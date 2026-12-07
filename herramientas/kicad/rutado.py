@@ -1,21 +1,16 @@
-"""Rutado por descripción y cobre de disipación medido sobre la PCB rutada.
+"""Rutado por descripción, cobre de disipación, margen de GND y esquinas, sobre una copia de la PCB.
 
-Uso:
-    python herramientas/kicad/rutado.py aplicar <copia>/v2 rutado.json [otro.json …] -o <copia>/v2/esp-riego.kicad_pcb [--limpiar]
-    python herramientas/kicad/rutado.py cobre hardware/v2 [--reglas colocacion-reglas.csv] [--detalle cobre.txt]
-
-aplicar: añade pistas, vías y zonas de los JSON, rellena las zonas y escribe solo el .kicad_pcb de -o;
---limpiar quita antes pistas, vías y zonas de cobre. JSON (mm; capa F/B o F.Cu/B.Cu):
+aplicar <copia>/v2 a.json [b.json …] -o <copia>/v2/esp-riego.kicad_pcb [--limpiar]: añade pistas, vías,
+  rejillas y zonas, rellena y escribe solo -o (--limpiar quita antes el cobre rutado). JSON (mm; capa F/B):
   {"via": [0.6, 0.3], "pistas": [[red, ancho, capa, [[x, y], …]]], "vias": [[red, x, y(, diám, taladro)]],
    "rejillas": [[red, x0, y0, x1, y1, paso]], "zonas": [{"red", "capa", "puntos", "prioridad",
    "conexion": "solida"|"alivio", "grosor_min", "alivio": [hueco, radio], "nombre"}]}
-cobre: cobre de la red del pad mayor de cada fuente `calor` en F.Cu y B.Cu, en el anillo de √A/2 del patio
-(método de colocacion.py evaluar, Q01–Q05; compartido a medias), frente a A × margen (por cara si la regla
-lo dice). Solo cuenta el cobre unido al pad mayor (islas de cada capa unidas por vías y pads THT de la red).
-Código 1 si alguna fuente no llega.
-margen: python herramientas/kicad/rutado.py margen hardware/v2 --redes IS1,IS2,VIN_SENSE [--excluir-vias 0.6]
-  (o --json plan.json --capa User.1): eje al borde del relleno GND de B.Cu menos medio ancho, cada 0,05 mm;
-  código 1 si algún tramo queda por debajo de --minimo (0,75 mm, FAB-04).
+cobre hardware/v2: cobre unido al pad mayor de cada fuente `calor` (F.Cu y B.Cu unidos por vías, anillo de
+  √A/2 del patio, lo compartido a medias) frente a A × margen. Código 1 si alguna no llega.
+margen hardware/v2 --redes IS1,IS2 (o --json plan.json --capa User.1): eje al borde del relleno GND de
+  B.Cu menos medio ancho, cada 0,05 mm; código 1 si algún tramo baja de --minimo (0,75 mm, FAB-04).
+angulos hardware/v2: esquinas de ≤ 90° entre dos tramos consecutivos de una pista (misma red y capa,
+  DEC-0033); las uniones de 3 o más tramos se cuentan aparte. Código 1 si hay alguna esquina.
 """
 import argparse
 import json
@@ -429,6 +424,77 @@ def cmd_margen(args):
     return 1 if malas else 0
 
 
+def _extremos(t):
+    """Extremos (nm) de una pista o arco con la dirección de salida hacia el interior del tramo (unitaria)."""
+    a, b = t.GetStart(), t.GetEnd()
+    if t.GetClass() == "PCB_ARC":
+        c, m = t.GetCenter(), t.GetMid()
+        res = []
+        for p in (a, b):
+            rx, ry = p.x - c.x, p.y - c.y
+            tx, ty = -ry, rx                      # tangente: perpendicular al radio, hacia el punto medio
+            if tx * (m.x - p.x) + ty * (m.y - p.y) < 0:
+                tx, ty = -tx, -ty
+            n = math.hypot(tx, ty)
+            res.append(((p.x, p.y), (tx / n, ty / n)) if n else None)
+        return [r for r in res if r]
+    dx, dy = b.x - a.x, b.y - a.y
+    n = math.hypot(dx, dy)
+    if n == 0:
+        return []
+    return [((a.x, a.y), (dx / n, dy / n)), ((b.x, b.y), (-dx / n, -dy / n))]
+
+
+def medir_angulos(board, pcbnew, maximo=90.0, tol=0.5, rejilla=1000):
+    """Esquinas entre tramos consecutivos (DEC-0033): nudo de una red y capa donde acaban exactamente dos tramos
+    (extremos a < `rejilla` nm). Ángulo interior: 180° = recto, 135° = giro de 45°. Devuelve (esquinas, uniones):
+    esquinas con ángulo ≤ maximo + tol; uniones (3 o más tramos) con algún par ≤ maximo + tol, aparte."""
+    nudos = {}
+    for t in board.GetTracks():
+        if t.GetClass() not in ("PCB_TRACK", "PCB_ARC"):
+            continue
+        for (x, y), d in _extremos(t):
+            clave = (t.GetNetname(), t.GetLayerName(), round(x / rejilla), round(y / rejilla))
+            nudos.setdefault(clave, []).append(((x, y), d, t.GetWidth()))
+    esquinas, uniones = [], []
+    for (red, capa, _, _), ext in sorted(nudos.items()):
+        if len(ext) < 2:
+            continue
+        angs = [math.degrees(math.acos(max(-1.0, min(1.0, p[1][0] * q[1][0] + p[1][1] * q[1][1]))))
+                for i, p in enumerate(ext) for q in ext[i + 1:]]
+        x, y = ext[0][0][0] / 1e6, ext[0][0][1] / 1e6
+        fila = {"red": red.lstrip("/") or "(sin red)", "capa": capa, "x": round(x, 4), "y": round(y, 4),
+                "angulo": round(min(angs), 1), "tramos": len(ext)}
+        if min(angs) > maximo + tol:
+            continue
+        (esquinas if len(ext) == 2 else uniones).append(fila)
+    return esquinas, uniones
+
+
+def cmd_angulos(args):
+    con_python_kicad(__file__)
+    import pcbnew
+    import wx
+    wx.Log.EnableLogging(False)
+    origen = _pcb(args.proyecto)
+    with tempfile.TemporaryDirectory() as tmp:
+        copia = Path(tmp) / origen.name
+        shutil.copy2(origen, copia)
+        board = pcbnew.LoadBoard(str(copia))
+        esquinas, uniones = medir_angulos(board, pcbnew, args.maximo)
+    redes = sorted({e["red"] for e in esquinas})
+    lineas = [f"esquinas de ≤ {args.maximo:g}° entre tramos consecutivos (misma red y capa; DEC-0033): {len(esquinas)}"
+              + (f" en {len(redes)} redes" if esquinas else "")
+              + f" · uniones de 3 o más tramos con un par de ≤ {args.maximo:g}° (no cuentan): {len(uniones)}"]
+    for e in esquinas:
+        lineas.append(f"esquina {e['red']:<18} {e['capa']:<5} ({e['x']:.3f}; {e['y']:.3f}) {e['angulo']:5.1f}°")
+    for u in uniones:
+        lineas.append(f"unión   {u['red']:<18} {u['capa']:<5} ({u['x']:.3f}; {u['y']:.3f}) {u['angulo']:5.1f}° "
+                      f"· {u['tramos']} tramos")
+    emitir(lineas, detalle=args.detalle)
+    return 1 if esquinas else 0
+
+
 def cmd_aplicar(args):
     con_python_kicad(__file__)
     import pcbnew
@@ -482,16 +548,16 @@ def cmd_cobre(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="orden", required=True)
-    a = sub.add_parser("aplicar", help="añade pistas, vías y zonas de uno o varios JSON y rellena las zonas")
+    a = sub.add_parser("aplicar", help="añade pistas, vías y zonas de JSON y rellena")
     a.add_argument("proyecto")
     a.add_argument("json", nargs="+")
     a.add_argument("-o", required=True, help=".kicad_pcb de salida (o carpeta)")
     a.add_argument("--limpiar", action="store_true", help="quita antes todo el rutado y las zonas de cobre")
-    c = sub.add_parser("cobre", help="cobre de disipación de cada fuente de calor en F.Cu y B.Cu")
+    c = sub.add_parser("cobre", help="cobre de disipación de cada fuente de calor")
     c.add_argument("proyecto")
     c.add_argument("--reglas")
     c.add_argument("--detalle")
-    m = sub.add_parser("margen", help="margen de GND de B.Cu bajo pistas de F.Cu (analógicas) o trazos de un JSON")
+    m = sub.add_parser("margen", help="margen de GND de B.Cu bajo pistas de F.Cu")
     m.add_argument("proyecto")
     g = m.add_mutually_exclusive_group(required=True)
     g.add_argument("--redes", help="redes separadas por comas (nombre local): sus pistas de F.Cu")
@@ -506,8 +572,13 @@ def main():
                    help="con --redes, no mide a menos de R mm de las vías de la red (puentes)")
     m.add_argument("--rellenar", action="store_true", help="rellena las zonas antes de medir")
     m.add_argument("--detalle", help="archivo con los tramos por debajo del mínimo")
+    n = sub.add_parser("angulos", help="esquinas de ≤ 90° entre tramos (DEC-0033)")
+    n.add_argument("proyecto")
+    n.add_argument("--maximo", type=float, default=90.0, help="ángulo interior que cuenta como esquina (°; 90)")
+    n.add_argument("--detalle", help="archivo con todas las esquinas y uniones")
     args = ap.parse_args()
-    return {"aplicar": cmd_aplicar, "cobre": cmd_cobre, "margen": cmd_margen}[args.orden](args)
+    return {"aplicar": cmd_aplicar, "cobre": cmd_cobre, "margen": cmd_margen,
+            "angulos": cmd_angulos}[args.orden](args)
 
 
 if __name__ == "__main__":
