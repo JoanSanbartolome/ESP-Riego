@@ -2,19 +2,14 @@
 
 <!-- Generado por herramientas/gestion.py: no editar a mano. -->
 
-Specs por estado: propuesta 1 · abierta 1 · cerrada 43 · descartada 4.
+Specs por estado: propuesta 0 · abierta 2 · cerrada 43 · descartada 4.
 
-## Propuestas (1)
-
-| Spec | Título | Fase | Responsable | Rama | Validación | Creada | Cerrada |
-|---|---|---|---|---|---|---|---|
-| [SPEC-0048](specs/SPEC-0048-diagnostico-del-rutado-de-senales.md) | Diagnóstico del rutado de señales y búsqueda de soluciones | 4 | ing-diseno | `spec/SPEC-0048-diagnostico-del-rutado-de-senales` | — | 2026-12-07 | — |
-
-## Abiertas (1)
+## Abiertas (2)
 
 | Spec | Título | Fase | Responsable | Rama | Validación | Creada | Cerrada |
 |---|---|---|---|---|---|---|---|
 | [SPEC-0047](specs/SPEC-0047-rutado-de-senales-analogica-y-planos.md) | Rutado de señales, analógica y planos | 4 | ing-diseno | `spec/SPEC-0047-rutado-de-senales-analogica-y-planos` | — | 2026-12-04 | — |
+| [SPEC-0048](specs/SPEC-0048-diagnostico-del-rutado-de-senales.md) | Diagnóstico del rutado de señales y búsqueda de soluciones | 4 | ing-diseno | `spec/SPEC-0048-diagnostico-del-rutado-de-senales` | — | 2026-12-07 | — |
 
 ## Cerradas (43)
 

@@ -2,7 +2,7 @@
 id: SPEC-0048
 titulo: Diagnóstico del rutado de señales y búsqueda de soluciones
 fase: 4
-estado: propuesta
+estado: abierta
 responsable: ing-diseno
 revisor: ing-validacion
 rama: spec/SPEC-0048-diagnostico-del-rutado-de-senales
@@ -85,3 +85,4 @@ Ligero. Se reproducen por muestreo 3 capacidades de pasillo y el recuento de Fre
 | Fecha | Agente | Acción | Referencia | Tokens | Acciones | Min |
 |---|---|---|---|---|---|---|
 | 2026-12-07 | coordinador | Crea la spec (propuesta) | | | | |
+| 2026-12-07 | coordinador | Abre la spec, con la rama desde la de SPEC-0047 (placa en 1bf0ab1), por decisión del usuario |  |  |  |  |
