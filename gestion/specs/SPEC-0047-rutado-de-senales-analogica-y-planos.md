@@ -44,7 +44,7 @@ Rutar del todo la PCB de la v3.0 (`hardware/v2`): señales analógicas, de contr
 - Pasos 3 a 5: esquinas a 45° (DEC-0033), comprobadas con `rutado.py angulos`, que se añade en el paso 3 a `herramientas/kicad/` (esquinas de ≤ 90° entre tramos consecutivos de una pista, por red y capa; código 1 si hay alguna). Se ruta según `docs/diseno/rutado-plan.md` (caminos del §3, cruces y B.Cu del §4, soluciones del §5). Una desviación del plan va al parte con su motivo; si toca un cruce, una pista de B.Cu o el margen de una analógica, se para y va a PENDIENTE.
 - Paso 3, lo que queda (parte 05; DEC-0036):
   - **Hecho en los partes 04 y 05:** buck (FB, EN y R9.2), VBUS hasta C15 y U3-6, +5V rehecho, U1_IMON, LIM_EN hasta R5, BOOT y los pads de SW1 y SW2.
-  - **VBUS de J2 a la columna:** cruza D-SO con un puente de B.Cu de 0,6 × ≈ 4,5 mm al sur de R18 y R19; el puente C5 mide ≤ 3,7 mm, con las vías fuera de la banda de 0,75 de IS4 y VIN_SENSE. Se conecta así la vía oeste de C5, que hoy da el (aviso `via_dangling`).
+  - **VBUS de J2 a la columna:** cruza D-SO con un puente de B.Cu de 0,6 × ≈ 4,5 mm al sur de R18 y R19; el puente C5 mide ≤ 3,7 mm, con las vías fuera de la banda de 0,75 de IS4 y VIN_SENSE. Se conecta así la vía oeste de C5, que hoy da el aviso `via_dangling`.
   - **LIM_EN y LIM_FLT al norte:** primero, mover C1 o L1 ≤ 1 mm para abrir x 170,5 en F.Cu, sin tocar el lazo caliente del buck. Si no, la propuesta del parte 05 (B.Cu ≈ 13 mm bajo VIN_PROT, subida bajo U18 y dos puentes sobre IS3, C13).
   - Después: CC1, CC2 y VBUS en J2 (C26, U6-5); +3V3 de C5 a TP3; +5V de C18 a la expansión; EN por la autopista hasta SW1; tronco +3V3 (C5, C6).
 
