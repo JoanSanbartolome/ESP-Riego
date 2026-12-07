@@ -126,6 +126,11 @@ Base de cada cruce: DEC-0028 (≤ 3 mm, en perpendicular o bajo el cuerpo de R20
 | C11 | LIM_IMON (9,0), LIM_EN (14,4), LIM_FLT (20,6) | — | Polígono F VIN_PROT | D5 | Bolsillo de U1 (F2) |
 | C12 | — (cuello de VBUS en F.Cu) | 0,25 × ≈ 3,0 | — | Fila 73 de `restricciones.csv` | — |
 | C13 | I2C_SDA, I2C_SCL, BTN_INT | 3 × ≤ 2 | Banda IS3 (x ≈ 179) | D4 | Llegada a U18 |
+| C2b | VBUS (A4 → sur) y CC1 | 0,6 × ≤ 3,6 (VBUS) y 0,25 × ≤ 3 (CC1) | Par, junto a J2 | DEC-0034 | En el patio de J2 rige 0,2 mm (abanico). Sin rutar (paso 3, 2.ª parte): ver nota C14 |
+| C14 | VBUS hacia C15/U3-6 | Pendiente | Árbol de +5V (x 137,3, y 107,3–120; C16.1, C17.1) y +5V_BUCK (x 143,6 e y 118,95) | — | C15 y U3-6 quedan encerrados por el rutado de SPEC-0046: el camino de x 138 del §5 cruza el +5V de x 137,3. Un puente bajo +5V cae sobre «B +3V3 U4» |
+| C15 | EN_BUCK (U2-3 → R9/R10/C13) | ≈ 2 mm en x ≈ 154 (propuesto) | +5V_BUCK (y 120) | DEC-0034 | Sin camino en F.Cu hasta x 154: bajo U2-4 caben 0,25 mm entre el pad y la separación de 0,6 mm de VIN_PROT (y 114,3) |
+| C16 | U2_FB (U2-5 → R7/R8) | ≈ 2 mm en x ≈ 158,5 (propuesto) | +5V_BUCK (y 120) | DEC-0034 | U2-5 queda encerrado por U2_VCC (x 160 y diagonal a C10.1) y por las vías de GND de (155,3/156,5; 118,8) |
+| — | U1_ILIM, U1_DVDT | 0 | — | DEC-0034 | R2↔C4: pin 9 → C4.1 (186,225) y pin 10 → R2.1 (189,775), sin cruce. Rutado |
 
 - **Ninguna pista de B.Cu va bajo el buck** (U2, L1, C7–C12; x 148–172, y 104–120).
 - **Ninguna va sobre las islas** «B +3V3 U4», «B VIN_F Q1» ni «B BUS».

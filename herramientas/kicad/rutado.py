@@ -1,5 +1,6 @@
 """Rutado por descripción, cobre de disipación, margen de GND y esquinas, sobre una copia de la PCB.
 
+Uso: python herramientas/kicad/rutado.py <orden> …
 aplicar <copia>/v2 a.json [b.json …] -o <copia>/v2/esp-riego.kicad_pcb [--limpiar]: añade pistas, vías,
   rejillas y zonas, rellena y escribe solo -o (--limpiar quita antes el cobre rutado). JSON (mm; capa F/B):
   {"via": [0.6, 0.3], "pistas": [[red, ancho, capa, [[x, y], …]]], "vias": [[red, x, y(, diám, taladro)]],

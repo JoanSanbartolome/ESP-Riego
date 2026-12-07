@@ -129,3 +129,4 @@ Nivel **completo** (layout con analógica, USB y márgenes térmicos justos; DEC
 | 2026-12-07 | coordinador | El usuario decide puentes de IN2–IN5 de ≤ 3,6 mm y ramales de IS1/IS2 sobre BUS_24V (DEC-0032), aprueba la colocación y pide esquinas a 45° (DEC-0033) |  |  |  |  |
 | 2026-12-07 | ing-diseno | paso 3 (1.ª parte): analógicas, par USB y GND/+3V3/EN de U5; rutado.py angulos | 03-ing-diseno | 272392 | 75 | 21 |
 | 2026-12-07 | coordinador | El usuario decide el abanico de J2 con VBUS ≤ 3,6 mm, los puentes de EN_BUCK/U2_FB y el intercambio de R2 y C4 (DEC-0034); el paso 3 sigue con la misma instancia |  |  |  |  |
+| 2026-12-07 | ing-diseno | paso 3 (cont.): abanico de J2 en el .kicad_dru, R2↔C4 y U1_ILIM/U1_DVDT; VBUS y FB del buck pendientes | 03-ing-diseno | 67454 | 23 | 12 |

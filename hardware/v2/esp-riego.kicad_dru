@@ -37,8 +37,9 @@
 
 # USB: 0,2 mm dentro del par y ≥ 0,5 mm a otras señales (mcu.md §12, fila USB_D+ / USB_D−). Para pistas y vías; no
 # frente a los pads de J2, U6 y U5, de paso menor (0,5, 0,95 y 1,27 mm): excepción del autor de esta tabla.
+# Tampoco entre pistas y vías que tocan el patio de J2 (abanico de sus pads de 0,5 mm; DEC-0034): ahí, 0,2 mm.
 (rule "USB: 0,5 mm a otras redes"
-	(condition "(A.NetName == '/MCU/USB_DP' || A.NetName == '/MCU/USB_DM' || A.NetName == '/MCU/USB_DP_C' || A.NetName == '/MCU/USB_DM_C') && B.NetName != '/MCU/USB_DP' && B.NetName != '/MCU/USB_DM' && B.NetName != '/MCU/USB_DP_C' && B.NetName != '/MCU/USB_DM_C' && A.Type != 'Pad' && !(B.Type == 'Pad' && (B.memberOfFootprint('J2') || B.memberOfFootprint('U6') || B.memberOfFootprint('U5')))")
+	(condition "(A.NetName == '/MCU/USB_DP' || A.NetName == '/MCU/USB_DM' || A.NetName == '/MCU/USB_DP_C' || A.NetName == '/MCU/USB_DM_C') && B.NetName != '/MCU/USB_DP' && B.NetName != '/MCU/USB_DM' && B.NetName != '/MCU/USB_DP_C' && B.NetName != '/MCU/USB_DM_C' && A.Type != 'Pad' && !(B.Type == 'Pad' && (B.memberOfFootprint('J2') || B.memberOfFootprint('U6') || B.memberOfFootprint('U5'))) && !(A.intersectsCourtyard('J2') && B.intersectsCourtyard('J2') && (B.Type == 'Track' || B.Type == 'Via'))")
 	(constraint clearance (min 0.5mm)))
 
 # IS_HS (pin 6 del BTT → R_SENSE): ≥ 0,6 mm, hasta 36,7 V (salidas.md §11, fila IS_HS).

@@ -1,5 +1,5 @@
 {
- "descripcion": "Casos de disparo de las reglas de hardware/v2: esp-riego.kicad_dru y clases (SPEC-0041; 50 casos con «drc») y docs/diseno/restricciones.csv con tramos y separación por red (SPEC-0042; casos tramo_* y sep_*, con «restricciones»; ramas de BUS_24V y VIN_PROT, SPEC-0046). franja: x inicial, y y x final de los «par» (zona libre x 162–170, y 124,5–129).",
+ "descripcion": "Casos de disparo de las reglas de hardware/v2: esp-riego.kicad_dru y clases (SPEC-0041; 52 casos con «drc»; usb_abanico_J2 y usb_fuera_J2, DEC-0034) y docs/diseno/restricciones.csv con tramos y separación por red (SPEC-0042; casos tramo_* y sep_*, con «restricciones»; ramas de BUS_24V y VIN_PROT, SPEC-0046). franja: x inicial, y y x final de los «par» (zona libre x 162–170, y 124,5–129).",
  "franja": [
   162,
   126.0,
@@ -1944,6 +1944,60 @@
    ],
    "restricciones": [
     "VIN_PROT (ramas"
+   ]
+  },
+  "usb_abanico_J2_0.25": {
+   "nota": "CC1 a 0,25 mm de D− dentro del patio de J2 (abanico, DEC-0034): exento",
+   "elementos": [
+    [
+     "pista",
+     "/MCU/USB_DM_C",
+     0.25,
+     "F.Cu",
+     107.895,
+     121.25,
+     109.2,
+     121.25
+    ],
+    [
+     "pista",
+     "/MCU/CC1",
+     0.25,
+     "F.Cu",
+     107.895,
+     120.75,
+     108.75,
+     120.75
+    ]
+   ],
+   "drc": []
+  },
+  "usb_fuera_J2_0.3": {
+   "nota": "CC1 a 0,3 mm de D− fuera del patio de J2: 0,5 mm",
+   "elementos": [
+    [
+     "pista",
+     "/MCU/USB_DM_C",
+     0.25,
+     "F.Cu",
+     110.0,
+     120.55,
+     113.362,
+     120.55
+    ],
+    [
+     "pista",
+     "/MCU/CC1",
+     0.25,
+     "F.Cu",
+     111.0,
+     120.0,
+     112.5,
+     120.0
+    ]
+   ],
+   "drc": [
+    "clearance"
    ]
   }
  }
