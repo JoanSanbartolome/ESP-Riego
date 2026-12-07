@@ -138,3 +138,4 @@ Nivel **completo** (layout con analógica, USB y márgenes térmicos justos; DEC
 | 2026-12-07 | coordinador | Resto del paso 3: FB/EN del buck y VBUS rehaciendo U2_VCC y la rama de +5V de SPEC-0046 (sin B.Cu nuevo); nuevo arranque |  |  |  |  |
 | 2026-12-07 | ing-diseno | paso 3 (cont.): FB y EN del buck con puentes de DEC-0034, U3_PR1 y +5V_BUCK; rutado.py quitar | 04-ing-diseno | 305905 | 48 | 28 |
 | 2026-12-07 | coordinador | El usuario decide los puentes de VBUS sobre el cobre de U4 y de EN_BUCK hasta R9 (DEC-0035); prueba de rutado.py quitar; nuevo arranque |  |  |  |  |
+| 2026-12-07 | ing-diseno | paso 3 (cont.): puentes de DEC-0035, +5V rehecho, U1_IMON, LIM_EN, BOOT y SW1/SW2; D-SO, C5 y LIM_FLT pendientes | 05-ing-diseno | 358878 | 60 | 29 |

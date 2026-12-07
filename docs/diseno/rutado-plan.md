@@ -115,7 +115,7 @@ Base de cada cruce: DEC-0028 (≤ 3 mm, en perpendicular o bajo el cuerpo de R20
 | C3 | IN4 (pin 8 → R35) | 0,25 × 2,125 (y 113,2; x 119,6–121,725) | Par (x 120,35/120,8) | DEC-0031 | Baja en F.Cu por x 119,6, sobre los puentes C1, con 0,5 al par justos, y cruza bajo el par hasta R35.1 |
 | C3 | IN5 (pin 9 → R36) | 0,25 × 2,3 (x 121,8; y 105,675–107,975) | Tramo horizontal del par | DEC-0031 | Pin 9 encerrado por el par. R36 se movió 0,5 mm para la vía (§0) |
 | C4 | — | 0 | — | — | C23 y R16 al oeste del pin 4 (§0) |
-| C5 | VBUS | 0,6 × 3,0 | Columna analógica (y 118,2) | D4 | VBUS va de J2 a U3 (F3) |
+| C5 | VBUS | 0,6 × 2,9 (x 124,5–127,4; y 118,2) | Columna analógica (y 118,2) | D4 | VBUS va de J2 a U3 (F3). Rutado el puente y el tramo este (`rutado/paso3d.json`); la vía oeste queda sin conectar hasta decidir el cruce de VBUS con D-SO (parte 05). Con ≤ 3 mm, las vías quedan a 0,4 del borde de IS4 y de VIN_SENSE, dentro de su banda de 0,75 (fuera haría falta ≈ 3,7 mm) |
 | C5 | +5V | 0,6 × 3,0 | Columna (y 121,6) | D4 | De C18 a la expansión (C48, U14) |
 | C5 | +3V3 | 0,4 × 3,0 | Columna (y 114) | D4 | De la zona F +3V3 a TP3, R77, C49, U13 y U15 |
 | C6 | I2C_SDA/SCL, I2C_EXP_SDA/SCL, EXP_INT, EXP_EN (6 × 0,25) y +3V3 (0,6) | ≈ 4,1 cada una; banda de ≈ 3,5 mm | Cuerpo de U6 | DEC-0028 | Paso de la región norte a la sudoeste |
@@ -127,9 +127,9 @@ Base de cada cruce: DEC-0028 (≤ 3 mm, en perpendicular o bajo el cuerpo de R20
 | C12 | — (cuello de VBUS en F.Cu) | 0,25 × ≈ 3,0 | — | Fila 73 de `restricciones.csv` | — |
 | C13 | I2C_SDA, I2C_SCL, BTN_INT | 3 × ≤ 2 | Banda IS3 (x ≈ 179) | D4 | Llegada a U18 |
 | C2b | VBUS (A4 → sur) y CC1 | 0,6 × ≤ 3,6 (VBUS) y 0,25 × ≤ 3 (CC1) | Par, junto a J2 | DEC-0034 | En el patio de J2 rige 0,2 mm (abanico). Sin rutar (paso 3, 2.ª parte): ver nota C14 |
-| C14 | VBUS hacia C15/U3-6 | Pendiente (decisión) | Árbol de +5V (U3 → y 110,3 → x 137,3 → U4.3, C16, C17, C18 y TP2) y +5V_BUCK (x 143,6 e y 118,95) | — | Sin camino en F.Cu ni con un solo puente corto: el +5V sale de U3 por el norte (y 110,3) y baja por el único pasillo (x 137–138,9, entre la zona F +3V3 y C14/C16) hasta U4.3 (oeste), C16 y C17 (este), y TP2 queda al norte. VBUS tiene que entrar por ese pasillo y llegar a C15, al norte de y 110,3: cruza la rama y 110,3 y la de C16 o la de C17, todas sobre «B +3V3 U4». Parte 04 |
+| C14 | VBUS hacia C15/U3-6 | 2 × 0,6 × 1,8 / 1,7 (x 138,3; y 109,4–111,2 y 115,55–117,25) | Rama de +5V de U3 (y 110,3) y rama de C16 (y 116,4) | DEC-0035 | Hecho (`rutado/paso3d.json`). El de y 110,3 va sobre GND (no sobre «B +3V3 U4»); el de C16, sobre «B +3V3 U4»: U4 448/440. C17 cuelga de C16 (x 139,525) y C18 de C17 (y 121,6); el tramo bajo de x 137,3 y la rama x 131,2 se quitan. VBUS rodea C15 por el norte y entra en U3-6 por el este con un cuello de 0,25 × 2,0 mm |
 | C15 | EN_BUCK (U2-3 → C13, R10) | 0,25 × 1,7 (x 154,1; y 119,15–120,85) | +5V_BUCK (y 120) | DEC-0034 | Rutado (`rutado/paso3c.json`). Baja por el oeste de U2-3/4, pasa bajo U2-4 (VIN_PROT a C7.1 rehecho en diagonal hasta y 115,5) y por el hueco de C7 |
-| C15b | EN_BUCK (→ R9.2) | Propuesta: 0,25 × ≈ 2,4 (y ≈ 121,5; x 148,8–151,2) | VIN_PROT de 0,25 (x 150,1) | — (decisión) | R9.2 queda encerrado por VIN_PROT: R9.1 debajo, x 150,1 al este, y 120,4 hasta R14.1 al norte y 0,6 mm a R15.2 al oeste. Parte 04 |
+| C15b | EN_BUCK (→ R9.2) | 0,25 × 2,7 (y 121,5 → (151,3; 121,05)) | VIN_PROT de 0,25 (x 150,1) | DEC-0035 | Hecho (`rutado/paso3d.json`). La vía este va a (151,3; 121,05) para quedar a 0,8 de la vía de GND de R10.2 y a 0,6 de VIN_PROT; vías de GND junto a él: R10.2 y R15.2 |
 | C16 | U2_FB (U2-5 → R7.2, R8.1) | 0,25 × 1,7 (x 156,9; y 119,15–120,85) | +5V_BUCK (y 120) | DEC-0034 | Rutado. Baja por x 159,3, cruza entre los pads de C10 y baja por x 156,9. U2_VCC llega a C10.1 por el este y la vía de GND de (156,5; 118,8) pasa a (156,0; 118,35) |
 | — | U1_ILIM, U1_DVDT | 0 | — | DEC-0034 | R2↔C4: pin 9 → C4.1 (186,225) y pin 10 → R2.1 (189,775), sin cruce. Rutado |
 
