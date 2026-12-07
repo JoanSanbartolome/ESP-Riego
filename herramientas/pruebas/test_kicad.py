@@ -2182,6 +2182,31 @@ class Rutado(unittest.TestCase):
         self.assertIn("DEC-0033): 0 ·", salida)
         self.assertEqual(antes, huella_md5(BASE), "rutado.py ha tocado lo que lee")
 
+    def test_quitar(self):
+        """SPEC-0047: `quitar` borra las pistas y vías de una red dentro de una caja; `quitar_zonas`, por nombre."""
+        copia = TMP / "rutado_quitar"
+        shutil.copytree(BASE / "v2", copia / "v2")
+        shutil.copytree(BASE / "libraries", copia / "libraries")
+        pcb, desc = copia / "v2" / "esp-riego.kicad_pcb", TMP / "rutado_quitar.json"
+        desc.write_text(json.dumps({
+            "pistas": [["GND", 0.25, "F", [[120, 140], [124, 140], [126, 138]]],     # 2 tramos dentro de la caja
+                       ["GND", 0.25, "F", [[150, 140], [154, 140]]]],                # fuera: se queda
+            "vias": [["GND", 124, 140]],
+            "zonas": [{"red": "GND", "capa": "B", "nombre": "Z_PRUEBA",
+                       "puntos": [[132, 90], [142, 90], [142, 106], [132, 106]]}]}), encoding="utf-8")
+        antes = huella_md5(BASE)
+        codigo, _, error = correr("rutado", "aplicar", copia / "v2", desc, "-o", pcb, "--limpiar")
+        self.assertEqual(codigo, 0, error)
+        desc.write_text(json.dumps({"quitar": [["GND", 119, 137, 127, 141]], "quitar_zonas": ["Z_PRUEBA"]}),
+                        encoding="utf-8")
+        codigo, salida, error = correr("rutado", "aplicar", copia / "v2", desc, "-o", pcb)
+        self.assertEqual(codigo, 0, error)
+        self.assertIn("4 quitados", salida)
+        codigo, salida, error = correr("rutado", "aplicar", copia / "v2", desc, "-o", pcb)
+        self.assertEqual(codigo, 2, salida + error)      # la zona ya no existe
+        self.assertIn("Z_PRUEBA", salida + error)
+        self.assertEqual(antes, huella_md5(BASE), "rutado.py ha tocado lo que lee")
+
 
 if __name__ == "__main__":
     unittest.main()
