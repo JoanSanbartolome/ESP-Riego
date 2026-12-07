@@ -2,8 +2,8 @@
 id: DEC-0031
 titulo: Filtros de las analógicas en su origen y puentes de IN4/IN5 de 3,5 mm
 fecha: 2026-12-04
-estado: aceptada
-modificada_por: []
+estado: modificada
+modificada_por: [DEC-0032]
 decide: usuario
 specs: [SPEC-0047]
 requisitos: [FAB-04, MCU-05, FAB-02]

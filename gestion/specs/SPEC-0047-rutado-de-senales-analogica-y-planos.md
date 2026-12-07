@@ -37,11 +37,11 @@ Rutar del todo la PCB de la v3.0 (`hardware/v2`): señales analógicas, de contr
     - `mcu.md` §5.2, §9 y §12; `restricciones.csv` (fila 54; VBUS 14 y 44 con `Tramo`; fila 43 con C2 y C6; filas de las analógicas con sus pines nuevos); `alimentacion.md` §8 (cuello de VBUS); YAML de ESPHome;
     - `rutado.py margen` en `herramientas/kicad/` (la medida del §3 del plan), con su entrada en el README;
     - con DEC-0031, los filtros de las analógicas en su origen (sin fallos nuevos de N01 ni N02) y el plan corregido: §0 y §2–§4, con los caminos nuevos de las analógicas, su margen medido con `rutado.py margen` y los puentes de IN4 e IN5 (≤ 3,5 mm; ≤ 3,6 para IN2–IN5 con DEC-0032);
-    - imagen `docs/diseno/rutado-colocacion.png` con las piezas movidas, que el usuario aprueba antes del paso 3;
+    - imagen `docs/diseno/rutado-colocacion.png` con las piezas movidas, que el usuario aprueba antes del paso 3. **Hecho:** aprobada el 2026-12-07, con DEC-0032 y DEC-0033;
   - **paso 3, zona del módulo:** VIN_SENSE, LIM_IMON, IS1–IS5 y su filtro (R51–R55, C39–C43); USB (USB_DP/DM, USB_DP_C/DM_C, CC1, CC2; SH de J2 a GND con vías) y VBUS hasta U3; EN, BOOT, +3V3 y GND de U5 con su desacoplo; control de alimentación (U2_FB, EN_BUCK, U1_ILIM, U1_DVDT, U1_IMON, LIM_EN, LIM_FLT) y las ramas de +5V, +5V_BUCK y U3_PR1 que faltan;
   - **paso 4, resto de señales:** IN1–IN5, OUT_DEN, IN_HS, DEN_HS, IS_HS y LED_A de cada canal; I2C de la placa hasta U13 y U18; expansión (I2C_EXP_*, EXP_*, EXP_*_J, +3V3_EXP, +5V_EXP, ILIM_3V3, ILIM_5V); BTN1–BTN5 y BTN_INT; UART a J3; LED_STATUS; Net-(D4-A); las ramas de +3V3 y GND que queden;
-  - **paso 5, planos y cierre:** rellenos de GND en F.Cu, con prioridad por debajo de las zonas de SPEC-0046 y sin islas sueltas; cosido de vías por toda la placa (alrededor de la zona de la antena, a lo largo del borde y en cada relleno de F.Cu; DEC-0022), sin entrar en la antena ni en la isla; `rutado.py cobre` repetido; imagen `docs/diseno/rutado-senales.png` con F.Cu, B.Cu y las dos juntas.
-- Pasos 3 a 5: se ruta según `docs/diseno/rutado-plan.md` (caminos del §3, cruces y B.Cu del §4, soluciones del §5). Una desviación del plan va al parte con su motivo; si toca un cruce, una pista de B.Cu o el margen de una analógica, se para y va a PENDIENTE.
+  - **paso 5, planos y cierre:** rellenos de GND en F.Cu, con prioridad por debajo de las zonas de SPEC-0046 y sin islas sueltas; cosido de vías por toda la placa (alrededor de la zona de la antena, a lo largo del borde y en cada relleno de F.Cu; DEC-0022), sin entrar en la antena ni en la isla; las 21 esquinas de ≤ 90° de SPEC-0046 achaflanadas a 45° sin bajar anchos, separaciones ni cobre (DEC-0033); `rutado.py cobre` repetido; imagen `docs/diseno/rutado-senales.png` con F.Cu, B.Cu y las dos juntas.
+- Pasos 3 a 5: esquinas a 45° (DEC-0033), comprobadas con `rutado.py angulos`, que se añade en el paso 3 a `herramientas/kicad/` (esquinas de ≤ 90° entre tramos consecutivos de una pista, por red y capa; código 1 si hay alguna). Se ruta según `docs/diseno/rutado-plan.md` (caminos del §3, cruces y B.Cu del §4, soluciones del §5). Una desviación del plan va al parte con su motivo; si toca un cruce, una pista de B.Cu o el margen de una analógica, se para y va a PENDIENTE.
 - Lo que ya se sabe (de SPEC-0046 y de la revisión del coordinador; el plan lo resuelve en su §5):
   - **Cruce del par USB (DEC-0028):** el par cierra el paso a los pines 1–12 de U5, así que IS1–IS5, IN4, IN5, EN y +3V3 lo cruzan con un puente de B.Cu de ≤ 3 mm, en perpendicular, o bajo el cuerpo de R20, R21 o U6. El par va en F.Cu. La fila del par en `restricciones.csv` («plano de GND continuo debajo») y `mcu.md` §12 citan la excepción.
   - **Orden de D+ y D−:** se invierte dos veces. En J2, A6/B6 (D+) y A7/B7 (D−) se alternan. Entre U6 y U5, R20 (D+) está a la izquierda de R21 (D−), pero el pin 14 (D+) está a la derecha del 13 (D−). Antes que con vías, se resuelve bajo el cuerpo de J2 o entre los pads de R20/R21 (0,84 mm libres), o intercambiando R20 y R21 (DEC-0026). La vía es el último recurso y se anota en `mcu.md` §12 y en `restricciones.csv`.
@@ -55,7 +55,7 @@ Rutar del todo la PCB de la v3.0 (`hardware/v2`): señales analógicas, de contr
   - **Cobre justo:** U4 455/440 y U7 339/330 (cobre unido). Una pista que pasa por «F +3V3 U4 norte», por «B +3V3 U4» o por el polígono BUS de U7 (IN_HS, DEN_HS, IS_HS) se lo come.
 - Excluye:
   - mover piezas, salvo lo que fija DEC-0029, un ajuste de ≤ 1 mm que el rutado necesite o lo que permite DEC-0026, citado en el parte con su motivo;
-  - tocar el rutado de potencia de SPEC-0046, salvo los contornos D3 y para pasar una señal sin bajar ningún ancho ni ningún cobre de su tabla;
+  - tocar el rutado de potencia de SPEC-0046, salvo los contornos D3, los chaflanes de DEC-0033 y para pasar una señal sin bajar ningún ancho ni ningún cobre de su tabla;
   - cambiar valores o MPN, o asignar otros GPIO que los de DEC-0029;
   - cambiar reglas del `.kicad_dru` o clases de red, salvo un error que se encuentre, que va a PENDIENTE;
   - el 3D, la serigrafía final y el paquete de fabricación.
@@ -63,8 +63,8 @@ Rutar del todo la PCB de la v3.0 (`hardware/v2`): señales analógicas, de contr
 
 ## Entradas
 
-- `gestion/decisiones/VIGENTES.md`: filas de colocación, fabricación y MCU (FAB-04 con DEC-0022, DEC-0027, DEC-0028 y DEC-0030; GPIO con DEC-0029; DEC-0025; DEC-0026). DEC-0029 y DEC-0030, que dicen qué cambia en cada documento.
-- `docs/diseno/rutado-plan.md` y `rutado-plan.png` (aprobados), y `docs/diseno/rutado/plan-paso1.json`.
+- `gestion/decisiones/VIGENTES.md`: filas de colocación, fabricación y MCU (FAB-04 con DEC-0022, DEC-0027, DEC-0028, DEC-0030, DEC-0031 y DEC-0032; GPIO con DEC-0029; filtros con DEC-0031; esquinas a 45° con DEC-0033; DEC-0025; DEC-0026).
+- `docs/diseno/rutado-plan.md` v0.2, `rutado-colocacion.png` (aprobados) y `docs/diseno/rutado/plan-paso2.json` (vigente).
 - `docs/02` v0.11: FAB-02, FAB-03, FAB-04, MCU-02, MCU-05 y AMB-02.
 - `docs/diseno/restricciones.csv` (filas de señales, USB, VBUS, I2C, expansión, isla y antena); `mcu.md` §3, §9 y §12; `sensores.md` §5.2, §5.3 y §6; `alimentacion.md` §8; `salidas.md` §11.
 - Partes 03 a 05 de SPEC-0046 y VAL-0046-01 (-07 y las propuestas para las checklists).
@@ -76,7 +76,7 @@ Rutar del todo la PCB de la v3.0 (`hardware/v2`): señales analógicas, de contr
 
 - Paso 1: `rutado-plan.md` y `rutado-plan.png`; parte `01-ing-diseno.md`.
 - Paso 2: `hardware/v2` (esquema y PCB) con DEC-0029 aplicada; documentos y YAML de DEC-0029; `rutado.py margen`; `rutado-colocacion.png`; parte `02`, con cada pieza movida y el cobre medido.
-- Pasos 3 y 4: `hardware/v2` con las señales del paso; JSON en `docs/diseno/rutado/`; partes `03` y `04`, con las redes pendientes y la lista de pistas de B.Cu (red, longitud, cruce del plan y base: DEC-0028 o DEC-0030).
+- Pasos 3 y 4: `hardware/v2` con las señales del paso; JSON en `docs/diseno/rutado/`; partes `03` y `04`, con las redes pendientes y la lista de pistas de B.Cu (red, longitud, cruce del plan y base: DEC-0028, DEC-0030 o DEC-0032).
 - Paso 5: `hardware/v2` con planos y cosido; `rutado-senales.png`; parte `05`, con el cobre medido de cada fuente de calor.
 
 ## Criterios de aceptación
@@ -89,9 +89,11 @@ Rutar del todo la PCB de la v3.0 (`hardware/v2`): señales analógicas, de contr
 - [ ] Pistas de B.Cu: las del plan, con los puentes de DEC-0028 y DEC-0030 de ≤ 3 mm (≤ 3,6 en IN2–IN5, DEC-0032) y solo las dos excepciones largas de DEC-0030 con sus condiciones; ninguna bajo el buck.
 - [ ] GPIO de DEC-0029 coherentes en el esquema, la PCB, `mcu.md`, `restricciones.csv` y el YAML.
 - [ ] `rutado.py cobre`: las 9 fuentes llegan con su margen después del relleno y el cosido.
+- [ ] `rutado.py angulos`: 0 esquinas de ≤ 90° en toda la placa (DEC-0033).
 - [ ] `colocacion.py evaluar` no da obligatorias nuevas (Q13 U1 ya está anotada).
 - [x] El usuario aprueba `rutado-plan.png` antes del paso 2.
-- [ ] El usuario aprueba `rutado-colocacion.png` antes del paso 3 y `rutado-senales.png` antes de la validación.
+- [x] El usuario aprueba `rutado-colocacion.png` antes del paso 3.
+- [ ] El usuario aprueba `rutado-senales.png` antes de la validación.
 
 ## Plan de validación
 
@@ -100,7 +102,8 @@ Nivel **completo** (layout con analógica, USB y márgenes térmicos justos; DEC
 - Se reproduce de forma independiente:
   - que no quedan conexiones sin rutar;
   - el camino sobre GND de B.Cu de cada señal analógica (IS1–IS5, VIN_SENSE y LIM_IMON), con su margen;
-  - cada pista de B.Cu frente al plan, DEC-0028 y DEC-0030 (las condiciones de la autopista bajo U5 incluidas);
+  - cada pista de B.Cu frente al plan, DEC-0028, DEC-0030 y DEC-0032 (las condiciones de la autopista bajo U5 incluidas);
+  - las esquinas de toda la placa con `rutado.py angulos` (DEC-0033);
   - la asignación de GPIO de DEC-0029 en el esquema, la PCB, `mcu.md` y el YAML, y GPIO3 solo como entrada;
   - el cobre de disipación de U4 y U7, contando solo el cobre unido;
   - la geometría del par USB (ancho, separación y longitudes) frente a `restricciones.csv`;
@@ -123,3 +126,4 @@ Nivel **completo** (layout con analógica, USB y márgenes térmicos justos; DEC
 | 2026-12-04 | ing-diseno | paso 2: GPIO de DEC-0029, U6, R20↔R21, SW3–SW7 y contornos D3; filtros pendientes de N01 | 02-ing-diseno | 196530 | 152 | 105 |
 | 2026-12-04 | coordinador | El usuario decide los filtros en su origen y puentes de IN4/IN5 de ≤ 3,5 mm (DEC-0031); el paso 2 sigue con la misma instancia |  |  |  |  |
 | 2026-12-07 | ing-diseno | paso 2 (cont.): filtros en su origen (DEC-0031), plan v0.2 y rutado.py margen corregido | 02-ing-diseno | 221964 | 140 | 48 |
+| 2026-12-07 | coordinador | El usuario decide puentes de IN2–IN5 de ≤ 3,6 mm y ramales de IS1/IS2 sobre BUS_24V (DEC-0032), aprueba la colocación y pide esquinas a 45° (DEC-0033) |  |  |  |  |

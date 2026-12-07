@@ -2121,6 +2121,37 @@ class Rutado(unittest.TestCase):
         self.assertIn("NO_EXISTE", salida + error)
         self.assertEqual(antes, huella_md5(BASE), "rutado.py ha tocado lo que lee")
 
+    def test_margen(self):
+        """SPEC-0047: margen de GND de B.Cu bajo una pista de F.Cu (eje al borde del relleno menos medio ancho)."""
+        copia = TMP / "margen"
+        shutil.copytree(BASE / "v2", copia / "v2")
+        shutil.copytree(BASE / "libraries", copia / "libraries")
+        pcb, desc = copia / "v2" / "esp-riego.kicad_pcb", TMP / "margen.json"
+        desc.write_text(json.dumps({      # relleno de 10 × 16 mm; pista de 8 mm a 2 mm del borde este
+            "zonas": [{"red": "GND", "capa": "B", "puntos": [[132, 90], [142, 90], [142, 106], [132, 106]]}],
+            "pistas": [["/IS1", 0.25, "F", [[140, 94], [140, 102]]]]}), encoding="utf-8")
+        antes = huella_md5(BASE)
+        codigo, salida, error = correr("rutado", "aplicar", copia / "v2", desc, "-o", pcb, "--limpiar")
+        self.assertEqual(codigo, 0, error)
+        codigo, salida, error = correr("rutado", "margen", copia / "v2", "--redes", "IS1")
+        self.assertEqual(codigo, 0, salida + error)
+        self.assertRegex(salida, r"(?m)^OK +IS1 +8\.0 mm · mín\. +1\.88 ")     # 2 − 0,125
+        codigo, salida, error = correr("rutado", "margen", copia / "v2", "--redes", "IS1", "--minimo", "2")
+        self.assertEqual(codigo, 1, salida + error)
+        self.assertRegex(salida, r"(?m)^FALTA IS1 .*por debajo de 2: 8\.00 mm")
+        desc.write_text(json.dumps({      # + vía de otra red a 1,5 mm de la pista: agujero en el relleno
+            "zonas": [{"red": "GND", "capa": "B", "puntos": [[132, 90], [142, 90], [142, 106], [132, 106]]}],
+            "pistas": [["/IS1", 0.25, "F", [[140, 94], [140, 102]]]], "vias": [["/IS2", 138.5, 98]]}),
+            encoding="utf-8")
+        codigo, salida, error = correr("rutado", "aplicar", copia / "v2", desc, "-o", pcb, "--limpiar")
+        self.assertEqual(codigo, 0, error)
+        codigo, salida, error = correr("rutado", "margen", copia / "v2", "--redes", "IS1")
+        self.assertEqual(codigo, 0, salida + error)     # SPEC-0047: antes, el relleno perdía sus agujeros (1,88)
+        self.assertRegex(salida, r"(?m)^OK +IS1 +8\.0 mm · mín\. +0\.87 ")     # 1,5 − 0,3 − 0,2 − 0,125
+        codigo, salida, error = correr("rutado", "margen", copia / "v2", "--redes", "NO_EXISTE")
+        self.assertNotEqual(codigo, 0)
+        self.assertEqual(antes, huella_md5(BASE), "rutado.py ha tocado lo que lee")
+
 
 if __name__ == "__main__":
     unittest.main()
