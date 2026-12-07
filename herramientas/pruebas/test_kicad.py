@@ -2152,6 +2152,36 @@ class Rutado(unittest.TestCase):
         self.assertNotEqual(codigo, 0)
         self.assertEqual(antes, huella_md5(BASE), "rutado.py ha tocado lo que lee")
 
+    def test_angulos(self):
+        """SPEC-0047: rutado.py angulos cuenta las esquinas de ≤ 90° entre tramos consecutivos (DEC-0033)."""
+        copia = TMP / "rutado_angulos"
+        shutil.copytree(BASE / "v2", copia / "v2")
+        shutil.copytree(BASE / "libraries", copia / "libraries")
+        pcb, desc = copia / "v2" / "esp-riego.kicad_pcb", TMP / "rutado_angulos.json"
+        desc.write_text(json.dumps({"pistas": [
+            ["GND", 0.25, "F", [[120, 140], [125, 140], [125, 135]]],                  # 90°: esquina
+            ["GND", 0.25, "F", [[130, 140], [134.5, 140], [135, 139.5], [135, 135]]],  # dos de 135°: bien
+            ["GND", 0.25, "B", [[140, 140], [145, 140], [141, 137]]],                  # 36,9°: esquina
+            ["GND", 0.25, "F", [[150, 140], [160, 140]]], ["GND", 0.25, "F", [[155, 140], [155, 135]]],  # T: no cuenta
+        ]}), encoding="utf-8")
+        antes = huella_md5(BASE)
+        codigo, _, error = correr("rutado", "aplicar", copia / "v2", desc, "-o", pcb, "--limpiar")
+        self.assertEqual(codigo, 0, error)
+        codigo, salida, error = correr("rutado", "angulos", copia / "v2")
+        self.assertEqual(codigo, 1, error)
+        self.assertIn("DEC-0033): 2 en 1 redes", salida)
+        self.assertRegex(salida, r"esquina GND +F\.Cu +\(125\.000; 140\.000\) +90\.0°")
+        self.assertRegex(salida, r"esquina GND +B\.Cu +\(145\.000; 140\.000\) +36\.9°")
+        self.assertNotIn("(135.000; 139.500)", salida)
+        desc.write_text(json.dumps({"pistas": [["GND", 0.25, "F", [[130, 140], [134.5, 140], [135, 139.5], [135, 135]]]]}),
+                        encoding="utf-8")
+        codigo, _, error = correr("rutado", "aplicar", copia / "v2", desc, "-o", pcb, "--limpiar")
+        self.assertEqual(codigo, 0, error)
+        codigo, salida, error = correr("rutado", "angulos", copia / "v2")
+        self.assertEqual(codigo, 0, error)
+        self.assertIn("DEC-0033): 0 ·", salida)
+        self.assertEqual(antes, huella_md5(BASE), "rutado.py ha tocado lo que lee")
+
 
 if __name__ == "__main__":
     unittest.main()

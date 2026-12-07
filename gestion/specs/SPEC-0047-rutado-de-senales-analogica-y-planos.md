@@ -54,10 +54,10 @@ Rutar del todo la PCB de la v3.0 (`hardware/v2`): señales analógicas, de contr
   - **B.Cu (VIGENTES, FAB-04):** pocas pistas y cortas. Ninguna bajo el buck, bajo el recorrido en F.Cu de una analógica ni sobre las islas +3V3, VIN_F o BUS_24V. Una de más de 10 mm solo si el plan la justifica.
   - **Cobre justo:** U4 455/440 y U7 339/330 (cobre unido). Una pista que pasa por «F +3V3 U4 norte», por «B +3V3 U4» o por el polígono BUS de U7 (IN_HS, DEN_HS, IS_HS) se lo come.
 - Excluye:
-  - mover piezas, salvo lo que fija DEC-0029, un ajuste de ≤ 1 mm que el rutado necesite o lo que permite DEC-0026, citado en el parte con su motivo;
+  - mover piezas, salvo lo que fijan DEC-0029 y DEC-0034 (R2↔C4), un ajuste de ≤ 1 mm que el rutado necesite o lo que permite DEC-0026, citado en el parte con su motivo;
   - tocar el rutado de potencia de SPEC-0046, salvo los contornos D3, los chaflanes de DEC-0033 y para pasar una señal sin bajar ningún ancho ni ningún cobre de su tabla;
   - cambiar valores o MPN, o asignar otros GPIO que los de DEC-0029;
-  - cambiar reglas del `.kicad_dru` o clases de red, salvo un error que se encuentre, que va a PENDIENTE;
+  - cambiar reglas del `.kicad_dru` o clases de red, salvo la excepción del abanico de J2 (DEC-0034) o un error que se encuentre, que va a PENDIENTE;
   - el 3D, la serigrafía final y el paquete de fabricación.
 - Forma de trabajo: `rutado.py aplicar` sobre una copia; el MCP solo para el esquema del paso 2, si hace falta. Los JSON de cada paso se guardan en `docs/diseno/rutado/` para poder retomarlos. Si un paso se acerca a su límite, se entrega `parcial` con lo rutado, el DRC limpio y la lista de lo que falta. Si `test_kicad.py` falla por la placa rutada, el parche va a PENDIENTE (`herramientas/pruebas/` es del coordinador).
 
@@ -86,7 +86,7 @@ Rutar del todo la PCB de la v3.0 (`hardware/v2`): señales analógicas, de contr
 - [ ] Ninguna pista, vía ni relleno en la zona de la antena. En la isla del SHT40 y su puente, solo las 4 pistas de U13 y C47, con ≥ 20 mm hasta el plano o con f recalculada y aceptada.
 - [ ] Las analógicas van en F.Cu sobre GND continuo de B.Cu hasta U5, con ≥ 0,75 mm de margen medido con `rutado.py margen`, salvo los puentes de DEC-0028 y DEC-0030, la salida de LIM_IMON bajo VIN_PROT (DEC-0030), los ramales de IS1 e IS2 sobre BUS_24V (DEC-0032) y el tramo inevitable de IS_HS junto al BTT. No cruzan las islas +3V3, VIN_F ni BUS_24V de B.Cu.
 - [ ] Par USB en F.Cu, con su ancho, su separación y longitudes iguales (± 1 mm); vías solo si el plan las justifica.
-- [ ] Pistas de B.Cu: las del plan, con los puentes de DEC-0028 y DEC-0030 de ≤ 3 mm (≤ 3,6 en IN2–IN5, DEC-0032) y solo las dos excepciones largas de DEC-0030 con sus condiciones; ninguna bajo el buck.
+- [ ] Pistas de B.Cu: las del plan, con los puentes de DEC-0028 y DEC-0030 de ≤ 3 mm (≤ 3,6 en IN2–IN5, DEC-0032, y en VBUS, DEC-0034), los dos del buck de DEC-0034 y solo las dos excepciones largas de DEC-0030 con sus condiciones; ninguna bajo el buck.
 - [ ] GPIO de DEC-0029 coherentes en el esquema, la PCB, `mcu.md`, `restricciones.csv` y el YAML.
 - [ ] `rutado.py cobre`: las 9 fuentes llegan con su margen después del relleno y el cosido.
 - [ ] `rutado.py angulos`: 0 esquinas de ≤ 90° en toda la placa (DEC-0033).
@@ -128,3 +128,4 @@ Nivel **completo** (layout con analógica, USB y márgenes térmicos justos; DEC
 | 2026-12-07 | ing-diseno | paso 2 (cont.): filtros en su origen (DEC-0031), plan v0.2 y rutado.py margen corregido | 02-ing-diseno | 221964 | 140 | 48 |
 | 2026-12-07 | coordinador | El usuario decide puentes de IN2–IN5 de ≤ 3,6 mm y ramales de IS1/IS2 sobre BUS_24V (DEC-0032), aprueba la colocación y pide esquinas a 45° (DEC-0033) |  |  |  |  |
 | 2026-12-07 | ing-diseno | paso 3 (1.ª parte): analógicas, par USB y GND/+3V3/EN de U5; rutado.py angulos | 03-ing-diseno | 272392 | 75 | 21 |
+| 2026-12-07 | coordinador | El usuario decide el abanico de J2 con VBUS ≤ 3,6 mm, los puentes de EN_BUCK/U2_FB y el intercambio de R2 y C4 (DEC-0034); el paso 3 sigue con la misma instancia |  |  |  |  |
