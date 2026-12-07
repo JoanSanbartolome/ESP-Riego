@@ -5,7 +5,8 @@ aplicar <copia>/v2 a.json [b.json …] -o <copia>/v2/esp-riego.kicad_pcb [--limp
   rejillas y zonas, rellena y escribe solo -o (--limpiar quita antes el cobre rutado). JSON (mm; capa F/B):
   {"via": [0.6, 0.3], "pistas": [[red, ancho, capa, [[x, y], …]]], "vias": [[red, x, y(, diám, taladro)]],
    "rejillas": [[red, x0, y0, x1, y1, paso]], "zonas": [{"red", "capa", "puntos", "prioridad",
-   "conexion": "solida"|"alivio", "grosor_min", "alivio": [hueco, radio], "nombre"}]}
+   "conexion": "solida"|"alivio", "grosor_min", "alivio": [hueco, radio], "nombre"}], "quitar": [[red, x0, y0,
+   x1, y1]] (pistas y vías de la red con los dos extremos en la caja), "quitar_zonas": [nombre]}; quita antes de añadir.
 cobre hardware/v2: cobre unido al pad mayor de cada fuente `calor` (F.Cu y B.Cu unidos por vías, anillo de
   √A/2 del patio, lo compartido a medias) frente a A × margen. Código 1 si alguna no llega.
 margen hardware/v2 --redes IS1,IS2 (o --json plan.json --capa User.1): eje al borde del relleno GND de
@@ -45,7 +46,7 @@ def _pcb(ruta):
 
 def leer_descripcion(rutas):
     """Une los JSON en un solo dict con listas."""
-    total = {"via": [0.6, 0.3], "pistas": [], "vias": [], "rejillas": [], "zonas": []}
+    total = {"via": [0.6, 0.3], "pistas": [], "vias": [], "rejillas": [], "zonas": [], "quitar": [], "quitar_zonas": []}
     for r in rutas:
         try:
             d = json.loads(Path(r).read_text(encoding="utf-8"))
@@ -53,7 +54,7 @@ def leer_descripcion(rutas):
             raise Fallo(f"{r}: {e}")
         if "via" in d:
             total["via"] = d["via"]
-        for k in ("pistas", "vias", "rejillas", "zonas"):
+        for k in ("pistas", "vias", "rejillas", "zonas", "quitar", "quitar_zonas"):
             total[k] += d.get(k, [])
     return total
 
@@ -75,13 +76,27 @@ def aplicar(board, desc, limpiar=False):
             if not z.GetIsRuleArea():
                 board.Delete(z)
     redes = board.GetNetsByName()
+    n = {"pistas": 0, "vias": 0, "zonas": 0, "quitados": 0}
+    for nombre, x0, y0, x1, y1 in desc.get("quitar", []):
+        caja = (min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1))
+        dentro = lambda p: caja[0] <= p.x / 1e6 <= caja[2] and caja[1] <= p.y / 1e6 <= caja[3]   # noqa: E731
+        for t in list(board.GetTracks()):
+            if t.GetNetname() == nombre and dentro(t.GetStart()) and dentro(t.GetEnd()):
+                board.Delete(t)
+                n["quitados"] += 1
+    for nombre in desc.get("quitar_zonas", []):
+        zonas = [z for z in board.Zones() if not z.GetIsRuleArea() and z.GetZoneName() == nombre]
+        if not zonas:
+            raise Fallo(f"no hay ninguna zona «{nombre}» que quitar")
+        for z in zonas:
+            board.Delete(z)
+            n["quitados"] += 1
 
     def red(nombre):
         if not redes.has_key(nombre):
             raise Fallo(f"la red «{nombre}» no existe en la PCB")
         return redes[nombre]
 
-    n = {"pistas": 0, "vias": 0, "zonas": 0}
     for item in desc["pistas"]:
         nombre, ancho, capa, puntos = item
         net, ly = red(nombre), _capa(pcbnew, capa)
@@ -512,7 +527,8 @@ def cmd_aplicar(args):
         destino = destino / origen.name
     pcbnew.SaveBoard(str(destino), board)
     lineas = [f"{destino.name}: {n['pistas']} tramos de pista, {n['vias']} vías y {n['zonas']} zonas añadidas"
-              + (" (antes, rutado quitado)" if args.limpiar else "") + "; zonas rellenadas"]
+              + (" (antes, rutado quitado)" if args.limpiar else "")
+              + (f", {n['quitados']} quitados" if n["quitados"] else "") + "; zonas rellenadas"]
     if n["vacias"]:
         lineas.append(f"zonas sin relleno ({len(n['vacias'])}): " + ", ".join(n["vacias"][:12]))
     emitir(lineas)

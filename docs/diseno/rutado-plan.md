@@ -127,9 +127,10 @@ Base de cada cruce: DEC-0028 (≤ 3 mm, en perpendicular o bajo el cuerpo de R20
 | C12 | — (cuello de VBUS en F.Cu) | 0,25 × ≈ 3,0 | — | Fila 73 de `restricciones.csv` | — |
 | C13 | I2C_SDA, I2C_SCL, BTN_INT | 3 × ≤ 2 | Banda IS3 (x ≈ 179) | D4 | Llegada a U18 |
 | C2b | VBUS (A4 → sur) y CC1 | 0,6 × ≤ 3,6 (VBUS) y 0,25 × ≤ 3 (CC1) | Par, junto a J2 | DEC-0034 | En el patio de J2 rige 0,2 mm (abanico). Sin rutar (paso 3, 2.ª parte): ver nota C14 |
-| C14 | VBUS hacia C15/U3-6 | Pendiente | Árbol de +5V (x 137,3, y 107,3–120; C16.1, C17.1) y +5V_BUCK (x 143,6 e y 118,95) | — | C15 y U3-6 quedan encerrados por el rutado de SPEC-0046: el camino de x 138 del §5 cruza el +5V de x 137,3. Un puente bajo +5V cae sobre «B +3V3 U4» |
-| C15 | EN_BUCK (U2-3 → R9/R10/C13) | ≈ 2 mm en x ≈ 154 (propuesto) | +5V_BUCK (y 120) | DEC-0034 | Sin camino en F.Cu hasta x 154: bajo U2-4 caben 0,25 mm entre el pad y la separación de 0,6 mm de VIN_PROT (y 114,3) |
-| C16 | U2_FB (U2-5 → R7/R8) | ≈ 2 mm en x ≈ 158,5 (propuesto) | +5V_BUCK (y 120) | DEC-0034 | U2-5 queda encerrado por U2_VCC (x 160 y diagonal a C10.1) y por las vías de GND de (155,3/156,5; 118,8) |
+| C14 | VBUS hacia C15/U3-6 | Pendiente (decisión) | Árbol de +5V (U3 → y 110,3 → x 137,3 → U4.3, C16, C17, C18 y TP2) y +5V_BUCK (x 143,6 e y 118,95) | — | Sin camino en F.Cu ni con un solo puente corto: el +5V sale de U3 por el norte (y 110,3) y baja por el único pasillo (x 137–138,9, entre la zona F +3V3 y C14/C16) hasta U4.3 (oeste), C16 y C17 (este), y TP2 queda al norte. VBUS tiene que entrar por ese pasillo y llegar a C15, al norte de y 110,3: cruza la rama y 110,3 y la de C16 o la de C17, todas sobre «B +3V3 U4». Parte 04 |
+| C15 | EN_BUCK (U2-3 → C13, R10) | 0,25 × 1,7 (x 154,1; y 119,15–120,85) | +5V_BUCK (y 120) | DEC-0034 | Rutado (`rutado/paso3c.json`). Baja por el oeste de U2-3/4, pasa bajo U2-4 (VIN_PROT a C7.1 rehecho en diagonal hasta y 115,5) y por el hueco de C7 |
+| C15b | EN_BUCK (→ R9.2) | Propuesta: 0,25 × ≈ 2,4 (y ≈ 121,5; x 148,8–151,2) | VIN_PROT de 0,25 (x 150,1) | — (decisión) | R9.2 queda encerrado por VIN_PROT: R9.1 debajo, x 150,1 al este, y 120,4 hasta R14.1 al norte y 0,6 mm a R15.2 al oeste. Parte 04 |
+| C16 | U2_FB (U2-5 → R7.2, R8.1) | 0,25 × 1,7 (x 156,9; y 119,15–120,85) | +5V_BUCK (y 120) | DEC-0034 | Rutado. Baja por x 159,3, cruza entre los pads de C10 y baja por x 156,9. U2_VCC llega a C10.1 por el este y la vía de GND de (156,5; 118,8) pasa a (156,0; 118,35) |
 | — | U1_ILIM, U1_DVDT | 0 | — | DEC-0034 | R2↔C4: pin 9 → C4.1 (186,225) y pin 10 → R2.1 (189,775), sin cruce. Rutado |
 
 - **Ninguna pista de B.Cu va bajo el buck** (U2, L1, C7–C12; x 148–172, y 104–120).

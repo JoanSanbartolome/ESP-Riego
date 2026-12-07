@@ -135,3 +135,4 @@ Nivel **completo** (layout con analógica, USB y márgenes térmicos justos; DEC
 | 2026-12-07 | coordinador | El usuario decide el abanico de J2 con VBUS ≤ 3,6 mm, los puentes de EN_BUCK/U2_FB y el intercambio de R2 y C4 (DEC-0034); el paso 3 sigue con la misma instancia |  |  |  |  |
 | 2026-12-07 | ing-diseno | paso 3 (cont.): abanico de J2 en el .kicad_dru, R2↔C4 y U1_ILIM/U1_DVDT; VBUS y FB del buck pendientes | 03-ing-diseno | 67454 | 23 | 12 |
 | 2026-12-07 | coordinador | Resto del paso 3: FB/EN del buck y VBUS rehaciendo U2_VCC y la rama de +5V de SPEC-0046 (sin B.Cu nuevo); nuevo arranque |  |  |  |  |
+| 2026-12-07 | ing-diseno | paso 3 (cont.): FB y EN del buck con puentes de DEC-0034, U3_PR1 y +5V_BUCK; rutado.py quitar | 04-ing-diseno |  | 48 | 28 |
