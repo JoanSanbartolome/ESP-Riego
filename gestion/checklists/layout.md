@@ -1,6 +1,6 @@
 # Checklist de revisión de layout
 
-**Versión:** v10 (2026-11-23). Cada informe cita la versión usada. Cualquier cambio sube la versión y se anota en el historial.
+**Versión:** v12 (2026-12-07). Cada informe cita la versión usada. Cualquier cambio sube la versión y se anota en el historial.
 
 `[auto: X]`: lo comprueba X y nadie lo repasa a mano. `comprobar.py <punto>` es un punto de `herramientas/kicad/comprobar.py`, que `verificar.py` añade a su informe. `layout.restricciones` compara la PCB con la tabla, no calcula anchos, y no aplica hasta que exista la tabla de restricciones (`docs/diseno/restricciones.csv`, fase 4). `[juicio]`: lo repasan el autor, antes de entregar, y validación.
 
@@ -31,6 +31,16 @@
 - [ ] [auto: comprobar.py layout.restricciones] Anchos de pista según la tabla de restricciones de layout del esquema.
 - [ ] [juicio] Pistas de las salidas para la carga máxima de REL-05 con ΔT ≤ 10 °C y para la corriente máxima del limitador (4,9 A) con ΔT ≤ 40 °C (≈ 1,2 mm con 1 oz), y separación de la clase `Salidas` (FAB-03).
 - [ ] [juicio] Número de vías suficiente en cada cambio de capa de potencia.
+
+## Señales
+
+Criterio y fuentes: `docs/diseno/guia-rutado.md` (DEC-0037). El parte cita la sección de la guía en cada decisión que no fija VIGENTES.
+
+- [ ] [auto: rutado.py estilo] Forma según la guía §1 (DEC-0033, DEC-0037): tramos a 45°, giros de 45°, tramo entre giros ≥ 1,5·W y ≥ 0,5 mm, salida por el eje del pad, vías fuera de los pads y rejilla de 0,025 mm. Hasta que exista la herramienta (SPEC-0048), `rutado.py angulos` y revisión a ojo.
+- [ ] [auto: rutado.py margen] Analógicas sobre GND continuo de B.Cu, con ≥ 0,75 mm de margen (FAB-04).
+- [ ] [juicio] Cada red digital clasificada con Lc ≈ 3·t_t (guía §2), con el origen de t_t; las críticas siguen el §3: retorno continuo o cosido por F.Cu, sin ramas más largas que Lc, vía de GND en cada cambio de capa, ancho constante y lejos de las agresoras.
+- [ ] [juicio] Par USB según la guía §3b: simétrico, giros concéntricos, igualación con serpentina en el extremo desigualado (no con un desvío a mitad), piezas simétricas.
+- [ ] [juicio] Cada cruce y cada puente de B.Cu, dentro de VIGENTES y argumentado con la guía §3.2 y §4: qué red salta, por qué y cómo se cierra el retorno.
 
 ## Masa
 
@@ -65,3 +75,4 @@
 | v9 | 2026-11-16 | SPEC-0028: cruce pad ↔ netlist cuando se sincroniza por script (VAL-0019-02) |
 | v10 | 2026-11-23 | SPEC-0037: fiduciales solo en montaje Standard y serigrafía ≥ 1,0 mm de alto y 0,15 mm de trazo (JLCPCB; `estudio-coste.md` §8.7) |
 | v11 | 2026-12-02 | v3.0 (DEC-0023, VAL-0044-01): salidas 4–5 en el borde inferior |
+| v12 | 2026-12-07 | DEC-0037: sección «Señales» con la guía de rutado (forma, criticidad por Lc, par USB y cruces) |

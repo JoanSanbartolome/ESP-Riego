@@ -2,8 +2,8 @@
 id: DEC-0033
 titulo: Pistas con esquinas a 45°, sin ángulos de 90° ni agudos
 fecha: 2026-12-07
-estado: aceptada
-modificada_por: []
+estado: modificada
+modificada_por: [DEC-0037]
 decide: usuario
 specs: [SPEC-0047]
 requisitos: [FAB-02]
