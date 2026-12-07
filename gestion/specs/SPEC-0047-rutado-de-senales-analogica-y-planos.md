@@ -141,3 +141,4 @@ Nivel **completo** (layout con analógica, USB y márgenes térmicos justos; DEC
 | 2026-12-07 | coordinador | El usuario decide los puentes de VBUS sobre el cobre de U4 y de EN_BUCK hasta R9 (DEC-0035); prueba de rutado.py quitar; nuevo arranque |  |  |  |  |
 | 2026-12-07 | ing-diseno | paso 3 (cont.): puentes de DEC-0035, +5V rehecho, U1_IMON, LIM_EN, BOOT y SW1/SW2; D-SO, C5 y LIM_FLT pendientes | 05-ing-diseno | 358878 | 60 | 29 |
 | 2026-12-07 | coordinador | El usuario decide el puente de VBUS bajo D-SO, C5 de ≤ 3,7 mm y la salida de LIM_EN/LIM_FLT moviendo C1 o L1 (DEC-0036); nuevo arranque |  |  |  |  |
+| 2026-12-07 | ing-diseno | paso 3 (cont.): puente C5 de VBUS (3,7 mm) y EN por la autopista; D-SO, IN4/IN5 y LIM en U5 pendientes | 06-ing-diseno | 68246 | 52 | 44 |
