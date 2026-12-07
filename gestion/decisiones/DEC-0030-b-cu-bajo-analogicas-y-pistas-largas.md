@@ -3,7 +3,7 @@ id: DEC-0030
 titulo: Puentes de B.Cu bajo las analógicas y pistas largas de B.Cu
 fecha: 2026-12-04
 estado: aceptada
-modificada_por: []
+modificada_por: [DEC-0036]
 decide: usuario
 specs: [SPEC-0047]
 requisitos: [FAB-04]

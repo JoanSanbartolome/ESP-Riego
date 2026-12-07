@@ -3,7 +3,7 @@ id: DEC-0022
 titulo: Interpretación de FAB-04 y enfoque de capas del rutado
 fecha: 2026-12-01
 estado: modificada
-modificada_por: [DEC-0027, DEC-0028, DEC-0030, DEC-0032, DEC-0034, DEC-0035]
+modificada_por: [DEC-0027, DEC-0028, DEC-0030, DEC-0032, DEC-0034, DEC-0035, DEC-0036]
 decide: usuario
 specs: []
 requisitos: [FAB-04, FAB-01, MCU-02, AMB-02, REL-05]
