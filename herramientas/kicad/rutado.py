@@ -308,10 +308,13 @@ def medir_margen(board, pcbnew, trazos, red_gnd="GND", paso=0.05, excluir=None):
     for z in board.Zones():
         if (not z.GetIsRuleArea() and _local(z.GetNetname()) == red_gnd and z.IsOnLayer(pcbnew.B_Cu)
                 and z.HasFilledPolysForLayer(pcbnew.B_Cu)):
-            gnd.BooleanAdd(z.GetFilledPolysList(pcbnew.B_Cu))
+            # El relleno viene fracturado (un contorno, sin agujeros). Se desfractura cada uno ANTES de sumarlo:
+            # BooleanAdd ya devuelve agujeros, y un Unfracture() posterior los borra (islas sin borde, margen falso).
+            relleno = pcbnew.SHAPE_POLY_SET(z.GetFilledPolysList(pcbnew.B_Cu))
+            relleno.Unfracture()
+            gnd.BooleanAdd(relleno)
     if gnd.OutlineCount() == 0:
         raise Fallo(f"no hay relleno de {red_gnd} en B.Cu (¿zonas sin rellenar? --rellenar)")
-    gnd.Unfracture()
     borde = _Borde(_segmentos_borde(gnd), 3.0)
     excluir = excluir or []
     res = {}

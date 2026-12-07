@@ -41,7 +41,8 @@ O07;cerca_par;R26-R30;U7-U11;5;objetivo;salidas.md §11 (R_IN junto al BTT · BT
 O08;cerca_par;R38-R42;U7-U11;5;objetivo;salidas.md §11 (R_DEN junto al BTT);«Junto a»: 5 mm
 O09;cerca_par;R57-R61;U7-U11;5;objetivo;salidas.md §11 (R_OL junto al BTT);«Junto a»: 5 mm
 O10;cerca;R32-R36 R44;U5;5;objetivo;salidas.md §11 y mcu.md §12 (R_PD junto al GPIO);«Junto a»: 5 mm del patio de U5
-O11;cerca;R51-R55 C39-C43;U5;5;objetivo;salidas.md §11 (R_IS y C_IS junto al pin del módulo);«Junto a»: 5 mm
+O11;cerca_par;R51-R55;R45-R49;5;objetivo;DEC-0031 · salidas.md §11 (R_IS junto a su R_SENSE, en su bloque);«Junto a»: 5 mm, por pares
+O14;cerca_par;C39-C43;R45-R49;5;objetivo;DEC-0031 · salidas.md §11 (C_IS junto a su R_SENSE, en su bloque);«Junto a»: 5 mm, por pares
 O12;cerca;C45;U7-U9;10;objetivo;salidas.md §11 (C45 a la entrada del grupo de arriba);10 mm: cifra de esta tabla
 O13;cerca;C46;U10-U11;10;objetivo;salidas.md §11 (C46 a la entrada del grupo de abajo);10 mm: cifra de esta tabla
 E01;borde;F1 Q1 D2;inf;10;objetivo;alimentacion.md §8 (J1 → F1 → Q1 → D2 en línea y juntos en el borde inferior);10 mm: cifra de esta tabla
@@ -50,7 +51,7 @@ E03;cerca;C8;U2;2;objetivo;alimentacion.md §8 (C8 pegado a VIN–PGND de U2);«
 E04;cerca;C7 C22 C10 R10 C13;U2;5;objetivo;alimentacion.md §8 (C7 y C22 justo después de C8 · C10, R10 y C13 junto a U2);«Junto a»: 5 mm
 E05;cerca;C3 R2 C4 R3 R5 D3 C6 JP1;U1;5;objetivo;alimentacion.md §8 (C3, R2, C4, R3, R5, D3, C6 y JP1 junto a U1);«Junto a»: 5 mm
 E06;cerca;R1 D1;Q1;5;objetivo;alimentacion.md §8 (R1 y D1 junto a la puerta);«Junto a»: 5 mm
-E07;cerca;C20 C5;U5;5;objetivo;alimentacion.md §8 (C20 y C5 junto al pin del módulo);«Junto a»: 5 mm
+E07;cerca_par;C20 C5;R15 R4;5;objetivo;DEC-0031 · alimentacion.md §8 (C20 junto al divisor R14/R15 y C5 junto a R4);«Junto a»: 5 mm, por pares
 E08;lejos;JP1;J1 J3 J4-J8 J10 C1;2;obligatoria;alimentacion.md §8 (JP1 accesible al soldador: sin piezas altas a ≤ 2 mm);Mismas piezas altas que P05 (J10 horizontal: 8,9 mm, recalculado en el paso 6 de SPEC-0037, sin cambio)
 E09;lejos;R14 R15;U2 L1 U7-U11;5;objetivo;alimentacion.md §8 (VIN_SENSE: «Lejos de SW, de L1 y de las salidas») · ALI-09 · checklists/layout.md (divisor de VIN alejado del buck y de las salidas) · VAL-0037-01-11;Patio a patio ≥ 5 mm del buck (U2 y L1, nodo SW) y de los BTT6050: unas 3 veces el grueso de la placa (1,6 mm), cifra de esta tabla. El divisor tiene 4,64 kΩ de Thévenin y C20 en el pin del módulo
 M01;cerca;C24 C25;U5.2;3;obligatoria;mcu.md §12 (C24 y C25 a ≤ 3 mm del pin 2);Patio del condensador a pad 2

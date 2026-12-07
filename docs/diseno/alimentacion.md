@@ -570,7 +570,7 @@ Referencias **definitivas**: las de `hardware/v2/alimentacion.kicad_sch` (SPEC-0
 | VCC de U2 (U2-6 → C10), IN_SYS de U1 (→ C3) | mA | 0,25 mm | 0,2 mm | C10 y C3 junto a su pin, retorno corto a PGND/GND del CI | C10 y C3 pasan a 0805 (§3.6, §3.13.6) |
 | ILIM (U1-10 → R2), dVdT (U1-9 → C4), IMON (U1-13 → R3) | µA | 0,25 mm | 0,2 mm | R2, C4 y R3 junto a su pin, con retorno corto al GND de U1 | R2 sin acoplamiento a SW (SLVSE94G §9.6.1) |
 | EN_BUCK (R9/R10/C13 → U2-3) | µA | 0,25 mm | ≥ 0,6 mm entre el lado VIN_PROT de R9 y el resto | R10 y C13 junto a U2 | Nodo de alta impedancia: lejos de SW |
-| VIN_SENSE (R14/R15 → C20 → GPIO), LIM_IMON (R4 → C5 → GPIO) | µA | 0,25 mm | 0,2 mm (≥ 0,6 mm en el lado VIN_PROT de R14) | C20 y C5 junto al pin del módulo (U5-7 y U5-6, DEC-0029) | Lejos de SW, de L1 y de las salidas. Sin cortes del plano debajo (FAB-04). LIM_IMON va en B.Cu ≈ 9 mm a la salida de U1, bajo F VIN_PROT, continua, que le sirve de referencia (DEC-0030, D5) |
+| VIN_SENSE (R14/R15 → C20 → GPIO), LIM_IMON (R4 → C5 → GPIO) | µA | 0,25 mm | 0,2 mm (≥ 0,6 mm en el lado VIN_PROT de R14) | C20 junto a R15 y C5 junto a R4, en su origen (DEC-0031); la pista a U5-7 y U5-6 (DEC-0029) sale filtrada | Lejos de SW, de L1 y de las salidas. Sin cortes del plano debajo (FAB-04). LIM_IMON va en B.Cu ≈ 9 mm a la salida de U1, bajo F VIN_PROT, continua, que le sirve de referencia (DEC-0030, D5) |
 | LIM_EN, LIM_FLT | — | 0,25 mm | 0,2 mm | — | R5 junto a U1-12 (SHDN) |
 | U2 + L1 + C11/C12 | — | — | — | *Keepout*: ≥ 15 mm del SHT4x y fuera de la zona de la antena | MCU-02, AMB-02 |
 

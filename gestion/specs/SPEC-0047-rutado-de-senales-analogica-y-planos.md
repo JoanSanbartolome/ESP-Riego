@@ -36,7 +36,7 @@ Rutar del todo la PCB de la v3.0 (`hardware/v2`): señales analógicas, de contr
     - giro de U6, R20↔R21, movimientos y giros del §0 del plan, y contornos D3 de las dos zonas de B.Cu, con `rutado.py cobre` repetido;
     - `mcu.md` §5.2, §9 y §12; `restricciones.csv` (fila 54; VBUS 14 y 44 con `Tramo`; fila 43 con C2 y C6; filas de las analógicas con sus pines nuevos); `alimentacion.md` §8 (cuello de VBUS); YAML de ESPHome;
     - `rutado.py margen` en `herramientas/kicad/` (la medida del §3 del plan), con su entrada en el README;
-    - con DEC-0031, los filtros de las analógicas en su origen (sin fallos nuevos de N01 ni N02) y el plan corregido: §0 y §2–§4, con los caminos nuevos de las analógicas, su margen medido con `rutado.py margen` y los puentes de IN4 e IN5 (≤ 3,5 mm);
+    - con DEC-0031, los filtros de las analógicas en su origen (sin fallos nuevos de N01 ni N02) y el plan corregido: §0 y §2–§4, con los caminos nuevos de las analógicas, su margen medido con `rutado.py margen` y los puentes de IN4 e IN5 (≤ 3,5 mm; ≤ 3,6 para IN2–IN5 con DEC-0032);
     - imagen `docs/diseno/rutado-colocacion.png` con las piezas movidas, que el usuario aprueba antes del paso 3;
   - **paso 3, zona del módulo:** VIN_SENSE, LIM_IMON, IS1–IS5 y su filtro (R51–R55, C39–C43); USB (USB_DP/DM, USB_DP_C/DM_C, CC1, CC2; SH de J2 a GND con vías) y VBUS hasta U3; EN, BOOT, +3V3 y GND de U5 con su desacoplo; control de alimentación (U2_FB, EN_BUCK, U1_ILIM, U1_DVDT, U1_IMON, LIM_EN, LIM_FLT) y las ramas de +5V, +5V_BUCK y U3_PR1 que faltan;
   - **paso 4, resto de señales:** IN1–IN5, OUT_DEN, IN_HS, DEN_HS, IS_HS y LED_A de cada canal; I2C de la placa hasta U13 y U18; expansión (I2C_EXP_*, EXP_*, EXP_*_J, +3V3_EXP, +5V_EXP, ILIM_3V3, ILIM_5V); BTN1–BTN5 y BTN_INT; UART a J3; LED_STATUS; Net-(D4-A); las ramas de +3V3 y GND que queden;
@@ -84,9 +84,9 @@ Rutar del todo la PCB de la v3.0 (`hardware/v2`): señales analógicas, de contr
 - [ ] `verificar.py hardware/v2`: ERC 0, DRC 0 errores, 0 sin conectar y paridad 0.
 - [ ] `restricciones.py` da 0 fallos; `disparo.py` corre sin fallos.
 - [ ] Ninguna pista, vía ni relleno en la zona de la antena. En la isla del SHT40 y su puente, solo las 4 pistas de U13 y C47, con ≥ 20 mm hasta el plano o con f recalculada y aceptada.
-- [ ] Las analógicas van en F.Cu sobre GND continuo de B.Cu hasta U5, con ≥ 0,75 mm de margen medido con `rutado.py margen`, salvo los puentes de DEC-0028 y DEC-0030, la salida de LIM_IMON bajo VIN_PROT (DEC-0030) y el tramo inevitable de IS_HS junto al BTT. No cruzan las islas +3V3, VIN_F ni BUS_24V de B.Cu.
+- [ ] Las analógicas van en F.Cu sobre GND continuo de B.Cu hasta U5, con ≥ 0,75 mm de margen medido con `rutado.py margen`, salvo los puentes de DEC-0028 y DEC-0030, la salida de LIM_IMON bajo VIN_PROT (DEC-0030), los ramales de IS1 e IS2 sobre BUS_24V (DEC-0032) y el tramo inevitable de IS_HS junto al BTT. No cruzan las islas +3V3, VIN_F ni BUS_24V de B.Cu.
 - [ ] Par USB en F.Cu, con su ancho, su separación y longitudes iguales (± 1 mm); vías solo si el plan las justifica.
-- [ ] Pistas de B.Cu: las del plan, con los puentes de DEC-0028 y DEC-0030 de ≤ 3 mm (≤ 3,5 en IN4 e IN5, DEC-0031) y solo las dos excepciones largas de DEC-0030 con sus condiciones; ninguna bajo el buck.
+- [ ] Pistas de B.Cu: las del plan, con los puentes de DEC-0028 y DEC-0030 de ≤ 3 mm (≤ 3,6 en IN2–IN5, DEC-0032) y solo las dos excepciones largas de DEC-0030 con sus condiciones; ninguna bajo el buck.
 - [ ] GPIO de DEC-0029 coherentes en el esquema, la PCB, `mcu.md`, `restricciones.csv` y el YAML.
 - [ ] `rutado.py cobre`: las 9 fuentes llegan con su margen después del relleno y el cosido.
 - [ ] `colocacion.py evaluar` no da obligatorias nuevas (Q13 U1 ya está anotada).
@@ -122,3 +122,4 @@ Nivel **completo** (layout con analógica, USB y márgenes térmicos justos; DEC
 | 2026-12-04 | coordinador | El usuario aprueba el plan con D1–D5 (DEC-0029, DEC-0030); se añade el paso 2 para aplicar DEC-0029 y los pasos de rutado pasan a 3–5 |  |  |  |  |
 | 2026-12-04 | ing-diseno | paso 2: GPIO de DEC-0029, U6, R20↔R21, SW3–SW7 y contornos D3; filtros pendientes de N01 | 02-ing-diseno | 196530 | 152 | 105 |
 | 2026-12-04 | coordinador | El usuario decide los filtros en su origen y puentes de IN4/IN5 de ≤ 3,5 mm (DEC-0031); el paso 2 sigue con la misma instancia |  |  |  |  |
+| 2026-12-07 | ing-diseno | paso 2 (cont.): filtros en su origen (DEC-0031), plan v0.2 y rutado.py margen corregido | 02-ing-diseno | 221964 | 140 | 48 |
