@@ -105,3 +105,4 @@ Ligero. Se reproducen por muestreo 3 capacidades de pasillo y el recuento de Fre
 | 2026-12-07 | coordinador | Crea la spec (propuesta) | | | | |
 | 2026-12-07 | coordinador | Abre la spec, con la rama desde la de SPEC-0047 (placa en 1bf0ab1), por decisión del usuario |  |  |  |  |
 | 2026-12-07 | coordinador | El usuario fija la forma y el criterio del rutado (DEC-0037, `guia-rutado.md` v1, checklist de layout v12). Se añade el paso 2 (generador, `rutado.py estilo`, inventario y muestra) y las soluciones pasan al paso 3. El paso 1 en curso no cambia |  |  |  |  |
+| 2026-12-08 | ing-diseno | paso 1: diagnóstico de pasillos (53 cortes, 11 cuellos) y Freerouting; rutado.py pasillos | 01-ing-diseno | 81882 | 119 | 37 |

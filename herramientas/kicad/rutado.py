@@ -1,4 +1,4 @@
-"""Rutado por descripción, cobre de disipación, margen de GND y esquinas, sobre una copia de la PCB.
+"""Rutado por descripción, cobre de disipación, margen de GND, esquinas y pasillos, sobre una copia de la PCB.
 
 Uso: python herramientas/kicad/rutado.py <orden> …
 aplicar <copia>/v2 a.json [b.json …] -o <copia>/v2/esp-riego.kicad_pcb [--limpiar]: añade pistas, vías,
@@ -13,6 +13,8 @@ margen hardware/v2 --redes IS1,IS2 (o --json plan.json --capa User.1): eje al bo
   B.Cu menos medio ancho, cada 0,05 mm; código 1 si algún tramo baja de --minimo (0,75 mm, FAB-04).
 angulos hardware/v2: esquinas de ≤ 90° entre dos tramos consecutivos de una pista (misma red y capa,
   DEC-0033); las uniones de 3 o más tramos se cuentan aparte. Código 1 si hay alguna esquina.
+pasillos hardware/v2 cortes.json: carriles libres de cada corte {nombre, capa, p, demanda, ignorar} con la
+  separación de cada vecino (clase y .kicad_dru) frente a su demanda; código 1 si a alguno le faltan.
 """
 import argparse
 import json
@@ -440,6 +442,183 @@ def cmd_margen(args):
     return 1 if malas else 0
 
 
+# Separaciones de esp-riego.kicad_dru que suben (o bajan) la de la clase de la red vecina (SPEC-0041, DEC-0034).
+# El motor de reglas no está en la API de Python: si cambia el .kicad_dru, se cambia aquí (y su prueba).
+_USB = {"USB_DP", "USB_DM", "USB_DP_C", "USB_DM_C"}
+_SALIDAS_PADS = {f"{p}{n}" for p, ns in (("U", range(7, 12)), ("R", range(57, 62)), ("C", range(33, 38))) for n in ns}
+
+
+def separacion_dru(red, clase, ref, es_pad, sep_clase):
+    """Separación (mm) que pide una pista nueva de la clase Default frente a un objeto de `red` (nombre completo),
+    según su clase (`sep_clase`, la mayor de las dos) y las reglas del .kicad_dru; en el orden del archivo."""
+    local = _local(red)
+    s = sep_clase
+    if local in _USB and not (es_pad and ref in ("J2", "U6", "U5")):
+        s = 0.5
+    if local == "IS_HS":
+        s = 0.6
+    if local in ("Q1_G", "U2_SW", "U2_BOOT"):
+        s = 0.6
+    if clase == "Power_In":
+        s = 0.6
+    if (clase == "Power_In" or local in ("U2_SW", "U2_BOOT")) and es_pad and ref in ("U1", "U2"):
+        s = 0.2
+    if es_pad and ref in ("H1", "H2", "H3", "H4"):
+        s = 0.8
+    if clase == "Salidas":
+        s = 0.6 if es_pad and ref in _SALIDAS_PADS else 1.0
+    return s
+
+
+def _obstaculos(board, pcbnew, capa, w, sep_propia, ignorar, caja, sep_clases):
+    """Cobre y zonas prohibidas de `capa` cerca de `caja` (x0, y0, x1, y1 en mm), cada uno engordado con la
+    separación que pide una pista de ancho `w` más su medio ancho: lista de (etiqueta, SHAPE_POLY_SET)."""
+    err = pcbnew.FromMM(0.005)
+    x0, y0, x1, y1 = caja
+
+    def cerca(bb, extra):
+        return not (bb.GetRight() / 1e6 < x0 - extra or bb.GetLeft() / 1e6 > x1 + extra
+                    or bb.GetBottom() / 1e6 < y0 - extra or bb.GetTop() / 1e6 > y1 + extra)
+
+    def sep_de(item, red, ref, es_pad):
+        nombre = item.GetNetClassName() if red else "Default"
+        nombre = next((n for n in nombre.split(",") if n in sep_clases), "Default")
+        sc = max(sep_propia, sep_clases.get(nombre, sep_propia))
+        return separacion_dru(red, nombre, ref, es_pad, sc)
+
+    obs = []
+    for fp in board.GetFootprints():
+        ref = fp.GetReference()
+        for p in fp.Pads():
+            red = p.GetNetname()
+            if _local(red) in ignorar:
+                continue
+            if p.IsOnLayer(capa) and cerca(p.GetBoundingBox(), 2.5):
+                s = pcbnew.SHAPE_POLY_SET()
+                p.TransformShapeToPolygon(s, capa, _nm(sep_de(p, red, ref, True) + w / 2), err, pcbnew.ERROR_OUTSIDE)
+                obs.append((f"{ref}.{p.GetNumber()} {_local(red) or '—'}", s))
+            if p.GetDrillSize().x > 0 and cerca(p.GetBoundingBox(), 2.5):
+                s = pcbnew.SHAPE_POLY_SET()
+                p.TransformHoleToPolygon(s, _nm(0.28 + w / 2), err, pcbnew.ERROR_OUTSIDE)
+                obs.append((f"{ref}.{p.GetNumber()} taladro", s))
+    for t in board.GetTracks():
+        red = t.GetNetname()
+        if _local(red) in ignorar or not t.IsOnLayer(capa) or not cerca(t.GetBoundingBox(), 2.5):
+            continue
+        s = pcbnew.SHAPE_POLY_SET()
+        t.TransformShapeToPolygon(s, capa, _nm(sep_de(t, red, "", False) + w / 2), err, pcbnew.ERROR_OUTSIDE)
+        tipo = "vía" if t.GetClass() == "PCB_VIA" else "pista"
+        obs.append((f"{tipo} {_local(red)}", s))
+    for z in board.Zones():
+        if not z.IsOnLayer(capa) or not cerca(z.GetBoundingBox(), 2.5):
+            continue
+        if z.GetIsRuleArea():
+            if z.GetDoNotAllowTracks():
+                s = pcbnew.SHAPE_POLY_SET(z.Outline())
+                s.Inflate(_nm(w / 2), pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, err)
+                obs.append((f"área «{z.GetZoneName()}»", s))
+            continue
+        red = z.GetNetname()
+        if _local(red) in ignorar or not z.HasFilledPolysForLayer(capa):
+            continue
+        s = pcbnew.SHAPE_POLY_SET(z.GetFilledPolysList(capa))
+        s.Unfracture()
+        s.Inflate(_nm(sep_de(z, red, "", False) + w / 2), pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, err)
+        obs.append((f"zona «{z.GetZoneName() or _local(red)}»", s))
+    return obs
+
+
+def medir_pasillos(board, pcbnew, cortes, sep_clases, paso=0.01):
+    """Carriles libres de cada corte: dict con nombre, capa, p (dos puntos), ancho w, separación s, ignorar
+    (redes cuyo cobre no estorba: GND en B.Cu para medir puentes). Un carril es una posición del eje de la pista
+    nueva fuera de todo obstáculo engordado; en cada tramo libre de longitud L caben floor(L / (w + s)) + 1."""
+    contorno = pcbnew.SHAPE_POLY_SET()
+    board.GetBoardPolygonOutlines(contorno, False)
+    res = []
+    for c in cortes:
+        capa = _capa(pcbnew, c.get("capa", "F"))
+        w, s = float(c.get("ancho", 0.25)), float(c.get("sep", 0.2))
+        (ax, ay), (bx, by) = c["p"]
+        caja = (min(ax, bx), min(ay, by), max(ax, bx), max(ay, by))
+        obs = _obstaculos(board, pcbnew, capa, w, s, set(c.get("ignorar", [])), caja, sep_clases)
+        borde = pcbnew.SHAPE_POLY_SET(contorno)
+        borde.Inflate(-_nm(0.5 + w / 2), pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, pcbnew.FromMM(0.005))
+        L = math.hypot(bx - ax, by - ay)
+        n = max(1, int(round(L / paso)))
+        libres, tramo, quien = [], None, []
+        for i in range(n + 1):
+            x, y = ax + (bx - ax) * i / n, ay + (by - ay) * i / n
+            v = pcbnew.VECTOR2I(_nm(x), _nm(y))
+            tapa = "borde" if not borde.Contains(v) else next((e for e, p in obs if p.Contains(v)), None)
+            quien.append(tapa)
+            d = L * i / n
+            if tapa is None:
+                tramo = [d, d] if tramo is None else [tramo[0], d]
+            elif tramo is not None:
+                libres.append(tramo)
+                tramo = None
+        if tramo is not None:
+            libres.append(tramo)
+        tramos = []
+        for d0, d1 in libres:
+            i0, i1 = int(round(d0 / L * n)), int(round(d1 / L * n))
+            izq = quien[i0 - 1] if i0 > 0 else "extremo"
+            der = quien[i1 + 1] if i1 < n else "extremo"
+            tramos.append({"desde": round(d0, 3), "hasta": round(d1, 3), "carriles": int((d1 - d0 + 1e-6) // (w + s)) + 1,
+                           "entre": f"{izq} | {der}"})
+        dem = c.get("demanda", [])
+        res.append({"nombre": c["nombre"], "capa": c.get("capa", "F"), "L": round(L, 3), "w": w, "s": s,
+                    "carriles": sum(t["carriles"] for t in tramos), "tramos": tramos, "demanda": dem,
+                    "saldo": sum(t["carriles"] for t in tramos) - len(dem)})
+    return res
+
+
+def cmd_pasillos(args):
+    con_python_kicad(__file__)
+    import pcbnew
+    import wx
+    wx.Log.EnableLogging(False)
+    origen = _pcb(args.proyecto)
+    try:
+        d = json.loads(Path(args.json).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise Fallo(f"{args.json}: {e}")
+    cortes = d.get("cortes", [])
+    if args.solo:
+        cortes = [c for c in cortes if c["nombre"] in args.solo.split(",")]
+    if not cortes:
+        raise Fallo("no hay cortes que medir («cortes» del JSON o --solo)")
+    with tempfile.TemporaryDirectory() as tmp:
+        copia = Path(tmp) / origen.name
+        shutil.copy2(origen, copia)
+        if origen.with_suffix(".kicad_pro").is_file():
+            shutil.copy2(origen.with_suffix(".kicad_pro"), copia.with_suffix(".kicad_pro"))
+        board = pcbnew.LoadBoard(str(copia))
+        try:
+            pro = json.loads(origen.with_suffix(".kicad_pro").read_text(encoding="utf-8"))
+            sep_clases = {c["name"]: float(c["clearance"]) for c in pro["net_settings"]["classes"]}
+        except (OSError, ValueError, KeyError) as e:
+            raise Fallo(f"clases de red del .kicad_pro: {e}")
+        res = medir_pasillos(board, pcbnew, cortes, sep_clases, args.paso)
+    faltan = [r for r in res if r["saldo"] < 0]
+    lineas = [f"pasillos: carriles de pista nueva (ancho w, paso w + s) con la separación de cada vecino (clase y "
+              f".kicad_dru) · {len(res)} cortes · les faltan carriles a {len(faltan)}"]
+    for r in sorted(res, key=lambda r: r["saldo"] >= 0):     # primero los que no llegan
+        lineas.append(f"{'OK   ' if r['saldo'] >= 0 else 'FALTA'} {r['nombre']:<10} {r['capa']} {r['L']:5.2f} mm · "
+                      f"carriles {r['carriles']:2d} · demanda {len(r['demanda']):2d} · saldo {r['saldo']:+d}")
+    det = list(lineas) + [""]
+    for r in res:
+        det.append(f"{r['nombre']} ({r['capa']}, w {r['w']:g}, s {r['s']:g}): demanda {', '.join(r['demanda']) or '—'}")
+        for t in r["tramos"]:
+            det.append(f"  libre {t['desde']:6.2f}–{t['hasta']:6.2f} mm · {t['carriles']} carriles · entre {t['entre']}")
+    if args.json_salida:
+        Path(args.json_salida).write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    if args.detalle:
+        Path(args.detalle).write_text("\n".join(det) + "\n", encoding="utf-8")
+    emitir(lineas, pista=f"{args.detalle} (todo)" if args.detalle else "--detalle ARCHIVO")
+    return 1 if faltan else 0
+
+
 def _extremos(t):
     """Extremos (nm) de una pista o arco con la dirección de salida hacia el interior del tramo (unitaria)."""
     a, b = t.GetStart(), t.GetEnd()
@@ -593,9 +772,17 @@ def main():
     n.add_argument("proyecto")
     n.add_argument("--maximo", type=float, default=90.0, help="ángulo interior que cuenta como esquina (°; 90)")
     n.add_argument("--detalle", help="archivo con todas las esquinas y uniones")
+    q = sub.add_parser("pasillos", help="carriles libres de cada corte frente a su demanda")
+    q.add_argument("proyecto")
+    q.add_argument("json", help="JSON con «cortes»: [{nombre, capa F/B, p: [[x0, y0], [x1, y1]], demanda: [redes], "
+                                "ancho, sep, ignorar: [redes]}]")
+    q.add_argument("--solo", help="cortes separados por comas")
+    q.add_argument("--paso", type=float, default=0.01, help="paso de muestreo del corte (mm; 0,01)")
+    q.add_argument("--json-salida", help="resultado en JSON (tramos libres y qué los limita)")
+    q.add_argument("--detalle", help="archivo con los tramos libres de cada corte y sus vecinos")
     args = ap.parse_args()
     return {"aplicar": cmd_aplicar, "cobre": cmd_cobre, "margen": cmd_margen,
-            "angulos": cmd_angulos}[args.orden](args)
+            "angulos": cmd_angulos, "pasillos": cmd_pasillos}[args.orden](args)
 
 
 if __name__ == "__main__":
