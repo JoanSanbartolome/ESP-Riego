@@ -1,6 +1,6 @@
 # Especificaciones de la PCB v2
 
-**Estado:** borrador v0.11 (2026-12-02). Los cambios respecto a la v0.1 están en [DEC-0002](../gestion/decisiones/DEC-0002-objetivo-v2-revisado.md), [DEC-0003](../gestion/decisiones/DEC-0003-salidas-high-side-y-limitador.md), [DEC-0004](../gestion/decisiones/DEC-0004-fuente-led-y-carga-maxima.md), [DEC-0008](../gestion/decisiones/DEC-0008-led-rojo-rueda-libre-y-separacion-salidas.md), [DEC-0011](../gestion/decisiones/DEC-0011-sin-pulsos-pulsadores-conector-y-valvulas.md), [DEC-0012](../gestion/decisiones/DEC-0012-expansion-i2c.md), [DEC-0014](../gestion/decisiones/DEC-0014-salidas-con-limites-nominales.md), [DEC-0015](../gestion/decisiones/DEC-0015-esquema-legible.md), [DEC-0016](../gestion/decisiones/DEC-0016-criterios-de-colocacion.md), [DEC-0019](../gestion/decisiones/DEC-0019-desglose-fase-4-caja-y-cobre.md), [DEC-0023](../gestion/decisiones/DEC-0023-v3-cinco-salidas.md) y en el [historial](#10-historial).
+**Estado:** borrador v0.12 (2026-12-08). Los cambios respecto a la v0.1 están en [DEC-0002](../gestion/decisiones/DEC-0002-objetivo-v2-revisado.md), [DEC-0003](../gestion/decisiones/DEC-0003-salidas-high-side-y-limitador.md), [DEC-0004](../gestion/decisiones/DEC-0004-fuente-led-y-carga-maxima.md), [DEC-0008](../gestion/decisiones/DEC-0008-led-rojo-rueda-libre-y-separacion-salidas.md), [DEC-0011](../gestion/decisiones/DEC-0011-sin-pulsos-pulsadores-conector-y-valvulas.md), [DEC-0012](../gestion/decisiones/DEC-0012-expansion-i2c.md), [DEC-0014](../gestion/decisiones/DEC-0014-salidas-con-limites-nominales.md), [DEC-0015](../gestion/decisiones/DEC-0015-esquema-legible.md), [DEC-0016](../gestion/decisiones/DEC-0016-criterios-de-colocacion.md), [DEC-0019](../gestion/decisiones/DEC-0019-desglose-fase-4-caja-y-cobre.md), [DEC-0023](../gestion/decisiones/DEC-0023-v3-cinco-salidas.md), [DEC-0038](../gestion/decisiones/DEC-0038-placa-de-4-capas-y-par-usb.md) y en el [historial](#10-historial).
 
 Decisiones de partida:
 
@@ -132,7 +132,7 @@ Prioridad: **M** debe · **S** debería · **C** podría.
 
 | ID | P | Requisito |
 |---|---|---|
-| FAB-01 | M | 2 capas, FR-4 de 1,6 mm, cobre de 1 oz (2 oz a evaluar en el layout con `Power_In` a 5 A y las salidas según REL-05; D6), acabado HASL sin plomo o ENIG. |
+| FAB-01 | M | 4 capas con la pila estándar de JLCPCB (JLC04161H-7628, FR-4 de 1,6 mm), con plano de GND continuo en la capa 2 (DEC-0038), cobre exterior de 1 oz e interior de 0,5 oz (2 oz exterior a evaluar en el layout con `Power_In` a 5 A y las salidas según REL-05; D6), acabado HASL sin plomo o ENIG. |
 | FAB-02 | M | Reglas compatibles con JLCPCB estándar y con margen: pista y separación ≥ 0,2 mm, vía 0,3 / 0,6 mm, cobre a borde ≥ 0,5 mm. |
 | FAB-03 | M | Clases de red `Default` (0,25 mm), `Power` (≥ 0,6 mm), `Power_In` (entrada, protecciones, limitador común y bus de las salidas hasta cada *high-side*, 5,1 A según ALI-12) y `Salidas` (de cada *high-side* a su borne, ancho según REL-05, separación ≥ 1 mm; ≥ 0,6 mm cuando uno de los objetos es un pad de un *high-side*, de su R_OL o de su C_OUT, o está dentro de su patio, DEC-0008). Los retornos GND de los bornes de salida llegan al plano por un camino dimensionado para la corriente máxima del limitador (4,9 A, ALI-13). |
 | FAB-04 | M | Plano de GND continuo en ambas caras con cosido de vías; sin cortes bajo el buck ni bajo las señales analógicas. |
@@ -316,3 +316,4 @@ En la v0.11 (SPEC-0043, DEC-0023), la placa v3.0:
 | v0.9 | 2026-11-24 | §7: D5 aplazada hasta terminar la PCB y D6 en 1 oz provisional hasta el diseño térmico del rutado. Ningún requisito cambia | SPEC-0039 · DEC-0019 |
 | v0.10 | 2026-11-30 | FAB-08 y «Tamaño» (§2): placa de 100 × 100 mm como máximo, en lugar de ≈ 100 × 70 mm | SPEC-0040 · DEC-0016, DEC-0019 |
 | v0.11 | 2026-12-02 | Placa v3.0 con 5 salidas y 5 pulsadores (se quita el canal 6): §1–§3, REL-01, REL-05, REL-06, REL-09, EXP-03, FAB-07, ALI-12, §6 y D1 y D4 | SPEC-0043 · DEC-0023 |
+| v0.12 | 2026-12-08 | FAB-01: 4 capas (pila estándar de JLCPCB) con plano de GND interno, en lugar de 2 | SPEC-0048 · DEC-0038 |

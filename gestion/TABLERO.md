@@ -96,12 +96,13 @@ Specs por estado: propuesta 0 · abierta 2 · cerrada 43 · descartada 4.
 | [SPEC-0045](specs/SPEC-0045-bom-coste-y-stock-de-la.md) | 3 | 438 292 | 160 | 21 |
 | [SPEC-0046](specs/SPEC-0046-rutado-de-potencia-y-salidas.md) | 7 | 1 218 263 | 513 | 216 |
 | [SPEC-0047](specs/SPEC-0047-rutado-de-senales-analogica-y-planos.md) | 8 | 1 746 212 | 643 | 354 |
+| [SPEC-0048](specs/SPEC-0048-diagnostico-del-rutado-de-senales.md) | 1 | 81 882 | 119 | 37 |
 
 ## Coste por agente
 
 | Agente | Arranques | Tokens | Acciones | Min |
 |---|---|---|---|---|
-| ing-diseno | 52 | 11 653 461 | 4 026 | 1 542 |
+| ing-diseno | 53 | 11 735 343 | 4 145 | 1 579 |
 | ing-validacion | 38 | 5 400 966 | 1 465 | 336 |
 | jr-conformidad | 11 | 1 071 391 | 380 | 55 |
 
@@ -141,10 +142,12 @@ Specs por estado: propuesta 0 · abierta 2 · cerrada 43 · descartada 4.
 | [DEC-0030](decisiones/DEC-0030-b-cu-bajo-analogicas-y-pistas-largas.md) | Puentes de B.Cu bajo las analógicas y pistas largas de B.Cu | aceptada | usuario | 2026-12-04 |
 | [DEC-0031](decisiones/DEC-0031-filtros-en-su-origen-y-puentes-de-in4-in5.md) | Filtros de las analógicas en su origen y puentes de IN4/IN5 de 3,5 mm | modificada | usuario | 2026-12-04 |
 | [DEC-0032](decisiones/DEC-0032-puentes-de-in2-in5-y-ramales-de-is1-is2.md) | Puentes de IN2–IN5 de 3,6 mm y ramales de IS1/IS2 sobre BUS_24V | aceptada | usuario | 2026-12-07 |
-| [DEC-0033](decisiones/DEC-0033-pistas-a-45-grados.md) | Pistas con esquinas a 45°, sin ángulos de 90° ni agudos | aceptada | usuario | 2026-12-07 |
+| [DEC-0033](decisiones/DEC-0033-pistas-a-45-grados.md) | Pistas con esquinas a 45°, sin ángulos de 90° ni agudos | modificada | usuario | 2026-12-07 |
 | [DEC-0034](decisiones/DEC-0034-abanico-de-j2-cruces-del-buck-y-r2-c4.md) | Abanico de J2, VBUS bajo el par, puentes de FB/EN del buck e intercambio de R2 y C4 | aceptada | usuario | 2026-12-07 |
 | [DEC-0035](decisiones/DEC-0035-puentes-de-vbus-sobre-u4-y-de-en-buck-a-r9.md) | Puentes de VBUS sobre el cobre de U4 y de EN_BUCK hasta R9 | aceptada | usuario | 2026-12-07 |
 | [DEC-0036](decisiones/DEC-0036-cruce-de-d-so-puente-c5-y-salida-de-lim.md) | Cruce de VBUS bajo D-SO, puente C5 de 3,7 mm y salida de LIM_EN y LIM_FLT | aceptada | usuario | 2026-12-07 |
+| [DEC-0037](decisiones/DEC-0037-convencion-y-guia-de-rutado.md) | Convención de forma del rutado, guía de criterio, generador de pistas y corrección de lo rutado | aceptada | usuario | 2026-12-07 |
+| [DEC-0038](decisiones/DEC-0038-placa-de-4-capas-y-par-usb.md) | Placa de 4 capas con plano de GND interno, y par USB a 90 Ω | aceptada | usuario | 2026-12-08 |
 
 ## Informes de validación
 
