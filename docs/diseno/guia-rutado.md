@@ -1,6 +1,6 @@
 # Guía de rutado
 
-Versión 1 · 2026-12-07 · coordinador · DEC-0037. Fuente a la que se remite toda decisión de rutado que no fija una regla de `gestion/decisiones/VIGENTES.md`. Tiene dos partes:
+Versión 1.1 · 2026-12-08 · ing-diseno (SPEC-0048, paso 2) · DEC-0037 y DEC-0038 (placa de 4 capas, JLC04161H-7628; L2 = In1.Cu, plano de GND). La v1.1 cambia §1 (notas), §3.1, §3.2, §3.4, §3.5, §3b y §4. Fuente a la que se remite toda decisión de rutado que no fija una regla de `gestion/decisiones/VIGENTES.md`. Tiene dos partes:
 
 - **Forma (§1):** reglas fijas, que comprueba `rutado.py estilo`.
 - **Criterio (§2–§5):** cómo decidir, con su fuente. Quien lo aplica cita la sección en el parte («guía §3.2»), con el cálculo si lo hay.
@@ -25,6 +25,15 @@ W es el ancho de la pista. Todo vale en todas las capas, también en la potencia
 | F10 | Una rama se une a otra pista a 90° o a 45°, nunca en ángulo agudo. | Ídem F2 |
 
 Las pistas no se escriben vértice a vértice. El generador de `rutado.py` las dibuja a partir de los pads y los puntos de paso (DEC-0037).
+
+**Cómo las mide `rutado.py estilo`** (v1.1):
+
+- **F3:** Lmin = máx(1,5·W; 0,5 mm). Cuenta todo tramo entre dos giros, también los chaflanes.
+- **F4:** un diente es un tramo único a 45° más corto que Lmin entre dos rectos paralelos. Un escalón es un cambio de carril de ≤ 1 mm hecho con varios tramos o con un giro de 90°.
+- **F5:** un vértice dentro de un pad que no sea su centro, una salida fuera de los ejes del pad, una cuña de < 90° con el pad, o un eje de pista que cruza un pad de su red sin pasar por su centro y su eje.
+- **F7:** también vale un vértice con el mismo resto de rejilla que el centro de un pad de su red y capa. Así se entra en recto a un pad cuyo centro no cae en la rejilla.
+- **F8 en diagonal:** un par a paso p va a p·√2 redondeado a la rejilla y dividido por √2. Con 0,5 mm queda en 0,5127, para que los vértices caigan en la rejilla.
+- **Excepción propuesta** (pendiente de decisión): la vuelta de 180° de D+ entre A6 y B6 de J2. Los carriles están a 1,0 mm y unos chaflanes de 0,5 piden 1,207 mm, así que se queda en dos chaflanes de 0,354 (`rutado-diagnostico.md` §7.4).
 
 ## 2. ¿Es una línea de transmisión? Criticidad de una red digital
 
@@ -57,16 +66,19 @@ Las analógicas (IS1–IS5, VIN_SENSE, LIM_IMON) no se clasifican con Lc. Las ri
 ### 3.1 Camino de retorno [L pp. 38–40]
 
 - Por encima de unos pocos kHz, la corriente de retorno va por el plano justo bajo la pista, con densidad J(x) ∝ 1 / (1 + (x/H)²) [L fig. 2.5]. La fracción que queda a menos de ±a del eje es (2/π)·atan(a/H).
-- En esta placa (2 capas de 1,6 mm), H ≈ 1,5 mm:
-  - el 50 % del retorno va a menos de ±1,5 mm del eje;
-  - el 80 %, a menos de ±4,5 mm;
-  - el 94 %, a menos de ±15 mm.
+- **En 4 capas** (DEC-0038), F.Cu tiene su referencia en L2 (In1.Cu, GND), a H ≈ 0,21 mm (prepreg 7628 de 0,2104 mm; pila JLC04161H-7628 de JLCPCB):
+  - el 50 % del retorno va a menos de ± 0,21 mm del eje;
+  - el 80 %, a menos de ± 0,65 mm;
+  - el 94 %, a menos de ± 2,2 mm.
 - **Consecuencia:**
-  - un corte en el GND de B.Cu a menos de ≈ H de una pista crítica, y paralelo a ella, le quita la mitad del retorno;
-  - un relleno de GND en F.Cu a menos de H de la pista, cosido a B.Cu, le da un retorno más cercano que el propio plano (guía coplanar). De ahí el «rodeada de GND» de Espressif para USB y UART.
-- Con H ≈ 1,5 mm, una microstrip de 0,25 mm tiene Z0 ≈ 135 Ω (Hammerstad, orientativo; el libro avisa de que muchas calculadoras fallan [L p. 52]). Para 50 Ω harían falta ≈ 2,9 mm: en esta placa la impedancia no se controla con el ancho.
+  - el retorno va bajo la propia pista. Lo que importa es que L2 sea continuo bajo todo el recorrido (§3.2). Un relleno de GND en F.Cu ya no hace falta para el retorno, aunque sigue apantallando (§3.5);
+  - lo que se rute en B.Cu tiene su referencia más cercana en L3 o en el GND de B.Cu. Su uso lo fija el plan de 4 capas (SPEC-0048, paso 3).
+- **Impedancia** con H 0,21 mm (Hammerstad-Jensen, εr 4,4, 1 oz; orientativo [L p. 52]): una microstrip de 0,20 mm da ≈ 67 Ω; de 0,25 mm, ≈ 61 Ω; de 0,30 mm, ≈ 56 Ω. La impedancia ya se controla con el ancho (par USB: §3b).
+- **En 2 capas** (v1, como referencia): H ≈ 1,5 mm, con el 50 % del retorno a ± 1,5 mm y Z0 ≈ 135 Ω para 0,25 mm.
 
 ### 3.2 Cortes del plano y puentes de B.Cu bajo una red
+
+**En 4 capas, L2 no se corta** (DEC-0038: sin pistas ni cortes, salvo la zona libre de la antena). Una red que cruza otra cambia de capa (§4) y no abre ningún hueco en L2; solo pierde el plano lo que pase sobre la zona de la antena. Lo que sigue vale para los planos de GND de L3 y B.Cu que fije el plan de 4 capas, y para la v1 en 2 capas.
 
 Por orden de preferencia:
 
@@ -92,11 +104,14 @@ Por orden de preferencia:
 - Cada vía es una discontinuidad (TI §3.6).
 - En una red crítica, una vía de GND junto a cada vía de señal, para que el retorno cambie de capa con ella (Espressif USB: un par de vías de GND en cada transición).
 - En un par, las dos pistas llevan el mismo número de vías, y simétricas (TI §3.9).
+- **En 4 capas** (v1.1):
+  - una vía de F.Cu a In2 o B.Cu pasa por L2 con un antipad, del diámetro de la vía + 2 × 0,2. Si hay muchas juntas, sus antipads parten L2: un racimo de vías bajo una pieza (por ejemplo, BUS_24V bajo los BTT) se revisa en la vista de In1.Cu;
+  - una señal que pasa de F.Cu (referencia L2) a B.Cu (referencia L3 o GND de B.Cu) cambia de plano de retorno. La vía de GND junto a ella une los dos planos.
 
 ### 3.5 Ancho, separación y diafonía
 
 - **Ancho constante** (F9).
-- **Diafonía:** depende de la separación frente a H (Intel AN 958 pide S ≥ 3H, inalcanzable con H ≈ 1,5 mm). En 2 capas, lo que separa es un GND de F.Cu cosido entre la red crítica y la agresora, más que la distancia.
+- **Diafonía:** depende de la separación frente a H. Intel AN 958 pide S ≥ 3H, que en 4 capas, con H ≈ 0,21 mm, son **S ≥ 0,63 mm** de eje a eje entre una red crítica y una agresora: es alcanzable. En 2 capas (H ≈ 1,5 mm) no lo era, y separaba un GND de F.Cu cosido.
 - **Agresoras:** el nodo SW del buck, las salidas conmutadas y los relojes. No se ruta una red crítica junto a ellas ni bajo el buck (TI §3.2).
 
 ### 3.6 Terminación
@@ -112,22 +127,31 @@ Por orden de preferencia:
 - **Igualación de longitud:**
   - se hace en el extremo donde nace la diferencia (en J2, donde se cruzan D+ y D−), con una serpentina pequeña de varias ondas (TI §2.3, fig. 2-5);
   - nunca con un desvío grande a mitad del recorrido;
-  - separación entre ondas ≥ 3·W (Cadence).
+  - separación entre ondas ≥ 3·W (Cadence);
+  - se cumple en las **dos orientaciones** del USB-C (A6/A7 y B6/B7). Las dos difieren en dP − dM = (L_A6 − L_B6) − (L_A7 − L_B7), así que lo que se añada tiene que caer en una ventana de ancho 2 − |dP − dM|. En J2, la ventana es de 0,19 mm y cabe una sola onda (`rutado-diagnostico.md` §7.4);
+  - las ondas cumplen F3: una onda achaflanada (patas ≥ Lmin y chaflán k ≥ Lmin/√2) añade 2h − 4k(2 − √2); una trapecial, 2h(√2 − 1). Se pone en un tramo no acoplado, si lo hay (entre J2 y U6).
 - Las piezas en el par (R20, R21, U6) se colocan simétricas (TI §3.10, fig. 3-8).
-- **Impedancia:** 90 Ω ± 10 % (Espressif), si es viable. En esta placa no lo es (§3.1) y no hace falta (§2). Mandan la simetría, la igualación de ± 1 mm (`restricciones.csv`) y el GND alrededor.
+- **Impedancia:** 90 Ω ± 10 % diferenciales (Espressif, DEC-0038). En F.Cu sobre L2, con W 0,30 y S 0,20 mm (paso 0,5), da:
+  - 91,1 Ω por diferencias finitas 2D, con máscara y trapecio;
+  - 89,9 Ω por Hammerstad-Jensen y Wheeler (Wadell §3.5) con el acoplamiento de IPC-2141A, Zdiff = 2·Z0·(1 − 0,48·e^(−0,96·S/H)).
+
+  Las cifras y el método están en `rutado-diagnostico.md` §7.3. La calculadora de JLCPCB está pendiente. El ancho y la separación son constantes en todo el par; en diagonal, el paso es de 0,5127 mm (§1).
+- **Sin vías ni cortes de L2 bajo el par,** y ≥ 0,5 mm a las demás redes (regla USB del `.kicad_dru`).
+- Que el par sea corto frente a Lc (§2) sigue siendo cierto. La impedancia se controla porque en 4 capas es gratis y lo pide Espressif.
 
 ## 4. Cruces: cómo decidir
 
 1. **Antes de cruzar:** intercambiar pines (DEC-0029) o piezas (DEC-0026), o cambiar el orden de la cadena, para que no haya cruce.
 2. **Bajo el cuerpo de una pieza** (R20, R21, U6: DEC-0028).
-3. **Si hay que cruzar con un puente de B.Cu, salta la red menos sensible:**
+3. **En 4 capas** (v1.1), se cruza cambiando de capa a L3 o a B.Cu, según el plan de 4 capas, sin tocar L2. Un cruce cuesta dos vías con sus antipads (§3.4). Para la red que cruza, el retorno cambia de plano. Las reglas 4–6 de abajo son las de 2 capas: valen hasta que el plan las sustituya.
+4. **Si hay que cruzar con un puente de B.Cu, salta la red menos sensible:**
    - la de flancos más lentos, o la más corta frente a su Lc;
    - nunca una analógica en su recorrido, ni la red crítica si la otra no lo es.
-4. **Coste de cada opción:**
+5. **Coste de cada opción:**
    - el retorno de la red que pasa por encima (§3.2);
    - el cobre de disipación (`rutado.py cobre`);
    - las vías dentro de la banda de margen de las analógicas (`rutado.py margen`).
-5. **Los límites de longitud de puente de VIGENTES** (filas FAB-04) siguen vigentes hasta que el usuario los cambie. Si un caso los supera, el parte da el cálculo del §3.2 y propone el cambio.
+6. **Los límites de longitud de puente de VIGENTES** (filas FAB-04) siguen vigentes hasta que el usuario los cambie. Si un caso los supera, el parte da el cálculo del §3.2 y propone el cambio.
 
 ## 5. Comprobación
 
@@ -141,6 +165,8 @@ Por orden de preferencia:
 - Texas Instruments, [SPRAAR7J, *High-Speed Interface Layout Guidelines*](https://www.ti.com/lit/pdf/spraar7) (rev. 2023): §2.3 igualación, §2.4 planos y cortes, §3.1–§3.11 pares diferenciales y giros.
 - Espressif, [*ESP32-S3 Hardware Design Guidelines*, PCB layout design](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/): USB, UART, cristal y RF.
 - Intel, [AN 958, *Board Design Guidelines*](https://www.intel.com/content/www/us/en/docs/programmable/683073/current/single-ended-trace-routing.html): diafonía (S ≥ 3H).
+- JLCPCB, *Impedance calculator* y *PCB capabilities*: pila JLC04161H-7628 (prepreg 7628 de 0,2104 mm y εr 4,4; núcleo de 1,065 mm; máscara de εr 3,8).
+- B. C. Wadell, *Transmission Line Design Handbook*, Artech House, 1991, §3.5 (microstrip, Hammerstad-Jensen y corrección de espesor). IPC-2141A, *Design Guide for High-Speed Controlled Impedance Circuit Boards* (microstrip acoplada).
 - Cadence, [*Differential pair length matching guidelines*](https://resources.pcb.cadence.com/blog/2025-differential-pair-length-matching-guidelines): serpentinas.
 - Altium, [*PCB routing angle myths: 45° vs 90°*](https://resources.altium.com/p/pcb-routing-angle-myths-45-degree-angle-versus-90-degree-angle): a estas velocidades el ángulo no cambia las emisiones medidas; la forma es convención y fabricación.
 - TI, [CC3135, *layout*](https://ti.com/document-viewer/CC3135/datasheet/GUID-ABAF0510-ACDF-4320-A568-0D510C84F976): R serie de 27–36 Ω junto al *driver*.

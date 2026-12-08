@@ -1,6 +1,6 @@
 # Diagnóstico del rutado de señales (SPEC-0048)
 
-Versión 0.1 · 2026-12-08 · ing-diseno · paso 1 (diagnóstico). Placa: `hardware/v2` en el estado de 1bf0ab1 (SPEC-0047, paso 3 a medias: 174 conexiones sin rutar, 126 de señal y 48 de GND). Imagen: `rutado-diagnostico.png`. Cortes: `rutado/diagnostico-cortes.json`, medidos con `rutado.py pasillos`. §Forma (paso 2) y §Soluciones (paso 3) se añaden después.
+Versión 0.2 · 2026-12-08 · ing-diseno · pasos 1 (diagnóstico) y 2 (forma). Placa: `hardware/v2` en el estado de 1bf0ab1 (SPEC-0047, paso 3 a medias: 174 conexiones sin rutar, 126 de señal y 48 de GND). Imagen: `rutado-diagnostico.png`. Cortes: `rutado/diagnostico-cortes.json`, medidos con `rutado.py pasillos`. §7 Forma (paso 2, v0.2: inventario de forma, pila de 4 capas, impedancia y muestra; imagen `rutado-estilo.png`). §Soluciones (paso 3) se añade después.
 
 ## 0. Resumen
 
@@ -148,3 +148,144 @@ Copia: `hardware/v2` (1bf0ab1) con `libraries` al lado, en la carpeta temporal. 
 1. `python herramientas/kicad/rutado.py pasillos hardware/v2 docs/diseno/rutado/diagnostico-cortes.json --detalle pasillos.txt` (≈ 7 s): 53 cortes, 9 con saldo negativo (T1a–T1c, T2a, T2b, C03, C04, P02, VS4e). VC4 y W01 llegan por sitio, pero no por regla (§2). No modifica el proyecto.
 2. Freerouting: §5. Los DSN, SES, `coste.rules` y DRC quedan en la carpeta temporal de la sesión (`s48_fr/`); no se versionan.
 3. Imagen: fondo `vista.py placa hardware/v2 --capas F.Cu,Edge.Cuts --zona 99,59,201,161 --ancho 2040`, con las analógicas, el par, los cortes (color por saldo) y C1–C11 dibujados encima con PIL.
+
+## 7. Forma (paso 2)
+
+Versión 0.2 · 2026-12-08. Herramientas nuevas de `rutado.py` (README de `herramientas/kicad`): `estilo` (F1–F7 y F10 de la guía §1), `generar` (pistas a partir de pads y puntos de paso), `longitud` (caminos pad a pad), `capas4` (copia a 4 capas) y `margen --plano`. Muestra: `rutado/muestra-estilo.gen.json` (descripción) → `rutado/muestra-estilo.json` (para `aplicar`). Imagen: `rutado-estilo.png` (antes y después; en azul, las redes de la muestra).
+
+### 7.1 Inventario de `hardware/v2`
+
+`rutado.py estilo` con `--origen rutado/paso3*.json`, sobre una copia idéntica a `hardware/v2` (b935180): **301 fallos en 33 redes y capas**. Origen 0047: tramos que escribieron los `paso3*.json` de SPEC-0047 (155). Origen 0046: el resto, es decir, la potencia y el GND de SPEC-0046 y lo anterior (146).
+
+| Origen | Red | Capa | F1 | F2 | F3 | F4 | F5 | F6 | F7 | F10 | Total |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0046 | GND | F | 12 | 3 |  |  | 41 | 25 |  |  | 81 |
+| 0046 | OUT | F |  | 3 |  |  | 6 |  | 9 |  | 18 |
+| 0046 | VIN_PROT | F | 3 | 5 |  |  | 7 |  |  |  | 15 |
+| 0046 | BUS_24V | F | 2 |  |  |  | 10 | 1 |  |  | 13 |
+| 0046 | VIN_F | F |  |  |  |  |  | 5 |  |  | 5 |
+| 0046 | +5V_BUCK | F | 1 | 3 |  |  |  |  |  |  | 4 |
+| 0046 | Q1_G | F |  | 2 |  |  | 1 |  |  |  | 3 |
+| 0046 | +3V3 | F |  |  |  |  |  | 2 |  |  | 2 |
+| 0046 | +5V | F |  |  |  |  | 2 |  |  |  | 2 |
+| 0046 | U2_BOOT | F |  |  |  |  | 2 |  |  |  | 2 |
+| 0046 | LIM_IMON | F |  |  |  |  |  | 1 |  |  | 1 |
+| 0047 | GND | F | 3 |  |  |  | 14 |  |  |  | 17 |
+| 0047 | USB_DM_C | F |  |  | 9 | 1 | 1 |  | 4 |  | 15 |
+| 0047 | USB_DP_C | F |  |  | 6 | 1 |  |  | 4 |  | 11 |
+| 0047 | IS2 | F |  |  | 2 | 1 | 4 |  | 3 |  | 10 |
+| 0047 | VIN_SENSE | F |  |  | 3 |  | 6 |  | 1 |  | 10 |
+| 0047 | EN_BUCK | F | 1 |  | 3 |  | 3 |  | 2 |  | 9 |
+| 0047 | IS4 | F |  |  | 4 |  | 4 |  |  |  | 8 |
+| 0047 | IS5 | F |  |  | 4 |  | 4 |  |  |  | 8 |
+| 0047 | IS1 | F |  |  | 1 |  | 3 |  | 3 |  | 7 |
+| 0047 | IS3 | F |  |  | 1 |  | 1 |  | 5 |  | 7 |
+| 0047 | EN | F |  |  | 1 |  | 4 |  | 1 |  | 6 |
+| 0047 | USB_DM | F |  |  | 1 |  | 2 |  | 3 |  | 6 |
+| 0047 | LIM_IMON | F |  |  | 3 |  | 2 |  |  |  | 5 |
+| 0047 | +3V3 | F |  |  | 2 | 1 | 1 |  |  |  | 4 |
+| 0047 | +5V | F |  |  | 1 |  | 3 |  |  |  | 4 |
+| 0047 | U2_FB | F |  |  | 1 |  | 3 |  |  |  | 4 |
+| 0047 | U3_PR1 | F |  |  | 1 | 1 | 1 |  | 1 |  | 4 |
+| 0047 | +5V_BUCK | F |  |  |  |  | 1 |  | 2 |  | 3 |
+| 0047 | LIM_EN | F |  |  | 1 | 1 | 1 |  |  |  | 3 |
+| 0047 | VBUS | F |  |  | 2 |  | 1 |  |  |  | 3 |
+| 0047 | BOOT | F |  |  |  |  | 2 |  |  |  | 2 |
+| 0047 | U2_VCC | F | 1 | 1 |  |  |  |  |  |  | 2 |
+| 0047 | USB_DP | F |  |  | 1 |  | 1 |  |  |  | 2 |
+| 0047 | LIM_IMON | B | 1 |  |  |  |  |  |  |  | 1 |
+| 0047 | U1_DVDT | F |  |  |  |  | 1 |  |  |  | 1 |
+| 0047 | U1_ILIM | F |  |  |  |  | 1 |  |  |  | 1 |
+| 0047 | U1_IMON | F |  |  |  |  | 1 |  |  |  | 1 |
+| 0047 | VIN_PROT | F |  |  |  |  | 1 |  |  |  | 1 |
+| **0046** | **total** | | 18 | 16 | 0 | 0 | 69 | 34 | 9 | 0 | **146** |
+| **0047** | **total** | | 6 | 1 | 47 | 6 | 66 | 0 | 29 | 0 | **155** |
+
+- **SPEC-0046:** mandan F5 (69: pistas anchas que acaban dentro de pads grandes, fuera del centro) y F6 (34: vías de cosido dentro de un pad o a menos de 0,2 mm, sobre todo de GND, VIN_F y +3V3). Los F1 y F2 (34) son tramos a ángulo libre y giros de 90° en GND, VIN_PROT, BUS_24V y +5V_BUCK. No hay F3 ni F4: los tramos de potencia son largos.
+- **SPEC-0047:** F3 (47), F4 (6) y F7 (29) son los chaflanes cortos, los dientes y los vértices fuera de rejilla que describe DEC-0037. F5 (66): entradas por el lado del pad o con el vértice dentro.
+- **F10:** ninguno. **B.Cu:** 1 (LIM_IMON, F1).
+- Lista completa: `rutado.py estilo hardware/v2 --origen … --detalle <archivo>` (7 s).
+
+### 7.2 Copia de 4 capas
+
+`rutado.py capas4 <copia> --gnd GND`:
+
+- **Pila JLC04161H-7628** (JLCPCB, *Impedance calculator* y *PCB capabilities*):
+
+| Capa | Material | Espesor (mm) | εr |
+|---|---|---:|---:|
+| F.Cu | cobre 1 oz | 0,035 | — |
+| — | prepreg 7628 | 0,2104 | 4,4 |
+| In1.Cu (L2) | cobre 0,5 oz | 0,0152 | — |
+| — | núcleo | 1,065 | 4,6 |
+| In2.Cu (L3) | cobre 0,5 oz | 0,0152 | — |
+| — | prepreg 7628 | 0,2104 | 4,4 |
+| B.Cu | cobre 1 oz | 0,035 | — |
+
+  Máscara: εr 3,8; 0,0152 mm sobre el cobre y 0,0305 entre pistas. Total ≈ 1,59 mm.
+- **Zona «L2 GND»** en In1.Cu, sobre todo el contorno, con alivio térmico de 0,3/0,5 mm: 8575 mm² rellenos.
+- Las áreas de regla de F y B (de la placa y de las huellas: antena, isla del SHT40) pasan también a In1 e In2. Si no, el DRC da `lib_footprint_mismatch` en U5.
+- **DRC de la copia** igual al de 2 capas: 0 errores, 1 aviso (`via_dangling` de VBUS en 124,075; 118,2, que ya estaba), 174 sin conectar y paridad 0.
+- **Pendiente:** el área de la isla del SHT40 corta también L2. DEC-0038 pide L2 sin cortes salvo la antena (§7.5).
+
+### 7.3 Impedancia del par USB (F.Cu sobre L2)
+
+| W / S (mm) | A: FD sin máscara | A: FD con máscara y trapecio | B: fórmulas |
+|---|---:|---:|---:|
+| 0,30 / 0,20 (**elegido**) | 95,7 | **91,1** | **89,9** |
+| 0,35 / 0,20 | 89,1 | 85,0 | 82,9 |
+| 0,30 / 0,25 | 99,4 | 95,0 | 94,3 |
+
+Zdiff en Ω; objetivo 90 Ω ± 10 % (81–99; Espressif, DEC-0038).
+
+- **Método A** (propio, numérico). Laplace 2D cuasi-TEM por diferencias finitas, malla de 3,5 µm. Medio dominio con simetría impar (V = 0 en el eje del par), caja de 1,6 × 1,4 mm con Neumann arriba y a los lados. C = ∫ε|∇V|² con y sin dieléctrico, Z = 1 / (c·√(C·C_aire)) y Zdiff = 2·Z_impar. Trapecio de grabado: cara superior W − 0,0178 mm (0,7 mil, supuesto). Contraste con la microstrip simple (sin máscara): 53,2 Ω frente a 51,4 Ω de Hammerstad-Jensen con W 0,35 mm, y 49,6 frente a 47,7 con W 0,40. Es decir, A da ≈ 3,6 % de más por discretización.
+- **Método B.** Hammerstad-Jensen con el ancho efectivo de Wheeler por espesor (Wadell, *Transmission Line Design Handbook*, 1991, §3.5.1) y el acoplamiento de IPC-2141A: Zdiff = 2·Z0·(1 − 0,48·e^(−0,96·S/H)). Con H 0,2104, T 0,035 y εr 4,4: Z0 = 55,7 Ω y Zdiff = 89,9 Ω.
+- **Elegido: 0,30 / 0,20 mm** (paso de 0,5). Cumple FAB-02 (0,2 / 0,2) y queda dentro de ± 10 % por los dos métodos (91,1 y 89,9). En diagonal, el paso es de 0,5127 mm, para que los vértices caigan en la rejilla: ⌈0,5·√2 / 0,025⌉·0,025 / √2.
+- **Calculadora de JLCPCB:** no se ha podido usar. Es una aplicación web sin API pública, y la consulta automática no está permitida. Comprobación pendiente (§7.5).
+
+### 7.4 Muestra: par USB e IS1 rehechos con `generar` sobre la copia de 4 capas
+
+| Comprobación | Resultado | Criterio |
+|---|---|---|
+| Ancho / separación | 0,30 / 0,20 en todo el par; ≥ 0,5 a las demás redes (regla USB del DRC) | DEC-0038 |
+| Δ (D+ − D−), orientación A (A6/A7) | +0,906 mm (38,376 / 37,470) | ± 1 mm |
+| Δ, orientación B (B6/B7) | −0,901 mm (35,379 / 36,280) | ± 1 mm |
+| Talón de D+ | A6 → B6: 2,997 (en la orientación B) | ≤ 3,5 |
+| Talones de D− | A7: 3,485 (orientación B); B7: 2,295 (orientación A) | ≤ 3,5 |
+| Vías / cortes de L2 bajo el par | 0 / 0 | DEC-0038 |
+| R20, R21, U6 | sin mover | spec |
+| DRC | igual que la copia sin muestra (0 errores, 1 aviso previo, 174 sin conectar, paridad 0) | sin errores nuevos |
+| `estilo` en USB_* e IS1 | 41 → 3 (F3, explicados abajo) | 0 |
+| `margen` de IS1 sobre L2 | mín. 0,77 mm, 0 mm por debajo de 0,75 (antes: 0,77 y 0) | no peor |
+
+- **Longitudes:** `rutado.py longitud`, de centro de pad a centro de pad, por el cobre (Dijkstra), de J2 a U5.13/14 pasando por R20/R21.
+- **Igualación.** La diferencia entre orientaciones es fija: dP − dM = (L_A6 − L_B6) − (L_A7 − L_B7) = 2,997 − 1,190 = 1,807 mm. Para cumplir ± 1 en las dos, lo que se añade a D− tiene que caer en [2,877; 3,070] mm.
+  - Con F3, una onda achaflanada (patas ≥ 0,5 y chaflán k = 0,375) añade 2h − 4k(2 − √2), con h ≥ 1,25. Dos ondas dan ≥ 3,24 y se salen de la ventana.
+  - Ondas trapeciales pequeñas, de 0,828·h cada una (6 de h 0,6), necesitan 14,7 mm de tramo recto junto a J2, y no los hay.
+  - Queda **una onda de h 1,925** en el tramo de D− entre J2 y U6, donde el par aún no va acoplado (D+ va por el otro lado de U6). Añade 2,971 mm.
+- **«Uniones cortas e iguales»** (DEC-0038, 4). La unión de D+ mide 3,0 mm y el camino A7–B7 de D−, 5,78. El orden de los pads de J2 es B7, A6, A7, B6, a paso 0,5. D+ solo puede unirse por detrás de los pads y D− tiene que ir por delante; con talones ≤ 3,5, dM no llega a dP. Lo que se cumple es el fin de la regla: ± 1 mm en las dos orientaciones, con 0,09 mm de holgura. Pendiente (§7.5).
+- **Los 3 F3.**
+  - Dos chaflanes de 0,354 en la vuelta de D+ por detrás de A6–B6. Una vuelta de 180° entre carriles separados 1,0 mm necesita ≥ 1,207 mm de desplazamiento para chaflanes de 0,5: es la geometría del conector.
+  - Un chaflán de 0,495 en USB_DM, junto a U5.13: R21 no está alineada con U5-13, y eso se resuelve en el paso 3, al alinear R20 y R21 (DEC-0038).
+- **IS1.** Misma cadena (U5.18 → R45.2 → R51.1 → C39.1), con 0,25 mm y los F5 y F7 corregidos.
+  - El bucle de 0,8 mm hacia el norte en C39.1 se debe a que C39.1 está 0,05 mm fuera del eje de R51.1 (y 87,225 frente a 87,175): en recto saldría un diente (F4). En el paso 3, mover C39 0,05 mm.
+  - Sobre el GND de B.Cu (la referencia en 2 capas), el tramo por debajo de 0,75 pasa de 9,46 a 10,71 mm, porque la pista es 1,2 mm más larga. En 4 capas la referencia es L2, donde no hay nada por debajo de 0,75.
+- **Lado de U5:** USB_DM y USB_DP (R20/R21 → U5) siguen a 0,2 mm, como redes aparte. Pasan a 0,30/0,20 cuando el paso 3 alinee R20/R21.
+
+### 7.5 Pendiente para el paso 3 o el usuario
+
+1. Comprobar 0,30/0,20 en la calculadora de JLCPCB: JLC04161H-7628, diferencial, L1 con referencia L2, objetivo 90 Ω y S 0,20. Se acepta si da W entre 0,28 y 0,32.
+2. DEC-0038, 4, «uniones iguales»: con el pinout de J2 no es posible si los talones son ≤ 3,5. Se propone sustituirlo por «± 1 mm en las dos orientaciones».
+3. F3 en el patio de J2: se propone una excepción para la vuelta de D+, con chaflanes de 0,354.
+4. Isla del SHT40 en L2 (§7.2): ¿corte, o L2 continuo?
+5. Mover C39 0,05 mm (IS1). Alinear R20/R21 con U5-13/14 y llevar USB_DM/DP a 0,30.
+6. CC1 (J2.A5): la salida al este queda tapada por el tronco de D−. Saldrá por detrás de los pads con una vía.
+7. El script del método A (numpy y scipy) no se versiona: `herramientas/kicad` solo admite la biblioteca estándar y `pcbnew`. Se añade si se admite la dependencia.
+
+### 7.6 Reproducción
+
+1. `rutado.py capas4 <copia>/v2 -o <copia>/v2/esp-riego.kicad_pcb` sobre una copia de `hardware/v2` con `libraries` al lado.
+2. `rutado.py generar <copia>/v2 docs/diseno/rutado/muestra-estilo.gen.json -o muestra.json --forzar`. `--forzar` deja pasar los 3 avisos F3 del §7.4; sin él, el código de salida es 1.
+3. `rutado.py aplicar <copia>/v2 muestra.json`. Después, el DRC con `kicad-cli` y `rutado.py estilo <copia>/v2 --redes USB_DP,USB_DM,USB_DP_C,USB_DM_C,IS1`.
+4. `rutado.py longitud <copia>/v2 --camino "A:D+=J2.A6>R20.1+R20.2>U5.14" --camino "A:D-=J2.A7>R21.1+R21.2>U5.13"`, y lo mismo con B6/B7.
+5. `rutado.py margen <copia>/v2 --redes IS1 --plano In1`.

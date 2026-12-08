@@ -115,3 +115,4 @@ Ligero. Se reproducen por muestreo 3 capacidades de pasillo y el recuento de Fre
 | 2026-12-07 | coordinador | El arranque del paso 1 de las 17:52 se paró sin entregar; nuevo encargo (cortado por el límite de la API y reanudado el 2026-12-08) |  |  |  |  |
 | 2026-12-08 | ing-diseno | paso 1: diagnóstico de pasillos (53 cortes, 11 cuellos) y Freerouting; rutado.py pasillos | 01-ing-diseno | 81882 | 119 | 37 |
 | 2026-12-08 | coordinador | El usuario revisa el par USB y decide pasar a 4 capas (DEC-0038): FAB-01 en `docs/02` v0.12, filas de VIGENTES, paso 2 con la muestra en 4 capas y paso 3 como plan de 4 capas |  |  |  |  |
+| 2026-12-08 | ing-diseno | paso 2: generador, rutado.py estilo y capas4; inventario de forma (301 fallos) y muestra USB/IS1 en 4 capas | 02-ing-diseno | 185759 | 149 | 68 |

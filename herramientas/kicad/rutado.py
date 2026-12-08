@@ -1,20 +1,8 @@
-"""Rutado por descripción, cobre de disipación, margen de GND, esquinas y pasillos, sobre una copia de la PCB.
+"""Rutado por descripción, forma, cobre de disipación, margen de GND, esquinas y pasillos, sobre una copia de la PCB.
 
-Uso: python herramientas/kicad/rutado.py <orden> …
-aplicar <copia>/v2 a.json [b.json …] -o <copia>/v2/esp-riego.kicad_pcb [--limpiar]: añade pistas, vías,
-  rejillas y zonas, rellena y escribe solo -o (--limpiar quita antes el cobre rutado). JSON (mm; capa F/B):
-  {"via": [0.6, 0.3], "pistas": [[red, ancho, capa, [[x, y], …]]], "vias": [[red, x, y(, diám, taladro)]],
-   "rejillas": [[red, x0, y0, x1, y1, paso]], "zonas": [{"red", "capa", "puntos", "prioridad",
-   "conexion": "solida"|"alivio", "grosor_min", "alivio": [hueco, radio], "nombre"}], "quitar": [[red, x0, y0,
-   x1, y1]] (pistas y vías de la red con los dos extremos en la caja), "quitar_zonas": [nombre]}; quita antes de añadir.
-cobre hardware/v2: cobre unido al pad mayor de cada fuente `calor` (F.Cu y B.Cu unidos por vías, anillo de
-  √A/2 del patio, lo compartido a medias) frente a A × margen. Código 1 si alguna no llega.
-margen hardware/v2 --redes IS1,IS2 (o --json plan.json --capa User.1): eje al borde del relleno GND de
-  B.Cu menos medio ancho, cada 0,05 mm; código 1 si algún tramo baja de --minimo (0,75 mm, FAB-04).
-angulos hardware/v2: esquinas de ≤ 90° entre dos tramos consecutivos de una pista (misma red y capa,
-  DEC-0033); las uniones de 3 o más tramos se cuentan aparte. Código 1 si hay alguna esquina.
-pasillos hardware/v2 cortes.json: carriles libres de cada corte {nombre, capa, p, demanda, ignorar} con la
-  separación de cada vecino (clase y .kicad_dru) frente a su demanda; código 1 si a alguno le faltan.
+Uso: python herramientas/kicad/rutado.py <orden> … · cada orden con --help · formatos y ejemplos en el README.
+Forma (guía de rutado §1, DEC-0037): `generar` escribe el JSON de `aplicar` y `estilo` lo comprueba (F1–F7, F10).
+Capas: F, B, In1 e In2 (`capas4` pasa una copia a 4 capas, JLC04161H-7628, con GND sin cortes en In1.Cu).
 """
 import argparse
 import json
@@ -27,7 +15,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _comun import Fallo, con_python_kicad, emitir, no_tfg, principal  # noqa: E402
 
-CAPAS = {"f": "F.Cu", "f.cu": "F.Cu", "b": "B.Cu", "b.cu": "B.Cu"}
+CAPAS = {"f": "F.Cu", "f.cu": "F.Cu", "b": "B.Cu", "b.cu": "B.Cu", "in1": "In1.Cu", "in1.cu": "In1.Cu",
+         "in2": "In2.Cu", "in2.cu": "In2.Cu"}
 
 
 def _nm(v):
@@ -64,8 +53,8 @@ def leer_descripcion(rutas):
 def _capa(pcbnew, texto):
     nombre = CAPAS.get(str(texto).lower())
     if not nombre:
-        raise Fallo(f"capa «{texto}»: F o B")
-    return pcbnew.F_Cu if nombre == "F.Cu" else pcbnew.B_Cu
+        raise Fallo(f"capa «{texto}»: F, B, In1 o In2")
+    return {"F.Cu": pcbnew.F_Cu, "B.Cu": pcbnew.B_Cu, "In1.Cu": pcbnew.In1_Cu, "In2.Cu": pcbnew.In2_Cu}[nombre]
 
 
 def aplicar(board, desc, limpiar=False):
@@ -95,9 +84,14 @@ def aplicar(board, desc, limpiar=False):
             n["quitados"] += 1
 
     def red(nombre):
-        if not redes.has_key(nombre):
-            raise Fallo(f"la red «{nombre}» no existe en la PCB")
-        return redes[nombre]
+        if redes.has_key(nombre):
+            return redes[nombre]
+        # nombre local (el del generador): vale si es único
+        cand = [str(k) for k in redes.keys() if _local(str(k)) == nombre]
+        if len(cand) != 1:
+            raise Fallo(f"la red «{nombre}» no existe en la PCB" if not cand else
+                        f"la red «{nombre}» es ambigua: {', '.join(cand)}")
+        return redes[cand[0]]
 
     for item in desc["pistas"]:
         nombre, ancho, capa, puntos = item
@@ -314,20 +308,21 @@ def _local(nombre):
     return nombre.rstrip("/").split("/")[-1]
 
 
-def medir_margen(board, pcbnew, trazos, red_gnd="GND", paso=0.05, excluir=None):
-    """Margen de cada trazo (dict g, w, p en mm) sobre el relleno de `red_gnd` en B.Cu: distancia del eje al
-    borde del relleno menos medio ancho (negativa si el eje queda fuera). `excluir`: [(x, y, r)] sin medir."""
+def medir_margen(board, pcbnew, trazos, red_gnd="GND", paso=0.05, excluir=None, plano=None):
+    """Margen de cada trazo (dict g, w, p en mm) sobre el relleno de `red_gnd` en la capa `plano` (B.Cu): distancia
+    del eje al borde del relleno menos medio ancho (negativa si el eje queda fuera). `excluir`: [(x, y, r)] sin medir."""
+    plano = pcbnew.B_Cu if plano is None else plano
     gnd = pcbnew.SHAPE_POLY_SET()
     for z in board.Zones():
-        if (not z.GetIsRuleArea() and _local(z.GetNetname()) == red_gnd and z.IsOnLayer(pcbnew.B_Cu)
-                and z.HasFilledPolysForLayer(pcbnew.B_Cu)):
+        if (not z.GetIsRuleArea() and _local(z.GetNetname()) == red_gnd and z.IsOnLayer(plano)
+                and z.HasFilledPolysForLayer(plano)):
             # El relleno viene fracturado (un contorno, sin agujeros). Se desfractura cada uno ANTES de sumarlo:
             # BooleanAdd ya devuelve agujeros, y un Unfracture() posterior los borra (islas sin borde, margen falso).
-            relleno = pcbnew.SHAPE_POLY_SET(z.GetFilledPolysList(pcbnew.B_Cu))
+            relleno = pcbnew.SHAPE_POLY_SET(z.GetFilledPolysList(plano))
             relleno.Unfracture()
             gnd.BooleanAdd(relleno)
     if gnd.OutlineCount() == 0:
-        raise Fallo(f"no hay relleno de {red_gnd} en B.Cu (¿zonas sin rellenar? --rellenar)")
+        raise Fallo(f"no hay relleno de {red_gnd} en {board.GetLayerName(plano)} (¿zonas sin rellenar? --rellenar)")
     borde = _Borde(_segmentos_borde(gnd), 3.0)
     excluir = excluir or []
     res = {}
@@ -408,9 +403,9 @@ def cmd_margen(args):
             origen_txt = f"pistas de F.Cu de {len(redes)} redes" + (f" (sin pistas: {', '.join(faltan)})" if faltan else "")
         if not trazos:
             raise Fallo("no hay trazos que medir (--redes o --json/--capa)")
-        res = medir_margen(board, pcbnew, trazos, args.gnd, args.paso, excluir)
+        res = medir_margen(board, pcbnew, trazos, args.gnd, args.paso, excluir, _capa(pcbnew, args.plano))
     minimo, tol = args.minimo, 0.005
-    lineas = [f"margen sobre {args.gnd} de B.Cu (eje al borde del relleno menos medio ancho) · {origen_txt} · "
+    lineas = [f"margen sobre {args.gnd} de {CAPAS.get(args.plano.lower(), args.plano)} (eje al borde del relleno menos medio ancho) · {origen_txt} · "
               f"mínimo {minimo:g} mm · paso {args.paso:g} mm" + (f" · sin medir a < {args.excluir_vias:g} mm de "
                                                                  "sus vías" if excluir else "")]
     detalle, malas = [], 0
@@ -741,6 +736,767 @@ def cmd_cobre(args):
     return 1 if malas else 0
 
 
+#  ---- Forma del rutado (guía §1, DEC-0037): estilo, generador, longitudes y paso a 4 capas (SPEC-0048) ----
+
+REGLAS_ESTILO = ("F1", "F2", "F3", "F4", "F5", "F6", "F7", "F10")
+
+
+def _copia_board(pcbnew, origen, tmp):
+    """Carga una copia temporal de la PCB (con su .kicad_pro y .kicad_dru)."""
+    copia = Path(tmp) / origen.name
+    shutil.copy2(origen, copia)
+    for ext in (".kicad_pro", ".kicad_dru"):
+        if origen.with_suffix(ext).is_file():
+            shutil.copy2(origen.with_suffix(ext), copia.with_suffix(ext))
+    return pcbnew.LoadBoard(str(copia))
+
+
+class _Pad:
+    """Pad con su centro, ejes de salida y forma por capa (polígono en caché)."""
+    def __init__(self, pcbnew, p, ref):
+        self.obj, self.ref, self.num = p, ref, p.GetNumber()
+        c = p.GetPosition()
+        self.c = (c.x, c.y)
+        self.red = p.GetNetname()
+        self.ang = p.GetOrientation().AsDegrees() % 360
+        t = p.GetSize(pcbnew.F_Cu)
+        self.sx, self.sy = t.x, t.y
+        self.redondo = p.GetShape(pcbnew.F_Cu) == pcbnew.PAD_SHAPE_CIRCLE or (
+            self.sx == self.sy and p.GetShape(pcbnew.F_Cu) == pcbnew.PAD_SHAPE_OVAL)
+        self._poly, self._pcb = {}, pcbnew
+
+    def nombre(self):
+        return f"{self.ref}.{self.num}"
+
+    def poly(self, capa):
+        if capa not in self._poly:
+            s = self._pcb.SHAPE_POLY_SET()
+            self.obj.TransformShapeToPolygon(s, capa, 0, self._pcb.FromMM(0.002), self._pcb.ERROR_INSIDE)
+            self._poly[capa] = s
+        return self._poly[capa]
+
+    def contiene(self, capa, pt):
+        return self.poly(capa).Contains(self._pcb.VECTOR2I(int(pt[0]), int(pt[1])))
+
+    def ejes(self):
+        """Direcciones de salida por el eje (vectores unitarios): 4, u 8 si es redondo."""
+        n = 8 if self.redondo else 4
+        base = 0 if self.redondo else self.ang
+        return [(math.cos(math.radians(base + k * 360 / n)), -math.sin(math.radians(base + k * 360 / n)))
+                for k in range(n)]
+
+    def extension(self, d):
+        """Medio largo del pad en la dirección d (unitaria, sobre un eje)."""
+        if self.redondo:
+            return self.sx / 2
+        a = math.radians(self.ang)
+        lx = d[0] * math.cos(a) - d[1] * math.sin(a)       # d en los ejes del pad (y hacia abajo)
+        return self.sx / 2 if abs(lx) > 0.5 else self.sy / 2
+
+
+def _pads(pcbnew, board):
+    res = {}
+    for fp in board.GetFootprints():
+        for p in fp.Pads():
+            res.setdefault(p.GetNetname(), []).append(_Pad(pcbnew, p, fp.GetReference()))
+    return res
+
+
+def _clave(p):
+    return (int(round(p[0] / 1000)), int(round(p[1] / 1000)))
+
+
+def _clave_seg(a, b):
+    return tuple(sorted((_clave(a), _clave(b))))
+
+
+def _unit(a, b):
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    n = math.hypot(dx, dy)
+    return (dx / n, dy / n) if n else None
+
+
+def _ang(u, v):
+    return math.degrees(math.acos(max(-1.0, min(1.0, u[0] * v[0] + u[1] * v[1]))))
+
+
+def _segs_origen(rutas):
+    """Claves de los tramos de pista de unos JSON de `aplicar` (para separar lo rutado en una spec)."""
+    claves = set()
+    for r in rutas:
+        try:
+            d = json.loads(Path(r).read_text(encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            raise Fallo(f"{r}: {e}")
+        for _, _, _, pts in d.get("pistas", []):
+            for a, b in zip(pts, pts[1:]):
+                claves.add(_clave_seg((_nm(a[0]), _nm(a[1])), (_nm(b[0]), _nm(b[1]))))
+    return claves
+
+
+def medir_estilo(board, pcbnew, redes=None, capas=None, rejilla=0.025, minimo=0.5, factor=1.5, sep_via=0.2,
+                 escalon=1.0, tol_ang=0.05):
+    """Fallos de forma (guía §1: F1–F7 y F10) por red y capa. Devuelve [dict regla, red, capa, x, y, detalle,
+    segs]. `redes`: nombres locales (None, todas); `capas`: nombres de capa (None, todas)."""
+    g, tol = _nm(rejilla), 1000
+    pads = _pads(pcbnew, board)
+    fallos = []
+
+    def fallo(regla, red, capa, p, detalle, segs=()):
+        fallos.append({"regla": regla, "red": _local(red) or "(sin red)", "capa": capa, "x": round(p[0] / 1e6, 4),
+                       "y": round(p[1] / 1e6, 4), "detalle": detalle, "segs": [list(s) for s in segs]})
+
+    quiere = lambda red: redes is None or _local(red) in redes          # noqa: E731
+    grupos, vias = {}, []
+    for t in board.GetTracks():
+        red = t.GetNetname()
+        if not quiere(red):
+            continue
+        if t.GetClass() == "PCB_VIA":
+            vias.append(t)
+            continue
+        if capas and t.GetLayerName() not in capas:
+            continue
+        a, b = t.GetStart(), t.GetEnd()
+        grupos.setdefault((red, t.GetLayerName(), t.GetLayer()), []).append(
+            {"a": (a.x, a.y), "b": (b.x, b.y), "w": t.GetWidth(), "arco": t.GetClass() == "PCB_ARC", "obj": t})
+    vias_red = {}
+    for v in vias:
+        vias_red.setdefault(v.GetNetname(), []).append(v)
+
+    for (red, nombre, capa), segs in sorted(grupos.items(), key=lambda k: (k[0][0], k[0][1])):
+        prs = [p for p in pads.get(red, []) if p.obj.IsOnLayer(capa)]
+        vrs = [(v.GetPosition().x, v.GetPosition().y, v.GetWidth(pcbnew.F_Cu) / 2) for v in vias_red.get(red, [])
+               if v.IsOnLayer(capa)]
+        res_x = {p.c[0] % g for p in prs} | {0}
+        res_y = {p.c[1] % g for p in prs} | {0}
+
+        def centro(pt):
+            return next((p for p in prs if abs(p.c[0] - pt[0]) <= tol and abs(p.c[1] - pt[1]) <= tol), None)
+
+        def en_pad(pt):
+            return next((p for p in prs if p.contiene(capa, pt)), None)
+
+        def en_via(pt):
+            return next((v for v in vrs if math.hypot(v[0] - pt[0], v[1] - pt[1]) <= v[2] + tol), None)
+
+        # F1, y nudos (con las T a mitad de tramo)
+        nudos = {}
+        for i, s in enumerate(segs):
+            dx, dy = s["b"][0] - s["a"][0], s["b"][1] - s["a"][1]
+            L = math.hypot(dx, dy)
+            if L == 0:
+                continue
+            s["d"] = (dx / L, dy / L)
+            s["L"] = L
+            if s["arco"]:
+                fallo("F1", red, nombre, s["a"], "arco (solo tramos rectos)", [_clave_seg(s["a"], s["b"])])
+            else:
+                t_ang = max(2.0, L * math.sin(math.radians(tol_ang)))
+                if not (min(abs(dx), abs(dy)) <= t_ang or abs(abs(dx) - abs(dy)) <= t_ang):
+                    ang = math.degrees(math.atan2(-dy, dx)) % 180
+                    fallo("F1", red, nombre, s["a"], f"tramo a {ang:.2f}° hasta ({s['b'][0] / 1e6:.4f}; "
+                          f"{s['b'][1] / 1e6:.4f})", [_clave_seg(s["a"], s["b"])])
+            nudos.setdefault(_clave(s["a"]), {"p": s["a"], "ext": []})["ext"].append((s["d"], i, True))
+            nudos.setdefault(_clave(s["b"]), {"p": s["b"], "ext": []})["ext"].append(((-s["d"][0], -s["d"][1]), i, True))
+        validos = [s for s in segs if "d" in s]
+        for k, n in nudos.items():
+            p = n["p"]
+            for i, s in enumerate(segs):
+                if "d" not in s or _clave(s["a"]) == k or _clave(s["b"]) == k:
+                    continue
+                t = ((p[0] - s["a"][0]) * s["d"][0] + (p[1] - s["a"][1]) * s["d"][1])
+                if tol < t < s["L"] - tol and abs((p[0] - s["a"][0]) * s["d"][1] - (p[1] - s["a"][1]) * s["d"][0]) <= tol:
+                    n["ext"] += [(s["d"], i, False), ((-s["d"][0], -s["d"][1]), i, False)]
+        # clasificación de los nudos
+        for n in nudos.values():
+            p, ext = n["p"], n["ext"]
+            n["pad"], n["via"] = en_pad(p), en_via(p)
+            n["tipo"] = "ancla" if (n["pad"] or n["via"]) else ("extremo" if len(ext) == 1 else
+                                                                ("codo" if len(ext) == 2 else "union"))
+            if n["tipo"] == "codo":
+                n["interior"] = _ang(ext[0][0], ext[1][0])
+        for n in nudos.values():
+            p, ext = n["p"], n["ext"]
+            segs_n = [_clave_seg(segs[i]["a"], segs[i]["b"]) for _, i, _ in ext]
+            if n["tipo"] == "codo" and n["interior"] < 135 - 0.5:
+                fallo("F2", red, nombre, p, f"giro de {180 - n['interior']:.0f}° (solo 45°)", segs_n)
+            elif n["tipo"] == "union":
+                angs = [_ang(a[0], b[0]) for j, a in enumerate(ext) for b in ext[j + 1:]]
+                if min(angs) < 45 - 0.5:
+                    fallo("F10", red, nombre, p, f"unión de {len(ext)} tramos en ángulo agudo ({min(angs):.0f}°)", segs_n)
+            elif n["pad"] is not None:
+                pd = n["pad"]
+                reales = [(d, i) for d, i, real in ext if real]
+                if abs(pd.c[0] - p[0]) > tol or abs(pd.c[1] - p[1]) > tol:
+                    # un vértice dentro del pad que no es su centro: acaba, gira o se une dentro del pad
+                    fallo("F5", red, nombre, p, f"vértice dentro de {pd.nombre()} a "
+                          f"{math.hypot(pd.c[0] - p[0], pd.c[1] - p[1]) / 1e3:.1f} µm de su centro", segs_n)
+                    continue
+                ejes = pd.ejes()
+                for d, i in reales:
+                    if min(_ang(d, e) for e in ejes) > 0.5:
+                        fallo("F5", red, nombre, p, f"sale de {pd.nombre()} fuera de su eje", segs_n)
+                if len(reales) > 1:
+                    angs = [_ang(a[0], b[0]) for j2, a in enumerate(reales) for b in reales[j2 + 1:]]
+                    if min(angs) < 90 - 0.5:
+                        fallo("F5", red, nombre, p, f"cuña de {min(angs):.0f}° en {pd.nombre()}", segs_n)
+        # F5: tramos cuyo eje pasa por un pad de la red sin acabar en su centro (salvo por su centro y su eje)
+        for s in validos:
+            bb = s["obj"].GetBoundingBox()
+            for pd in prs:
+                if not bb.Intersects(pd.obj.GetBoundingBox()):
+                    continue
+                if pd.contiene(capa, s["a"]) or pd.contiene(capa, s["b"]):
+                    continue
+                n = max(2, int(s["L"] / 20000))
+                if not any(pd.contiene(capa, (s["a"][0] + s["d"][0] * s["L"] * k / n, s["a"][1] + s["d"][1] * s["L"] * k / n))
+                           for k in range(1, n)):
+                    continue
+                t = (pd.c[0] - s["a"][0]) * s["d"][0] + (pd.c[1] - s["a"][1]) * s["d"][1]
+                fuera = abs((pd.c[0] - s["a"][0]) * s["d"][1] - (pd.c[1] - s["a"][1]) * s["d"][0])
+                if fuera <= tol and 0 < t < s["L"] and min(_ang(s["d"], e) for e in pd.ejes()) <= 0.5:
+                    continue                    # pasa por el centro y por el eje
+                fallo("F5", red, nombre, pd.c, f"pasa por {pd.nombre()} sin ir a su centro", [_clave_seg(s["a"], s["b"])])
+        # F3 y F4: cadenas por codos, partidas en tramos rectos
+        vistos = set()
+        for k0, n0 in nudos.items():
+            if n0["tipo"] == "codo":
+                continue
+            for _, i0, real in n0["ext"]:
+                if not real or i0 in vistos:
+                    continue
+                cadena, k, i = [k0], k0, i0
+                while True:
+                    vistos.add(i)
+                    s = segs[i]
+                    k = _clave(s["b"]) if _clave(s["a"]) == k else _clave(s["a"])
+                    cadena.append(k)
+                    n = nudos[k]
+                    if n["tipo"] != "codo":
+                        break
+                    sig = [i2 for _, i2, _ in n["ext"] if i2 != i]
+                    if not sig or sig[0] in vistos:
+                        break
+                    i = sig[0]
+                pts = [nudos[c]["p"] for c in cadena]
+                tr = []           # [p0, p1, d, L, w]
+                for a, b in zip(pts, pts[1:]):
+                    u = _unit(a, b)
+                    if u is None:
+                        continue
+                    if tr and _ang(tr[-1][2], u) < 0.5:
+                        tr[-1][1] = b
+                        tr[-1][3] += math.hypot(b[0] - a[0], b[1] - a[1])
+                    else:
+                        tr.append([a, b, u, math.hypot(b[0] - a[0], b[1] - a[1])])
+                w = max(segs[i2]["w"] for i2 in [i0])
+                lmin = max(factor * w, _nm(minimo))
+                for j, (a, b, u, L) in enumerate(tr):
+                    if 0 < j < len(tr) - 1 and L < lmin - tol:
+                        fallo("F3", red, nombre, a, f"tramo de {L / 1e6:.3f} mm entre dos giros (mín. {lmin / 1e6:.3f})",
+                              [_clave_seg(a, b)])
+                for j in range(len(tr) - 2):
+                    for m in range(j + 2, len(tr)):
+                        if _ang(tr[j][2], tr[m][2]) < 0.5:
+                            medio = tr[j + 1:m]
+                            if any(_ang(tr[j][2], x[2]) > 90.5 for x in medio):
+                                break
+                            pa, pb, u = tr[j][1], tr[m][0], tr[j][2]
+                            lat = abs((pb[0] - pa[0]) * u[1] - (pb[1] - pa[1]) * u[0])
+                            claves = [_clave_seg(x[0], x[1]) for x in medio]
+                            if len(medio) == 1 and abs(_ang(u, medio[0][2]) - 45) < 0.5 and medio[0][3] < lmin - tol:
+                                fallo("F4", red, nombre, pa, f"cambio de carril de {lat / 1e6:.3f} mm con un tramo a 45° "
+                                      f"de {medio[0][3] / 1e6:.3f} mm (diente)", claves)
+                            elif (len(medio) > 1 or abs(_ang(u, medio[0][2]) - 90) < 0.5) and lat <= _nm(escalon):
+                                fallo("F4", red, nombre, pa, f"cambio de carril de {lat / 1e6:.3f} mm en {len(medio)} "
+                                      "tramos (escalón: un solo tramo a 45°)", claves)
+                            break
+                        if _ang(tr[j][2], tr[m][2]) > 90.5:
+                            break
+        # F7: vértices en la rejilla (o en la de un centro de pad de la red), salvo centros de pad y de vía
+        for n in nudos.values():
+            p = n["p"]
+            if centro(p) or en_via(p):
+                continue
+            ok = lambda v, res: any(min((v - r) % g, (r - v) % g) <= 2 for r in res)   # noqa: E731
+            if not (ok(p[0], res_x) and ok(p[1], res_y)):
+                fallo("F7", red, nombre, p, f"vértice fuera de la rejilla de {rejilla:g} mm",
+                      [_clave_seg(segs[i]["a"], segs[i]["b"]) for _, i, _ in n["ext"]])
+    # F6: vías fuera de los pads (≥ sep_via de borde a borde) y unidas con una pista o a un relleno de su red
+    todos = [p for lista in pads.values() for p in lista]
+    capas_cu = [c for c in (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu) if board.IsLayerEnabled(c)]
+    extremos = {}
+    for t in board.GetTracks():
+        if t.GetClass() != "PCB_VIA":
+            for q in (t.GetStart(), t.GetEnd()):
+                extremos.setdefault(t.GetNetname(), []).append((q.x, q.y))
+    for v in vias:
+        c = v.GetPosition()
+        r = v.GetWidth(pcbnew.F_Cu) / 2
+        red = v.GetNetname()
+        for pd in todos:
+            if abs(pd.c[0] - c.x) > max(pd.sx, pd.sy) + 2_000_000 or abs(pd.c[1] - c.y) > max(pd.sx, pd.sy) + 2_000_000:
+                continue
+            for capa in capas_cu:
+                if not (pd.obj.IsOnLayer(capa) and v.IsOnLayer(capa)):
+                    continue
+                d2 = pd.poly(capa).SquaredDistance(pcbnew.VECTOR2I(c.x, c.y))
+                borde = (math.sqrt(d2) - r) if d2 > 0 else -r
+                if borde < _nm(sep_via) - tol:
+                    fallo("F6", red, board.GetLayerName(capa), (c.x, c.y),
+                          f"vía a {borde / 1e6:.3f} mm de {pd.nombre()} (mín. {sep_via:g})")
+                    break
+            else:
+                continue
+            break
+        unida = any(math.hypot(q[0] - c.x, q[1] - c.y) <= r for q in extremos.get(red, []))
+        if not unida:
+            unida = any(z.GetNetname() == red and not z.GetIsRuleArea() and any(
+                z.IsOnLayer(cp) and z.HasFilledPolysForLayer(cp) and z.GetFilledPolysList(cp).Contains(
+                    pcbnew.VECTOR2I(c.x, c.y)) for cp in capas_cu) for z in board.Zones())
+        if not unida:
+            fallo("F6", red, "vía", (c.x, c.y), "vía sin pista ni relleno de su red")
+    return sorted(fallos, key=lambda f: (REGLAS_ESTILO.index(f["regla"]), f["red"], f["capa"], f["x"], f["y"]))
+
+
+def cmd_estilo(args):
+    con_python_kicad(__file__)
+    import pcbnew
+    import wx
+    wx.Log.EnableLogging(False)
+    origen = _pcb(args.proyecto)
+    redes = {_local(r) for r in args.redes.split(",") if r.strip()} if args.redes else None
+    capas = set(CAPAS.get(c.lower(), c) for c in args.capas.split(",")) if args.capas else None
+    marca = _segs_origen(args.origen.split(",")) if args.origen else None
+    with tempfile.TemporaryDirectory() as tmp:
+        board = _copia_board(pcbnew, origen, tmp)
+        fallos = medir_estilo(board, pcbnew, redes, capas, args.rejilla, args.minimo, args.factor, args.sep_via,
+                              args.escalon)
+    for f_ in fallos:
+        f_["origen"] = ("json" if any(tuple(map(tuple, s)) in marca for s in f_["segs"]) else "resto") if marca else ""
+    por_regla = {r: sum(1 for f_ in fallos if f_["regla"] == r) for r in REGLAS_ESTILO}
+    por_red = {}
+    for f_ in fallos:
+        por_red.setdefault((f_["red"], f_["capa"]), {}).setdefault(f_["regla"], 0)
+        por_red[(f_["red"], f_["capa"])][f_["regla"]] += 1
+    lineas = [f"forma (guía §1) · {len(fallos)} fallos en {len(por_red)} redes y capas · "
+              + " · ".join(f"{r} {n}" for r, n in por_regla.items())]
+    if marca:
+        nj = sum(1 for f_ in fallos if f_["origen"] == "json")
+        lineas.append(f"en tramos de --origen: {nj} · en el resto: {len(fallos) - nj}")
+    for (red, capa), d in sorted(por_red.items(), key=lambda kv: -sum(kv[1].values())):
+        lineas.append(f"{red:<20} {capa:<6} " + " · ".join(f"{r} {n}" for r, n in sorted(
+            d.items(), key=lambda kv: REGLAS_ESTILO.index(kv[0]))))
+    det = list(lineas) + ["", "regla\tred\tcapa\tx\ty\torigen\tdetalle"]
+    det += [f"{f_['regla']}\t{f_['red']}\t{f_['capa']}\t{f_['x']:.4f}\t{f_['y']:.4f}\t{f_['origen']}\t{f_['detalle']}"
+            for f_ in fallos]
+    if args.detalle:
+        Path(args.detalle).write_text("\n".join(det) + "\n", encoding="utf-8")
+    if args.json_salida:
+        Path(args.json_salida).write_text(json.dumps(fallos, ensure_ascii=False), encoding="utf-8")
+    emitir(lineas, pista=f"{args.detalle} (todo)" if args.detalle else "--detalle ARCHIVO")
+    return 1 if fallos else 0
+
+
+def _resolver_pad(board, texto):
+    ref, _, num = str(texto).partition(".")
+    fp = board.FindFootprintByReference(ref)
+    if fp is None or not num:
+        raise Fallo(f"«{texto}»: se espera REF.PAD de una huella de la PCB")
+    cand = [p for p in fp.Pads() if p.GetNumber() == num]
+    if not cand:
+        raise Fallo(f"{ref} no tiene el pad {num}")
+    return max(cand, key=lambda p: p.GetSize(0).x * p.GetSize(0).y), ref
+
+
+def _ruta(pcbnew, board, F, red, puntos, w, g, lmin, opts):
+    """Polilínea (nm) de una red por puntos: REF.PAD, [x, y] (mm, en la rejilla), {"p": …, "modo": "recto" o
+    "diagonal", "salida": "N"…} o {"via": [x, y]}. Junto a un pad se mete un punto de salida (o de entrada) por su
+    eje, salvo que el punto vecino ya esté en ese eje. Devuelve (puntos, fijos, vías)."""
+    nodos = []
+    for q in puntos:
+        d = q if isinstance(q, dict) else {"p": q}
+        if "via" in d or not isinstance(d["p"], str):
+            xy = []
+            for k, v in enumerate(d["via"] if "via" in d else d["p"]):
+                # coordenada: mm en la rejilla, o la del centro de un pad («R45.2» o ["R45.2", desplazamiento])
+                if isinstance(v, (str, list)):
+                    ref, desp = (v, 0) if isinstance(v, str) else v
+                    c = _resolver_pad(board, ref)[0].GetPosition()
+                    q = (c.x, c.y)[k] + _nm(desp)
+                    if _nm(desp) % g:
+                        raise Fallo(f"desplazamiento {desp} desde {ref} fuera de la rejilla de {g / 1e6:g} mm")
+                else:
+                    q = _nm(v)
+                    if q % g:
+                        raise Fallo(f"punto {d.get('p') or d.get('via')} de {red} fuera de la rejilla de {g / 1e6:g} mm")
+                xy.append(q)
+            nodos.append({"p": tuple(xy), "via": "via" in d, "modo": d.get("modo")})
+            continue
+        pad, ref = _resolver_pad(board, d["p"])
+        if _local(pad.GetNetname()) != _local(red):
+            raise Fallo(f"{d['p']} es de {_local(pad.GetNetname()) or 'ninguna red'}, no de {red}")
+        c = pad.GetPosition()
+        nodos.append({"p": (c.x, c.y), "pad": _Pad(pcbnew, pad, ref), "modo": d.get("modo"), "salida": d.get("salida")})
+    if len(nodos) < 2:
+        raise Fallo(f"ruta de {red} con menos de dos puntos")
+    margen = _nm(opts.get("margen_pad", 0.05))
+    corte = F.arriba(lmin / math.sqrt(2), g)
+    capa = _capa(pcbnew, opts.get("capa", "F"))
+
+    def salida(n, otro):
+        """Puntos de salida por el eje del pad hacia `otro` (cerca y lejos: cabe un chaflán), o None."""
+        pd = n["pad"]
+        v = (otro[0] - n["p"][0], otro[1] - n["p"][1])
+        L = math.hypot(*v)
+        if L and any(abs(v[0] * e[1] - v[1] * e[0]) / L < 1e-6 and v[0] * e[0] + v[1] * e[1] > 0 for e in pd.ejes()):
+            return None
+        if n.get("salida"):
+            e = F.DIRS[n["salida"].upper()]
+            e = (e[0] / math.hypot(*e), e[1] / math.hypot(*e))
+        else:
+            e = max(pd.ejes(), key=lambda e: v[0] * e[0] + v[1] * e[1])
+        res = []
+        for extra in (margen, corte + margen):
+            s = pd.extension(e) + extra
+            q = (n["p"][0] + e[0] * s, n["p"][1] + e[1] * s)
+            q = tuple(n["p"][k] if abs(e[k]) < 0.5 else (math.ceil(q[k] / g) * g if e[k] > 0 else
+                                                         math.floor(q[k] / g) * g) for k in (0, 1))
+            res.append((int(q[0]), int(q[1])))
+        return res
+
+    seq = [dict(nodos[0])]
+    for i in range(len(nodos) - 1):
+        a, b = nodos[i], nodos[i + 1]
+        if a.get("pad") is not None:
+            r = salida(a, b["p"])
+            if r:
+                seq.append({"p": r[0], "alt": r[1], "modo": a.get("modo")})
+        if b.get("pad") is not None:
+            r = salida(b, seq[-1]["p"])
+            if r:
+                seq.append({"p": r[0], "alt": r[1], "modo": None})
+        seq.append(dict(b))
+    fijos = set(n["p"] for n in nodos if n.get("pad") or n.get("via"))
+    pads = [n["pad"] for n in nodos if n.get("pad")]
+    chaflan = opts.get("chaflan") and _nm(opts["chaflan"])
+
+    def intenta(pts):
+        poly = F.achaflanar(F.unir(pts, None, None, [n.get("modo") for n in seq]), lmin, g, fijos, chaflan)
+        for pd in pads:        # el vértice vecino del centro de un pad, fuera del pad (F5)
+            for k, q in enumerate(poly):
+                if q == pd.c:
+                    for r in (k - 1, k + 1):
+                        if 0 <= r < len(poly) and poly[r] not in fijos and pd.contiene(capa, poly[r]):
+                            raise F.ErrorForma(f"gira dentro de {pd.nombre()}")
+        return poly
+    try:
+        poly = intenta([n["p"] for n in seq])
+    except F.ErrorForma:
+        try:
+            poly = intenta([n.get("alt", n["p"]) for n in seq])
+        except F.ErrorForma as e:
+            raise Fallo(f"{red}: {e}")
+    return poly, fijos, [n["p"] for n in nodos if n.get("via")]
+
+
+def generar(pcbnew, board, desc):
+    """Pistas del JSON de `aplicar` a partir de la descripción del generador (ver cmd_generar)."""
+    import _forma as F
+    g = _nm(desc.get("rejilla", 0.025))
+    minimo, factor = desc.get("minimo", 0.5), desc.get("factor", 1.5)
+    out = {"via": desc.get("via", [0.6, 0.3]), "pistas": [], "vias": [], "_longitud": {}}
+    avisos = []
+
+    def emite(red, w, capa, poly, fijos, vias):
+        cortos = F.cortos(poly, max(factor * w, _nm(minimo)), fijos)
+        for a, b, L in cortos:
+            avisos.append(f"{red}: tramo de {L / 1e6:.3f} mm entre giros en ({a[0] / 1e6:.4f}; {a[1] / 1e6:.4f})")
+        out["pistas"].append([red, w / 1e6, capa, [[round(x / 1e6, 6), round(y / 1e6, 6)] for x, y in poly]])
+        out["vias"] += [[red, round(x / 1e6, 6), round(y / 1e6, 6)] for x, y in vias]
+        out["_longitud"][red] = round(out["_longitud"].get(red, 0) + F.longitud(poly) / 1e6, 4)
+
+    for r in desc.get("rutas", []):
+        w, capa = _nm(r["ancho"]), r.get("capa", "F")
+        lmin = max(factor * w, _nm(minimo))
+        if "par" in r:
+            redes = r["par"]
+            paso = w + _nm(r["sep"])
+            lado = 1 if r.get("lado", "izquierda").startswith("izq") else -1
+            guia = [(_nm(x), _nm(y)) for x, y in r["guia"]]
+            for x, y in guia:
+                if x % g or y % g:
+                    raise Fallo(f"guía del par fuera de la rejilla en ({x / 1e6}; {y / 1e6})")
+            # chaflán de la guía en cada giro de 90°: el mínimo si la paralela va por fuera; si va por dentro, el
+            # mínimo + 2·paso·tan 22,5° (la paralela lo acorta en eso)
+            u = F.unir(guia)
+            extra = {}
+            for a_, v_, b_ in zip(u, u[1:], u[2:]):
+                d1, d2 = F.direccion(a_, v_), F.direccion(v_, b_)
+                if d1 and d2 and F.giro(d1, d2) == 90 and F.lado_interior(d1, d2) == lado:
+                    extra[v_] = lmin + 2 * paso * math.tan(math.radians(22.5))
+            try:
+                g0 = F.achaflanar(u, lmin, g, (), _nm(r.get("chaflan", 0)), extra)
+                g1 = F.desplazar(g0, paso, lado, g)
+            except F.ErrorForma as e:
+                raise Fallo(f"par {redes}: {e}")
+            pistas = []
+            for k, (red, gk) in enumerate(zip(redes, (g0, g1))):
+                ini = r.get("inicio", [[], []])[k]
+                fin = r.get("fin", [[], []])[k]
+                pts = list(ini) + [[x / 1e6, y / 1e6] for x, y in gk] + list(fin)
+                poly, fijos, vias = _ruta(pcbnew, board, F, red, pts, w, g, lmin, r)
+                pistas.append([red, poly, fijos, vias])
+            s = r.get("serpentina")
+            if s:
+                k = redes.index(s["red"]) if isinstance(s["red"], str) else int(s["red"])
+                h = _nm(s.get("altura", 0.375))
+                meseta, hueco = _nm(s.get("meseta", 0.5)), _nm(s.get("hueco", max(3 * w / 1e6, 0.5)))
+                inicio = (_nm(s["inicio"][0]), _nm(s["inicio"][1]))
+                lado_s = -lado if k == 0 else lado          # hacia fuera del par
+                try:
+                    pistas[k][1] = F.serpentina(pistas[k][1], inicio, int(s["ondas"]), h, meseta, hueco, lado_s,
+                                                 _nm(s.get("chaflan", 0)))
+                except F.ErrorForma as e:
+                    raise Fallo(f"serpentina de {pistas[k][0]}: {e}")
+            for red, poly, fijos, vias in pistas:
+                emite(red, w, capa, poly, fijos, vias)
+        else:
+            red = r["red"]
+            poly, fijos, vias = _ruta(pcbnew, board, F, red, r["puntos"], w, g, lmin, r)
+            emite(red, w, capa, poly, fijos, vias)
+    return out, avisos
+
+
+def cmd_generar(args):
+    con_python_kicad(__file__)
+    import pcbnew
+    import wx
+    wx.Log.EnableLogging(False)
+    origen = _pcb(args.proyecto)
+    try:
+        desc = json.loads(Path(args.json).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise Fallo(f"{args.json}: {e}")
+    with tempfile.TemporaryDirectory() as tmp:
+        board = _copia_board(pcbnew, origen, tmp)
+        out, avisos = generar(pcbnew, board, desc)
+    for k in ("quitar", "quitar_zonas"):
+        if desc.get(k):
+            out[k] = desc[k]
+    if avisos and not args.forzar:
+        emitir([f"{len(avisos)} tramos entre giros por debajo del mínimo (F3); no se escribe -o (--forzar)"] + avisos)
+        return 1
+    Path(args.o).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    lineas = [f"{Path(args.o).name}: {len(out['pistas'])} pistas y {len(out['vias'])} vías"
+              + (f"; {len(avisos)} avisos F3 (--forzar)" if avisos else "")]
+    lineas += [f"{red:<20} {L:8.3f} mm" for red, L in out["_longitud"].items()]
+    emitir(lineas + avisos)
+    return 1 if avisos else 0
+
+
+def medir_longitud(board, pcbnew, desde, hasta):
+    """Camino más corto (mm) por las pistas y vías de la red de `desde` (REF.PAD) a `hasta` (REF.PAD), de
+    centro de pad a centro de pad; las T a mitad de tramo cuentan como nudos."""
+    import heapq
+    pa, ra = _resolver_pad(board, desde)
+    pb, rb = _resolver_pad(board, hasta)
+    red = pa.GetNetname()
+    if pb.GetNetname() != red:
+        raise Fallo(f"{desde} y {hasta} no son de la misma red")
+    segs = [t for t in board.GetTracks() if t.GetNetname() == red]
+    pts = {}
+    for t in segs:
+        if t.GetClass() == "PCB_VIA":
+            continue
+        for q in (t.GetStart(), t.GetEnd()):
+            pts.setdefault((t.GetLayer(), _clave((q.x, q.y))), (q.x, q.y))
+    ady = {}
+
+    def une(a, b, L):
+        ady.setdefault(a, []).append((b, L))
+        ady.setdefault(b, []).append((a, L))
+    for t in segs:
+        if t.GetClass() == "PCB_VIA":
+            c = t.GetPosition()
+            r = t.GetWidth(pcbnew.F_Cu) / 2
+            nodos = [k for k, q in pts.items() if math.hypot(q[0] - c.x, q[1] - c.y) <= r]
+            for k in nodos:
+                une(("via", c.x, c.y), k, math.hypot(pts[k][0] - c.x, pts[k][1] - c.y))
+            continue
+        a, b = t.GetStart(), t.GetEnd()
+        ly = t.GetLayer()
+        L = math.hypot(b.x - a.x, b.y - a.y)
+        en = [(0.0, (ly, _clave((a.x, a.y)))), (L, (ly, _clave((b.x, b.y))))]
+        for (cl, k), q in pts.items():
+            if cl != ly or k in (en[0][1][1], en[1][1][1]) or L == 0:
+                continue
+            u = ((q[0] - a.x) * (b.x - a.x) + (q[1] - a.y) * (b.y - a.y)) / L
+            fuera = abs((q[0] - a.x) * (b.y - a.y) - (q[1] - a.y) * (b.x - a.x)) / L
+            if 1000 < u < L - 1000 and fuera <= 1000:
+                en.append((u, (cl, k)))
+        en.sort()
+        for (u0, k0), (u1, k1) in zip(en, en[1:]):
+            une(k0, k1, u1 - u0)
+    for pad, nombre in ((pa, "A"), (pb, "B")):
+        c = pad.GetPosition()
+        for (ly, k), q in pts.items():
+            if pad.IsOnLayer(ly):
+                s = pcbnew.SHAPE_POLY_SET()
+                pad.TransformShapeToPolygon(s, ly, 0, pcbnew.FromMM(0.002), pcbnew.ERROR_INSIDE)
+                if s.Contains(pcbnew.VECTOR2I(int(q[0]), int(q[1]))):
+                    une(nombre, (ly, k), math.hypot(q[0] - c.x, q[1] - c.y))
+    dist, cola = {"A": 0.0}, [(0.0, "A")]
+    while cola:
+        d, n = heapq.heappop(cola)
+        if n == "B":
+            return d / 1e6
+        if d > dist.get(n, math.inf):
+            continue
+        for m, L in ady.get(n, []):
+            if d + L < dist.get(m, math.inf):
+                dist[m] = d + L
+                heapq.heappush(cola, (d + L, m))
+    raise Fallo(f"no hay camino de pistas de {desde} a {hasta}")
+
+
+def cmd_longitud(args):
+    con_python_kicad(__file__)
+    import pcbnew
+    import wx
+    wx.Log.EnableLogging(False)
+    origen = _pcb(args.proyecto)
+    with tempfile.TemporaryDirectory() as tmp:
+        board = _copia_board(pcbnew, origen, tmp)
+        res = []
+        for c in args.camino:
+            nombre, _, tramos_ = c.rpartition("=")
+            total, partes = 0.0, []
+            for t in tramos_.split("+"):
+                a, _, b = t.partition(">")
+                L = medir_longitud(board, pcbnew, a.strip(), b.strip())
+                total += L
+                partes.append(f"{a.strip()}→{b.strip()} {L:.3f}")
+            res.append((nombre or tramos_, total, partes))
+    lineas = [f"{n:<12} {L:8.3f} mm  ({' + '.join(p)})" for n, L, p in res]
+    pares = {}
+    for n, L, _ in res:
+        if ":" in n:
+            grupo, _, miembro = n.partition(":")
+            pares.setdefault(grupo, []).append((miembro, L))
+    for grupo, ms in pares.items():
+        if len(ms) == 2:
+            lineas.append(f"{grupo}: {ms[0][0]} − {ms[1][0]} = {ms[0][1] - ms[1][1]:+.3f} mm")
+    emitir(lineas)
+    return 0
+
+
+# Pila JLC04161H-7628 (JLCPCB, «Impedance Calculator» y «PCB Capabilities», 4 capas, 1,6 mm): 1 oz fuera, 0,5 oz
+# dentro; prepreg 7628 de 0,2104 mm (εr 4,4) y núcleo de 1,065 mm (εr 4,6 en la calculadora); máscara de 0,6 mil
+# sobre el cobre (εr 3,8). Consultada el 2026-12-08 (DEC-0038).
+_PILA_JLC04161H_7628 = """(stackup
+			(layer "F.SilkS" (type "Top Silk Screen") (color "White"))
+			(layer "F.Paste" (type "Top Solder Paste"))
+			(layer "F.Mask" (type "Top Solder Mask") (color "Green") (thickness 0.0152) (material "LPI") (epsilon_r 3.8) (loss_tangent 0))
+			(layer "F.Cu" (type "copper") (thickness 0.035))
+			(layer "dielectric 1" (type "prepreg") (thickness 0.2104) (material "7628") (epsilon_r 4.4) (loss_tangent 0.02))
+			(layer "In1.Cu" (type "copper") (thickness 0.0152))
+			(layer "dielectric 2" (type "core") (thickness 1.065) (material "FR4") (epsilon_r 4.6) (loss_tangent 0.02))
+			(layer "In2.Cu" (type "copper") (thickness 0.0152))
+			(layer "dielectric 3" (type "prepreg") (thickness 0.2104) (material "7628") (epsilon_r 4.4) (loss_tangent 0.02))
+			(layer "B.Cu" (type "copper") (thickness 0.035))
+			(layer "B.Mask" (type "Bottom Solder Mask") (color "Green") (thickness 0.0152) (material "LPI") (epsilon_r 3.8) (loss_tangent 0))
+			(layer "B.Paste" (type "Bottom Solder Paste"))
+			(layer "B.SilkS" (type "Bottom Silk Screen") (color "White"))
+			(copper_finish "None")
+			(dielectric_constraints yes)
+		)"""
+
+
+def pasar_a_4_capas(texto):
+    """Texto de un .kicad_pcb de 2 capas con In1.Cu e In2.Cu y la pila JLC04161H-7628."""
+    if '"In1.Cu"' in texto[:texto.find("(setup")]:
+        raise Fallo("la PCB ya tiene capas interiores")
+    i = texto.find('(0 "F.Cu" signal)')
+    if i < 0:
+        raise Fallo("no se encuentra F.Cu en (layers …)")
+    fin = texto.find("\n", i)
+    nl = "\r\n" if texto[fin - 1] == "\r" else "\n"
+    sangria = texto[texto.rfind("\n", 0, i) + 1:i]
+    texto = texto[:fin + 1] + f'{sangria}(4 "In1.Cu" signal){nl}{sangria}(6 "In2.Cu" signal){nl}' + texto[fin + 1:]
+    a = texto.find("(stackup")
+    if a < 0:
+        raise Fallo("la PCB no tiene (stackup …) en (setup …)")
+    nivel, b = 0, a
+    while True:
+        ch = texto[b]
+        nivel += ch == "("
+        nivel -= ch == ")"
+        b += 1
+        if nivel == 0:
+            break
+    return texto[:a] + _PILA_JLC04161H_7628.replace("\n", nl) + texto[b:]
+
+
+def cmd_capas4(args):
+    con_python_kicad(__file__)
+    import pcbnew
+    import wx
+    wx.Log.EnableLogging(False)
+    origen = _pcb(args.proyecto)
+    no_tfg(origen)
+    destino = Path(args.o).resolve()
+    if destino.is_dir():
+        destino = destino / origen.name
+    no_tfg(destino)
+    with open(origen, encoding="utf-8", newline="") as f:
+        texto = pasar_a_4_capas(f.read())
+    with open(destino, "w", encoding="utf-8", newline="") as f:
+        f.write(texto)
+    board = pcbnew.LoadBoard(str(destino))
+    if board.GetCopperLayerCount() != 4:
+        raise Fallo(f"pcbnew lee {board.GetCopperLayerCount()} capas de cobre")
+    ampliadas = []      # áreas de regla en las dos caras (las de la PCB y las de las huellas): también dentro
+    zonas = [(z, "") for z in board.Zones()] + [(z, fp.GetReference()) for fp in board.GetFootprints()
+                                                for z in fp.Zones()]
+    for z, ref in zonas:
+        if z.GetIsRuleArea() and z.IsOnLayer(pcbnew.F_Cu) and z.IsOnLayer(pcbnew.B_Cu):
+            ls = z.GetLayerSet()
+            ls.AddLayer(pcbnew.In1_Cu)
+            ls.AddLayer(pcbnew.In2_Cu)
+            z.SetLayerSet(ls)
+            ampliadas.append(f"{ref} (huella)" if ref else z.GetZoneName())
+    contorno = pcbnew.SHAPE_POLY_SET()
+    board.GetBoardPolygonOutlines(contorno, False)
+    redes = board.GetNetsByName()
+    if not redes.has_key(args.gnd):
+        raise Fallo(f"no existe la red {args.gnd}")
+    zona = pcbnew.ZONE(board)
+    zona.SetLayer(pcbnew.In1_Cu)
+    zona.SetNet(redes[args.gnd])
+    zona.SetZoneName("L2 GND")
+    out = zona.Outline()
+    out.NewOutline()
+    ch = contorno.Outline(0)
+    for k in range(ch.PointCount()):
+        q = ch.CPoint(k)
+        out.Append(q.x, q.y)
+    zona.SetAssignedPriority(0)
+    zona.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
+    zona.SetThermalReliefGap(_nm(0.3))
+    zona.SetThermalReliefSpokeWidth(_nm(0.5))
+    zona.SetMinThickness(_nm(0.25))
+    zona.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+    board.Add(zona)
+    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    pcbnew.SaveBoard(str(destino), board)
+    area = zona.GetFilledArea() / 1e12
+    emitir([f"{destino.name}: 4 capas (JLC04161H-7628), relleno «L2 GND» de {args.gnd} en In1.Cu ({area:.0f} mm²); "
+            f"áreas de regla ampliadas a In1/In2: {', '.join(ampliadas) or 'ninguna'}"])
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="orden", required=True)
@@ -753,7 +1509,7 @@ def main():
     c.add_argument("proyecto")
     c.add_argument("--reglas")
     c.add_argument("--detalle")
-    m = sub.add_parser("margen", help="margen de GND de B.Cu bajo pistas de F.Cu")
+    m = sub.add_parser("margen", help="margen de GND (B.Cu o --plano) bajo pistas de F.Cu")
     m.add_argument("proyecto")
     g = m.add_mutually_exclusive_group(required=True)
     g.add_argument("--redes", help="redes separadas por comas (nombre local): sus pistas de F.Cu")
@@ -763,7 +1519,8 @@ def main():
     m.add_argument("--ancho-fijo", action="store_true", help="con --json, usa --ancho para todos los trazos")
     m.add_argument("--minimo", type=float, default=0.75, help="margen pedido (mm; 0,75, FAB-04)")
     m.add_argument("--paso", type=float, default=0.05, help="paso de muestreo (mm; 0,05)")
-    m.add_argument("--gnd", default="GND", help="red del plano de referencia en B.Cu (GND)")
+    m.add_argument("--gnd", default="GND", help="red del plano de referencia (GND)")
+    m.add_argument("--plano", default="B", help="capa del plano: B, In1 o In2 (B)")
     m.add_argument("--excluir-vias", type=float, default=0.0,
                    help="con --redes, no mide a menos de R mm de las vías de la red (puentes)")
     m.add_argument("--rellenar", action="store_true", help="rellena las zonas antes de medir")
@@ -780,9 +1537,36 @@ def main():
     q.add_argument("--paso", type=float, default=0.01, help="paso de muestreo del corte (mm; 0,01)")
     q.add_argument("--json-salida", help="resultado en JSON (tramos libres y qué los limita)")
     q.add_argument("--detalle", help="archivo con los tramos libres de cada corte y sus vecinos")
+    e = sub.add_parser("estilo", help="forma de las pistas: F1–F7 y F10 de la guía §1 (DEC-0037)")
+    e.add_argument("proyecto")
+    e.add_argument("--redes", help="solo estas redes (nombre local, separadas por comas)")
+    e.add_argument("--capas", help="solo estas capas (F, B, In1, In2 o nombre de KiCad)")
+    e.add_argument("--rejilla", type=float, default=0.025, help="rejilla de los vértices (mm; 0,025; F7)")
+    e.add_argument("--minimo", type=float, default=0.5, help="tramo mínimo entre giros (mm; 0,5; F3)")
+    e.add_argument("--factor", type=float, default=1.5, help="tramo mínimo en anchos (1,5·W; F3)")
+    e.add_argument("--sep-via", type=float, default=0.2, help="vía a pad, de borde a borde (mm; 0,2; F6)")
+    e.add_argument("--escalon", type=float, default=1.0, help="cambio de carril de varios tramos que cuenta (mm; F4)")
+    e.add_argument("--origen", help="JSON de aplicar (separados por comas): marca los fallos en sus tramos")
+    e.add_argument("--detalle", help="archivo con todos los fallos")
+    e.add_argument("--json-salida", help="fallos en JSON")
+    gn = sub.add_parser("generar", help="JSON de aplicar a partir de pads, puntos de paso, pares y serpentinas")
+    gn.add_argument("proyecto")
+    gn.add_argument("json", help="descripción: {rejilla, minimo, factor, via, rutas: [{red, ancho, capa, puntos} | "
+                                 "{par: [r0, r1], ancho, sep, capa, guia, lado, inicio, fin, serpentina}]}")
+    gn.add_argument("-o", required=True, help="JSON de salida para aplicar")
+    gn.add_argument("--forzar", action="store_true", help="escribe -o aunque haya tramos cortos (F3)")
+    lo = sub.add_parser("longitud", help="longitud de pista de pad a pad (camino más corto)")
+    lo.add_argument("proyecto")
+    lo.add_argument("--camino", action="append", required=True,
+                    help="[grupo:nombre=]A.1>B.2[+C.1>D.2]; dos nombres del mismo grupo dan la diferencia")
+    c4 = sub.add_parser("capas4", help="copia de la PCB en 4 capas (JLC04161H-7628) con GND en In1.Cu")
+    c4.add_argument("proyecto")
+    c4.add_argument("-o", required=True, help=".kicad_pcb de salida (o carpeta)")
+    c4.add_argument("--gnd", default="GND", help="red del plano de In1.Cu (GND)")
     args = ap.parse_args()
-    return {"aplicar": cmd_aplicar, "cobre": cmd_cobre, "margen": cmd_margen,
-            "angulos": cmd_angulos, "pasillos": cmd_pasillos}[args.orden](args)
+    return {"aplicar": cmd_aplicar, "cobre": cmd_cobre, "margen": cmd_margen, "angulos": cmd_angulos,
+            "pasillos": cmd_pasillos, "estilo": cmd_estilo, "generar": cmd_generar, "longitud": cmd_longitud,
+            "capas4": cmd_capas4}[args.orden](args)
 
 
 if __name__ == "__main__":
