@@ -2207,6 +2207,39 @@ class Rutado(unittest.TestCase):
         self.assertIn("Z_PRUEBA", salida + error)
         self.assertEqual(antes, huella_md5(BASE), "rutado.py ha tocado lo que lee")
 
+    def test_pasillos(self):
+        """SPEC-0048: `pasillos` cuenta los carriles libres de un corte con la separación de clase y del .kicad_dru.
+        Casos del parte 01 (placa de 1bf0ab1): USB 0,5 con error hacia fuera, Power_In 0,6, GND ignorado en B.Cu
+        y relleno «F BUS tronco»."""
+        desc, sal = TMP / "pasillos.json", TMP / "pasillos_salida.json"
+        cortes = [
+            {"nombre": "VP3o", "capa": "F", "ancho": 0.6, "sep": 0.2, "p": [[119.4, 107.6], [119.4, 118.5]],
+             "demanda": ["IN4"]},                                                    # 4 huecos de vía
+            {"nombre": "VP3x", "capa": "F", "ancho": 0.6, "sep": 0.2, "p": [[119.425, 107.6], [119.425, 118.5]],
+             "demanda": ["IN4"]},                                                    # en el límite del USB: 0
+            {"nombre": "C03", "capa": "F", "p": [[166.0, 110.5], [176.0, 110.5]], "demanda": ["LIM_EN", "LIM_FLT"]},
+            {"nombre": "W01", "capa": "B", "ignorar": ["GND"], "p": [[108.0, 96.0], [129.0, 96.0]], "demanda": ["EN"]},
+            {"nombre": "N09", "capa": "F", "p": [[188.8, 95.0], [196.0, 95.0]], "demanda": ["+3V3"]},
+        ]
+        desc.write_text(json.dumps({"cortes": cortes}), encoding="utf-8")
+        antes = huella_md5(BASE)
+        codigo, salida, error = correr("rutado", "pasillos", BASE / "v2", desc, "--json-salida", sal)
+        self.assertEqual(codigo, 1, salida + error)          # a C03 y VP3x les faltan carriles
+        self.assertIn("5 cortes · les faltan carriles a 2", salida)
+        r = {c["nombre"]: c for c in json.loads(sal.read_text(encoding="utf-8"))}
+        self.assertEqual(r["VP3o"]["carriles"], 4, r["VP3o"])
+        self.assertEqual(r["VP3x"]["carriles"], 0, r["VP3x"])
+        self.assertEqual((r["C03"]["carriles"], r["C03"]["saldo"]), (0, -2), r["C03"])
+        self.assertEqual([t["carriles"] for t in r["W01"]["tramos"]], [1, 43], r["W01"])   # 1 entre la antena y EN
+        self.assertEqual(r["N09"]["carriles"], 5, r["N09"])
+        self.assertRegex(salida, r"(?m)^FALTA C03 ")
+        codigo, salida, error = correr("rutado", "pasillos", BASE / "v2", desc, "--solo", "N09")
+        self.assertEqual(codigo, 0, salida + error)
+        self.assertRegex(salida, r"(?m)^OK +N09 +F .*carriles +5 · demanda +1 · saldo \+4")
+        codigo, salida, error = correr("rutado", "pasillos", BASE / "v2", desc, "--solo", "NO_EXISTE")
+        self.assertNotEqual(codigo, 0)
+        self.assertEqual(antes, huella_md5(BASE), "rutado.py ha tocado lo que lee")
+
 
 if __name__ == "__main__":
     unittest.main()
