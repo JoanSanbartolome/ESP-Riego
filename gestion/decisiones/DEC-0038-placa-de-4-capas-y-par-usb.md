@@ -73,3 +73,10 @@ El usuario decide, el 2026-12-08:
   - JLCPCB anuncia «desde 2 $» para placas de 1 a 4 capas de 100 × 100 mm y 5 uds, sin precio separado. Se estima ≤ 1,2 $/placa más con 5 uds, frente a 42,34 $;
   - el presupuesto real (5 y 50 uds) y si el control de impedancia tiene cargo van a PENDIENTE del paso 3 y a `estudio-coste.md`.
 - **Térmico:** el plano interior reparte el calor, así que las cifras de R_θJA en 2 capas de `alimentacion.md` y `salidas.md` quedan del lado seguro.
+
+Tras SPEC-0048, paso 2 (2026-12-08), el usuario aprueba la muestra (`docs/diseno/rutado-estilo.png`, `rutado-diagnostico.md` §7) y decide:
+
+- **Punto 4, uniones de J2.** «Cortas e iguales» se sustituye por: talón de cada unión ≤ 3,5 mm e igualación de ± 1 mm en las dos orientaciones del conector. Con el orden B7-A6-A7-B6 de J2 no caben uniones iguales: D+ mide 3,0 mm y el camino A7–B7 de D−, 5,78.
+- **Forma en J2.** La vuelta de D+ por detrás de A6–B6 queda exenta de F3, con 2 chaflanes de 0,354 mm. Una vuelta de 180° entre carriles a 1,0 mm no admite chaflanes de 0,5.
+- **Isla del SHT40.** L2 también se corta bajo la isla, como F.Cu y B.Cu, para no llevarle calor (AMB-02).
+- **Geometría del par:** 0,30 / 0,20 mm (91,1 y 89,9 Ω por dos métodos, §7.3). Falta comprobarla en la calculadora de JLCPCB, que no tiene API; la comprueba el usuario y se acepta si da un ancho de 0,28–0,32 mm.
