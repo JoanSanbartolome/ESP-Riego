@@ -132,6 +132,11 @@ def de_commit_bytes(commit, ruta):
         raise RuntimeError(f"git show {commit}:{ruta}: {r.stderr.decode(errors='replace').strip()}")
     return r.stdout
 
+def _local_red(red):
+    """Nombre local de una red («/MCU/IS2» → «IS2»)."""
+    return red.rsplit("/", 1)[-1]
+
+
 def correr(herramienta, *args):
     r = subprocess.run([sys.executable, str(KICAD / f"{herramienta}.py"), *map(str, args)], capture_output=True,
                        text=True, encoding="utf-8", errors="replace")
@@ -2238,6 +2243,50 @@ class Rutado(unittest.TestCase):
         self.assertRegex(salida, r"(?m)^OK +N09 +F .*carriles +5 · demanda +1 · saldo \+4")
         codigo, salida, error = correr("rutado", "pasillos", BASE / "v2", desc, "--solo", "NO_EXISTE")
         self.assertNotEqual(codigo, 0)
+        self.assertEqual(antes, huella_md5(BASE), "rutado.py ha tocado lo que lee")
+
+    def test_estilo(self):
+        """SPEC-0048 (DEC-0037): `estilo` detecta un caso de cada regla de la guía §1. F1–F7 sobre la placa de
+        b935180 (casos del parte 02); F10, sintético en una copia."""
+        sal = TMP / "estilo.json"
+        antes = huella_md5(BASE)
+        codigo, salida, error = correr("rutado", "estilo", BASE / "v2", "--redes", "BUS_24V,+5V_BUCK,+3V3,IS2,EN",
+                                       "--json-salida", sal)
+        self.assertEqual(codigo, 1, salida + error)
+        self.assertLessEqual(len(salida.strip().splitlines()), 30)
+        fallos = json.loads(sal.read_text(encoding="utf-8"))
+        casos = [("F1", "BUS_24V", 150.4, 135.9, "tramo a 3.58"),
+                 ("F2", "+5V_BUCK", 166.8, 120.0, "giro de 90"),
+                 ("F3", "+3V3", 110.775, 107.975, "tramo de 0.672 mm"),
+                 ("F4", "IS2", 132.55, 96.65, "cambio de carril de 0.250 mm"),
+                 ("F5", "+3V3", 111.51, 101.3, "dentro de U5.2"),
+                 ("F6", "+3V3", 132.5, 108.9, "de C21.1"),
+                 ("F7", "EN", 113.3, 102.42, "fuera de la rejilla")]
+        for regla, red, x, y, texto in casos:
+            hay = [f for f in fallos if f["regla"] == regla and _local_red(f["red"]) == red
+                   and abs(f["x"] - x) < 0.01 and abs(f["y"] - y) < 0.01 and texto in f["detalle"]]
+            self.assertTrue(hay, f"{regla} {red} ({x}; {y}) «{texto}» no está en {[f for f in fallos if f['regla'] == regla]}")
+        self.assertFalse([f for f in fallos if f["regla"] == "F10"])
+        # F10: una rama que se une a 30° a un tramo recto
+        copia = TMP / "rutado_estilo"
+        shutil.copytree(BASE / "v2", copia / "v2")
+        shutil.copytree(BASE / "libraries", copia / "libraries")
+        pcb, desc = copia / "v2" / "esp-riego.kicad_pcb", TMP / "rutado_estilo.json"
+        recto = ["I2C_SDA", 0.25, "F", [[112, 114], [118, 114]]]
+        desc.write_text(json.dumps({"pistas": [recto, ["I2C_SDA", 0.25, "F", [[115, 114], [116.7321, 113]]]]}),
+                        encoding="utf-8")
+        codigo, _, error = correr("rutado", "aplicar", copia / "v2", desc, "-o", pcb, "--limpiar")
+        self.assertEqual(codigo, 0, error)
+        codigo, salida, error = correr("rutado", "estilo", copia / "v2", "--redes", "I2C_SDA", "--json-salida", sal)
+        self.assertEqual(codigo, 1, salida + error)
+        reglas = {f["regla"] for f in json.loads(sal.read_text(encoding="utf-8"))}
+        self.assertEqual(reglas, {"F10", "F1", "F7"}, salida)
+        self.assertIn("ángulo agudo (30", salida + sal.read_text(encoding="utf-8"))
+        desc.write_text(json.dumps({"pistas": [recto]}), encoding="utf-8")
+        codigo, _, error = correr("rutado", "aplicar", copia / "v2", desc, "-o", pcb, "--limpiar")
+        self.assertEqual(codigo, 0, error)
+        codigo, salida, error = correr("rutado", "estilo", copia / "v2", "--redes", "I2C_SDA")
+        self.assertEqual(codigo, 0, salida + error)
         self.assertEqual(antes, huella_md5(BASE), "rutado.py ha tocado lo que lee")
 
 
