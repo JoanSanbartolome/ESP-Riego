@@ -1,0 +1,6 @@
+ref,de_x,de_y,a_x,a_y,motivo
+C27,137.200,89.400,137.280,89.400,"C27.2 en el eje x 138,23 de U7.3: GND de U7 recto hasta C27.2 y su vía (F1/F5; ajuste <= 1 mm, spec)"
+C28,159.700,89.400,159.780,89.400,"Idem con U8.3 (x 160,73)"
+C29,182.200,89.400,182.280,89.400,"Idem con U9.3 (x 183,23)"
+C8,150.750,109.700,150.750,109.415,"C8.1 en el eje y 110,365 de U2.2: VIN_PROT recto de C8.1 a U2.2 (F1/F5; ajuste <= 1 mm, spec)"
+C9,160.800,109.700,160.800,109.590,"C9.1 en el eje y 110,365 de U2.7: U2_BOOT recto de U2.7 a C9.1 (F5; ajuste <= 1 mm, spec)"
