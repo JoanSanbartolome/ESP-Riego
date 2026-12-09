@@ -1667,6 +1667,23 @@ class Restricciones(unittest.TestCase):
         with self.assertRaises(restricciones.Fallo):
             restricciones.leer_tramo("U7 J4:1")
 
+    # SPEC-0047, paso 4: la separación se mide sin el trozo de pista que queda dentro de un pad de su red
+    def test_fuera_de_pads(self):
+        pcb = '''(kicad_pcb (version 20260206) (generator "pcbnew")
+  (footprint "x:J" (layer "F.Cu") (at 0 30) (property "Reference" "J2" (at 0 0 0) (layer "F.SilkS"))
+    (pad "B7" smd rect (at 0 0) (size 0.3 1) (layers "F.Cu") (net "/MCU/USB_DM"))
+    (pad "A5" smd rect (at 0.5 0) (size 0.3 1) (layers "F.Cu") (net "/CC1")))
+  (segment (start 0 30) (end -5 30) (width 0.25) (layer "F.Cu") (net "/MCU/USB_DM") (uuid "a"))
+  (segment (start 0.5 30) (end 5.5 30) (width 0.25) (layer "F.Cu") (net "/CC1") (uuid "b"))
+)'''
+        tabla = "Elemento;Red;Tramo;Ancho mín.;Separación;Separación por red\nUSB;/MCU/USB_DM;;0,25;0,5;\n"
+        r = self.tramos(pcb=pcb, tabla=tabla)                # salen en sentidos opuestos: 0,55 desde el borde del pad
+        self.assertEqual(r["filas"][0]["estado"], "OK", r["filas"])
+        self.assertAlmostEqual(r["filas"][0]["separacion_medida"], 0.55, places=3)
+        paralelas = pcb.replace("(end -5 30)", "(end 0 35)").replace("(end 5.5 30)", "(end 0.5 35)")
+        r = self.tramos(pcb=paralelas, tabla=tabla)          # las dos bajan a 0,5 de paso: 0,25 fuera del pad, falla
+        self.assertEqual(r["filas"][0]["motivos"], ["/MCU/USB_DM queda a 0.250 de /CC1 y se piden 0.5"])
+
 
 class Disparo(unittest.TestCase):
     """disparo.py (SPEC-0042): los casos de docs/diseno/reglas-disparo.json disparan el DRC y restricciones.py."""
@@ -2245,7 +2262,7 @@ class Rutado(unittest.TestCase):
         desc, sal = TMP / "pasillos.json", TMP / "pasillos_salida.json"
         cortes = [
             {"nombre": "VP3o", "capa": "F", "ancho": 0.6, "sep": 0.2, "p": [[119.4, 107.6], [119.4, 118.5]],
-             "demanda": ["IN4"]},                                                    # 14 huecos de vía
+             "demanda": ["IN4"]},                         # 2 desde el paso 4 (par USB en x 119,3)
             {"nombre": "C03", "capa": "F", "p": [[166.0, 110.5], [176.0, 110.5]], "demanda": ["LIM_EN", "LIM_FLT"]},
             {"nombre": "W01", "capa": "B", "ignorar": ["GND"], "p": [[108.0, 96.0], [129.0, 96.0]], "demanda": ["EN"]},
             {"nombre": "N09", "capa": "F", "p": [[188.8, 95.0], [196.0, 95.0]], "demanda": ["+3V3"]},
@@ -2256,7 +2273,7 @@ class Rutado(unittest.TestCase):
         self.assertEqual(codigo, 1, salida + error)          # a C03 le faltan carriles
         self.assertIn("4 cortes · les faltan carriles a 1", salida)
         r = {c["nombre"]: c for c in json.loads(sal.read_text(encoding="utf-8"))}
-        self.assertEqual(r["VP3o"]["carriles"], 14, r["VP3o"])
+        self.assertEqual(r["VP3o"]["carriles"], 2, r["VP3o"])
         self.assertEqual((r["C03"]["carriles"], r["C03"]["saldo"]), (0, -2), r["C03"])
         self.assertEqual([t["carriles"] for t in r["W01"]["tramos"]], [45], r["W01"])
         self.assertEqual(r["N09"]["carriles"], 6, r["N09"])
@@ -2266,24 +2283,24 @@ class Rutado(unittest.TestCase):
         self.assertRegex(salida, r"(?m)^OK +N09 +F .*carriles +6 · demanda +1 · saldo \+5")
         codigo, salida, error = correr("rutado", "pasillos", BASE / "v2", desc, "--solo", "NO_EXISTE")
         self.assertNotEqual(codigo, 0)
-        # Copia: IS1 en F (x 140), USB_DP de 0,30 en F (x 150) y VBUS de 0,6 en In2 (x 160); cortes de 4 mm hasta ellas
+        # Copia: IS1 en F (x 152), USB_DP de 0,30 en F (x 176) y VBUS de 0,6 en In2 (x 176), en zonas libres; cortes de 4 mm hasta ellas
         copia = TMP / "pasillos4"
         shutil.copytree(BASE / "v2", copia / "v2")
         shutil.copytree(BASE / "libraries", copia / "libraries")
         pistas = TMP / "pasillos4.json"
-        pistas.write_text(json.dumps({"pistas": [["/IS1", 0.25, "F", [[140, 94], [140, 102]]],
-                                                 ["/MCU/USB_DP", 0.30, "F", [[150, 94], [150, 102]]],
-                                                 ["/VBUS", 0.6, "In2", [[160, 94], [160, 102]]]]}), encoding="utf-8")
+        pistas.write_text(json.dumps({"pistas": [["/IS1", 0.25, "F", [[152, 64], [152, 72]]],
+                                                 ["/MCU/USB_DP", 0.30, "F", [[176, 66], [176, 74]]],
+                                                 ["/VBUS", 0.6, "In2", [[176, 133], [176, 141]]]]}), encoding="utf-8")
         codigo, _, error = correr("rutado", "aplicar", copia / "v2", pistas, "-o", copia / "v2" / "esp-riego.kicad_pcb")
         self.assertEqual(codigo, 0, error)
         desc.write_text(json.dumps({"cortes": [
-            {"nombre": "PISTA", "capa": "F", "p": [[136, 98], [140, 98]], "demanda": ["IN4"]},       # 3,55: 8
-            {"nombre": "VIA", "capa": "F", "nuevo": "via", "ancho": 0.6, "p": [[136, 98], [140, 98]],
+            {"nombre": "PISTA", "capa": "F", "p": [[148, 68], [152, 68]], "demanda": ["IN4"]},       # 3,55: 8
+            {"nombre": "VIA", "capa": "F", "nuevo": "via", "ancho": 0.6, "p": [[148, 68], [152, 68]],
              "demanda": ["IN4"]},                                                                    # 0,95: 2,625 → 4
-            {"nombre": "VIA_PIN", "capa": "F", "nuevo": "via_power_in", "ancho": 0.6, "p": [[136, 98], [140, 98]],
+            {"nombre": "VIA_PIN", "capa": "F", "nuevo": "via_power_in", "ancho": 0.6, "p": [[148, 68], [152, 68]],
              "demanda": ["IN4"]},                                                                    # 1,35: 2,225 → 3
-            {"nombre": "USB", "capa": "F", "p": [[146, 98], [150, 98]], "demanda": ["IN4"]},         # 0,5: 3,225 → 8
-            {"nombre": "L3", "capa": "In2", "p": [[156, 98], [160, 98]], "demanda": ["VBUS"]}]}),   # VBUS 1,3: pide 4
+            {"nombre": "USB", "capa": "F", "p": [[172, 70], [176, 70]], "demanda": ["IN4"]},         # 0,5: 3,225 → 8
+            {"nombre": "L3", "capa": "In2", "p": [[172, 137], [176, 137]], "demanda": ["VBUS"]}]}),   # VBUS 1,3: pide 4
             encoding="utf-8")
         codigo, salida, error = correr("rutado", "pasillos", copia / "v2", desc, "--json-salida", sal)
         self.assertEqual(codigo, 0, salida + error)
