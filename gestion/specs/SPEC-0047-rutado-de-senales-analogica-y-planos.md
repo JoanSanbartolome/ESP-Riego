@@ -120,3 +120,4 @@ Nivel **completo** (layout con analógica, USB y márgenes térmicos justos; DEC
 | 2026-12-07 | coordinador | Pausa técnica a petición del usuario (paso 3 a medias, 174 sin conectar): los fallos y las decisiones se recogen en SPEC-0048 |  |  |  |  |
 | 2026-12-09 | coordinador | Spec puesta al día para 4 capas (DEC-0038, DEC-0039; `rutado-diagnostico.md` §8.12): pasos 3–7 nuevos, criterios y plan de validación en 4 capas; lo rutado en el paso 3 se rehace |  |  |  |  |
 | 2026-12-09 | coordinador | Hallazgos de VAL-0048-01 que tocan a esta spec, en los pasos 3 (M03, M04, B05–B07) y 4 (M01) |  |  |  |  |
+| 2026-12-09 | ing-diseno | paso 3: 4 capas en hardware/v2, clases y reglas, movimientos de DEC-0039 y herramientas | 07-ing-diseno | 141507 | 164 | 38 |

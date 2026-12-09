@@ -1,5 +1,5 @@
 {
- "descripcion": "Casos de disparo de las reglas de hardware/v2: esp-riego.kicad_dru y clases (SPEC-0041; 52 casos con «drc»; usb_abanico_J2 y usb_fuera_J2, DEC-0034) y docs/diseno/restricciones.csv con tramos y separación por red (SPEC-0042; casos tramo_* y sep_*, con «restricciones»; ramas de BUS_24V y VIN_PROT, SPEC-0046). franja: x inicial, y y x final de los «par» (zona libre x 162–170, y 124,5–129).",
+ "descripcion": "Casos de disparo de las reglas de hardware/v2: esp-riego.kicad_dru y clases (SPEC-0041; 52 casos con «drc»; usb_abanico_J2 y usb_fuera_J2, DEC-0034) y docs/diseno/restricciones.csv con tramos y separación por red (SPEC-0042; casos tramo_* y sep_*, con «restricciones»; ramas de BUS_24V y VIN_PROT, SPEC-0046). franja: x inicial, y y x final de los «par» (zona libre x 162–170, y 124,5–129). Casos c4_* (SPEC-0047 paso 3): reglas «4 capas» del .kicad_dru (rutado-diagnostico.md §8.4, DEC-0039), con el que dispara, el que no y uno libre por regla; VBUS 1,3 mm en L3 (VAL-0048-01-06).",
  "franja": [
   162,
   126.0,
@@ -225,7 +225,7 @@
    "drc": []
   },
   "exc_larga_U7": {
-   "nota": "Excepciones solo en los pads (VAL-0041-01-01). Geometría de VAL-0041-01 (s_disparo_val.py, s_zona_salidas.py, s_pista_u1b.py): OUT1 que entra 0,2 mm en el patio de U7 y sigue 11 mm fuera, con GND paralela a 0,8 mm",
+   "nota": "Excepciones solo en los pads (VAL-0041-01-01). Geometría de VAL-0041-01 (s_disparo_val.py, s_zona_salidas.py, s_pista_u1b.py): OUT1 que entra 0,2 mm en el patio de U7 y sigue 11 mm fuera, con GND paralela a 0,8 mm · SPEC-0047 paso 3: la GND empieza en x 152,6 (C39 subió 0,05 mm y su pad tocaba la pista de y 87,545)",
    "elementos": [
     [
      "pista",
@@ -242,7 +242,7 @@
      "GND",
      0.25,
      "F.Cu",
-     148.0,
+     152.6,
      87.545,
      155.0,
      87.545
@@ -270,7 +270,7 @@
      "GND",
      0.25,
      "F.Cu",
-     148.0,
+     152.6,
      87.545,
      155.0,
      87.545
@@ -452,7 +452,7 @@
      "der",
      0.3,
      "/MCU/USB_DP",
-     0.25
+     0.3
     ]
    ],
    "drc": []
@@ -465,12 +465,18 @@
      1.0,
      "/Alimentacion/VIN_PROT",
      2.0,
-     0.45
+     0.45,
+     [
+      162,
+      125.0,
+      170
+     ]
     ]
    ],
    "drc": [
     "clearance"
-   ]
+   ],
+   "nota": "Franja en y 125: con VIN_PROT de 2 mm en y 126 la pista pisa C43 (filtro de IS5, SPEC-0047 paso 2)"
   },
   "is_hs_0.5": {
    "nota": "IS_HS 0,6 mm",
@@ -507,7 +513,7 @@
     [
      "par",
      "/MCU/USB_DP",
-     0.25,
+     0.3,
      "/IN1",
      0.25,
      0.4
@@ -522,7 +528,7 @@
     [
      "par",
      "/MCU/USB_DP",
-     0.25,
+     0.3,
      "/IN1",
      0.25,
      0.5
@@ -535,9 +541,9 @@
     [
      "par",
      "/MCU/USB_DP",
-     0.25,
+     0.3,
      "/MCU/USB_DM",
-     0.25,
+     0.3,
      0.2
     ]
    ],
@@ -658,7 +664,11 @@
      145.0
     ]
    ],
-   "drc": []
+   "drc": [
+    "items_not_allowed"
+   ],
+   "nota": "4 capas (DEC-0039): el puente de la isla del SHT40 va solo en F.Cu; la pista de B.Cu la prohíben el área de la isla y «B.Cu: sin pistas de señal»",
+   "regla": "B.Cu: sin pistas de señal"
   },
   "antena_pista_F": {
    "elementos": [
@@ -1449,9 +1459,9 @@
     [
      "par",
      "/MCU/USB_DP",
-     0.25,
+     0.3,
      "/MCU/USB_DM",
-     0.25,
+     0.3,
      0.2
     ]
    ],
@@ -1462,15 +1472,15 @@
     [
      "par",
      "/MCU/USB_DP",
-     0.25,
+     0.3,
      "/MCU/USB_DM",
-     0.25,
+     0.3,
      0.2
     ],
     [
      "par",
      "/MCU/USB_DP",
-     0.25,
+     0.3,
      "/IN1",
      0.25,
      0.2,
@@ -1952,7 +1962,7 @@
     [
      "pista",
      "/MCU/USB_DM_C",
-     0.25,
+     0.3,
      "F.Cu",
      107.895,
      121.25,
@@ -1978,7 +1988,7 @@
     [
      "pista",
      "/MCU/USB_DM_C",
-     0.25,
+     0.3,
      "F.Cu",
      110.0,
      120.55,
@@ -1999,6 +2009,557 @@
    "drc": [
     "clearance"
    ]
+  },
+  "c4_l2_pista": {
+   "nota": "4 capas (DEC-0039): «L2 (In1.Cu): sin pistas»",
+   "elementos": [
+    [
+     "pista",
+     "/IN1",
+     0.25,
+     "In1.Cu",
+     162.0,
+     126.0,
+     170.0,
+     126.0
+    ]
+   ],
+   "drc": [
+    "items_not_allowed"
+   ],
+   "regla": "L2 (In1.Cu)"
+  },
+  "c4_l3_pista": {
+   "nota": "La misma señal en L3: libre",
+   "elementos": [
+    [
+     "pista",
+     "/IN1",
+     0.25,
+     "In2.Cu",
+     162.0,
+     126.0,
+     170.0,
+     126.0
+    ]
+   ],
+   "drc": []
+  },
+  "c4_interior_vin_prot": {
+   "nota": "«Interiores: sin Power_In, Salidas ni el lazo del buck»",
+   "elementos": [
+    [
+     "pista",
+     "/Alimentacion/VIN_PROT",
+     0.6,
+     "In2.Cu",
+     162.0,
+     126.0,
+     170.0,
+     126.0
+    ]
+   ],
+   "drc": [
+    "items_not_allowed"
+   ],
+   "regla": "Interiores"
+  },
+  "c4_interior_out": {
+   "elementos": [
+    [
+     "pista",
+     "/Salidas/Canal1/OUT",
+     1.2,
+     "In2.Cu",
+     162.0,
+     126.0,
+     170.0,
+     126.0
+    ]
+   ],
+   "drc": [
+    "items_not_allowed"
+   ],
+   "regla": "Interiores"
+  },
+  "c4_interior_5v_buck": {
+   "elementos": [
+    [
+     "pista",
+     "/Alimentacion/+5V_BUCK",
+     0.6,
+     "In1.Cu",
+     162.0,
+     126.0,
+     170.0,
+     126.0
+    ]
+   ],
+   "drc": [
+    "items_not_allowed"
+   ],
+   "regla": "Interiores"
+  },
+  "c4_interior_5v": {
+   "nota": "+5V (no es del lazo del buck) en L3 a 0,6: libre",
+   "elementos": [
+    [
+     "pista",
+     "+5V",
+     0.6,
+     "In2.Cu",
+     162.0,
+     126.0,
+     170.0,
+     126.0
+    ]
+   ],
+   "drc": []
+  },
+  "c4_bcu_senal": {
+   "nota": "«B.Cu: sin pistas de señal»",
+   "elementos": [
+    [
+     "pista",
+     "/IN1",
+     0.25,
+     "B.Cu",
+     162.0,
+     126.0,
+     170.0,
+     126.0
+    ]
+   ],
+   "drc": [
+    "items_not_allowed"
+   ],
+   "regla": "B.Cu: sin pistas"
+  },
+  "c4_bcu_usb": {
+   "elementos": [
+    [
+     "pista",
+     "/MCU/USB_DP",
+     0.3,
+     "B.Cu",
+     162.0,
+     126.0,
+     170.0,
+     126.0
+    ]
+   ],
+   "drc": [
+    "items_not_allowed"
+   ],
+   "regla": "B.Cu: sin pistas"
+  },
+  "c4_bcu_bus24": {
+   "nota": "Power_In en B.Cu (islas de SPEC-0046): libre",
+   "elementos": [
+    [
+     "pista",
+     "/BUS_24V",
+     2.0,
+     "B.Cu",
+     162.0,
+     126.0,
+     170.0,
+     126.0
+    ]
+   ],
+   "drc": []
+  },
+  "c4_usb_0.30": {
+   "nota": "«USB: 0,30 mm, sin vías»",
+   "elementos": [
+    [
+     "pista",
+     "/MCU/USB_DP",
+     0.3,
+     "F.Cu",
+     162.0,
+     126.0,
+     170.0,
+     126.0
+    ]
+   ],
+   "drc": []
+  },
+  "c4_usb_0.25": {
+   "elementos": [
+    [
+     "pista",
+     "/MCU/USB_DM_C",
+     0.25,
+     "F.Cu",
+     162.0,
+     126.0,
+     170.0,
+     126.0
+    ]
+   ],
+   "drc": [
+    "track_width"
+   ],
+   "regla": "USB: 0,30 mm"
+  },
+  "c4_usb_0.35": {
+   "elementos": [
+    [
+     "pista",
+     "/MCU/USB_DP_C",
+     0.35,
+     "F.Cu",
+     162.0,
+     126.0,
+     170.0,
+     126.0
+    ]
+   ],
+   "drc": [
+    "track_width"
+   ],
+   "regla": "USB: 0,30 mm"
+  },
+  "c4_usb_via": {
+   "nota": "VAL-0048-01-07: una vía del par",
+   "elementos": [
+    [
+     "pista",
+     "/MCU/USB_DP",
+     0.3,
+     "F.Cu",
+     162.0,
+     126.0,
+     166.0,
+     126.0
+    ],
+    [
+     "via",
+     "/MCU/USB_DP",
+     0.6,
+     0.3,
+     166.0,
+     126.0
+    ]
+   ],
+   "drc": [
+    "items_not_allowed"
+   ],
+   "regla": "USB: 0,30 mm, sin vías"
+  },
+  "c4_vbus_l3_1.25": {
+   "nota": "«L3: VBUS 1,3 mm» (VAL-0048-01-06)",
+   "elementos": [
+    [
+     "pista",
+     "/VBUS",
+     1.25,
+     "In2.Cu",
+     162.0,
+     126.0,
+     170.0,
+     126.0
+    ]
+   ],
+   "drc": [
+    "track_width"
+   ],
+   "regla": "VBUS 1,3"
+  },
+  "c4_vbus_l3_1.3": {
+   "elementos": [
+    [
+     "pista",
+     "/VBUS",
+     1.3,
+     "In2.Cu",
+     162.0,
+     126.0,
+     170.0,
+     126.0
+    ]
+   ],
+   "drc": []
+  },
+  "c4_vbus_f_0.6": {
+   "nota": "En F.Cu manda la tabla (0,6), no la regla de L3",
+   "elementos": [
+    [
+     "pista",
+     "/VBUS",
+     0.6,
+     "F.Cu",
+     162.0,
+     126.0,
+     170.0,
+     126.0
+    ]
+   ],
+   "drc": []
+  },
+  "c4_5v_l3_0.5": {
+   "nota": "«L3: +5V y +5V_EXP 0,6 mm»",
+   "elementos": [
+    [
+     "pista",
+     "+5V",
+     0.5,
+     "In2.Cu",
+     162.0,
+     126.0,
+     170.0,
+     126.0
+    ]
+   ],
+   "drc": [
+    "track_width"
+   ],
+   "regla": "+5V y +5V_EXP"
+  },
+  "c4_5vexp_l3_0.5": {
+   "elementos": [
+    [
+     "pista",
+     "/Conectores/+5V_EXP",
+     0.5,
+     "In2.Cu",
+     162.0,
+     126.0,
+     170.0,
+     126.0
+    ]
+   ],
+   "drc": [
+    "track_width"
+   ],
+   "regla": "+5V y +5V_EXP"
+  },
+  "c4_5vexp_l3_0.6": {
+   "elementos": [
+    [
+     "pista",
+     "/Conectores/+5V_EXP",
+     0.6,
+     "In2.Cu",
+     162.0,
+     126.0,
+     170.0,
+     126.0
+    ]
+   ],
+   "drc": []
+  },
+  "c4_via_analogica_0.9": {
+   "nota": "«Vías a 0,95 mm de las analógicas»: vía de IN1 a 0,9 de borde a borde de IS1",
+   "elementos": [
+    [
+     "pista",
+     "/IS1",
+     0.25,
+     "F.Cu",
+     162.0,
+     126.0,
+     170.0,
+     126.0
+    ],
+    [
+     "via",
+     "/IN1",
+     0.6,
+     0.3,
+     166.0,
+     127.325
+    ]
+   ],
+   "drc": [
+    "clearance"
+   ],
+   "regla": "0,95 mm de las analógicas"
+  },
+  "c4_via_analogica_1.0": {
+   "elementos": [
+    [
+     "pista",
+     "/IS1",
+     0.25,
+     "F.Cu",
+     162.0,
+     126.0,
+     170.0,
+     126.0
+    ],
+    [
+     "via",
+     "/IN1",
+     0.6,
+     0.3,
+     166.0,
+     127.425
+    ]
+   ],
+   "drc": []
+  },
+  "c4_via_entre_analogicas_0.9": {
+   "nota": "La regla vale entre analógicas (vías escalonadas)",
+   "elementos": [
+    [
+     "pista",
+     "/IS1",
+     0.25,
+     "F.Cu",
+     162.0,
+     126.0,
+     170.0,
+     126.0
+    ],
+    [
+     "via",
+     "/IS2",
+     0.6,
+     0.3,
+     166.0,
+     127.325
+    ]
+   ],
+   "drc": [
+    "clearance"
+   ],
+   "regla": "0,95 mm de las analógicas"
+  },
+  "c4_via_gnd_analogica_0.4": {
+   "nota": "Las vías de GND junto a la analógica: libres (0,2 de la clase)",
+   "elementos": [
+    [
+     "pista",
+     "/IS1",
+     0.25,
+     "F.Cu",
+     162.0,
+     126.0,
+     170.0,
+     126.0
+    ],
+    [
+     "via",
+     "GND",
+     0.6,
+     0.3,
+     166.0,
+     126.825
+    ]
+   ],
+   "drc": []
+  },
+  "c4_pista_analogica_0.4": {
+   "nota": "Una pista (no vía) junto a la analógica: 0,2 de la clase",
+   "elementos": [
+    [
+     "pista",
+     "/IS1",
+     0.25,
+     "F.Cu",
+     162.0,
+     126.0,
+     170.0,
+     126.0
+    ],
+    [
+     "pista",
+     "/IN1",
+     0.25,
+     "F.Cu",
+     162.0,
+     126.65,
+     170.0,
+     126.65
+    ]
+   ],
+   "drc": []
+  },
+  "c4_via_power_in_1.3": {
+   "nota": "«Vías de Power_In a 1,35 mm de las analógicas» (VAL-0048-01-07)",
+   "elementos": [
+    [
+     "pista",
+     "/IS1",
+     0.25,
+     "F.Cu",
+     162.0,
+     126.0,
+     170.0,
+     126.0
+    ],
+    [
+     "via",
+     "/Alimentacion/VIN_PROT",
+     0.6,
+     0.3,
+     166.0,
+     127.725
+    ]
+   ],
+   "drc": [
+    "clearance"
+   ],
+   "regla": "Power_In a 1,35"
+  },
+  "c4_via_power_in_1.4": {
+   "elementos": [
+    [
+     "pista",
+     "/IS1",
+     0.25,
+     "F.Cu",
+     162.0,
+     126.0,
+     170.0,
+     126.0
+    ],
+    [
+     "via",
+     "/Alimentacion/VIN_PROT",
+     0.6,
+     0.3,
+     166.0,
+     127.825
+    ]
+   ],
+   "drc": []
+  },
+  "c4_isla_l3": {
+   "nota": "Isla del SHT40: «Isla SHT40 (In1, In2, B)» sin pistas en L3 (DEC-0039); el DRC no nombra el área en la descripción",
+   "elementos": [
+    [
+     "pista",
+     "/I2C_SDA",
+     0.25,
+     "In2.Cu",
+     101.0,
+     129.3,
+     106.0,
+     129.3
+    ]
+   ],
+   "drc": [
+    "items_not_allowed"
+   ]
+  },
+  "c4_isla_f": {
+   "nota": "En F.Cu la isla admite pistas",
+   "elementos": [
+    [
+     "pista",
+     "/I2C_SDA",
+     0.25,
+     "F.Cu",
+     101.0,
+     129.3,
+     106.0,
+     129.3
+    ]
+   ],
+   "drc": []
   }
  }
 }

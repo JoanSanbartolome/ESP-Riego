@@ -2,18 +2,21 @@
 
 # Reglas de diseño de ESP-Riego v2 (SPEC-0041; KIC-04). Las clases de red (Default, Power, Power_In y Salidas: ancho,
 # separación y vía; FAB-03) y las reglas generales del tablero están en esp-riego.kicad_pro, y las áreas de regla, en
-# la PCB: «Antena U5» (todas las capas de cobre: sin pistas, vías, pads ni relleno; MCU-02), «Isla SHT40» (F.Cu y
-# B.Cu: sin vías ni relleno; AMB-02) y «Ranura isla» (Edge.Cuts, sin restricciones: solo marca la ranura para la regla
-# de serigrafía). Aquí va lo que no cabe en una clase.
+# la PCB: «Antena U5» (todas las capas de cobre: sin pistas, vías, pads ni relleno; MCU-02), «Isla SHT40» (las cuatro
+# capas de cobre: sin vías ni relleno; AMB-02), «Isla SHT40 (In1, In2, B)» (además sin pistas: las 4 pistas del SHT40
+# van solo en F.Cu; DEC-0039) y «Ranura isla» (Edge.Cuts, sin restricciones: solo marca la ranura para la regla de
+# serigrafía). Aquí va lo que no cabe en una clase: las clases USB y Analogica (DEC-0039) solo sirven a estas reglas.
 #
-# Reglas del tablero (.kicad_pro) frente a JLCPCB «PCB Capabilities», 2 capas y 1 oz
-# (https://jlcpcb.com/capabilities/pcb-capabilities, consultada el 2026-11-30; DEC-0016). Manda FAB-02 si es más
-# estricto:
+# Reglas del tablero (.kicad_pro) frente a JLCPCB «PCB Capabilities», 4 capas, 1 oz fuera y 0,5 oz dentro (pila
+# JLC04161H-7628; https://jlcpcb.com/capabilities/pcb-capabilities, consultada el 2026-12-09; DEC-0016, DEC-0038).
+# Manda FAB-02 si es más estricto:
 #   pista / separación      0,2 / 0,2 mm   (FAB-02)   JLCPCB «Min. track width and spacing (1 oz)» 0,10 / 0,10
 #   vía taladro / diámetro  0,3 / 0,6 mm   (FAB-02)   JLCPCB «Min. Via hole size/diameter» 0,15 / 0,25 (0,3 sin sobrecoste)
 #   corona de vía           0,15 mm        (FAB-02)   JLCPCB: diámetro = taladro + 0,1 (corona 0,05)
-#   anillo de pad THT       0,18 mm        (regla de este archivo)  JLCPCB «PTH annular ring», 2 capas 1 oz: mín. 0,18
-#   agujero a cobre         0,28 mm        JLCPCB «PTH to Track» 0,28 («Via hole to Track» 0,2)
+#   anillo de pad THT       0,18 mm        (regla de este archivo)  JLCPCB «PTH annular ring», multicapa: mín. 0,15,
+#                                          recomendado 0,20 (2 capas: 0,18)
+#   agujero a cobre         0,28 mm        JLCPCB «PTH to Track» 0,28 («Via hole to Track» 0,2; «Inner layer via hole
+#                                          to copper clearance» 0,2)
 #   agujero a agujero       0,45 mm        JLCPCB «Pad Hole-to-Hole Spacing» 0,45 («Via Hole-to-Hole» 0,2)
 #   cobre a borde           0,5 mm         (FAB-02)   JLCPCB «Copper clearance from routed board edges / slots» 0,2
 #   serigrafía              1,0 mm de alto, 0,15 de trazo, 0,15 a pads: JLCPCB «Legend» 1,0 / 0,15 / 0,15
@@ -79,6 +82,14 @@
 	(condition "A.Type == 'Pad' && (A.memberOfFootprint('H1') || A.memberOfFootprint('H2') || A.memberOfFootprint('H3') || A.memberOfFootprint('H4'))")
 	(constraint clearance (min 0.8mm)))
 
+# 4 capas (DEC-0038, DEC-0039; rutado-diagnostico.md §8.3 y §8.4). Vía de otra red a ≥ 1,375 mm del eje de una
+# analógica de 0,25 mm: el antipad de L2 (Ø 1,0 con 0,2 de separación) queda a ≥ 0,75 mm del borde de la pista
+# (1,375 − 0,3 − 0,125 = 0,95 de borde a borde; guía de rutado §3.1: 85 % del retorno dentro). Vale también entre
+# analógicas (vías escalonadas donde bajan juntas a L3). Va entre «H1-H4» (0,8) y «Salidas: 1 mm».
+(rule "Vías a 0,95 mm de las analógicas"
+	(condition "A.Type == 'Via' && A.NetName != 'GND' && B.NetClass == 'Analogica' && B.Type == 'Track' && A.NetName != B.NetName")
+	(constraint clearance (min 0.95mm)))
+
 # Salidas: ≥ 1 mm a otras redes (FAB-03; salidas.md §11, fila OUT_n). Repite la separación de la clase.
 (rule "Salidas: 1 mm"
 	(condition "A.NetClass == 'Salidas'")
@@ -92,3 +103,48 @@
 (rule "Salidas: 0,6 mm en los pads de U7-U11, R57-R61 y C33-C37"
 	(condition "A.NetClass == 'Salidas' && ((A.Type == 'Pad' && (A.memberOfFootprint('U7') || A.memberOfFootprint('U8') || A.memberOfFootprint('U9') || A.memberOfFootprint('U10') || A.memberOfFootprint('U11') || A.memberOfFootprint('R57') || A.memberOfFootprint('R58') || A.memberOfFootprint('R59') || A.memberOfFootprint('R60') || A.memberOfFootprint('R61') || A.memberOfFootprint('C33') || A.memberOfFootprint('C34') || A.memberOfFootprint('C35') || A.memberOfFootprint('C36') || A.memberOfFootprint('C37'))) || (B.Type == 'Pad' && (B.memberOfFootprint('U7') || B.memberOfFootprint('U8') || B.memberOfFootprint('U9') || B.memberOfFootprint('U10') || B.memberOfFootprint('U11') || B.memberOfFootprint('R57') || B.memberOfFootprint('R58') || B.memberOfFootprint('R59') || B.memberOfFootprint('R60') || B.memberOfFootprint('R61') || B.memberOfFootprint('C33') || B.memberOfFootprint('C34') || B.memberOfFootprint('C35') || B.memberOfFootprint('C36') || B.memberOfFootprint('C37'))))")
 	(constraint clearance (min 0.6mm)))
+
+# Vías de Power_In frente a una analógica: antipad de Ø 1,8 (0,6 de separación en L2), a ≥ 0,75 del borde de la
+# pista: 1,775 mm del eje, 1,35 de borde a borde (rutado-diagnostico.md §8.3). Va detrás de «Salidas: 1 mm» y de su
+# excepción.
+(rule "Vías de Power_In a 1,35 mm de las analógicas"
+	(condition "A.Type == 'Via' && A.NetClass == 'Power_In' && B.NetClass == 'Analogica' && B.Type == 'Track'")
+	(constraint clearance (min 1.35mm)))
+
+# 4 capas: uso de cada capa (DEC-0038, DEC-0039; rutado-diagnostico.md §8.1 y §8.4). L2 (In1.Cu) = GND sin pistas;
+# L3 (In2.Cu) = señal con relleno de GND; B.Cu = GND e islas de disipación de SPEC-0046, sin pistas de señal.
+(rule "L2 (In1.Cu): sin pistas"
+	(layer "In1.Cu")
+	(constraint disallow track))
+
+# Ni potencia de entrada ni salidas en las capas interiores (cobre de 0,5 oz; DEC-0038, 3), ni el lazo del buck
+# (+5V_BUCK, nodo SW y BOOT; guía de rutado §3.5).
+(rule "Interiores: sin Power_In, Salidas ni el lazo del buck"
+	(layer inner)
+	(condition "A.NetClass == 'Power_In' || A.NetClass == 'Salidas' || A.NetName == '/Alimentacion/+5V_BUCK' || A.NetName == '/Alimentacion/U2_SW' || A.NetName == '/Alimentacion/U2_BOOT'")
+	(constraint disallow track))
+
+(rule "B.Cu: sin pistas de señal"
+	(layer "B.Cu")
+	(condition "A.NetClass == 'Default' || A.NetClass == 'Power' || A.NetClass == 'USB' || A.NetClass == 'Analogica'")
+	(constraint disallow track))
+
+# Par USB (DEC-0038, 4): 0,30 / 0,20 mm (90 Ω ± 10 % sobre L2; rutado-diagnostico.md §7.3), sin vías. La separación
+# de 0,20 dentro del par la miden rutado.py estilo (F8) y restricciones.py: «USB_DM» no acaba en «N» y KiCad no lo
+# trata como par diferencial.
+(rule "USB: 0,30 mm, sin vías"
+	(condition "A.NetClass == 'USB'")
+	(constraint track_width (min 0.28mm) (opt 0.30mm) (max 0.32mm))
+	(constraint disallow via))
+
+# Anchos en L3 (IPC-2221 interior, 0,5 oz = 0,598 mil, ΔT ≤ 10 °C; rutado-diagnostico.md §8.1): VBUS 0,75 A pide
+# 1,21 mm; con 1,3 mm, ΔT 8,9 °C (1,2 mm daba 10,1 °C; VAL-0048-01-06). +5V y +5V_EXP 0,44 A: 0,6 mm, ΔT 9,5 °C.
+(rule "L3: VBUS 1,3 mm"
+	(layer "In2.Cu")
+	(condition "A.NetName == '/VBUS'")
+	(constraint track_width (min 1.3mm)))
+
+(rule "L3: +5V y +5V_EXP 0,6 mm"
+	(layer "In2.Cu")
+	(condition "A.NetName == '+5V' || A.NetName == '/Conectores/+5V_EXP'")
+	(constraint track_width (min 0.6mm)))

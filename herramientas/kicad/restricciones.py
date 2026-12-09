@@ -206,8 +206,8 @@ def reglas_separacion(carpeta, nombre):
             regla = parse(("(x " + texto + ")")[i:j])
             cond = val(regla, "condition")
             minimo = next((numero(val(c, "min")) for c in regla if isinstance(c, list) and c[:2] == ["constraint", "clearance"]), None)
-            if minimo is None:
-                continue
+            if minimo is None or re.match(r"\s*A\.Type\s*==\s*'Via'\s*&&", cond or ""):
+                continue        # una regla solo de vías (vías frente a analógicas, SPEC-0047) no es la separación de la red
             for clase in re.findall(r"[AB]\.NetClass\s*==\s*'([^']+)'", cond):
                 por_clase[clase] = max(por_clase.get(clase, 0), minimo)
             for red in re.findall(r"[AB]\.NetName\s*==\s*'([^']+)'", cond):

@@ -1,0 +1,12 @@
+{
+ "descripcion": "Excepciones de forma de rutado.py estilo --excepciones (SPEC-0047 paso 3; VAL-0048-01-03). Un fallo de esa red (nombre local) y regla con su punto dentro de la caja (mm) no cuenta. Solo las que da por buenas VIGENTES. El F3 de 0,495 mm de USB_DM junto a U5.13 (muestra de SPEC-0048) no es una excepción: desaparece con R20 y R21 alineadas (rutado-diagnostico.md §8.6).",
+ "excepciones": [
+  {
+   "red": "USB_DP_C",
+   "regla": "F3",
+   "caja": [106.7, 121.95, 107.05, 122.8],
+   "dec": "DEC-0038",
+   "motivo": "Vuelta de D+ por detrás de los pads A6-B6 de J2: dos chaflanes de 0,354 mm entre carriles a 1,0 mm (rutado-diagnostico.md §7.4); puntos (106,75; 122,0) y (107,0; 122,75) de muestra-estilo.gen.json"
+  }
+ ]
+}

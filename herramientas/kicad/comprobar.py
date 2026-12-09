@@ -318,6 +318,64 @@ def layout_zonas(p):
     return ("FALLA" if malas else "OK"), malas or [f"{len(cobre)} zonas rellenadas en todas sus capas"]
 
 
+# Pila de 4 capas (DEC-0038): JLC04161H-7628, espesores de cobre y dieléctrico en mm (rutado.py capas4).
+PILA_4 = {"F.Cu": 0.035, "dielectric 1": 0.2104, "In1.Cu": 0.0152, "dielectric 2": 1.065, "In2.Cu": 0.0152,
+          "dielectric 3": 0.2104, "B.Cu": 0.035}
+CORTES_L2 = ("Antena U5", "Isla SHT40")
+
+
+def layout_capas(p):
+    """4 capas (DEC-0038, DEC-0039): pila JLC04161H-7628, zona de GND en In1.Cu sobre el contorno y rellena, sin otra
+    zona en In1.Cu ni más cortes que las áreas de la antena y de la isla del SHT40 (y la de la antena de la huella de
+    U5), y ninguna pista en In1.Cu. Solo lee el texto de la PCB."""
+    if not p.pcb.is_file():
+        return NA, ["no hay PCB"]
+    cobre = _capas_cobre(p)
+    if "In1.Cu" not in cobre:
+        return NA, [f"{len(cobre)} capas de cobre: el punto es de la placa de 4 capas"]
+    malas = []
+    if cobre != ["F.Cu", "In1.Cu", "In2.Cu", "B.Cu"]:
+        malas.append(f"capas de cobre {cobre}: se esperan F.Cu, In1.Cu, In2.Cu y B.Cu")
+    pila = {}
+    for n, i, j in trozos(p.texto_pcb):
+        if n == "setup":
+            for st in hijos(parse(p.texto_pcb[i:j]), "stackup"):
+                for c in hijos(st, "layer"):
+                    t = val(c, "thickness")
+                    pila[c[1]] = (float(t) if t else None, val(c, "material"))
+    for capa, esp in PILA_4.items():
+        t, mat = pila.get(capa, (None, None))
+        if t is None or abs(t - esp) > 1e-4:
+            malas.append(f"pila: {capa} de {t} mm (JLC04161H-7628: {esp})")
+        if capa in ("dielectric 1", "dielectric 3") and mat != "7628":
+            malas.append(f"pila: {capa} de material {mat} (prepreg 7628)")
+    zonas = _zonas(p)
+    gnd = [z for z in zonas if not uno(z, "keepout") and "In1.Cu" in capas_zona(z, cobre)]
+    if not gnd:
+        malas.append("no hay zona de cobre en In1.Cu (L2 GND)")
+    for z in gnd:
+        red = val(z, "net_name") or str(val(z, "net"))
+        if red != "GND":
+            malas.append(f"zona de {red} en In1.Cu: L2 es solo GND")
+        elif "In1.Cu" not in {val(f, "layer") for f in hijos(z, "filled_polygon")}:
+            malas.append("la zona de GND de In1.Cu no está rellena")
+    huecos = []
+    for z in zonas:
+        k = uno(z, "keepout")
+        if not k or "In1.Cu" not in capas_zona(z, cobre) or val(k, "copperpour") != "not_allowed":
+            continue
+        nombre = val(z, "name") or ""
+        if not nombre.startswith(CORTES_L2):
+            huecos.append(nombre or "(área sin nombre)")
+    malas += [f"área de regla «{h}» corta L2 (solo «Antena U5» e «Isla SHT40»)" for h in huecos]
+    pistas = sum(1 for n, i, j in trozos(p.texto_pcb) if n in ("segment", "arc")
+                 and '(layer "In1.Cu")' in p.texto_pcb[i:j])
+    if pistas:
+        malas.append(f"{pistas} pistas en In1.Cu (L2 sin pistas)")
+    return ("FALLA" if malas else "OK"), malas or [f"4 capas JLC04161H-7628; L2 de GND rellena, sin pistas ni más cortes "
+                                                   f"que {', '.join(CORTES_L2)}"]
+
+
 def layout_incrustados(p):
     if not p.pcb.is_file():
         return NA, ["no hay PCB"]
@@ -604,6 +662,7 @@ LISTA = [
     ("esquema.etiquetas", esquema_etiquetas, "ninguna etiqueta repetida dentro de un recuadro: ahí se usan cables (KIC-06)"),
     ("esquema.pcb_main", esquema_pcb_main, "huellas que cambian frente a main, declaradas en la sección marcada de los partes"),
     ("layout.zonas", layout_zonas, "cada zona de cobre tiene relleno guardado en cada una de sus capas"),
+    ("layout.capas", layout_capas, "4 capas JLC04161H-7628; L2 (In1.Cu) de GND rellena, sin pistas ni más cortes que la antena y la isla"),
     ("layout.incrustados", layout_incrustados, "la PCB no lleva archivos incrustados"),
     ("layout.salida", layout_salida, "`outputdirectory` vacío o relativo y dentro de <repo>/fabricacion/<versión>"),
     ("layout.restricciones", layout_restricciones, "anchos, separaciones y vías de la tabla de restricciones (restricciones.py)"),

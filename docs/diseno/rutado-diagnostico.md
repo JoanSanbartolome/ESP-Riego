@@ -1,6 +1,6 @@
 # Diagnóstico del rutado de señales (SPEC-0048)
 
-Versión 0.3 · 2026-12-09 · ing-diseno · pasos 1 (diagnóstico), 2 (forma) y 3 (plan de 4 capas, §8). Placa: `hardware/v2` en el estado de 1bf0ab1 (SPEC-0047, paso 3 a medias: 174 conexiones sin rutar, 126 de señal y 48 de GND). Imagen: `rutado-diagnostico.png`. Cortes: `rutado/diagnostico-cortes.json`, medidos con `rutado.py pasillos`. §7 Forma (paso 2, v0.2: inventario de forma, pila de 4 capas, impedancia y muestra; imagen `rutado-estilo.png`). §8 Plan de 4 capas (paso 3, v0.3; imagen `rutado-plan4.png`).
+Versión 0.4 · 2026-12-09 · ing-diseno · pasos 1 (diagnóstico), 2 (forma) y 3 (plan de 4 capas, §8). v0.4 (SPEC-0047 paso 3, VAL-0048-01): tercer método de impedancia y efecto de la máscara (§7.3), VBUS a 1,3 mm en L3 (§8.1), bloqueo e importación de Freerouting (§8.9) y `factible` (§8.10). Placa: `hardware/v2` en el estado de 1bf0ab1 (SPEC-0047, paso 3 a medias: 174 conexiones sin rutar, 126 de señal y 48 de GND). Imagen: `rutado-diagnostico.png`. Cortes: `rutado/diagnostico-cortes.json`, medidos con `rutado.py pasillos`. §7 Forma (paso 2, v0.2: inventario de forma, pila de 4 capas, impedancia y muestra; imagen `rutado-estilo.png`). §8 Plan de 4 capas (paso 3, v0.3; imagen `rutado-plan4.png`).
 
 ## 0. Resumen
 
@@ -230,16 +230,18 @@ Versión 0.2 · 2026-12-08. Herramientas nuevas de `rutado.py` (README de `herra
 
 ### 7.3 Impedancia del par USB (F.Cu sobre L2)
 
-| W / S (mm) | A: FD sin máscara | A: FD con máscara y trapecio | B: fórmulas |
-|---|---:|---:|---:|
-| 0,30 / 0,20 (**elegido**) | 95,7 | **91,1** | **89,9** |
-| 0,35 / 0,20 | 89,1 | 85,0 | 82,9 |
-| 0,30 / 0,25 | 99,4 | 95,0 | 94,3 |
+| W / S (mm) | A: FD sin máscara | A: FD con máscara y trapecio | B: fórmulas | C: BetterSPICE, sin máscara |
+|---|---:|---:|---:|---:|
+| 0,30 / 0,20 (**elegido**) | 95,7 | **91,1** | **89,9** | **94,05** |
+| 0,35 / 0,20 | 89,1 | 85,0 | 82,9 | — |
+| 0,30 / 0,25 | 99,4 | 95,0 | 94,3 | — |
 
 Zdiff en Ω; objetivo 90 Ω ± 10 % (81–99; Espressif, DEC-0038).
 
 - **Método A** (propio, numérico). Laplace 2D cuasi-TEM por diferencias finitas, malla de 3,5 µm. Medio dominio con simetría impar (V = 0 en el eje del par), caja de 1,6 × 1,4 mm con Neumann arriba y a los lados. C = ∫ε|∇V|² con y sin dieléctrico, Z = 1 / (c·√(C·C_aire)) y Zdiff = 2·Z_impar. Trapecio de grabado: cara superior W − 0,0178 mm (0,7 mil, supuesto). Contraste con la microstrip simple (sin máscara): 53,2 Ω frente a 51,4 Ω de Hammerstad-Jensen con W 0,35 mm, y 49,6 frente a 47,7 con W 0,40. Es decir, A da ≈ 3,6 % de más por discretización.
 - **Método B.** Hammerstad-Jensen con el ancho efectivo de Wheeler por espesor (Wadell, *Transmission Line Design Handbook*, 1991, §3.5.1) y el acoplamiento de IPC-2141A: Zdiff = 2·Z0·(1 − 0,48·e^(−0,96·S/H)). Con H 0,2104, T 0,035 y εr 4,4: Z0 = 55,7 Ω y Zdiff = 89,9 Ω.
+- **Método C** (registro de SPEC-0048, 2026-12-09; reproducido en VAL-0048-01). BetterSPICE 1.1.0, `bspice tline-calc microstrip --diff` (Kirschning-Jansen), W 0,30, S 0,20, H 0,2104, εr 4,4, T 0,035, sin máscara: **94,05 Ω**. Barridos: W 0,28–0,32 a paso 0,5 da 98,8–89,5 Ω; εr 4,2–4,6, 95,8–92,4 Ω.
+- **La máscara centra el par** (VAL-0048-01-05). Sin máscara y con el trapecio de grabado (+1,2 %), C sube a ≈ 98 Ω, a 1 Ω del límite alto. Con la máscara de εr 3,8 y 15,2 µm, el método A da −3,9 % si es conforme y −7,3 % si rellena el hueco entre pistas: aplicado a C, ≈ 90,4 y 87,2 Ω (91,5 y 88,3 con el trapecio). Los tres métodos quedan dentro de 81–99 Ω.
 - **Elegido: 0,30 / 0,20 mm** (paso de 0,5). Cumple FAB-02 (0,2 / 0,2) y queda dentro de ± 10 % por los dos métodos (91,1 y 89,9). En diagonal, el paso es de 0,5127 mm, para que los vértices caigan en la rejilla: ⌈0,5·√2 / 0,025⌉·0,025 / √2.
 - **Calculadora de JLCPCB:** no se ha podido usar. Es una aplicación web sin API pública, y la consulta automática no está permitida. Comprobación pendiente (§7.5).
 
@@ -322,6 +324,8 @@ Versión 0.3 · 2026-12-09. Imagen: `rutado-plan4.png` (panel A: capas del plan 
 | +5V hacia U14 / +5V_EXP | 0,44 A | 0,3 | **0,6** | 9,5 °C |
 | VBUS | 0,75 A | 0,6 | **1,2** | 10,2 °C |
 | +3V3, tronco U4 → U5 | 0,45 A | 0,5 | no va en L3 | — |
+
+VBUS pasa a **1,3 mm** en L3 en SPEC-0047 paso 3 (VAL-0048-01-06): con 1,2 mm el cálculo da 10,1–10,2 °C, por encima de ΔT ≤ 10; con 1,3, 8,9 °C (0,79 A a 10 °C); con 1,25, 9,5 °C. Así está en el `.kicad_dru` («L3: VBUS 1,3 mm») y en `restricciones.csv` (fila «Capas (4 capas)»).
 
 Cada cambio de capa de VBUS y +5V con 2 vías de 0,3/0,6 (≈ 1,4 A por vía con 18 µm de pared, IPC-2221 externa sobre el cilindro; supuesto, sin dato de JLCPCB).
 
@@ -460,6 +464,10 @@ Capacidad en L3 medida con `rutado.py pasillos` sobre la copia de 4 capas, con l
 
 Copia: la del paso 2 (4 capas con la muestra), con `libraries` al lado, en la carpeta temporal (`s48p3/p1`). Antes del DSN se quitan las pistas de B.Cu de SPEC-0047 y todas las vías de sus 8 redes (41 objetos: sus cruces pasan a L3), y se bloquean las 570 pistas y vías que quedan y las huellas. Quedan **185 conexiones sin rutar** (las 174 del paso 2 y 11 de los puentes quitados). El DSN se exporta con `pcbnew.ExportSpecctraDSN` y se le cambia `(layer In1.Cu (type power))` y `(layer B.Cu (type power))`: solo F.Cu e In2.Cu se rutan.
 
+- **Bloqueo** (VAL-0048-01-04): `SetLocked(True)` en cada pista y vía (`board.GetTracks()`) y en cada huella, guardar y volver a cargar la placa antes de `ExportSpecctraDSN`; si no, Freerouting rehace lo existente.
+- **Importación:** `pcbnew.ImportSpecctraSES(board, ses)` sobre la copia bloqueada; lo nuevo es lo que queda sin bloquear. Después, relleno de todas las zonas (`ZONE_FILLER`), guardar y DRC JSON de `kicad-cli` (`unconnected_items` y tipos de infracción).
+- En SPEC-0048 se hizo con scripts de la carpeta temporal; desde SPEC-0047 paso 3 es `rutado.py factible` (README de `herramientas/kicad`).
+
 | Orden | Sin rutar | Cobre nuevo | DRC del resultado |
 |---|---|---|---|
 | `java -jar freerouting-2.6.0.jar --gui.enabled=false -de placa.dsn -do placa.ses --router.autorouter.max_passes=30 --router.autorouter.fallback_strategies= --router.optimizer.enabled=false` (24 pases, 7 min; se para por estancamiento) | **6 de 185**: GND, +3V3 ×2, I2C_SDA e I2C_SCL de U13 (isla del SHT40, C9) e I2C_SCL de U18 | F.Cu 1 167 mm; **L3 1 245 mm en 45 redes**; 183 vías | 36 `clearance` de reglas del `.kicad_dru` que Freerouting no lee (IS_HS 0,6: 24; USB 0,5: 12), 5 `copper_edge_clearance` de GND, 2 `track_width` y 2 `connection_width` de IS_HS, 17 `track_dangling` (restos de los puentes quitados) |
@@ -482,7 +490,7 @@ Copia: la del paso 2 (4 capas con la muestra), con `libraries` al lado, en la ca
 | `rutado.py pasillos` | `separacion_dru` con las reglas nuevas (vía a analógica 0,95 / 1,35; anchos de L3) |
 | `rutado.py estilo` | `--excepciones docs/diseno/rutado/excepciones-estilo.json` (red, regla, caja y DEC), para la vuelta de D+ en J2; F8 mide el paso del par (0,500 recto, 0,5127 en diagonal) |
 | `rutado.py cobre` | Sin cambios de método; descuenta ya los antipads de las vías |
-| `rutado.py factible` (nueva) | Lo de §8.9 en una orden: bloquea, exporta el DSN con las capas que se le dicen como planos, lanza Freerouting si se le da el `.jar`, importa el SES y cuenta. Se ha usado en los pasos 1 y 3 |
+| `rutado.py factible` (nueva) | Lo de §8.9 en una orden: bloquea, exporta el DSN con las capas que se le dicen como planos, lanza Freerouting si se le da el `.jar`, importa el SES y cuenta. En los pasos 1 y 3 de SPEC-0048 se usaron scripts temporales; la herramienta se hace en SPEC-0047 paso 3 (VAL-0048-01-04) |
 | `disparo.py` / `reglas-disparo.json` | Un caso que dispara, otro que no y uno libre por cada regla del §8.4 |
 | `comprobar.py` | Punto `[auto]` nuevo, `layout.capas`: 4 capas con la pila JLC04161H-7628, zona de GND en In1.Cu rellena y sin cortes salvo las dos áreas, y 0 pistas en In1.Cu |
 | `verificar.py` | Sin cambios de código: el DRC ya trae las reglas nuevas y `comprobar.py` el punto nuevo |
