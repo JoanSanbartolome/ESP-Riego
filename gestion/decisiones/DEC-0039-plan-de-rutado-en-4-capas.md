@@ -41,3 +41,12 @@ El usuario aprueba el 2026-12-09 el plan del §8 entero:
 ## Tras VAL-0048-01 (2026-12-09)
 
 La validación señala que FAB-04 decía «plano de GND continuo en ambas caras», en contra de este plan (M02). El usuario aprueba la redacción nueva, en `docs/02` v0.13: «Plano de GND continuo en la capa 2, sin pistas ni cortes salvo la zona libre de la antena y la isla del SHT40, y GND en B.Cu bajo las señales de la capa 3, salvo las islas de disipación; sin cortes bajo el buck ni bajo las señales analógicas; cosido de vías.»
+
+## Tras SPEC-0047, paso 3 (2026-12-09)
+
+Con R33 en (134,050; 93,250), `colocacion.py evaluar` da tres obligatorias nuevas. El usuario las acepta como excepciones, anotadas en `colocacion-reglas.csv`:
+
+- N01: R33 a 0,20–0,25 mm de R26, SW3 y R32, frente a 1 mm entre bloques; en 4 capas, las redes que pasarían entre ellas cruzan por L3.
+- T12: la referencia de R26 no tiene sitio sin ambigüedad junto a R33 y R38; se resuelve en la serigrafía final.
+- Q13 de U7: 328/330 en `evaluar` y 338/330 medido con `rutado.py cobre`; manda el cobre medido, como en U1.
+
