@@ -140,8 +140,8 @@ Línea de cada checklist en su versión actual (`gestion/checklists/`). Marca: `
 | layout | 16 | `outputdirectory` | `layout.salida` (vacío, o relativo y dentro de `<repo>/fabricacion/<versión>`) |
 | layout | 31 (y 25, 32) | Anchos según la tabla de restricciones | `layout.restricciones` (`restricciones.py`; N/A mientras no exista la tabla). Compara la PCB con la tabla: que la tabla cumpla la corriente y el ΔT (l. 25 y 32) y los retornos por zonas no los mira (VAL-0027-01-01) |
 | layout | 47 | L2 de GND continuo, sin cortes salvo la antena y la isla del SHT40 | `layout.capas` (pila JLC04161H-7628, zona de GND en In1.Cu rellena, ninguna otra zona en In1.Cu, áreas sin relleno en In1.Cu solo «Antena U5» e «Isla SHT40…» y 0 pistas en In1.Cu; N/A en 2 capas. El GND de B.Cu bajo L3 sigue siendo `[juicio]`) |
-| layout | 55 | SMD solo en la cara superior | `layout.smd_cara` (por los pads, no por el atributo) |
-| layout | 60 | Modelo 3D en todos los componentes | `layout.3d` |
+| layout | 56 | SMD solo en la cara superior | `layout.smd_cara` (por los pads, no por el atributo) |
+| layout | 61 | Modelo 3D en todos los componentes | `layout.3d` |
 | librerías | 10 | Formato nativo | `librerias.formato` |
 | librerías | 14 | Tablas con `${KIPRJMOD}` | `librerias.rutas` |
 | librerías | 22 | Campos del símbolo | `librerias.campos` (símbolos de las librerías del `sym-lib-table`) |

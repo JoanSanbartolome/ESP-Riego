@@ -1,6 +1,6 @@
 # Checklist de revisión de layout
 
-**Versión:** v13 (2026-12-09). Cada informe cita la versión usada. Cualquier cambio sube la versión y se anota en el historial.
+**Versión:** v14 (2026-12-09). Cada informe cita la versión usada. Cualquier cambio sube la versión y se anota en el historial.
 
 `[auto: X]`: lo comprueba X y nadie lo repasa a mano. `comprobar.py <punto>` es un punto de `herramientas/kicad/comprobar.py`, que `verificar.py` añade a su informe. `layout.restricciones` compara la PCB con la tabla, no calcula anchos, y no aplica hasta que exista la tabla de restricciones (`docs/diseno/restricciones.csv`, fase 4). `[juicio]`: lo repasan el autor, antes de entregar, y validación.
 
@@ -44,7 +44,8 @@ Criterio y fuentes: `docs/diseno/guia-rutado.md` (DEC-0037). El parte cita la se
 
 ## Masa
 
-- [ ] [juicio] L2 de GND continuo, sin cortes salvo la antena y la isla del SHT40, y GND de B.Cu bajo L3 salvo las islas de SPEC-0046 (FAB-04, DEC-0038, DEC-0039).
+- [ ] [auto: comprobar.py layout.capas] L2 de GND continuo, sin pistas ni cortes salvo la antena y la isla del SHT40 (FAB-04, DEC-0038).
+- [ ] [juicio] GND de B.Cu bajo las señales de L3, salvo las islas de SPEC-0046 (FAB-04, DEC-0039).
 - [ ] [juicio] Cosido de vías.
 - [ ] [auto: verificar.py] Ninguna conexión térmica incompleta ni isla aislada (H10).
 
@@ -77,3 +78,4 @@ Criterio y fuentes: `docs/diseno/guia-rutado.md` (DEC-0037). El parte cita la se
 | v11 | 2026-12-02 | v3.0 (DEC-0023, VAL-0044-01): salidas 4–5 en el borde inferior |
 | v12 | 2026-12-07 | DEC-0037: sección «Señales» con la guía de rutado (forma, criticidad por Lc, par USB y cruces) |
 | v13 | 2026-12-09 | DEC-0039: 4 capas; margen de las analógicas sobre L2 y B.Cu, cruces por L3 y planos L2 y B.Cu |
+| v14 | 2026-12-09 | SPEC-0047, paso 3: L2 continuo pasa a `[auto: comprobar.py layout.capas]`; GND de B.Cu bajo L3 sigue en `[juicio]` |

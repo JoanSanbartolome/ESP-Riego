@@ -1674,7 +1674,7 @@ class Disparo(unittest.TestCase):
     # SPEC-0042: clase nueva Disparo (disparo.py; añadir "disparo" a HERRAMIENTAS para la prueba de --help)
     def test_casos_drc_y_restricciones(self):
         casos = TMP / "disparo.json"
-        par_usb = lambda hueco: [["par", "/MCU/USB_DP", 0.25, "/IN1", 0.25, hueco]]
+        par_usb = lambda hueco: [["par", "/MCU/USB_DP", 0.30, "/IN1", 0.25, hueco]]     # DEC-0039: USB a 0,30
         casos.write_text(json.dumps({"franja": [162, 126, 170], "tabla": str(REPO / "docs" / "diseno" / "restricciones.csv"),
                                      "casos": {
             "usb_0.4": {"elementos": par_usb(0.4), "drc": ["clearance"]},
@@ -1709,9 +1709,9 @@ class Comprobar(unittest.TestCase):
 
     def test_proyecto_actual(self):
         puntos, r = self.estados(BASE / "v2")
-        self.assertEqual(len(puntos), 25)
+        self.assertEqual(len(puntos), 26)      # SPEC-0047: layout.capas
         self.assertLessEqual(len(r["lineas"]), 30)
-        for punto in ("esquema.hojas", "esquema.huellas", "esquema.vias", "layout.incrustados", "layout.salida",
+        for punto in ("layout.capas", "esquema.hojas", "esquema.huellas", "esquema.vias", "layout.incrustados", "layout.salida",
                       "layout.smd_cara", "librerias.formato", "librerias.rutas", "librerias.serigrafia",
                       "esquema.cruces", "esquema.sueltas", "esquema.recuadros", "esquema.etiquetas"):
             self.assertEqual(puntos[punto]["estado"], "OK", puntos[punto])
@@ -1849,6 +1849,18 @@ class Mutaciones(unittest.TestCase):
             "\t)\n", '\t\t(filled_polygon (layer "B.Cu") (pts (xy 0 0) (xy 1 0) (xy 1 1)))\n\t)\n')
         _comun.escribir(self.pcb, texto[:-1] + rellena + ")\n")
         self.assertEqual(self.punto("layout.zonas"), ("OK", "1 zonas rellenadas en todas sus capas"))
+
+    def test_layout_capas(self):
+        """SPEC-0047 (DEC-0038, DEC-0039): L2 sin pistas y solo con GND."""
+        self.assertEqual(self.punto("layout.capas")[0], "OK")
+        self.guardar(self.pcb)
+        texto = _comun.leer(self.pcb).rstrip()
+        mal = ('\t(segment (start 150 160) (end 152 160) (width 0.25) (layer "In1.Cu") (net "GND")'
+               ' (uuid "33333333-3333-3333-3333-333333333333"))\n'
+               '\t(zone (net "+3V3") (layers "In1.Cu") (uuid "44444444-4444-4444-4444-444444444444")\n'
+               '\t\t(polygon (pts (xy 150 160) (xy 152 160) (xy 152 162)))\n\t)\n')
+        _comun.escribir(self.pcb, texto[:-1] + mal + ")\n")
+        self.falla("layout.capas", "1 pistas en In1.Cu", "zona de +3V3 en In1.Cu")
 
     def test_layout_salida(self):
         self.guardar(self.pcb)
@@ -2138,10 +2150,10 @@ class Rutado(unittest.TestCase):
         antes = huella_md5(BASE)
         codigo, salida, error = correr("rutado", "aplicar", copia / "v2", desc, "-o", pcb, "--limpiar")
         self.assertEqual(codigo, 0, error)
-        codigo, salida, error = correr("rutado", "margen", copia / "v2", "--redes", "IS1")
+        codigo, salida, error = correr("rutado", "margen", copia / "v2", "--redes", "IS1", "--plano", "B")
         self.assertEqual(codigo, 0, salida + error)
         self.assertRegex(salida, r"(?m)^OK +IS1 +8\.0 mm · mín\. +1\.88 ")     # 2 − 0,125
-        codigo, salida, error = correr("rutado", "margen", copia / "v2", "--redes", "IS1", "--minimo", "2")
+        codigo, salida, error = correr("rutado", "margen", copia / "v2", "--redes", "IS1", "--minimo", "2", "--plano", "B")
         self.assertEqual(codigo, 1, salida + error)
         self.assertRegex(salida, r"(?m)^FALTA IS1 .*por debajo de 2: 8\.00 mm")
         desc.write_text(json.dumps({      # + vía de otra red a 1,5 mm de la pista: agujero en el relleno
@@ -2150,9 +2162,23 @@ class Rutado(unittest.TestCase):
             encoding="utf-8")
         codigo, salida, error = correr("rutado", "aplicar", copia / "v2", desc, "-o", pcb, "--limpiar")
         self.assertEqual(codigo, 0, error)
-        codigo, salida, error = correr("rutado", "margen", copia / "v2", "--redes", "IS1")
+        codigo, salida, error = correr("rutado", "margen", copia / "v2", "--redes", "IS1", "--plano", "B")
         self.assertEqual(codigo, 0, salida + error)     # SPEC-0047: antes, el relleno perdía sus agujeros (1,88)
         self.assertRegex(salida, r"(?m)^OK +IS1 +8\.0 mm · mín\. +0\.87 ")     # 1,5 − 0,3 − 0,2 − 0,125
+        # 4 capas (DEC-0039): F sobre In1 y In2 sobre B por defecto; bordes de In1 a 2 mm de IS1 y de B a 2 mm de IS2
+        desc.write_text(json.dumps({
+            "zonas": [{"red": "GND", "capa": "In1", "puntos": [[132, 90], [142, 90], [142, 106], [132, 106]]},
+                      {"red": "GND", "capa": "B", "puntos": [[132, 90], [141, 90], [141, 106], [132, 106]]}],
+            "pistas": [["/IS1", 0.25, "F", [[140, 94], [140, 102]]], ["/IS2", 0.25, "In2", [[139, 94], [139, 102]]]]}),
+            encoding="utf-8")
+        codigo, _, error = correr("rutado", "aplicar", copia / "v2", desc, "-o", pcb, "--limpiar")
+        self.assertEqual(codigo, 0, error)
+        for args, red, minimo in ((["--redes", "IS1"], "IS1", "1.88"), (["--redes", "IS1", "--plano", "B"], "IS1", "0.88"),
+                                  (["--pistas", "In2", "--redes", "IS2"], "IS2", "1.88"),
+                                  (["--pistas", "In2", "--redes", "IS2", "--plano", "In1"], "IS2", "2.88")):
+            codigo, salida, error = correr("rutado", "margen", copia / "v2", *args)
+            self.assertEqual(codigo, 0, salida + error)
+            self.assertRegex(salida, rf"(?m)^OK +{red} +8\.0 mm · mín\. +{re.escape(minimo)} ", args)
         codigo, salida, error = correr("rutado", "margen", copia / "v2", "--redes", "NO_EXISTE")
         self.assertNotEqual(codigo, 0)
         self.assertEqual(antes, huella_md5(BASE), "rutado.py ha tocado lo que lee")
@@ -2214,14 +2240,12 @@ class Rutado(unittest.TestCase):
 
     def test_pasillos(self):
         """SPEC-0048: `pasillos` cuenta los carriles libres de un corte con la separación de clase y del .kicad_dru.
-        Casos del parte 01 (placa de 1bf0ab1): USB 0,5 con error hacia fuera, Power_In 0,6, GND ignorado en B.Cu
-        y relleno «F BUS tronco»."""
+        Sobre la placa de 4 capas (SPEC-0047, paso 3): Power_In 0,6 y GND ignorado en B.Cu; en una copia, USB 0,5,
+        vía a 0,95 / 1,35 de una analógica (DEC-0039), ancho de VBUS en L3 y relleno «L3 GND» que no cuenta."""
         desc, sal = TMP / "pasillos.json", TMP / "pasillos_salida.json"
         cortes = [
             {"nombre": "VP3o", "capa": "F", "ancho": 0.6, "sep": 0.2, "p": [[119.4, 107.6], [119.4, 118.5]],
-             "demanda": ["IN4"]},                                                    # 4 huecos de vía
-            {"nombre": "VP3x", "capa": "F", "ancho": 0.6, "sep": 0.2, "p": [[119.425, 107.6], [119.425, 118.5]],
-             "demanda": ["IN4"]},                                                    # en el límite del USB: 0
+             "demanda": ["IN4"]},                                                    # 14 huecos de vía
             {"nombre": "C03", "capa": "F", "p": [[166.0, 110.5], [176.0, 110.5]], "demanda": ["LIM_EN", "LIM_FLT"]},
             {"nombre": "W01", "capa": "B", "ignorar": ["GND"], "p": [[108.0, 96.0], [129.0, 96.0]], "demanda": ["EN"]},
             {"nombre": "N09", "capa": "F", "p": [[188.8, 95.0], [196.0, 95.0]], "demanda": ["+3V3"]},
@@ -2229,64 +2253,112 @@ class Rutado(unittest.TestCase):
         desc.write_text(json.dumps({"cortes": cortes}), encoding="utf-8")
         antes = huella_md5(BASE)
         codigo, salida, error = correr("rutado", "pasillos", BASE / "v2", desc, "--json-salida", sal)
-        self.assertEqual(codigo, 1, salida + error)          # a C03 y VP3x les faltan carriles
-        self.assertIn("5 cortes · les faltan carriles a 2", salida)
+        self.assertEqual(codigo, 1, salida + error)          # a C03 le faltan carriles
+        self.assertIn("4 cortes · les faltan carriles a 1", salida)
         r = {c["nombre"]: c for c in json.loads(sal.read_text(encoding="utf-8"))}
-        self.assertEqual(r["VP3o"]["carriles"], 4, r["VP3o"])
-        self.assertEqual(r["VP3x"]["carriles"], 0, r["VP3x"])
+        self.assertEqual(r["VP3o"]["carriles"], 14, r["VP3o"])
         self.assertEqual((r["C03"]["carriles"], r["C03"]["saldo"]), (0, -2), r["C03"])
-        self.assertEqual([t["carriles"] for t in r["W01"]["tramos"]], [1, 43], r["W01"])   # 1 entre la antena y EN
-        self.assertEqual(r["N09"]["carriles"], 5, r["N09"])
+        self.assertEqual([t["carriles"] for t in r["W01"]["tramos"]], [45], r["W01"])
+        self.assertEqual(r["N09"]["carriles"], 6, r["N09"])
         self.assertRegex(salida, r"(?m)^FALTA C03 ")
         codigo, salida, error = correr("rutado", "pasillos", BASE / "v2", desc, "--solo", "N09")
         self.assertEqual(codigo, 0, salida + error)
-        self.assertRegex(salida, r"(?m)^OK +N09 +F .*carriles +5 · demanda +1 · saldo \+4")
+        self.assertRegex(salida, r"(?m)^OK +N09 +F .*carriles +6 · demanda +1 · saldo \+5")
         codigo, salida, error = correr("rutado", "pasillos", BASE / "v2", desc, "--solo", "NO_EXISTE")
         self.assertNotEqual(codigo, 0)
+        # Copia: IS1 en F (x 140), USB_DP de 0,30 en F (x 150) y VBUS de 0,6 en In2 (x 160); cortes de 4 mm hasta ellas
+        copia = TMP / "pasillos4"
+        shutil.copytree(BASE / "v2", copia / "v2")
+        shutil.copytree(BASE / "libraries", copia / "libraries")
+        pistas = TMP / "pasillos4.json"
+        pistas.write_text(json.dumps({"pistas": [["/IS1", 0.25, "F", [[140, 94], [140, 102]]],
+                                                 ["/MCU/USB_DP", 0.30, "F", [[150, 94], [150, 102]]],
+                                                 ["/VBUS", 0.6, "In2", [[160, 94], [160, 102]]]]}), encoding="utf-8")
+        codigo, _, error = correr("rutado", "aplicar", copia / "v2", pistas, "-o", copia / "v2" / "esp-riego.kicad_pcb")
+        self.assertEqual(codigo, 0, error)
+        desc.write_text(json.dumps({"cortes": [
+            {"nombre": "PISTA", "capa": "F", "p": [[136, 98], [140, 98]], "demanda": ["IN4"]},       # 3,55: 8
+            {"nombre": "VIA", "capa": "F", "nuevo": "via", "ancho": 0.6, "p": [[136, 98], [140, 98]],
+             "demanda": ["IN4"]},                                                                    # 0,95: 2,625 → 4
+            {"nombre": "VIA_PIN", "capa": "F", "nuevo": "via_power_in", "ancho": 0.6, "p": [[136, 98], [140, 98]],
+             "demanda": ["IN4"]},                                                                    # 1,35: 2,225 → 3
+            {"nombre": "USB", "capa": "F", "p": [[146, 98], [150, 98]], "demanda": ["IN4"]},         # 0,5: 3,225 → 8
+            {"nombre": "L3", "capa": "In2", "p": [[156, 98], [160, 98]], "demanda": ["VBUS"]}]}),   # VBUS 1,3: pide 4
+            encoding="utf-8")
+        codigo, salida, error = correr("rutado", "pasillos", copia / "v2", desc, "--json-salida", sal)
+        self.assertEqual(codigo, 0, salida + error)
+        r = {c["nombre"]: c for c in json.loads(sal.read_text(encoding="utf-8"))}
+        self.assertEqual({k: v["carriles"] for k, v in r.items()}, {"PISTA": 8, "VIA": 4, "VIA_PIN": 3, "USB": 8, "L3": 8})
+        self.assertEqual(r["L3"]["saldo"], 4, r["L3"])          # el relleno «L3 GND» no cuenta como obstáculo
         self.assertEqual(antes, huella_md5(BASE), "rutado.py ha tocado lo que lee")
 
     def test_estilo(self):
-        """SPEC-0048 (DEC-0037): `estilo` detecta un caso de cada regla de la guía §1. F1–F7 sobre la placa de
-        b935180 (casos del parte 02); F10, sintético en una copia."""
-        sal = TMP / "estilo.json"
+        """SPEC-0048 (DEC-0037): `estilo` detecta un caso de cada regla de la guía §1, en casos sintéticos sobre una
+        copia (zona libre de F.Cu en x 140–154, y 160–172) y en el pad U5.2; `--excepciones` (SPEC-0047, paso 3)."""
+        copia = TMP / "rutado_estilo"
+        shutil.copytree(BASE / "v2", copia / "v2")
+        shutil.copytree(BASE / "libraries", copia / "libraries")
+        pcb, desc, sal = copia / "v2" / "esp-riego.kicad_pcb", TMP / "rutado_estilo.json", TMP / "estilo.json"
+        par = lambda paso: [["/MCU/USB_DP", 0.30, "F", [[146, 168], [152, 168]]],          # noqa: E731
+                            ["/MCU/USB_DM", 0.30, "F", [[146, 168 + paso], [152, 168 + paso]]]]
+        desc.write_text(json.dumps({"pistas": [
+            ["IN1", 0.25, "F", [[140, 160], [144, 161]]],                                  # F1
+            ["IN2", 0.25, "F", [[140, 164], [143, 164], [143, 167]]],                      # F2
+            ["IN3", 0.25, "F", [[146, 164], [148, 164], [148.3, 164.3], [150.3, 164.3]]],  # F3 y F4
+            ["IN5", 0.25, "F", [[140, 170], [142.01, 170]]],                               # F7
+            ["I2C_SCL", 0.25, "F", [[146, 161.5], [152, 161.5]]],
+            ["I2C_SCL", 0.25, "F", [[149, 161.5], [150.7321, 160.5]]],                     # F10 (y F1, F7)
+            ["+3V3", 0.25, "F", [[111.51, 101.3], [111.51, 99.0]]]] + par(0.55),           # F5; F8 a paso 0,55
+            "vias": [["I2C_SDA", 153, 165]]}), encoding="utf-8")                         # F6
         antes = huella_md5(BASE)
-        codigo, salida, error = correr("rutado", "estilo", BASE / "v2", "--redes", "BUS_24V,+5V_BUCK,+3V3,IS2,EN",
-                                       "--json-salida", sal)
+        codigo, _, error = correr("rutado", "aplicar", copia / "v2", desc, "-o", pcb, "--limpiar")
+        self.assertEqual(codigo, 0, error)
+        redes = "IN1,IN2,IN3,IN5,I2C_SCL,I2C_SDA,+3V3,USB_DP,USB_DM"
+        codigo, salida, error = correr("rutado", "estilo", copia / "v2", "--redes", redes, "--json-salida", sal)
         self.assertEqual(codigo, 1, salida + error)
         self.assertLessEqual(len(salida.strip().splitlines()), 30)
         fallos = json.loads(sal.read_text(encoding="utf-8"))
-        casos = [("F1", "BUS_24V", 150.4, 135.9, "tramo a 3.58"),
-                 ("F2", "+5V_BUCK", 166.8, 120.0, "giro de 90"),
-                 ("F3", "+3V3", 110.775, 107.975, "tramo de 0.672 mm"),
-                 ("F4", "IS2", 132.55, 96.65, "cambio de carril de 0.250 mm"),
+        casos = [("F1", "IN1", 140.0, 160.0, "tramo a 165.96"),
+                 ("F2", "IN2", 143.0, 164.0, "giro de 90"),
+                 ("F3", "IN3", 148.3, 164.3, "tramo de 0.424 mm"),
+                 ("F4", "IN3", 148.3, 164.3, "cambio de carril de 0.300 mm"),
                  ("F5", "+3V3", 111.51, 101.3, "dentro de U5.2"),
-                 ("F6", "+3V3", 132.5, 108.9, "de C21.1"),
-                 ("F7", "EN", 113.3, 102.42, "fuera de la rejilla")]
+                 ("F6", "I2C_SDA", 153.0, 165.0, "sin pista ni relleno de su red"),
+                 ("F7", "IN5", 142.01, 170.0, "fuera de la rejilla"),
+                 ("F8", "USB_DP", 149.0, 168.0, "de 0.5500 mm (pide 0.5000)"),
+                 ("F10", "I2C_SCL", 149.0, 161.5, "ángulo agudo (30")]
         for regla, red, x, y, texto in casos:
             hay = [f for f in fallos if f["regla"] == regla and _local_red(f["red"]) == red
                    and abs(f["x"] - x) < 0.01 and abs(f["y"] - y) < 0.01 and texto in f["detalle"]]
             self.assertTrue(hay, f"{regla} {red} ({x}; {y}) «{texto}» no está en {[f for f in fallos if f['regla'] == regla]}")
-        self.assertFalse([f for f in fallos if f["regla"] == "F10"])
-        # F10: una rama que se une a 30° a un tramo recto
-        copia = TMP / "rutado_estilo"
-        shutil.copytree(BASE / "v2", copia / "v2")
-        shutil.copytree(BASE / "libraries", copia / "libraries")
-        pcb, desc = copia / "v2" / "esp-riego.kicad_pcb", TMP / "rutado_estilo.json"
-        recto = ["I2C_SDA", 0.25, "F", [[112, 114], [118, 114]]]
-        desc.write_text(json.dumps({"pistas": [recto, ["I2C_SDA", 0.25, "F", [[115, 114], [116.7321, 113]]]]}),
-                        encoding="utf-8")
-        codigo, _, error = correr("rutado", "aplicar", copia / "v2", desc, "-o", pcb, "--limpiar")
-        self.assertEqual(codigo, 0, error)
-        codigo, salida, error = correr("rutado", "estilo", copia / "v2", "--redes", "I2C_SDA", "--json-salida", sal)
-        self.assertEqual(codigo, 1, salida + error)
-        reglas = {f["regla"] for f in json.loads(sal.read_text(encoding="utf-8"))}
-        self.assertEqual(reglas, {"F10", "F1", "F7"}, salida)
-        self.assertIn("ángulo agudo (30", salida + sal.read_text(encoding="utf-8"))
-        desc.write_text(json.dumps({"pistas": [recto]}), encoding="utf-8")
-        codigo, _, error = correr("rutado", "aplicar", copia / "v2", desc, "-o", pcb, "--limpiar")
-        self.assertEqual(codigo, 0, error)
-        codigo, salida, error = correr("rutado", "estilo", copia / "v2", "--redes", "I2C_SDA")
+        self.assertEqual(len(fallos), 11, fallos)      # y F1 y F7 de la rama de I2C_SCL
+        # --excepciones: el F2 de IN2 dentro de la caja no cuenta
+        exc = TMP / "excepciones.json"
+        exc.write_text(json.dumps({"excepciones": [{"red": "IN2", "regla": "F2", "caja": [142.5, 163.5, 143.5, 164.5],
+                                                     "dec": "DEC-0038", "motivo": "prueba"}]}), encoding="utf-8")
+        codigo, salida, error = correr("rutado", "estilo", copia / "v2", "--redes", "IN2", "--excepciones", exc)
         self.assertEqual(codigo, 0, salida + error)
+        self.assertIn("exentos por --excepciones (no cuentan): 1 (DEC-0038)", salida)
+        # F8 a paso 0,500: sin fallos
+        desc.write_text(json.dumps({"pistas": par(0.5)}), encoding="utf-8")
+        codigo, _, error = correr("rutado", "aplicar", copia / "v2", desc, "-o", pcb, "--limpiar")
+        self.assertEqual(codigo, 0, error)
+        codigo, salida, error = correr("rutado", "estilo", copia / "v2", "--redes", "USB_DP,USB_DM")
+        self.assertEqual(codigo, 0, salida + error)
+        self.assertEqual(antes, huella_md5(BASE), "rutado.py ha tocado lo que lee")
+
+    def test_factible_sin_jar(self):
+        """SPEC-0047 (VAL-0048-01-04): `factible` sin --jar bloquea, cuenta lo sin rutar y deja el DSN con In1 y B
+        como planos (type power)."""
+        dest = TMP / "factible"
+        antes = huella_md5(BASE)
+        codigo, salida, error = correr("rutado", "factible", BASE / "v2", "-o", dest)
+        self.assertEqual(codigo, 0, salida + error)
+        self.assertRegex(salida, r"huellas bloqueadas · DSN con In1\.Cu, B\.Cu como plano · sin rutar antes: \d+")
+        dsn = (dest / "placa.dsn").read_text(encoding="utf-8", errors="replace")
+        self.assertIn("(layer In1.Cu (type power)", dsn)
+        self.assertIn("(layer B.Cu (type power)", dsn)
+        self.assertNotIn("(layer In2.Cu (type power)", dsn)
         self.assertEqual(antes, huella_md5(BASE), "rutado.py ha tocado lo que lee")
 
 
