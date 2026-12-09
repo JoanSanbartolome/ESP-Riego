@@ -48,7 +48,7 @@ Rutar del todo la PCB de la v3.0 (`hardware/v2`) en 4 capas (DEC-0038, DEC-0039)
 - `gestion/decisiones/VIGENTES.md`: filas de colocación, MCU y fabricación (4 capas y par USB con DEC-0038; uso de capas, cruces y clases con DEC-0039; forma y generador con DEC-0037; GPIO con DEC-0029; filtros con DEC-0031; DEC-0025; DEC-0026).
 - `gestion/informes/VAL-0048-01.md` (M01, M03, M04, B05–B07).
 - `docs/diseno/rutado-diagnostico.md` §7 y §8 (v0.3) y `rutado-plan4.png`; `docs/diseno/guia-rutado.md` v1.1; `docs/diseno/rutado/plan4-r20r21.gen.json` y `muestra-estilo.gen.json`. `rutado-plan.md` v0.2 solo como referencia de caminos en F.Cu.
-- `docs/02` v0.12: FAB-01, FAB-02, FAB-03, FAB-04, MCU-02, MCU-03, MCU-05 y AMB-02.
+- `docs/02` v0.13: FAB-01, FAB-02, FAB-03, FAB-04, MCU-02, MCU-03, MCU-05 y AMB-02.
 - `docs/diseno/restricciones.csv`; `mcu.md` §3, §9 y §12; `sensores.md` §5.2, §5.3 y §6; `alimentacion.md` §8; `salidas.md` §11.
 - `hardware/v2/esp-riego.kicad_dru` y las clases del `.kicad_pro`.
 - `herramientas/kicad/README.md`: `rutado.py` (`capas4`, `generar`, `aplicar`, `estilo`, `margen`, `pasillos`, `longitud`, `cobre`), `restricciones.py`, `disparo.py`, `colocacion.py evaluar` y `vista.py`.

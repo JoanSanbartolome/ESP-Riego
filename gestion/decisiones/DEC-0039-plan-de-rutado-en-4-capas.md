@@ -37,3 +37,7 @@ El usuario aprueba el 2026-12-09 el plan del §8 entero:
 - SPEC-0047 se pone al día según §8.12 (5 arranques; el primero aplica la pila, las reglas, las herramientas del §8.10 y los movimientos, y quita lo rutado en `paso3*.json`).
 - Checklist `layout.md` (l. 40, 43 y 47) y pruebas de `herramientas/pruebas/` que dan por hecho 2 capas: las pone al día el coordinador.
 - Pendiente del usuario: presupuesto de JLCPCB (§8.11) y la calculadora de impedancia de JLCPCB (DEC-0038).
+
+## Tras VAL-0048-01 (2026-12-09)
+
+La validación señala que FAB-04 decía «plano de GND continuo en ambas caras», en contra de este plan (M02). El usuario aprueba la redacción nueva, en `docs/02` v0.13: «Plano de GND continuo en la capa 2, sin pistas ni cortes salvo la zona libre de la antena y la isla del SHT40, y GND en B.Cu bajo las señales de la capa 3, salvo las islas de disipación; sin cortes bajo el buck ni bajo las señales analógicas; cosido de vías.»

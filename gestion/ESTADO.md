@@ -1,27 +1,24 @@
 # Estado
 
-Actualizado el 2026-12-04, al cerrar SPEC-0046; «Siguiente», el 2026-12-09 (SPEC-0048). Lo reescribe el coordinador en cada cierre. El histórico está en git, en el registro de cada spec y, hasta el 2026-11-11, en `logs/coordinador/`.
+Actualizado el 2026-12-04, al cerrar SPEC-0046; «Siguiente», el 2026-12-09, al cerrar SPEC-0048. Lo reescribe el coordinador en cada cierre. El histórico está en git, en el registro de cada spec y, hasta el 2026-11-11, en `logs/coordinador/`.
 
 ## Siguiente
 
-Una spec cada vez, porque comparten carpeta. Actualizado el 2026-12-09 en SPEC-0048 (sin cerrar).
+Una spec cada vez, porque comparten carpeta. Actualizado el 2026-12-09, al cerrar SPEC-0048.
 
-**En curso: SPEC-0048** (rama `spec/SPEC-0048-diagnostico-del-rutado-de-senales`, que sale de la de SPEC-0047). SPEC-0047 sigue en pausa técnica (paso 3 a medias, 174 sin conectar) y se reanuda tras cerrar SPEC-0048.
+**Siguiente: reanudar SPEC-0047** (rama `spec/SPEC-0047-rutado-de-senales-analogica-y-planos`), ya puesta al día para 4 capas (DEC-0038, DEC-0039): pasos 3–7 según `docs/diseno/rutado-diagnostico.md` §8.12, con los hallazgos de VAL-0048-01 (M01 en el paso 4; M03, M04, B05–B07 en el paso 3).
 
-- Pasos 1–3 hechos e integrados: diagnóstico (`docs/diseno/rutado-diagnostico.md` §0–§6), herramientas de forma y muestra en 4 capas (§7; pruebas `Rutado.test_pasillos` y `test_estilo`) y plan de 4 capas (§8, `rutado-plan4.png`).
-- Decidido por el usuario: placa de 4 capas, L2 GND continuo y par USB a 90 Ω (DEC-0038 y su «Tras SPEC-0048, paso 2»); el 2026-12-09 aprueba el plan del §8 y los movimientos de R20, R21, R33 y C39 (§8.6).
-- **Lo que falta, por orden:**
-  1. DEC-0039: adopta el plan del §8 (uso de capas §8.1–§8.2, reglas §8.3, clases y `.kicad_dru` §8.4, movimientos §8.6) y sustituye la fila FAB-04 de 2 capas de VIGENTES. Marcar `modificada`/`sustituida` los DEC de esa fila (DEC-0022, DEC-0027, DEC-0028, DEC-0030, DEC-0031, DEC-0032, DEC-0034–DEC-0036) y `gestion.py comprobar`.
-  2. Checklist `layout.md` (l. 40, 43 y 47, §8.10) y, si cambian líneas, el README de `herramientas/kicad` (prueba `test_lineas_de_checklist_del_readme`).
-  3. SPEC-0047 puesta al día según §8.12 (5 arranques; criterios de aceptación en 4 capas; el arranque 1 hace los cambios de herramientas del §8.10, la pila, las reglas, los movimientos y quita lo rutado en `paso3*.json`).
-  4. Validación ligera de SPEC-0048 con `ing-validacion` y `model: sonnet` (plan de validación de la spec), y cierre.
-- **Pendiente del usuario:** presupuesto de JLCPCB (§8.11: 2 y 4 capas, 5 y 50 uds, «Impedance Control») y la calculadora de impedancia (0,30/0,20 mm; vale con 0,28–0,32; §7.5).
+- **SPEC-0048 no está en main:** por decisión del usuario, su rama se pasó a la de SPEC-0047 (avance rápido) y entra en main con el merge de SPEC-0047, que lleva su rutado a medias sin validar. La spec y VAL-0048-01 están en esa rama.
+- Antes del paso 3, coordinador: nada. Después del paso 3 (placa en 4 capas), las pruebas de `herramientas/pruebas/` que dan por hecho 2 capas (`Restricciones`, `Disparo`, `Rutado`) pasan a la placa nueva, con los casos de las herramientas del §8.10 que pida el parte; ampliar `test_estilo` a F5 y F6 en negativo (VAL-0048-01, B08).
+- **Pendiente del usuario:** presupuesto de JLCPCB (§8.11: 2 y 4 capas, 5 y 50 uds, «Impedance Control») y la calculadora de impedancia de JLCPCB (0,30/0,20 mm; vale con 0,28–0,32). Tercer cálculo hecho con BetterSPICE: 94,0 Ω sin máscara, ≈ 87–91 con ella.
 
 2. D5 (caja): se diseña con la PCB terminada. D6: 1 oz (DEC-0025).
 
 **Reglas vigentes:** `decisiones/VIGENTES.md` (SPEC-0039); se comprueba con `gestion.py comprobar`. **Modelo de los agentes (DEC-0010):** Opus o inferior, nunca Fable 5.2. La validación ligera se lanza con `model: sonnet`.
 
 ## Diseño tras SPEC-0046
+
+- SPEC-0048 (VAL-0048-01): placa de 4 capas con L2 de GND y par USB a 90 Ω (DEC-0038); plan de rutado con L3 de señal y B.Cu sin pistas (DEC-0039, FAB-04 en `docs/02` v0.13); herramientas `rutado.py generar`, `estilo`, `pasillos`, `longitud` y `capas4`. `hardware/v2` sigue en 2 capas hasta el paso 3 de SPEC-0047.
 
 - Potencia y salidas rutadas (SPEC-0046, VAL-0046-02): ERC 0, DRC 0 con 255 sin conectar (analógica y señales), paridad 0; `rutado.py cobre` 9/9 contando solo el cobre unido al pad (U4 455/440, Q1 326/275, U1 441/330, U2 556/315, BTT ≥ 339/330). `colocacion.py evaluar` da Q13 U1 326/330, aceptada: tras rutar manda el cobre medido (nota en Q13). Herramienta nueva: `rutado.py` (aplicar desde JSON y medir cobre).
 
