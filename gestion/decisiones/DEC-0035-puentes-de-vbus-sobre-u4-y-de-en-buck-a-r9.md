@@ -2,8 +2,8 @@
 id: DEC-0035
 titulo: Puentes de VBUS sobre el cobre de U4 y de EN_BUCK hasta R9
 fecha: 2026-12-07
-estado: aceptada
-modificada_por: []
+estado: sustituida
+modificada_por: [DEC-0039]
 decide: usuario
 specs: [SPEC-0047]
 requisitos: [FAB-04]

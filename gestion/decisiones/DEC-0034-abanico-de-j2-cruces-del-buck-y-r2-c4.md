@@ -2,8 +2,8 @@
 id: DEC-0034
 titulo: Abanico de J2, VBUS bajo el par, puentes de FB/EN del buck e intercambio de R2 y C4
 fecha: 2026-12-07
-estado: aceptada
-modificada_por: []
+estado: sustituida
+modificada_por: [DEC-0039]
 decide: usuario
 specs: [SPEC-0047]
 requisitos: [FAB-04, MCU-02, ALI-13]

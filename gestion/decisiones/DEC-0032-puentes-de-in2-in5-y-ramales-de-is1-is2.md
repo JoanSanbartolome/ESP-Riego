@@ -2,8 +2,8 @@
 id: DEC-0032
 titulo: Puentes de IN2–IN5 de 3,6 mm y ramales de IS1/IS2 sobre BUS_24V
 fecha: 2026-12-07
-estado: aceptada
-modificada_por: []
+estado: sustituida
+modificada_por: [DEC-0039]
 decide: usuario
 specs: [SPEC-0047]
 requisitos: [FAB-04, AMB-02]

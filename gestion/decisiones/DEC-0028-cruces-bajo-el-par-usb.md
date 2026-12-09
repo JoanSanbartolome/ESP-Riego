@@ -2,8 +2,8 @@
 id: DEC-0028
 titulo: Cruces del par USB con puentes cortos en B.Cu
 fecha: 2026-12-04
-estado: modificada
-modificada_por: [DEC-0031, DEC-0034]
+estado: sustituida
+modificada_por: [DEC-0031, DEC-0034, DEC-0039]
 decide: usuario
 specs: [SPEC-0047]
 requisitos: [FAB-04, MCU-02]

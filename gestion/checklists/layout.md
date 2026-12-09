@@ -1,6 +1,6 @@
 # Checklist de revisión de layout
 
-**Versión:** v12 (2026-12-07). Cada informe cita la versión usada. Cualquier cambio sube la versión y se anota en el historial.
+**Versión:** v13 (2026-12-09). Cada informe cita la versión usada. Cualquier cambio sube la versión y se anota en el historial.
 
 `[auto: X]`: lo comprueba X y nadie lo repasa a mano. `comprobar.py <punto>` es un punto de `herramientas/kicad/comprobar.py`, que `verificar.py` añade a su informe. `layout.restricciones` compara la PCB con la tabla, no calcula anchos, y no aplica hasta que exista la tabla de restricciones (`docs/diseno/restricciones.csv`, fase 4). `[juicio]`: lo repasan el autor, antes de entregar, y validación.
 
@@ -37,14 +37,14 @@
 Criterio y fuentes: `docs/diseno/guia-rutado.md` (DEC-0037). El parte cita la sección de la guía en cada decisión que no fija VIGENTES.
 
 - [ ] [auto: rutado.py estilo] Forma según la guía §1 (DEC-0033, DEC-0037): tramos a 45°, giros de 45°, tramo entre giros ≥ 1,5·W y ≥ 0,5 mm, salida por el eje del pad, vías fuera de los pads y rejilla de 0,025 mm. Hasta que exista la herramienta (SPEC-0048), `rutado.py angulos` y revisión a ojo.
-- [ ] [auto: rutado.py margen] Analógicas sobre GND continuo de B.Cu, con ≥ 0,75 mm de margen (FAB-04).
+- [ ] [auto: rutado.py margen] Analógicas sobre GND continuo con ≥ 0,75 mm de margen (FAB-04, DEC-0039): en F.Cu, sobre L2 (`--plano In1`); en L3, sobre B.Cu (`--pistas In2 --plano B`).
 - [ ] [juicio] Cada red digital clasificada con Lc ≈ 3·t_t (guía §2), con el origen de t_t; las críticas siguen el §3: retorno continuo o cosido por F.Cu, sin ramas más largas que Lc, vía de GND en cada cambio de capa, ancho constante y lejos de las agresoras.
 - [ ] [juicio] Par USB según la guía §3b: simétrico, giros concéntricos, igualación con serpentina en el extremo desigualado (no con un desvío a mitad), piezas simétricas.
-- [ ] [juicio] Cada cruce y cada puente de B.Cu, dentro de VIGENTES y argumentado con la guía §3.2 y §4: qué red salta, por qué y cómo se cierra el retorno.
+- [ ] [juicio] Cada cruce por L3, dentro de VIGENTES y argumentado con la guía §3.2 y §4: qué red baja, por qué y cómo se cierra el retorno (vía de GND junto a la de señal).
 
 ## Masa
 
-- [ ] [juicio] Planos de GND continuos en ambas caras, sin cortes bajo el buck ni bajo señales analógicas (FAB-04).
+- [ ] [juicio] L2 de GND continuo, sin cortes salvo la antena y la isla del SHT40, y GND de B.Cu bajo L3 salvo las islas de SPEC-0046 (FAB-04, DEC-0038, DEC-0039).
 - [ ] [juicio] Cosido de vías.
 - [ ] [auto: verificar.py] Ninguna conexión térmica incompleta ni isla aislada (H10).
 
@@ -76,3 +76,4 @@ Criterio y fuentes: `docs/diseno/guia-rutado.md` (DEC-0037). El parte cita la se
 | v10 | 2026-11-23 | SPEC-0037: fiduciales solo en montaje Standard y serigrafía ≥ 1,0 mm de alto y 0,15 mm de trazo (JLCPCB; `estudio-coste.md` §8.7) |
 | v11 | 2026-12-02 | v3.0 (DEC-0023, VAL-0044-01): salidas 4–5 en el borde inferior |
 | v12 | 2026-12-07 | DEC-0037: sección «Señales» con la guía de rutado (forma, criticidad por Lc, par USB y cruces) |
+| v13 | 2026-12-09 | DEC-0039: 4 capas; margen de las analógicas sobre L2 y B.Cu, cruces por L3 y planos L2 y B.Cu |

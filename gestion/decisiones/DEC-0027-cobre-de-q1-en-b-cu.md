@@ -2,8 +2,8 @@
 id: DEC-0027
 titulo: Cobre de Q1 en B.Cu como excepción al plano GND
 fecha: 2026-12-03
-estado: aceptada
-modificada_por: []
+estado: modificada
+modificada_por: [DEC-0039]
 decide: usuario
 specs: [SPEC-0046]
 requisitos: [FAB-04, AMB-02, ALI-01]

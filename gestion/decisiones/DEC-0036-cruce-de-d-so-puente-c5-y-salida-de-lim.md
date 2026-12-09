@@ -2,8 +2,8 @@
 id: DEC-0036
 titulo: Cruce de VBUS bajo D-SO, puente C5 de 3,7 mm y salida de LIM_EN y LIM_FLT
 fecha: 2026-12-07
-estado: aceptada
-modificada_por: []
+estado: sustituida
+modificada_por: [DEC-0039]
 decide: usuario
 specs: [SPEC-0047]
 requisitos: [FAB-04, MCU-05]
