@@ -2327,9 +2327,12 @@ class Rutado(unittest.TestCase):
                  ("F7", "IN5", 142.01, 170.0, "fuera de la rejilla"),
                  ("F8", "USB_DP", 149.0, 168.0, "de 0.5500 mm (pide 0.5000)"),
                  ("F10", "I2C_SCL", 149.0, 161.5, "ángulo agudo (30")]
+        def en(f, x, y):        # el punto del fallo, o un extremo de sus tramos (F3 y F4 dan uno de los dos)
+            puntos = [(f["x"], f["y"])] + [(q[0] / 1e3, q[1] / 1e3) for seg in f.get("segs", []) for q in seg]
+            return any(abs(px - x) < 0.01 and abs(py - y) < 0.01 for px, py in puntos)
         for regla, red, x, y, texto in casos:
-            hay = [f for f in fallos if f["regla"] == regla and _local_red(f["red"]) == red
-                   and abs(f["x"] - x) < 0.01 and abs(f["y"] - y) < 0.01 and texto in f["detalle"]]
+            hay = [f for f in fallos if f["regla"] == regla and _local_red(f["red"]) == red and en(f, x, y)
+                   and texto in f["detalle"]]
             self.assertTrue(hay, f"{regla} {red} ({x}; {y}) «{texto}» no está en {[f for f in fallos if f['regla'] == regla]}")
         self.assertEqual(len(fallos), 11, fallos)      # y F1 y F7 de la rama de I2C_SCL
         # --excepciones: el F2 de IN2 dentro de la caja no cuenta
