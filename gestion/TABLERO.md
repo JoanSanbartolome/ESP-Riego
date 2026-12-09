@@ -131,23 +131,24 @@ Specs por estado: propuesta 0 · abierta 2 · cerrada 43 · descartada 4.
 | [DEC-0019](decisiones/DEC-0019-desglose-fase-4-caja-y-cobre.md) | Desglose del resto de la fase 4, caja después de la PCB y cobre de 1 oz provisional | modificada | usuario | 2026-11-24 |
 | [DEC-0020](decisiones/DEC-0020-guarda-lee-los-scripts.md) | La guarda lee los scripts de python y node antes de ejecutarlos | aceptada | usuario | 2026-11-24 |
 | [DEC-0021](decisiones/DEC-0021-j2-soldado-a-mano.md) | J2 (USB-C) fuera del montaje de JLCPCB, soldado a mano por el usuario | modificada | usuario | 2026-11-30 |
-| [DEC-0022](decisiones/DEC-0022-interpretacion-de-fab-04.md) | Interpretación de FAB-04 y enfoque de capas del rutado | modificada | usuario | 2026-12-01 |
+| [DEC-0022](decisiones/DEC-0022-interpretacion-de-fab-04.md) | Interpretación de FAB-04 y enfoque de capas del rutado | sustituida | usuario | 2026-12-01 |
 | [DEC-0023](decisiones/DEC-0023-v3-cinco-salidas.md) | v3.0 con 5 salidas: se quita el canal 6 | modificada | usuario | 2026-12-02 |
 | [DEC-0024](decisiones/DEC-0024-u5-a-2-5-mm-del-borde.md) | U5 a 2,5 mm del borde, sin rieles | aceptada | usuario | 2026-12-02 |
 | [DEC-0025](decisiones/DEC-0025-cobre-de-u4-sumando-caras.md) | Cobre de U4 sumando las dos caras, con 1 oz | aceptada | usuario | 2026-12-03 |
 | [DEC-0026](decisiones/DEC-0026-ajustes-de-colocacion-sin-consulta.md) | Ajustes de pocos milímetros sin consultar al usuario | aceptada | usuario | 2026-12-03 |
-| [DEC-0027](decisiones/DEC-0027-cobre-de-q1-en-b-cu.md) | Cobre de Q1 en B.Cu como excepción al plano GND | aceptada | usuario | 2026-12-03 |
-| [DEC-0028](decisiones/DEC-0028-cruces-bajo-el-par-usb.md) | Cruces del par USB con puentes cortos en B.Cu | modificada | usuario | 2026-12-04 |
+| [DEC-0027](decisiones/DEC-0027-cobre-de-q1-en-b-cu.md) | Cobre de Q1 en B.Cu como excepción al plano GND | modificada | usuario | 2026-12-03 |
+| [DEC-0028](decisiones/DEC-0028-cruces-bajo-el-par-usb.md) | Cruces del par USB con puentes cortos en B.Cu | sustituida | usuario | 2026-12-04 |
 | [DEC-0029](decisiones/DEC-0029-gpio-analogicas-y-ajustes-para-el-rutado.md) | GPIO de las analógicas y ajustes de colocación para el rutado | modificada | usuario | 2026-12-04 |
-| [DEC-0030](decisiones/DEC-0030-b-cu-bajo-analogicas-y-pistas-largas.md) | Puentes de B.Cu bajo las analógicas y pistas largas de B.Cu | aceptada | usuario | 2026-12-04 |
+| [DEC-0030](decisiones/DEC-0030-b-cu-bajo-analogicas-y-pistas-largas.md) | Puentes de B.Cu bajo las analógicas y pistas largas de B.Cu | sustituida | usuario | 2026-12-04 |
 | [DEC-0031](decisiones/DEC-0031-filtros-en-su-origen-y-puentes-de-in4-in5.md) | Filtros de las analógicas en su origen y puentes de IN4/IN5 de 3,5 mm | modificada | usuario | 2026-12-04 |
-| [DEC-0032](decisiones/DEC-0032-puentes-de-in2-in5-y-ramales-de-is1-is2.md) | Puentes de IN2–IN5 de 3,6 mm y ramales de IS1/IS2 sobre BUS_24V | aceptada | usuario | 2026-12-07 |
+| [DEC-0032](decisiones/DEC-0032-puentes-de-in2-in5-y-ramales-de-is1-is2.md) | Puentes de IN2–IN5 de 3,6 mm y ramales de IS1/IS2 sobre BUS_24V | sustituida | usuario | 2026-12-07 |
 | [DEC-0033](decisiones/DEC-0033-pistas-a-45-grados.md) | Pistas con esquinas a 45°, sin ángulos de 90° ni agudos | modificada | usuario | 2026-12-07 |
-| [DEC-0034](decisiones/DEC-0034-abanico-de-j2-cruces-del-buck-y-r2-c4.md) | Abanico de J2, VBUS bajo el par, puentes de FB/EN del buck e intercambio de R2 y C4 | aceptada | usuario | 2026-12-07 |
-| [DEC-0035](decisiones/DEC-0035-puentes-de-vbus-sobre-u4-y-de-en-buck-a-r9.md) | Puentes de VBUS sobre el cobre de U4 y de EN_BUCK hasta R9 | aceptada | usuario | 2026-12-07 |
-| [DEC-0036](decisiones/DEC-0036-cruce-de-d-so-puente-c5-y-salida-de-lim.md) | Cruce de VBUS bajo D-SO, puente C5 de 3,7 mm y salida de LIM_EN y LIM_FLT | aceptada | usuario | 2026-12-07 |
+| [DEC-0034](decisiones/DEC-0034-abanico-de-j2-cruces-del-buck-y-r2-c4.md) | Abanico de J2, VBUS bajo el par, puentes de FB/EN del buck e intercambio de R2 y C4 | sustituida | usuario | 2026-12-07 |
+| [DEC-0035](decisiones/DEC-0035-puentes-de-vbus-sobre-u4-y-de-en-buck-a-r9.md) | Puentes de VBUS sobre el cobre de U4 y de EN_BUCK hasta R9 | sustituida | usuario | 2026-12-07 |
+| [DEC-0036](decisiones/DEC-0036-cruce-de-d-so-puente-c5-y-salida-de-lim.md) | Cruce de VBUS bajo D-SO, puente C5 de 3,7 mm y salida de LIM_EN y LIM_FLT | sustituida | usuario | 2026-12-07 |
 | [DEC-0037](decisiones/DEC-0037-convencion-y-guia-de-rutado.md) | Convención de forma del rutado, guía de criterio, generador de pistas y corrección de lo rutado | aceptada | usuario | 2026-12-07 |
 | [DEC-0038](decisiones/DEC-0038-placa-de-4-capas-y-par-usb.md) | Placa de 4 capas con plano de GND interno, y par USB a 90 Ω | aceptada | usuario | 2026-12-08 |
+| [DEC-0039](decisiones/DEC-0039-plan-de-rutado-en-4-capas.md) | Plan de rutado en 4 capas: L3 de señal, B.Cu sin pistas y reglas que sustituyen a los puentes de 2 capas | aceptada | usuario | 2026-12-09 |
 
 ## Informes de validación
 
