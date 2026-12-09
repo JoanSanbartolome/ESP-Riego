@@ -2,16 +2,15 @@
 
 <!-- Generado por herramientas/gestion.py: no editar a mano. -->
 
-Specs por estado: propuesta 0 · abierta 2 · cerrada 43 · descartada 4.
+Specs por estado: propuesta 0 · abierta 1 · cerrada 44 · descartada 4.
 
-## Abiertas (2)
+## Abiertas (1)
 
 | Spec | Título | Fase | Responsable | Rama | Validación | Creada | Cerrada |
 |---|---|---|---|---|---|---|---|
 | [SPEC-0047](specs/SPEC-0047-rutado-de-senales-analogica-y-planos.md) | Rutado de señales, analógica y planos | 4 | ing-diseno | `spec/SPEC-0047-rutado-de-senales-analogica-y-planos` | — | 2026-12-04 | — |
-| [SPEC-0048](specs/SPEC-0048-diagnostico-del-rutado-de-senales.md) | Diagnóstico del rutado de señales y búsqueda de soluciones | 4 | ing-diseno | `spec/SPEC-0048-diagnostico-del-rutado-de-senales` | — | 2026-12-07 | — |
 
-## Cerradas (43)
+## Cerradas (44)
 
 | Spec | Título | Fase | Responsable | Rama | Validación | Creada | Cerrada |
 |---|---|---|---|---|---|---|---|
@@ -58,6 +57,7 @@ Specs por estado: propuesta 0 · abierta 2 · cerrada 43 · descartada 4.
 | [SPEC-0044](specs/SPEC-0044-v3-0-quitar-el-canal-6.md) | v3.0: quitar el canal 6 | 4 | ing-diseno | `spec/SPEC-0044-v3-0-quitar-el-canal-6` | VAL-0044-01 (APROBADO_CON_OBSERVACIONES) | 2026-12-02 | 2026-12-02 |
 | [SPEC-0045](specs/SPEC-0045-bom-coste-y-stock-de-la.md) | BOM, coste y stock de la v3.0 | 4 | jr-conformidad | `spec/SPEC-0045-bom-coste-y-stock-de-la` | VAL-0045-01 (APROBADO_CON_OBSERVACIONES) | 2026-12-02 | 2026-12-02 |
 | [SPEC-0046](specs/SPEC-0046-rutado-de-potencia-y-salidas.md) | Rutado de potencia y salidas | 4 | ing-diseno | `spec/SPEC-0046-rutado-de-potencia-y-salidas` | VAL-0046-02 (APROBADO_CON_OBSERVACIONES) | 2026-12-03 | 2026-12-04 |
+| [SPEC-0048](specs/SPEC-0048-diagnostico-del-rutado-de-senales.md) | Diagnóstico del rutado de señales y búsqueda de soluciones | 4 | ing-diseno | `spec/SPEC-0048-diagnostico-del-rutado-de-senales` | VAL-0048-01 (APROBADO_CON_OBSERVACIONES) | 2026-12-07 | 2026-12-09 |
 
 ## Descartadas (4)
 
@@ -96,14 +96,14 @@ Specs por estado: propuesta 0 · abierta 2 · cerrada 43 · descartada 4.
 | [SPEC-0045](specs/SPEC-0045-bom-coste-y-stock-de-la.md) | 3 | 438 292 | 160 | 21 |
 | [SPEC-0046](specs/SPEC-0046-rutado-de-potencia-y-salidas.md) | 7 | 1 218 263 | 513 | 216 |
 | [SPEC-0047](specs/SPEC-0047-rutado-de-senales-analogica-y-planos.md) | 8 | 1 746 212 | 643 | 354 |
-| [SPEC-0048](specs/SPEC-0048-diagnostico-del-rutado-de-senales.md) | 3 | 592 999 | 380 | 144 |
+| [SPEC-0048](specs/SPEC-0048-diagnostico-del-rutado-de-senales.md) | 4 | 858 643 | 489 | 165 |
 
 ## Coste por agente
 
 | Agente | Arranques | Tokens | Acciones | Min |
 |---|---|---|---|---|
 | ing-diseno | 55 | 12 246 460 | 4 406 | 1 686 |
-| ing-validacion | 38 | 5 400 966 | 1 465 | 336 |
+| ing-validacion | 39 | 5 666 610 | 1 574 | 357 |
 | jr-conformidad | 11 | 1 071 391 | 380 | 55 |
 
 ## Decisiones
@@ -219,4 +219,5 @@ Specs por estado: propuesta 0 · abierta 2 · cerrada 43 · descartada 4.
 | [VAL-0045-01](informes/VAL-0045-01.md) | SPEC-0045 | APROBADO_CON_OBSERVACIONES | `931d58e` | 2026-12-02 |
 | [VAL-0046-01](informes/VAL-0046-01.md) | SPEC-0046 | RECHAZADO | `00d5351` | 2026-12-03 |
 | [VAL-0046-02](informes/VAL-0046-02.md) | SPEC-0046 | APROBADO_CON_OBSERVACIONES | `cf2bf22` | 2026-12-04 |
+| [VAL-0048-01](informes/VAL-0048-01.md) | SPEC-0048 | APROBADO_CON_OBSERVACIONES | `a502c6b` | 2026-12-09 |
 

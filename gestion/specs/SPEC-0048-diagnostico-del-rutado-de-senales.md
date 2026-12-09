@@ -2,15 +2,15 @@
 id: SPEC-0048
 titulo: Diagnóstico del rutado de señales y búsqueda de soluciones
 fase: 4
-estado: abierta
+estado: cerrada
 responsable: ing-diseno
 revisor: ing-validacion
 rama: spec/SPEC-0048-diagnostico-del-rutado-de-senales
 requisitos: [FAB-01, FAB-02, FAB-04, MCU-03, MCU-05]
 depende_de: [SPEC-0047]
 creada: 2026-12-07
-cerrada:
-validacion:
+cerrada: 2026-12-09
+validacion: VAL-0048-01
 ---
 
 # SPEC-0048 · Diagnóstico del rutado de señales y búsqueda de soluciones
@@ -122,3 +122,4 @@ Ligero. Se reproducen por muestreo 3 capacidades de pasillo y el recuento de Fre
 | 2026-12-09 | coordinador | DEC-0039 adopta el plan de 4 capas y sustituye la fila FAB-04 de 2 capas en VIGENTES (DEC-0022, -0028, -0030, -0032, -0034–0036 sustituidas; DEC-0027 y DEC-0031 modificadas); checklist `layout.md` v13. Tercer cálculo del par USB, con BetterSPICE 1.1.0 (`bspice tline-calc`, Kirschning-Jansen, sin máscara): 94,0 Ω (W 0,28–0,32: 98,8–89,5 a paso 0,5; εr 4,2–4,6: 95,8–92,4) |  |  |  |  |
 | 2026-12-09 | coordinador | El usuario decide el cierre: con la validación aprobada, la rama de SPEC-0048 pasa a la de SPEC-0047 (avance rápido) y no a main; entra en main con el merge de SPEC-0047, para no llevar a main su rutado a medias sin validar |  |  |  |  |
 | 2026-12-09 | ing-validacion | VAL-0048-01 — APROBADO_CON_OBSERVACIONES | VAL-0048-01 | 265644 | 109 | 21 |
+| 2026-12-09 | coordinador | Cierra la spec; la rama pasa a la de SPEC-0047 (avance rápido), no a main, por decisión del usuario | VAL-0048-01 (APROBADO_CON_OBSERVACIONES) |  |  |  |
