@@ -50,3 +50,6 @@ Con R33 en (134,050; 93,250), `colocacion.py evaluar` da tres obligatorias nueva
 - T12: la referencia de R26 no tiene sitio sin ambigüedad junto a R33 y R38; se resuelve en la serigrafía final.
 - Q13 de U7: 328/330 en `evaluar` y 338/330 medido con `rutado.py cobre`; manda el cobre medido, como en U1.
 
+## Tras SPEC-0047, paso 4 (2026-12-09)
+
+Las vías térmicas del pad expuesto de U1 (9 de GND) y las del borde del drenador de Q1 (5 de VIN_F, en x 191,7) dan F6 en `rutado.py estilo`, porque están en el pad o a menos de 0,2 mm de él. Son vías de disipación a propósito. El usuario elige una excepción de estilo frente a meterlas en la huella; se anotan en `docs/diseno/rutado/excepciones-estilo.json`.
