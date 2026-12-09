@@ -379,6 +379,38 @@ def tramo_de_red(pistas, vias, pads, zonas, terminales):
     return {aristas[k][2] for k in vivas}, {j for j in range(len(vias)) if raiz(n_via[j]) in nodos}
 
 
+def fuera_de_pads(pistas, pads):
+    """Pistas sin el trozo que queda dentro de un pad de su red y capa: ese trozo es cobre del pad, y la separación
+    a otras redes no se mide desde los pads (paso fino de J2, U6 o U5). Una pista entera dentro de pads desaparece."""
+    por_red = defaultdict(list)
+    for pad in pads:
+        por_red[pad["red"]].append(pad)
+    salida = []
+    for s in pistas:
+        suyos = [pad for pad in por_red.get(s["red"], ()) if _en_capa(pad, s["capa"])]
+        if not suyos:
+            salida.append(s)
+            continue
+        a, b = s["a"], s["b"]
+
+        def dentro(u):
+            q = (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)
+            return any(_en_pad(q, pad, 0.0) for pad in suyos)
+
+        def borde(u_in, u_out):     # bisección hasta el borde del pad
+            for _ in range(30):
+                m = (u_in + u_out) / 2
+                u_in, u_out = (m, u_out) if dentro(m) else (u_in, m)
+            return u_out
+        u0 = borde(0.0, 1.0) if dentro(0.0) else 0.0
+        u1 = borde(1.0, u0) if dentro(1.0) else 1.0
+        if u1 - u0 <= 1e-6 or (dentro(0.0) and dentro(1.0) and dentro((u0 + u1) / 2)):
+            continue
+        salida.append({**s, "a": (a[0] + (b[0] - a[0]) * u0, a[1] + (b[1] - a[1]) * u0),
+                       "b": (a[0] + (b[0] - a[0]) * u1, a[1] + (b[1] - a[1]) * u1)})
+    return salida
+
+
 def separacion_medida(mias, otras, limite, exigida=None):
     """Peor separación entre los elementos `mias` y los de otras redes en la misma capa, buscando hasta `limite` + 1 mm.
     `exigida(red)` da la separación pedida frente a cada red (None: exenta); sin ella, `limite`. Devuelve
@@ -419,13 +451,10 @@ def _exigida(fila):
 
 def comprobar(pcb, tabla, carpeta=None, nombre=None):
     """Resultado por fila y global: dict con 'filas' y 'vias_bajo_fab02'."""
-    con_tramos = any(f.get("tramo") for f in tabla)
-    if con_tramos:
-        pistas, vias, redes, pads, zonas = leer_pcb(pcb, con_pads=True)
-    else:
-        (pistas, vias, redes), pads, zonas = leer_pcb(pcb), [], []
+    pistas, vias, redes, pads, zonas = leer_pcb(pcb, con_pads=True)
     regla = reglas_separacion(carpeta or Path(pcb).parent, nombre or Path(pcb).stem)
-    todo = pistas + vias
+    recortadas = fuera_de_pads(pistas, pads)
+    todo = recortadas + vias
     por_red = defaultdict(lambda: ([], [], [], []))
     for lista, k in ((pistas, 0), (vias, 1), (pads, 2), (zonas, 3)):
         for x in lista:
@@ -476,7 +505,7 @@ def comprobar(pcb, tabla, carpeta=None, nombre=None):
             if peor[0] < cifra - EPS:
                 r["motivos"].append(f"el DRC aplicará {peor[0]:g} entre {peor[1]} y {peor[2]} y se piden {cifra:g}")
         if cifras:
-            medida = separacion_medida(mis_pistas + mis_vias, todo, max(cifras), _exigida(fila))
+            medida = separacion_medida(fuera_de_pads(mis_pistas, pads) + mis_vias, todo, max(cifras), _exigida(fila))
             if medida:
                 r["separacion_medida"] = round(medida[0], 4)
                 if medida[0] < medida[3] - EPS:

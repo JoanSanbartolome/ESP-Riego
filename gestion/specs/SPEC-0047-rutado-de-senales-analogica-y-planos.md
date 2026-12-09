@@ -122,3 +122,4 @@ Nivel **completo** (layout con analógica, USB y márgenes térmicos justos; DEC
 | 2026-12-09 | coordinador | Hallazgos de VAL-0048-01 que tocan a esta spec, en los pasos 3 (M03, M04, B05–B07) y 4 (M01) |  |  |  |  |
 | 2026-12-09 | ing-diseno | paso 3: 4 capas en hardware/v2, clases y reglas, movimientos de DEC-0039 y herramientas | 07-ing-diseno | 141507 | 164 | 38 |
 | 2026-12-09 | coordinador | Pruebas en 4 capas (f2e6a34) y checklist v14. El usuario acepta como excepciones las obligatorias de R33 (N01 con R26, SW3 y R32; T12 de R26; Q13 de U7), en DEC-0039 «Tras SPEC-0047, paso 3» |  |  |  |  |
+| 2026-12-09 | ing-diseno | paso 4: par USB con CC y VBUS, analógicas con su filtro y vías de GND; restricciones mide fuera de los pads propios | 08-ing-diseno | 129615 | 106 | 47 |

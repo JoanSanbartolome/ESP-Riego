@@ -1,0 +1,7 @@
+ref,de_x,de_y,a_x,a_y,motivo
+TP3,120.500,121.700,121.500,121.700,"Par USB: tramo vertical de U6 en x 119,3/119,8 con 0,55 mm a TP3; deja las vías oeste de las analógicas a >= 0,64 del par (ajuste <= 1 mm, spec)"
+C42,138.100,129.100,138.075,129.100,"C42.1 en el eje x 137,3 de R54.1 y R48.2 (IS4 recta por los centros; DEC-0026)"
+R54,138.100,130.800,138.125,130.800,"Idem"
+C43,162.600,129.300,162.575,129.300,"C43.1 en el eje x 161,8 de R55.1 y R49.2 (IS5; DEC-0026)"
+R55,162.600,131.000,162.625,131.000,"Idem"
+C40,174.100,88.000,174.100,87.950,"C40.1 en el eje y 87,175 de R52.1 (IS2; DEC-0026, como C39 en el paso 3)"
