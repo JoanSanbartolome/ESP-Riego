@@ -1,6 +1,6 @@
 # Diagnóstico del rutado de señales (SPEC-0048)
 
-Versión 0.2 · 2026-12-08 · ing-diseno · pasos 1 (diagnóstico) y 2 (forma). Placa: `hardware/v2` en el estado de 1bf0ab1 (SPEC-0047, paso 3 a medias: 174 conexiones sin rutar, 126 de señal y 48 de GND). Imagen: `rutado-diagnostico.png`. Cortes: `rutado/diagnostico-cortes.json`, medidos con `rutado.py pasillos`. §7 Forma (paso 2, v0.2: inventario de forma, pila de 4 capas, impedancia y muestra; imagen `rutado-estilo.png`). §Soluciones (paso 3) se añade después.
+Versión 0.3 · 2026-12-09 · ing-diseno · pasos 1 (diagnóstico), 2 (forma) y 3 (plan de 4 capas, §8). Placa: `hardware/v2` en el estado de 1bf0ab1 (SPEC-0047, paso 3 a medias: 174 conexiones sin rutar, 126 de señal y 48 de GND). Imagen: `rutado-diagnostico.png`. Cortes: `rutado/diagnostico-cortes.json`, medidos con `rutado.py pasillos`. §7 Forma (paso 2, v0.2: inventario de forma, pila de 4 capas, impedancia y muestra; imagen `rutado-estilo.png`). §8 Plan de 4 capas (paso 3, v0.3; imagen `rutado-plan4.png`).
 
 ## 0. Resumen
 
@@ -289,3 +289,219 @@ Zdiff en Ω; objetivo 90 Ω ± 10 % (81–99; Espressif, DEC-0038).
 3. `rutado.py aplicar <copia>/v2 muestra.json`. Después, el DRC con `kicad-cli` y `rutado.py estilo <copia>/v2 --redes USB_DP,USB_DM,USB_DP_C,USB_DM_C,IS1`.
 4. `rutado.py longitud <copia>/v2 --camino "A:D+=J2.A6>R20.1+R20.2>U5.14" --camino "A:D-=J2.A7>R21.1+R21.2>U5.13"`, y lo mismo con B6/B7.
 5. `rutado.py margen <copia>/v2 --redes IS1 --plano In1`.
+
+## 8. Plan de 4 capas (paso 3)
+
+Versión 0.3 · 2026-12-09. Imagen: `rutado-plan4.png` (panel A: capas del plan y Freerouting en 4 capas; panel B: piezas movidas, antes y después). Base: la copia de 4 capas del paso 2 (`capas4` + muestra, §7.2 y §7.4). Sustituye, cuando lo apruebe el usuario, la fila FAB-04 de 2 capas de VIGENTES (DEC-0022, DEC-0027, DEC-0028, DEC-0030, DEC-0031, DEC-0032, DEC-0034–DEC-0036). Las reglas citan la guía de rutado v1.1.
+
+### 8.0 Resumen
+
+- **Capas.** L1 (F.Cu) lleva las piezas, la potencia de SPEC-0046, las analógicas y el par USB; L2 (In1.Cu) es el GND continuo de DEC-0038; **L3 (In2.Cu) es la capa de señal**: cruces y recorridos largos, con relleno de GND en lo que quede; **B.Cu se queda como está**: plano de GND, que es la referencia de L3 a 0,21 mm, y las islas térmicas de SPEC-0046 (BUS_24V bajo los BTT, +3V3 de U4, VIN_F), sin pistas de señal.
+- **Por qué L3 y no B.Cu.** B.Cu tiene 2 450 mm² de islas que no son GND (BUS arriba 1 103, BUS abajo 743, +3V3 U4 361, VIN_F 244) y son cobre de disipación medido (`rutado.py cobre`, DEC-0025): rutar en B.Cu volvería a los cuellos de 2 capas. L3 está libre, queda entre L2 y el GND de B.Cu (línea *stripline*, guía §3.1) y las vías pasantes ya la atraviesan.
+- **Cuellos.** C1–C8, C10 y C11 se resuelven por L3; C2, además, con R33 fuera de la banda IS. C9 (puente de la isla) sigue con 4 pistas en F.Cu, sin alternativa, pero ya no bloquea: las 4 bajan a L3 nada más salir del puente (§8.5).
+- **Piezas movidas** (§8.6, imagen panel B): R20 y R21 alineadas con U5-13/14 (talones del lado de U5 a 45°, 0 fallos de `estilo`), C39 0,05 mm y R33 fuera de la banda IS (3,99 mm). DRC de la copia sin errores nuevos.
+- **Freerouting en 4 capas** (§8.9), con F.Cu e In2.Cu rutables e In1.Cu y B.Cu como planos: **6 de 185** conexiones sin rutar (5 de la isla del SHT40, que se ruta a mano), frente a 14 (con B.Cu libre, rompiendo FAB-04) y 69 (sin B.Cu) en 2 capas; 1 245 mm de L3.
+- **Coste** (§8.11): sin presupuesto automático; los datos exactos del pedido van a PENDIENTE.
+- **SPEC-0047** (§8.12): 5 arranques, con la pila, las reglas y las herramientas en el primero.
+
+### 8.1 Uso de cada capa
+
+| Capa | Lleva | No lleva | Referencia de retorno | Fuente |
+|---|---|---|---|---|
+| L1 F.Cu (1 oz) | Piezas; rellenos de potencia de SPEC-0046; analógicas (IS1–IS5, VIN_SENSE, LIM_IMON) con su filtro, en todo su recorrido salvo el cruce del par USB; par USB entero; CC1, CC2, VBUS; señales locales (IN_HS, DEN_HS, IS_HS, LED_A, BTN1–BTN5, LED_STATUS); +3V3 en tronco y ramas cortas | Relleno general de GND: L2 ya da el retorno (guía §3.1); los rellenos de GND de SPEC-0046 se quedan | L2 a 0,21 mm | DEC-0038; guía §3.1 |
+| L2 In1.Cu (0,5 oz) | GND continuo; solo cortes en la antena (MCU-02) y en la isla del SHT40 (AMB-02) | Pistas | — | DEC-0038 y su sección «Tras SPEC-0048, paso 2» |
+| L3 In2.Cu (0,5 oz) | Cruces (toda red que cruza una analógica, el par USB o un relleno de potencia); recorridos largos: autopista bajo U5 (EN, I2C, I2C_EXP, EXP_*, +3V3), bus de D-N hacia el este (IN1–IN3, OUT_DEN, LIM_EN, LIM_FLT, I2C, BTN_INT), salida de U1 (LIM_*, LIM_IMON), IN4, IN5 y OUT_DEN al sur, D-SO hacia la expansión; relleno de GND con prioridad 0, cosido | `Power_In`, `Salidas` (DEC-0038, 3); +5V_BUCK, U2_SW y U2_BOOT (lazo del buck, guía §3.5); el par USB | B.Cu (GND) a 0,21 mm; L2 a 1,065 mm | DEC-0038; guía §3.1, §3.4 |
+| L4 B.Cu (1 oz) | Plano de GND; islas BUS_24V bajo los BTT, +3V3 de U4 y VIN_F de Q1 (SPEC-0046), sin cambios | Pistas de señal (las de SPEC-0047 pasan a L3, §8.2) | — | VIGENTES (cobre de disipación, DEC-0016, DEC-0025) |
+
+**Anchos en L3** (IPC-2221, capa interior: I = 0,024·ΔT^0,44·A^0,725, A en mil²; cobre de 0,0152 mm = 0,598 mil, pila JLC04161H-7628; ΔT ≤ 10 °C):
+
+| Red | Corriente (restricciones.csv) | Ancho en L1 | Ancho mín. en L3 | ΔT en L3 |
+|---|---|---|---|---|
+| Señales Default | mA | 0,25 | 0,25 (0,24 A con ΔT 10 °C) | — |
+| +3V3, ramas | ≤ 0,15 A (U15) | 0,25 | 0,25 | 3,5 °C |
+| +5V hacia U14 / +5V_EXP | 0,44 A | 0,3 | **0,6** | 9,5 °C |
+| VBUS | 0,75 A | 0,6 | **1,2** | 10,2 °C |
+| +3V3, tronco U4 → U5 | 0,45 A | 0,5 | no va en L3 | — |
+
+Cada cambio de capa de VBUS y +5V con 2 vías de 0,3/0,6 (≈ 1,4 A por vía con 18 µm de pared, IPC-2221 externa sobre el cilindro; supuesto, sin dato de JLCPCB).
+
+### 8.2 B.Cu, los rellenos de SPEC-0046 y lo rutado en SPEC-0047
+
+- **Islas de B.Cu y rellenos de F.Cu de SPEC-0046:** se quedan, sin bajar anchos ni cobre. L3 pasa bajo los rellenos de F.Cu de potencia (VIN_PROT, BUS, +5V_BUCK) con L2 en medio, que hace de pantalla: es lo que en 2 capas pedía DEC-0030 (D5) con B.Cu bajo VIN_PROT.
+- **L3 sobre una isla de B.Cu** (BUS_24V, +3V3 U4, VIN_F): su referencia cercana deja de ser GND. Se cruza en perpendicular y no se corre a lo largo (guía §3.2, aplicada a la referencia de L3); si hay que correr encima, solo una red de flancos lentos frente a su Lc (guía §2) y con el condensador de cosido de la isla a ≤ 5 mm (C27–C31, C45, C46, C19; guía §3.2). Lo mide `margen --pistas In2 --plano B` (§8.10).
+- **Lo de SPEC-0047 en B.Cu** (62 mm en 8 redes: EN 28,7, LIM_IMON 11,7, VBUS 7,2, EN_BUCK 4,4, IS4, IS5 y VIN_SENSE 2,8, U2_FB 1,7) pasa a L3. Lo de SPEC-0047 en F.Cu se rehace con `generar` (DEC-0037: 155 de los 301 fallos de forma, §7.1), así que se quita entero salvo la muestra.
+- **Vías y cobre de U4:** cada vía de señal que cruza «F +3V3 U4» o «B +3V3 U4» le quita ≈ 0,8 mm² por cara (antipad de Ø 1,0). U4 tiene 455/440 mm²: caben ≈ 9 vías. `rutado.py cobre` tras cada arranque.
+
+### 8.3 Reglas que sustituyen a la fila FAB-04 de 2 capas
+
+| Regla de 2 capas (VIGENTES) | Regla de 4 capas propuesta | Argumento | Comprueba |
+|---|---|---|---|
+| B.Cu es GND «con pocas pistas y cortas»; F.Cu con rellenos de GND cosidos | B.Cu: GND e islas de SPEC-0046, sin pistas de señal. L3: capa de señal con relleno de GND. F.Cu: sin relleno general de GND | L2 a 0,21 mm lleva el 80 % del retorno a ± 0,65 mm del eje (guía §3.1); las islas de B.Cu son cobre de disipación | DRC (`disallow track` en B.Cu para Default, Power, USB y Analogica) |
+| Puentes de B.Cu bajo el par: ≤ 3 mm (≤ 3,6 para IN2–IN5 y VBUS), en perpendicular | Cruce por L3, sin límite de longitud; sin vías bajo el par (DEC-0038) | L2 no se corta (guía §3.2, §4.3); el retorno de la red que cruza cambia a B.Cu con una vía de GND cerca (guía §3.4) | DRC (`disallow via` en el par) |
+| D4: analógica cruzada «en ≤ 3 mm y con vías fuera de su banda de margen» | Toda vía de otra red a ≥ 1,375 mm del eje de una analógica de 0,25 mm (0,95 mm de borde a borde): el antipad de L2 (Ø 1,0) queda a ≥ 0,75 mm del borde de la pista. Vías de Power_In, a ≥ 1,775 mm (1,35 de borde a borde) | Margen de 0,75 en L2 = 85 % del retorno dentro (guía §3.1: (2/π)·atan(0,875/0,21)); sin límite de longitud porque L2 no se corta | DRC (regla nueva) y `margen --plano In1` |
+| Banda de 0,75 mm medida sobre el GND de B.Cu | Margen ≥ 0,75 mm medido sobre L2 (F.Cu) y sobre B.Cu (tramo en L3) | Ídem | `margen --plano In1`; `margen --pistas In2 --plano B` |
+| Analógica: nunca salta; las demás pasan bajo ella | Igual, salvo el cruce del par USB: IS4, IS5, LIM_IMON y VIN_SENSE pasan bajo el par por L3, entre L2 y GND de B.Cu, con vía de GND junto a cada vía de la analógica. LIM_IMON sale de U1 por L3 | El par no admite vías (DEC-0038); en L3 la analógica tiene GND a los dos lados (*stripline*) y L2 la apantalla del par (guía §3.1, §4.4) | DRC (`disallow track` de Analogica en In1 y B.Cu); juicio |
+| B.Cu > 10 mm solo en la salida de U1 y en la autopista (≤ 8 pistas) | Sin límite en L3; fuera de la antena (área de regla en In2) y del EPAD de U5 (vías de la huella) | En L3 no se corta ningún plano: el límite de 8 venía de no trocear el GND de B.Cu (DEC-0030) | Área «Antena U5»; DRC |
+| Ramales de IS1 e IS2 sobre BUS_24V de B.Cu (DEC-0032) | Sin regla: van sobre L2 | Guía §3.1 | — |
+| EN_BUCK y U2_FB cruzan +5V_BUCK con puentes de ≈ 2 mm (DEC-0034); EN_BUCK a R9.2 con 2,4 mm (DEC-0035) | Por L3, en el borde de la caja del buck, sin pasar bajo el nodo SW ni el lazo caliente | Guía §3.5 (TI §3.2) | Juicio; imagen |
+| VBUS con 2 puentes de 0,6 × 2 mm sobre el cobre de U4 (DEC-0035), por D-SO con 4,5 mm y por C5 con 3,7 (DEC-0036) | VBUS en F.Cu de J2 a U3; cada cruce, por L3 con 1,2 mm y 2 vías por lado; D-SO va por L3 y VBUS, CC1 y CC2 siguen en F.Cu | IPC-2221 interior (§8.1); guía §4.3 | DRC (`track_width` de VBUS en In2) |
+| LIM_EN y LIM_FLT: mover C1 o L1, o B.Cu bajo VIN_PROT ≈ 13 mm y dos puentes sobre IS3 | Por L3 desde U1 hasta U5, bajo los rellenos de VIN_PROT | L2 apantalla (guía §3.1) | — |
+| Par USB: puentes «bajo el cuerpo de R20, R21 o U6» (DEC-0028) | Cruces bajo el par por L3, en cualquier punto; sin vías del par | Guía §3b | DRC |
+
+### 8.4 `restricciones.csv`, `.kicad_dru` y clases propuestos
+
+**Clases nuevas** (`.kicad_pro`, por patrón; parámetros de Default salvo lo dicho): `USB` (`/MCU/USB_D*`: pista 0,30, par 0,30/0,20) y `Analogica` (`/IS[1-5]`, `/VIN_SENSE`, `/LIM_IMON`: 0,25/0,2). Las reglas de abajo las usan; Default, Power, Power_In y Salidas no cambian.
+
+**Fila nueva de `restricciones.csv`** (sustituye las excepciones de puentes de las filas 21, 43, 44 y 48, que pasan a citarla):
+
+`Capas (4 capas);;;—;"L3 (In2.Cu): 0,25 mm; +5V y +5V_EXP 0,6 mm; VBUS 1,2 mm (IPC-2221 interior, 0,5 oz, ΔT ≤ 10 °C)";"Vía de otra red a ≥ 0,95 mm de borde a borde de una analógica (1,35 si es Power_In)";;"L1 piezas, potencia, analógicas, par USB y señal local; L2 GND sin pistas; L3 cruces y recorridos largos, con relleno de GND; B.Cu GND e islas de SPEC-0046, sin pistas de señal. Sin Power_In, Salidas, +5V_BUCK, U2_SW ni U2_BOOT en L2 y L3";"Analógicas en L1 salvo el cruce del par USB (L3); margen ≥ 0,75 mm en L2 y, en L3, en B.Cu (guía §3.1)";—;"DRC (.kicad_dru, reglas «4 capas») · rutado.py margen --plano In1 / --pistas In2 --plano B";rutado-diagnostico.md §8, DEC-0038`
+
+**Reglas del `.kicad_dru`** (se añaden; las de separación, en su sitio por valor, de menor a mayor):
+
+```
+# 4 capas (DEC-0038; rutado-diagnostico.md §8). L2 = GND sin pistas; L3 = señal; B.Cu = GND e islas de SPEC-0046.
+(rule "L2 (In1.Cu): sin pistas"
+	(layer "In1.Cu")
+	(constraint disallow track))
+(rule "Interiores: sin Power_In, Salidas ni el lazo del buck"
+	(layer inner)
+	(condition "A.NetClass == 'Power_In' || A.NetClass == 'Salidas' || A.NetName == '/Alimentacion/+5V_BUCK' || A.NetName == '/Alimentacion/U2_SW' || A.NetName == '/Alimentacion/U2_BOOT'")
+	(constraint disallow track))
+(rule "B.Cu: sin pistas de señal"
+	(layer "B.Cu")
+	(condition "A.NetClass == 'Default' || A.NetClass == 'Power' || A.NetClass == 'USB' || A.NetClass == 'Analogica'")
+	(constraint disallow track))
+(rule "USB: 0,30 mm, sin vías"
+	(condition "A.NetClass == 'USB'")
+	(constraint track_width (min 0.28mm) (opt 0.30mm) (max 0.32mm))
+	(constraint disallow via))
+(rule "L3: VBUS 1,2 mm"
+	(layer "In2.Cu")
+	(condition "A.NetName == '/VBUS'")
+	(constraint track_width (min 1.2mm)))
+(rule "L3: +5V y +5V_EXP 0,6 mm"
+	(layer "In2.Cu")
+	(condition "A.NetName == '+5V' || A.NetName == '/Conectores/+5V_EXP'")
+	(constraint track_width (min 0.6mm)))
+# Antipad de L2 (Ø 1,0 con 0,2 de separación) a ≥ 0,75 mm del borde de una analógica de 0,25: 1,375 − 0,3 − 0,125.
+# Va entre «Power_In: 0,6 mm» y «Salidas: 1 mm».
+(rule "Vías a 0,95 mm de las analógicas"
+	(condition "A.Type == 'Via' && A.NetName != 'GND' && B.NetClass == 'Analogica' && B.Type == 'Track' && A.NetName != B.NetName")
+	(constraint clearance (min 0.95mm)))
+# Va detrás de «Salidas: 1 mm» y de su excepción. Antipad de Power_In: Ø 1,8 (0,6 de separación).
+(rule "Vías de Power_In a 1,35 mm de las analógicas"
+	(condition "A.Type == 'Via' && A.NetClass == 'Power_In' && B.NetClass == 'Analogica' && B.Type == 'Track'")
+	(constraint clearance (min 1.35mm)))
+```
+
+- La cabecera del `.kicad_dru` pasa a la tabla de JLCPCB de 4 capas (DEC-0016, DEC-0038): «Inner layer via hole to copper clearance» 0,2 mm y anillo de PTH de multicapa 0,15 mm mínimo / 0,20 recomendado (JLCPCB *PCB Capabilities*, consultada el 2026-12-09). El anillo de 0,18 del archivo sigue valiendo.
+- La regla «USB: 0,5 mm a otras redes» se queda. «USB_DM» no termina en «N», así que KiCad no lo ve como par diferencial (`diff_pair_gap` no se puede usar): la separación de 0,20 la miden `rutado.py estilo` (F8) y `longitud`.
+- **Área «Isla SHT40»:** en In1, In2 y B.Cu, también sin pistas (hoy solo sin vías ni relleno); las 4 pistas van en F.Cu.
+- **Prueba de las reglas** (copia de 4 capas del paso 2 con las dos clases nuevas en el `.kicad_pro` y estas reglas al final del `.kicad_dru`): el DRC las lee sin error y disparan donde deben: 17 `items_not_allowed` en las pistas de B.Cu de SPEC-0047, 8 `track_width` en el lado de U5 del par (aún a 0,2 mm) y 14 `clearance` de «Vías a 0,95 mm» en los puentes actuales de las analógicas bajo el par (0,375 mm). Ningún disparo en zonas, pads ni en el resto de la placa.
+- La regla de 0,95 vale también entre analógicas: donde IS4, IS5, LIM_IMON y VIN_SENSE bajan juntas a L3 para cruzar el par, sus vías van escalonadas, a ≥ 1,375 mm del eje de la vecina.
+- Cada regla, con su caso de disparo y de no disparo en `reglas-disparo.json` (§8.10).
+
+### 8.5 Cuellos C1–C11 en 4 capas
+
+Capacidad en L3 medida con `rutado.py pasillos` sobre la copia de 4 capas, con los mismos cortes del §2 pasados a In2 (`--capa In2`, 0,25/0,2): 17 cortes (`rutado/plan4-cortes-l3.json`), **ninguno con saldo negativo** (T1a y T1b, 9/9; P02, 2/2; el resto con holgura: N04 20/9, W01 45/8, SO1 39/13, C03 23/2, C04 51/2). Los cortes acaban donde acababan en F.Cu, así que en L3 miden de menos.
+
+| # | En 2 capas | En 4 capas | Queda |
+|---|---|---|---|
+| C1 | Dientes de IS1 e IS2: 9/9 con 4 puentes | Las 9 redes hacia el este van por L3 bajo la banda y los dientes (en L3, con el corte de F.Cu: T1a y T1b 9/9; T1c, T2a y T2b 9/8; más al alargarlo) y suben a la fila R26–R40 con una vía junto a cada pad | Resuelto (L3) |
+| C2 | R33 y R34 dentro de la banda IS | R33 sale de la banda (§8.6); IN2 llega por L3. R34 se queda: su pad de IN3 está al sur de la banda y la vía cabe a 1,375 de IS3 | Resuelto (pieza + L3); pide aprobar R33 |
+| C3 | Bolsillo de U1 cerrado por los rellenos | LIM_EN, LIM_FLT y LIM_IMON salen por L3 bajo «F VIN_PROT U1/C2» y «F BUS U1» | Resuelto (L3) |
+| C4 | LIM_EN y LIM_FLT se cruzan en U5 | LIM_EN baja a L3 junto al pin 23 (vía a ≥ 0,2 del pad); LIM_FLT va en F.Cu a R6.2 por fuera de la vía | Resuelto (L3), sin cambiar GPIO |
+| C5 | Columna analógica: D4 frente a la banda | +3V3, +5V y VBUS cruzan por L3 con sus anchos de §8.1; vías a ≥ 1,375 de IS4 y VIN_SENSE | Resuelto (L3) |
+| C6 | IN4 e IN5 frente a las vías de C5 | IN4 e IN5 van por L3 desde U5 hasta R29/R30 (P02 en L3: 2/2; P03, 15/5) | Resuelto (L3) |
+| C7 | VBUS, CC1 y CC2 cortan D-SO | D-SO (7 redes) baja por L3 bajo U6 y R18/R19; VBUS, CC1 y CC2 siguen en F.Cu (CC1, con vía por detrás de J2, §7.5) | Resuelto (L3) |
+| C8 | IN5 y OUT_DEN frente a la bajada de IS4 | Por L3, con las vías fuera del filtro R54/C42 | Resuelto (L3) |
+| C9 | Puente de la isla: 4/4 | Igual en F.Cu (la isla no admite vías y L2 se corta bajo ella); al salir del puente (y 146,5) las 4 bajan a L3, así que SO4 deja de contar | Sin cambio: 4/4, la única ruta |
+| C10 | Entrada a U18: 6/5 (8 con I2C y BTN_INT) | I2C_SDA, I2C_SCL y BTN_INT llegan por L3 y suben junto a U18: en F.Cu quedan 5/6 | Resuelto (L3) |
+| C11 | Autopista: 8/8 por regla | Por L3, sin límite (W01 en L3: 45/8) | Resuelto (L3) |
+
+### 8.6 Movimientos de piezas (los aprueba el usuario: imagen, panel B)
+
+| Pieza | De (mm) | A (mm) | Distancia | Motivo | Comprobación |
+|---|---|---|---|---|---|
+| R21 (D−, 22 Ω) | (122,900; 103,700) | (125,105; 103,700) | 2,205 | Simetría y alineación con U5-13 (DEC-0038; guía §3b, TI §3.10) | Talones U5 → R21/R20 a 45° (0,375 mm), generados con `generar` (`rutado/plan4-r20r21.gen.json`) y con 0 fallos de `estilo` en las 4 redes del par; R20–R21 a 2,025 entre centros (patios a 0,475, F01 pide 0,1) |
+| R20 (D+, 22 Ω) | (125,200; 103,700) | (127,130; 103,720) | 1,930 | Ídem; los 0,005/0,02 mm compensan los 1,27 mm de paso de U5 para que el par baje a paso 0,500 con todos los vértices en la rejilla (F7) | Ídem |
+| C39 (100 nF, filtro de IS1) | (151,600; 88,000) | (151,600; 87,950) | 0,050 | C39.1 en el eje de R51.1: quita el bucle de 0,8 mm de IS1 (§7.4) | DRC con el relleno al día: sin errores |
+| R33 (100 kΩ, *pull-down* de IN2) | (131,600; 96,400), 90° | (134,050; 93,250), 0° | 3,991 | Fuera de la banda IS (C2); IN2 le llega por L3 | Patios a 0,145 de R32, 0,105 de R26 y 0,135 de SW3 (F01 pide 0,1); la referencia de R33 pisa la de R26 (`silk_overlap`): se recoloca al aplicar |
+
+- R33 no es de desacoplo, filtro ni realimentación: DEC-0026 no lo cubre y se consulta. Un *pull-down* de 100 kΩ vale en cualquier punto de su red.
+- DRC de la copia con los 4 movimientos (sin las pistas viejas del par): 0 errores nuevos; 2 `silk_overlap` (R33/R26) y el `via_dangling` de VBUS que ya estaba. Paridad 0.
+
+### 8.7 Redes pendientes por capa (pasos 3 y 4 de SPEC-0047)
+
+174 conexiones sin rutar en la copia del paso 2 (GND 48, +3V3 17, LED_A 6, OUT_DEN 6, IN_HS 5, IS_HS 5, DEN_HS 5, +3V3_EXP 5, EXP_* y EXP_*_J 18, VBUS 4, IN1–IN5 15, +5V_EXP 3, I2C 6, +5V 3, BTN1–BTN5 10, BTN_INT 2, LIM 3, EXP_EN 2, CC1, CC2, I2C_EXP 2, UART 3, ILIM 2, LED_STATUS, Net-(D4-A)), más lo que se rehace (§8.2).
+
+| Grupo | Capa | Notas |
+|---|---|---|
+| Analógicas IS1–IS5, VIN_SENSE, LIM_IMON y su filtro | F.Cu; L3 solo bajo el par (IS4, IS5, LIM_IMON, VIN_SENSE) y en la salida de U1 (LIM_IMON) | Regeneradas con `generar` (IS1 ya en la muestra) |
+| Par USB, CC1, CC2, SH de J2 | F.Cu; CC1 con vía por detrás de J2 a L3 | Par entero de nuevo con R20/R21 movidas; SH a L2 con vías |
+| VBUS, +5V, +5V_BUCK, U3_PR1 | F.Cu; cruces por L3 (VBUS 1,2, +5V 0,6) | +5V_BUCK nunca en L3 |
+| U2_FB, EN_BUCK, U1_ILIM, U1_DVDT, U1_IMON | F.Cu; FB y EN cruzan por L3 en el borde de la caja del buck | Fuera del nodo SW (guía §3.5) |
+| LIM_EN, LIM_FLT | L3 de U1 a U5 | C3, C4 |
+| EN, BOOT, I2C, I2C_EXP, EXP_*, +3V3 hacia la expansión | L3 (autopista y D-SO); F.Cu en los extremos | C7, C11 |
+| IN1–IN5, OUT_DEN | L3 (bus de D-N; IN4, IN5 y OUT_DEN al sur); F.Cu en los extremos | C1, C2, C6, C8 |
+| IN_HS, DEN_HS, IS_HS, LED_A por canal | F.Cu, junto a su BTT | IS_HS a 0,6 mm (regla del `.kicad_dru`) |
+| BTN1–BTN5, BTN_INT | F.Cu entre SW3–SW7 y U18; BTN_INT por L3 | C10 |
+| UART a J3, LED_STATUS, Net-(D4-A), EXP_*_J, ILIM_*, +3V3_EXP, +5V_EXP | F.Cu local; L3 si cruzan | +5V_EXP en L3 con 0,6 |
+| GND (48) | Una vía a L2 junto a cada pad (F6: ≥ 0,2 mm del pad) | Sustituye a los rellenos generales de F.Cu del paso 5 |
+| Isla del SHT40 | F.Cu por el puente; L3 desde y 146,5 | ≥ 20 mm hasta el plano, ahora L2 o L3 (filas 57 y 58) |
+
+### 8.8 Corrección de forma (inventario del §7.1)
+
+- **SPEC-0047 (155 fallos):** se quita todo lo rutado de los `paso3*.json` (`aplicar` con `quitar` por red) y se regenera con `generar` según §8.7. Cero fallos al terminar cada arranque.
+- **SPEC-0046 (146):** se corrige en sitio sin bajar anchos ni cobre (`rutado.py cobre` antes y después). F6 (34): las vías de cosido salen de los pads o se apartan ≥ 0,2 mm; en 4 capas, las de GND de F.Cu pueden quitarse donde L2 ya une el pad. F5 (69): la entrada de cada pista ancha se rehace por el eje del pad con `generar` (mismo ancho). F1/F2 (34) y F7 (9): tramos regenerados a 45°.
+- Excepción vigente: la vuelta de D+ en J2 (F3, 2 × 0,354 mm). `estilo` la lee de un archivo de excepciones (§8.10).
+
+### 8.9 Freerouting en 4 capas
+
+Copia: la del paso 2 (4 capas con la muestra), con `libraries` al lado, en la carpeta temporal (`s48p3/p1`). Antes del DSN se quitan las pistas de B.Cu de SPEC-0047 y todas las vías de sus 8 redes (41 objetos: sus cruces pasan a L3), y se bloquean las 570 pistas y vías que quedan y las huellas. Quedan **185 conexiones sin rutar** (las 174 del paso 2 y 11 de los puentes quitados). El DSN se exporta con `pcbnew.ExportSpecctraDSN` y se le cambia `(layer In1.Cu (type power))` y `(layer B.Cu (type power))`: solo F.Cu e In2.Cu se rutan.
+
+| Orden | Sin rutar | Cobre nuevo | DRC del resultado |
+|---|---|---|---|
+| `java -jar freerouting-2.6.0.jar --gui.enabled=false -de placa.dsn -do placa.ses --router.autorouter.max_passes=30 --router.autorouter.fallback_strategies= --router.optimizer.enabled=false` (24 pases, 7 min; se para por estancamiento) | **6 de 185**: GND, +3V3 ×2, I2C_SDA e I2C_SCL de U13 (isla del SHT40, C9) e I2C_SCL de U18 | F.Cu 1 167 mm; **L3 1 245 mm en 45 redes**; 183 vías | 36 `clearance` de reglas del `.kicad_dru` que Freerouting no lee (IS_HS 0,6: 24; USB 0,5: 12), 5 `copper_edge_clearance` de GND, 2 `track_width` y 2 `connection_width` de IS_HS, 17 `track_dangling` (restos de los puentes quitados) |
+
+- **Comparación** (§5): en 2 capas quedaban 14 de 174 con B.Cu libre (y 1 134 mm de B.Cu nuevo, que rompía FAB-04) y 69 sin B.Cu. En 4 capas, con B.Cu intacto, quedan 6, y 5 son la isla: Freerouting tampoco la rutó en 2 capas. La isla no admite vías ni L2, y sus 4 pistas se dibujan con `generar` (C9).
+- **Analógicas en L3:** solo IS4 (15,5 mm), IS5 (9,4), LIM_IMON (9,1) y VIN_SENSE (5,1), en el cruce del par, como dice el plan (§8.3).
+- **Lo que no vale como rutado** (Freerouting no lee el `.kicad_dru` ni los rellenos):
+  - 70 mm de VIN_PROT (27), OUT (25) y +5V_BUCK (18) en L3: son conexiones que ya hacen los rellenos de F.Cu; la regla «Interiores» las prohíbe;
+  - 200 mm de L3 sobre islas de B.Cu que no son GND, sobre todo a lo largo de «B BUS arriba» (OUT_DEN 23, EXP_INT 23, IN5 21, LIM_EN 20…): el plan pide cruzarlas en perpendicular (§8.2). El bus de D-N cabe al sur de la isla, entre y 90 y 97, sobre GND de B.Cu (14 carriles; §8.5);
+  - VBUS en L3 con el ancho de clase (0,6), no con 1,2.
+- **Lectura:** con la colocación actual y el plan, todo cabe salvo la isla, que se ruta a mano. Es una cota de factibilidad, no el rutado: SPEC-0047 ruta con `generar` y las reglas del §8.4.
+- Freerouting 2.6 prueba 6 estrategias más tras estancarse (≈ 6 min cada una) si no se le da `--router.autorouter.fallback_strategies=` vacío; con ellas no mejora (8–11 sin rutar en las dos primeras) y no escribe el SES hasta el final.
+
+### 8.10 Herramientas y `verificar.py`
+
+| Herramienta | Cambio |
+|---|---|
+| `rutado.py capas4` | Añade el relleno «L3 GND» (In2.Cu, prioridad 0, separación 0,3, mínimo 0,25, alivio 0,3/0,5, sin islas) y pasa a In1, In2 y B.Cu la prohibición de pistas del área «Isla SHT40»; se aplica a `hardware/v2` en el primer arranque |
+| `rutado.py margen` | `--pistas F|In2`: mide pistas de L3 sobre `--plano B` (hoy solo F.Cu); por defecto, F sobre In1 |
+| `rutado.py pasillos` | `separacion_dru` con las reglas nuevas (vía a analógica 0,95 / 1,35; anchos de L3) |
+| `rutado.py estilo` | `--excepciones docs/diseno/rutado/excepciones-estilo.json` (red, regla, caja y DEC), para la vuelta de D+ en J2; F8 mide el paso del par (0,500 recto, 0,5127 en diagonal) |
+| `rutado.py cobre` | Sin cambios de método; descuenta ya los antipads de las vías |
+| `rutado.py factible` (nueva) | Lo de §8.9 en una orden: bloquea, exporta el DSN con las capas que se le dicen como planos, lanza Freerouting si se le da el `.jar`, importa el SES y cuenta. Se ha usado en los pasos 1 y 3 |
+| `disparo.py` / `reglas-disparo.json` | Un caso que dispara, otro que no y uno libre por cada regla del §8.4 |
+| `comprobar.py` | Punto `[auto]` nuevo, `layout.capas`: 4 capas con la pila JLC04161H-7628, zona de GND en In1.Cu rellena y sin cortes salvo las dos áreas, y 0 pistas en In1.Cu |
+| `verificar.py` | Sin cambios de código: el DRC ya trae las reglas nuevas y `comprobar.py` el punto nuevo |
+| `herramientas/pruebas/` (coordinador) | Las clases que dan por hecho 2 capas (`Restricciones`, `Disparo`, Rutado) pasan a la copia de 4 capas |
+| Checklist `layout.md` (coordinador) | Líneas 40 y 47: «GND continuo de B.Cu» → «L2 continuo y, en L3, GND de B.Cu»; línea 43: «puente de B.Cu» → «cruce por L3» |
+
+### 8.11 Coste
+
+- **No hay presupuesto automático:** el pedido de JLCPCB es una aplicación web y la consulta automática no está permitida (§7.3). *PCB Capabilities* (consultada el 2026-12-09) da ± 10 % de impedancia y ± 5 % «bajo petición», y no dice si el control tiene cargo; el resto de la página no da precios.
+- **Datos para el presupuesto** (PENDIENTE, usuario): JLCPCB, PCB, 100 × 100 mm, FR-4, 1,6 mm, HASL, máscara verde, 1 oz exterior; cantidades 5 y 50; (a) 2 capas, (b) 4 capas, cobre interior 0,5 oz, pila JLC04161H-7628, «Impedance Control: Yes». Anotar el precio de la PCB en cada caso, si «Impedance Control» cambia el precio y el plazo. El montaje Economic no cambia con las capas. Referencia: la PCB de 2 capas cuesta 2 $ (5 uds) y 15 $ (50 uds) por pedido (`estudio-coste.md` §9.1).
+
+### 8.12 Orden de trabajo de SPEC-0047 al reanudarse
+
+| Arranque | Trabajo | Sale con |
+|---|---|---|
+| 1. Pila, reglas y herramientas | Cambios de §8.10 con su prueba; `capas4` en `hardware/v2` (L2 y L3 GND); clases y `.kicad_dru` del §8.4 con sus casos de disparo; `restricciones.csv`; movimientos del §8.6; se quita lo rutado en SPEC-0047 (`paso3*.json`) | `verificar.py` (DRC 0 errores) y `disparo.py` sin fallos |
+| 2. Forma y par | Par USB y analógicas con `generar` (§8.7, filas 1–2); corrección de forma de SPEC-0046 (§8.8) | `estilo` 0 en esas redes y en la potencia; `margen` en L2; `cobre`; `longitud` en las dos orientaciones |
+| 3. Paso 3 de SPEC-0047 | VBUS, CC, control de alimentación, LIM_*, EN, BOOT, +3V3, +5V y GND de la zona del módulo | `estilo` 0; DRC sin errores |
+| 4. Paso 4 | IN, OUT_DEN, señales de canal, I2C, expansión, BTN, UART, LED | 0 sin conectar salvo GND |
+| 5. Paso 5 | Relleno de L3, vías de GND y cosido (antena, borde, L3), `rutado-senales.png` | Criterios de SPEC-0047, con las filas nuevas en lugar de las de 2 capas |
+
+Unos 5 arranques, frente a los 5 que necesitó el paso 3 en 2 capas para 23 conexiones. Antes del primero: DEC con este plan y la spec de SPEC-0047 puesta al día (criterios de aceptación en 4 capas).
