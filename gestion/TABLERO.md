@@ -96,13 +96,13 @@ Specs por estado: propuesta 0 · abierta 2 · cerrada 43 · descartada 4.
 | [SPEC-0045](specs/SPEC-0045-bom-coste-y-stock-de-la.md) | 3 | 438 292 | 160 | 21 |
 | [SPEC-0046](specs/SPEC-0046-rutado-de-potencia-y-salidas.md) | 7 | 1 218 263 | 513 | 216 |
 | [SPEC-0047](specs/SPEC-0047-rutado-de-senales-analogica-y-planos.md) | 8 | 1 746 212 | 643 | 354 |
-| [SPEC-0048](specs/SPEC-0048-diagnostico-del-rutado-de-senales.md) | 2 | 267 641 | 268 | 105 |
+| [SPEC-0048](specs/SPEC-0048-diagnostico-del-rutado-de-senales.md) | 3 | 592 999 | 380 | 144 |
 
 ## Coste por agente
 
 | Agente | Arranques | Tokens | Acciones | Min |
 |---|---|---|---|---|
-| ing-diseno | 54 | 11 921 102 | 4 294 | 1 647 |
+| ing-diseno | 55 | 12 246 460 | 4 406 | 1 686 |
 | ing-validacion | 38 | 5 400 966 | 1 465 | 336 |
 | jr-conformidad | 11 | 1 071 391 | 380 | 55 |
 

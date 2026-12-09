@@ -1,26 +1,22 @@
 # Estado
 
-Actualizado el 2026-12-04, al cerrar SPEC-0046. Lo reescribe el coordinador en cada cierre. El histórico está en git, en el registro de cada spec y, hasta el 2026-11-11, en `logs/coordinador/`.
+Actualizado el 2026-12-04, al cerrar SPEC-0046; «Siguiente», el 2026-12-09 (SPEC-0048). Lo reescribe el coordinador en cada cierre. El histórico está en git, en el registro de cada spec y, hasta el 2026-11-11, en `logs/coordinador/`.
 
 ## Siguiente
 
-Una spec cada vez, porque comparten carpeta.
+Una spec cada vez, porque comparten carpeta. Actualizado el 2026-12-09 en SPEC-0048 (sin cerrar).
 
-**No abrir ninguna spec hasta que el usuario lo pida** (DEC-0019). El usuario aprobó el 2026-12-02 el desglose de la v3.0 (DEC-0023), que va antes del rutado.
+**En curso: SPEC-0048** (rama `spec/SPEC-0048-diagnostico-del-rutado-de-senales`, que sale de la de SPEC-0047). SPEC-0047 sigue en pausa técnica (paso 3 a medias, 174 sin conectar) y se reanuda tras cerrar SPEC-0048.
 
-0. **v3.0 con 5 salidas (DEC-0023)**, aprobada: ~~requisitos~~ (SPEC-0043, `docs/02` v0.11); ~~quitar el canal 6 y aplicar b5~~ (SPEC-0044, con U5 a 2,7 mm del borde, DEC-0024); ~~BOM, coste y stock~~ (SPEC-0045: 42,34 $/placa con 5 uds y 24,23 $ con 50; `hardware/componentes/bom-v3.0.csv`). La v3.0 queda lista para rutar. El estado de 6 salidas está en la etiqueta local `v2.0` (sin subir: el push de etiquetas lo autoriza el usuario).
+- Pasos 1–3 hechos e integrados: diagnóstico (`docs/diseno/rutado-diagnostico.md` §0–§6), herramientas de forma y muestra en 4 capas (§7; pruebas `Rutado.test_pasillos` y `test_estilo`) y plan de 4 capas (§8, `rutado-plan4.png`).
+- Decidido por el usuario: placa de 4 capas, L2 GND continuo y par USB a 90 Ω (DEC-0038 y su «Tras SPEC-0048, paso 2»); el 2026-12-09 aprueba el plan del §8 y los movimientos de R20, R21, R33 y C39 (§8.6).
+- **Lo que falta, por orden:**
+  1. DEC-0039: adopta el plan del §8 (uso de capas §8.1–§8.2, reglas §8.3, clases y `.kicad_dru` §8.4, movimientos §8.6) y sustituye la fila FAB-04 de 2 capas de VIGENTES. Marcar `modificada`/`sustituida` los DEC de esa fila (DEC-0022, DEC-0027, DEC-0028, DEC-0030, DEC-0031, DEC-0032, DEC-0034–DEC-0036) y `gestion.py comprobar`.
+  2. Checklist `layout.md` (l. 40, 43 y 47, §8.10) y, si cambian líneas, el README de `herramientas/kicad` (prueba `test_lineas_de_checklist_del_readme`).
+  3. SPEC-0047 puesta al día según §8.12 (5 arranques; criterios de aceptación en 4 capas; el arranque 1 hace los cambios de herramientas del §8.10, la pila, las reglas, los movimientos y quita lo rutado en `paso3*.json`).
+  4. Validación ligera de SPEC-0048 con `ing-validacion` y `model: sonnet` (plan de validación de la spec), y cierre.
+- **Pendiente del usuario:** presupuesto de JLCPCB (§8.11: 2 y 4 capas, 5 y 50 uds, «Impedance Control») y la calculadora de impedancia (0,30/0,20 mm; vale con 0,28–0,32; §7.5).
 
-1. Desglose de la fase 4, aprobado (DEC-0019):
-   - ~~aplicar b4 a la PCB~~ (SPEC-0040);
-   - ~~clases de red y `.kicad_dru`~~ (SPEC-0041): 4 clases en el `.kicad_pro`, `.kicad_dru` con su origen en cada regla, áreas de regla de la antena (todas las capas) y de la isla y el puente (F.Cu y B.Cu, hasta y = 146,5), y `docs/diseno/restricciones.csv` (48 filas);
-   - ~~rutado de potencia y salidas~~ (SPEC-0046): entrada, protección, BUS_24V, OUT1–OUT5, buck y raíles de 5 V y 3,3 V, con cosido; imagen `docs/diseno/rutado-potencia.png` aprobada. Cobre con 1 oz (DEC-0025: U4 suma F.Cu y B.Cu) y Q1 con isla VIN_F en B.Cu (DEC-0027). Movimientos pequeños sin consulta: DEC-0026;
-   - **siguiente: rutado de la parte analógica, señales y planos** (spec por abrir cuando el usuario lo pida). Lo que hay que tener en cuenta:
-     - IS4 sale de la muesca de R48 por una franja GND de 1,15–1,3 mm entre «B +3V3 U4» y «B BUS abajo»: rutarla por el centro (VAL-0046-01-07);
-     - VIN_SENSE no cruza la isla +3V3 de B.Cu (queda la franja GND bajo y = 126,6);
-     - VBUS (U3-6 y C15) solo sale con una pista de 0,25 mm entre +5V y +5V_BUCK y un puente corto en B.Cu; PR1 baja por x = 140,45 entre C16 y C17;
-     - bajo el puente de la isla del SHT40 quedan 1,8 mm entre U16 y H4 para sus 4 pistas, con la transición a B.Cu justo debajo de y = 146,5 (VAL-0040-01-05);
-     - al terminar, volver a medir el cobre con `rutado.py cobre`: márgenes justos en U4 (455/440) y U7 (339/330);
-   - cierre.
 2. D5 (caja): se diseña con la PCB terminada. D6: 1 oz (DEC-0025).
 
 **Reglas vigentes:** `decisiones/VIGENTES.md` (SPEC-0039); se comprueba con `gestion.py comprobar`. **Modelo de los agentes (DEC-0010):** Opus o inferior, nunca Fable 5.2. La validación ligera se lanza con `model: sonnet`.
