@@ -5,3 +5,4 @@
 - [DRC y reglas](drc-reglas.md) — el ancho de clase no lo mira el DRC, área de regla en Edge.Cuts para la ranura, orden de las reglas, excepciones solo en pads, imagen de áreas, tramos con pistas anchas en QFN, pruebas de disparo; la regla USB 0,5 frente a los escapes de J2; agujero a agujero 0,45 también entre vías
 - [Fuentes de datos](fuentes-datos.md) — PDF con pdftotext o PyMuPDF, descargas de LCSC/TI, stock de JLCPCB, filtro de la API, SimSurfing, Espressif, ESPHome, recargo de 2 oz y R_θJA del SOT-223; calculadora de impedancia de JLCPCB
 - [Freerouting](freerouting.md) — JRE portable, sin GUI, bloquear antes del DSN, capa power o coste con postroute off, qué no ve; GetNetClassName; stackup por texto (capas4)
+- [Rutado con generar](rutado-generar.md) — puntos relativos a pads para vías fuera de rejilla, F7 y F3, chaflanes que no caben, coste de una vía en islas de B

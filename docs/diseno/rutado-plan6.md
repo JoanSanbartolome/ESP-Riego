@@ -1,6 +1,6 @@
 # Plan del resto del paso 6 (SPEC-0047)
 
-Versión 0.1 · 2026-12-10 · ing-diseno · estado: **propuesta, pendiente de las decisiones P1–P6 (§6)**. Base: commit 8875442 (161 sin conectar: GND 70, señales 91). Imagen: `rutado-plan6.png` (F.Cu en claro, L3 existente en gris; rojo, lo que se quita; azul, L3 nuevo; verde, F nuevo; magenta, piezas). Sin cambios en `hardware/v2`.
+Versión 0.1 · 2026-12-10 · ing-diseno · estado: **aprobado (P1–P6)**, como recomienda el §6 (usuario, 2026-12-10; `gestion/ESTADO.md`). Base: commit 8875442 (161 sin conectar: GND 70, señales 91). Imagen: `rutado-plan6.png` (F.Cu en claro, L3 existente en gris; rojo, lo que se quita; azul, L3 nuevo; verde, F nuevo; magenta, piezas). Sin cambios en `hardware/v2`.
 
 ## 0. Resumen
 

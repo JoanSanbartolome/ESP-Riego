@@ -127,3 +127,4 @@ Nivel **completo** (layout con analógica, USB y márgenes térmicos justos; DEC
 | 2026-12-10 | ing-diseno | paso 5: zona del módulo (VBUS a U3, control de alimentación, EN, BOOT, +3V3 y GND de U5, ramas de +5V); falta VBUS entre los grupos de J2 | 10-ing-diseno | 160315 | 132 | 69 |
 | 2026-12-10 | ing-diseno | paso 6, 1.a parte: VBUS de J2 por L3, canales 1-3 y 5, pulsadores y LED; el resto pide replanificar | 11-ing-diseno | 297327 | 69 | 31 |
 | 2026-12-10 | ing-diseno | paso 6: plan del resto (rutado-plan6), sin rutar; decisiones P1-P6 para el usuario | 12-ing-diseno | 493918 | 61 | 56 |
+| 2026-12-10 | ing-diseno | paso 6, resto: grupos 1-3 (J2, VBUS-B y +5V, norte de U5, bus D-N); 138 sin conectar | 13-ing-diseno | 210896 | 107 | 57 |

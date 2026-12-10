@@ -1,0 +1,2 @@
+ref,de_x,de_y,de_giro,a_x,a_y,a_giro,motivo
+R6,131.600,88.400,90,131.600,88.400,270,"Girada 180° en su sitio: R6.2 (LIM_FLT) junto a su vía (130,3; 90,395) y R6.1 (+3V3) arriba, con su vía al oeste (130,5; 87,575); sin girar, la vía de +3V3 no cabe entre el ramal de LIM_FLT y la bajada de OUT_DEN (ajuste <= 1 mm, spec)"

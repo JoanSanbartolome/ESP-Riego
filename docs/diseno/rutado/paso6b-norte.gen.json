@@ -1,0 +1,45 @@
+{"_nota": "SPEC-0047 paso 6, resto, grupo 3a (rutado-plan6.md §1 y §3, norte de U5): EN por el oeste (L3 x 110,9, y 75,0) con su vía junto a SW1; +3V3 del norte por una cuerda de L3 en x 109,3 desde el tronco (y 104,6) hasta J3.1, con la línea de L3 en y 73,6 a R24.1/R25.1 (F), R17.1 y R6.1 (R6 girado 180°); UART_RX y UART_TX por F, TXD0 por L3; SCL por F (y 81,3) y SDA por L3 a R24.2; LED_STATUS por L3 a R23.1; OUT_DEN-N por L3 (y 82,0) hasta R44.1. El bus D-N va en el 3b.",
+ "rejilla": 0.025, "minimo": 0.5, "factor": 1.5, "via": [0.6, 0.3],
+ "quitar": [
+  ["/MCU/EN", 112.7, 80.9, 120.5, 99.6],
+  ["/MCU/EN", 119.5, 71.8, 125.7, 81.1],
+  ["/LIM_FLT", 130.2, 87.5, 131.7, 90.4]
+ ],
+ "rutas": [
+  {"red": "/MCU/EN", "ancho": 0.25, "capa": "In2", "puntos": [{"via": [["U5.3", 0], 99.5]}, [110.9, 99.5], [110.9, 75.0], {"via": [123.0, 75.0]}]},
+  {"red": "/MCU/EN", "ancho": 0.25, "capa": "F", "puntos": [[119.6, 71.925], [123.0, 71.925]]},
+  {"red": "/MCU/EN", "ancho": 0.25, "capa": "F", "puntos": [[123.0, 71.925], [125.6, 71.925]]},
+  {"red": "/MCU/EN", "ancho": 0.25, "capa": "F", "puntos": [[123.0, 75.0], [123.0, 71.925]]},
+
+  {"red": "+3V3", "ancho": 0.25, "capa": "In2", "puntos": [[113.0, 104.6], [109.3, 100.9], [109.3, 73.6]]},
+  {"red": "+3V3", "ancho": 0.25, "capa": "In2", "puntos": [[109.3, 73.6], [109.3, 64.675], [109.675, 64.3], "J3.1"]},
+  {"red": "+3V3", "ancho": 0.25, "capa": "In2", "puntos": [[109.3, 73.6], {"via": [121.325, 73.6]}]},
+  {"red": "+3V3", "ancho": 0.25, "capa": "In2", "puntos": [[121.325, 73.6], [127.4, 73.6]]},
+  {"red": "+3V3", "ancho": 0.25, "capa": "In2", "puntos": [[127.4, 73.6], [131.9, 73.6], [131.9, 86.175], {"via": [130.5, 87.575]}]},
+  {"red": "+3V3", "ancho": 0.25, "capa": "In2", "puntos": [{"via": [128.225, 78.6]}, [127.4, 77.775], [127.4, 73.6]]},
+  {"red": "+3V3", "ancho": 0.25, "capa": "F", "puntos": ["R24.1", [121.325, 77.3]]},
+  {"red": "+3V3", "ancho": 0.25, "capa": "F", "puntos": [[121.325, 77.3], [121.325, 73.6]]},
+  {"red": "+3V3", "ancho": 0.25, "capa": "F", "puntos": ["R25.1", [124.725, 77.3], [121.325, 77.3]]},
+  {"red": "+3V3", "ancho": 0.25, "capa": "F", "puntos": ["R17.1", [128.225, 78.6]]},
+  {"red": "+3V3", "ancho": 0.25, "capa": "F", "puntos": ["R6.1", [130.5, 87.575]]},
+  {"red": "/LIM_FLT", "ancho": 0.25, "capa": "F", "puntos": [{"via": [130.3, ["U5.22", 0]]}, "R6.2"]},
+
+  {"red": "/MCU/UART_RX", "ancho": 0.25, "capa": "F", "puntos": ["U5.36", [["U5.36", 0], 70.7], [["U5.36", -2.3], 70.7], [111.7, ["J3.3", 0]], "J3.3"]},
+  {"red": "/MCU/UART_TX", "ancho": 0.25, "capa": "F", "puntos": ["R22.2", [119.575, 79.0], [118.3, 77.725], [118.3, ["J3.2", 0.375]], [117.925, ["J3.2", 0]], "J3.2"]},
+  {"red": "/MCU/TXD0", "ancho": 0.25, "capa": "F", "puntos": ["U5.37", {"via": [["U5.37", 0], 82.0]}]},
+  {"red": "/MCU/TXD0", "ancho": 0.25, "capa": "In2", "puntos": [[["U5.37", 0], 82.0], [117.45, 78.6], {"via": [117.925, 78.6]}]},
+  {"red": "/MCU/TXD0", "ancho": 0.25, "capa": "F", "puntos": [[117.925, 78.6], "R22.1"]},
+
+  {"red": "/I2C_SCL", "ancho": 0.25, "capa": "F", "puntos": ["U5.35", [["U5.35", 0], 81.675], [["U5.35", 0.375], 81.3], [126.0, 81.3], [126.375, 80.925], "R25.2"]},
+  {"red": "/I2C_SDA", "ancho": 0.25, "capa": "F", "puntos": ["U5.34", {"via": [["U5.34", 0], 82.0]}]},
+  {"red": "/I2C_SDA", "ancho": 0.25, "capa": "In2", "puntos": [[["U5.34", 0], 82.0], [118.2, 82.0], [121.6, 78.6], {"via": [122.975, 78.6]}]},
+  {"red": "/I2C_SDA", "ancho": 0.25, "capa": "F", "puntos": [[122.975, 78.6], "R24.2"]},
+
+  {"red": "/MCU/LED_STATUS", "ancho": 0.25, "capa": "F", "puntos": ["U5.33", {"via": [["U5.33", 0], 82.0]}]},
+  {"red": "/MCU/LED_STATUS", "ancho": 0.25, "capa": "In2", "puntos": [[["U5.33", 0], 82.0], [119.5, 82.0], [120.7, 80.8], [127.3, 80.8], {"via": [129.9, 78.2]}]},
+  {"red": "/MCU/LED_STATUS", "ancho": 0.25, "capa": "F", "puntos": [[129.9, 78.2], "R23.1"]},
+
+  {"red": "/OUT_DEN", "ancho": 0.25, "capa": "F", "puntos": ["U5.31", {"via": [["U5.31", 0], 82.0]}]},
+  {"red": "/OUT_DEN", "ancho": 0.25, "capa": "In2", "puntos": [[["U5.31", 0], 82.0], [128.3, 82.0], {"via": [130.6, 84.3]}]},
+  {"red": "/OUT_DEN", "ancho": 0.25, "capa": "F", "puntos": [[130.6, 84.3], "R44.1"]}
+ ]}
