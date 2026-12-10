@@ -6,9 +6,9 @@ Actualizado el 2026-12-04, al cerrar SPEC-0046; «Siguiente», el 2026-12-10, a 
 
 Una spec cada vez, porque comparten carpeta. Actualizado el 2026-12-10, a mitad de SPEC-0047, para seguir en otra máquina (en una nueva, primero `python herramientas/entorno.py --red`; README, «Continuar en otra máquina»).
 
-**Siguiente: SPEC-0047, replanificar el resto del paso 6** (rama `spec/SPEC-0047-rutado-de-senales-analogica-y-planos`). Hecha la 1.ª parte del paso 6 (parte 11, `parcial`): VBUS de J2 por L3 (28 mm, desviado al este por el +5V del paso 5), canales 1–3 y 5, pulsadores y LED; ERC 0, DRC 0, paridad 0, 161 sin conectar, estilo 0, cobre 9/9. Batería de pruebas sin correr tras el paso 6.
+**Siguiente: SPEC-0047, rutar el resto del paso 6 según `docs/diseno/rutado-plan6.md`** (rama `spec/SPEC-0047-rutado-de-senales-analogica-y-planos`), por los grupos del §7. Hecha la 1.ª parte del paso 6 (parte 11: 161 sin conectar, DRC 0, estilo 0) y el plan del resto (parte 12, sin rutar).
 
-- **Decisión del usuario:** el parte 11 dice que el resto (bus D-N, fila superior de U5, D-SO, sur, abanico de U18) no cabe en el plan del §8.7 con lo rutado en los pasos 4 y 5, y pide replanificar; los canales 4 y 5 necesitan mover R48/R49 (≥ 1 mm al este o R48 0,35 mm arriba), lo que toca IS4/IS5.
+- **Decisión del usuario (2026-12-10):** aprueba el plan y P1–P6 como recomienda el §6: R79 junto a U18; 4 pistas de F bajo U5; R48/R49 +1 mm con el final de IS4/IS5 rehecho; L3 sobre «B BUS arriba» en los ramales IN→R63–R65; 9 vías tapadas bajo U18; +3V3 de R13 moviendo R13/D4 cerca de C52 (si no cabe, L3 cruzando IN3 por F).
 - **Desviación del paso 5 para la validación:** el tronco de +3V3 de U4 a U5 va por L3 a 0,6 mm (el §8.1 decía F.Cu). C24 entra 0,025 mm con el patio en el área de la antena. Del paso 4: el criterio `--excluir-vias 1,375` del margen, el relleno «F GND U1» y la holgura de ≈ 0,1 mm del par.
 - Paso 6: resto de señales y ramas de +3V3 (R6, R17, R24, R25, R79, J3, TP3, U18/C52/R13 y expansión). Paso 7: planos, cosido, GND de los pasivos y `rutado-senales.png`, que aprueba el usuario antes de la validación completa.
 - **SPEC-0048 no está en main:** su rama se pasó a la de SPEC-0047 y entra en main con el merge de SPEC-0047.
