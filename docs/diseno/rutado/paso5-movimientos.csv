@@ -1,0 +1,7 @@
+ref,de_x,de_y,de_giro,a_x,a_y,a_giro,motivo
+R11,139.900,124.000,90,139.900,124.000,270,"Girada 180°: R11.2 en la fila de R12.1 (U3_PR1 en T desde U3.4) y R11.1 hacia el norte (+5V_BUCK a C14.1 sin cruzar U3_PR1) (DEC-0026, realimentación, 0 mm)"
+C13,153.800,123.500,90,153.800,123.550,90,"+0,05 en y: C13.1 en el eje de R10.1 (EN_BUCK recto de R10.1 a C13.1) (ajuste <= 1 mm, spec)"
+C25,112.050,103.700,90,110.735,102.925,180,"Horizontal bajo U5.2: C25.1 en el eje de U5.2, +3V3 recto de pin a condensador (DEC-0026, desacoplo, 1,53 mm)"
+C24,109.750,103.850,90,109.750,106.150,270,"Girada y bajada: +3V3 por arriba y GND hacia el sur, fuera del área de antena (DEC-0026, desacoplo, 2,30 mm)"
+R16,111.300,107.150,90,111.910,106.550,270,"R16.1 en la columna de la vía de +3V3 y R16.2 sobre la pista de EN (DEC-0026, pull-up de EN, 0,86 mm)"
+C23,113.000,107.150,270,112.780,109.700,270,"En el eje de EN (x 112,78, U5.3): EN recto de U5.3 a C23.1; GND con su vía al sur (DEC-0026, filtro de EN, 2,56 mm)"
