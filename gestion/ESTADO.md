@@ -1,16 +1,18 @@
 # Estado
 
-Actualizado el 2026-12-04, al cerrar SPEC-0046; «Siguiente», el 2026-12-09, al cerrar SPEC-0048. Lo reescribe el coordinador en cada cierre. El histórico está en git, en el registro de cada spec y, hasta el 2026-11-11, en `logs/coordinador/`.
+Actualizado el 2026-12-04, al cerrar SPEC-0046; «Siguiente», el 2026-12-10, a mitad de SPEC-0047. Lo reescribe el coordinador en cada cierre. El histórico está en git, en el registro de cada spec y, hasta el 2026-11-11, en `logs/coordinador/`.
 
 ## Siguiente
 
-Una spec cada vez, porque comparten carpeta. Actualizado el 2026-12-09, al cerrar SPEC-0048.
+Una spec cada vez, porque comparten carpeta. Actualizado el 2026-12-10, a mitad de SPEC-0047, para seguir en otra máquina (en una nueva, primero `python herramientas/entorno.py --red`; README, «Continuar en otra máquina»).
 
-**Siguiente: reanudar SPEC-0047** (rama `spec/SPEC-0047-rutado-de-senales-analogica-y-planos`), ya puesta al día para 4 capas (DEC-0038, DEC-0039): pasos 3–7 según `docs/diseno/rutado-diagnostico.md` §8.12, con los hallazgos de VAL-0048-01 (M01 en el paso 4; M03, M04, B05–B07 en el paso 3).
+**Siguiente: SPEC-0047, paso 6** (rama `spec/SPEC-0047-rutado-de-senales-analogica-y-planos`, subida a GitHub). Hechos los pasos 3 (4 capas, reglas, herramientas), 4 (par USB, analógicas y forma de la potencia; partes 08 y 09) y 5 (zona del módulo; parte 10, `parcial`): ERC 0, DRC 0, paridad 0, 184 sin conectar, `estilo --excepciones` 0, cobre 9/9, 91 pruebas OK.
 
-- **SPEC-0048 no está en main:** por decisión del usuario, su rama se pasó a la de SPEC-0047 (avance rápido) y entra en main con el merge de SPEC-0047, que lleva su rutado a medias sin validar. La spec y VAL-0048-01 están en esa rama.
-- Antes del paso 3, coordinador: nada. Después del paso 3 (placa en 4 capas), las pruebas de `herramientas/pruebas/` que dan por hecho 2 capas (`Restricciones`, `Disparo`, `Rutado`) pasan a la placa nueva, con los casos de las herramientas del §8.10 que pida el parte; ampliar `test_estilo` a F5 y F6 en negativo (VAL-0048-01, B08).
-- **Pendiente del usuario:** presupuesto de JLCPCB (§8.11: 2 y 4 capas, 5 y 50 uds, «Impedance Control») y la calculadora de impedancia de JLCPCB (0,30/0,20 mm; vale con 0,28–0,32). Tercer cálculo hecho con BetterSPICE: 94,0 Ω sin máscara, ≈ 87–91 con ella.
+- **Decisión del usuario antes del paso 6:** VBUS entre los dos grupos de J2 (A4/B9 → U6; B4/A9 → C26/U3) sigue sin unir. Opciones del parte 10: tramo por L3 de 1,3 mm ya probado (DRC 0, estilo 0), que corta el pasillo norte-sur de D-SO y obliga a desviarlo en el paso 6; o rehacer CC1/CC2 del paso 4.
+- **Desviación del paso 5 para la validación:** el tronco de +3V3 de U4 a U5 va por L3 a 0,6 mm (el §8.1 decía F.Cu). C24 entra 0,025 mm con el patio en el área de la antena. Del paso 4: el criterio `--excluir-vias 1,375` del margen, el relleno «F GND U1» y la holgura de ≈ 0,1 mm del par.
+- Paso 6: resto de señales y ramas de +3V3 (R6, R17, R24, R25, R79, J3, TP3, U18/C52/R13 y expansión). Paso 7: planos, cosido, GND de los pasivos y `rutado-senales.png`, que aprueba el usuario antes de la validación completa.
+- **SPEC-0048 no está en main:** su rama se pasó a la de SPEC-0047 y entra en main con el merge de SPEC-0047.
+- **Pendiente del usuario:** presupuesto de JLCPCB (§8.11: 2 y 4 capas, 5 y 50 uds, «Impedance Control») y la calculadora de impedancia de JLCPCB (0,30/0,20 mm; vale con 0,28–0,32). BetterSPICE: 94,0 Ω sin máscara, ≈ 87–91 con ella.
 
 2. D5 (caja): se diseña con la PCB terminada. D6: 1 oz (DEC-0025).
 
