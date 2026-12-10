@@ -1,0 +1,2 @@
+ref,de_x,de_y,de_giro,a_x,a_y,a_giro,motivo
+R23,129.900,76.000,90,129.900,76.0375,90,"+0,0375 en y: R23.2 en el eje de D5.2 (LED_A de MCU recto de D5.2 a R23.2; un desfase de 0,0375 no se salva a 45°) (ajuste <= 1 mm, spec)"

@@ -125,3 +125,4 @@ Nivel **completo** (layout con analógica, USB y márgenes térmicos justos; DEC
 | 2026-12-09 | ing-diseno | paso 4: par USB con CC y VBUS, analógicas con su filtro y vías de GND; restricciones mide fuera de los pads propios | 08-ing-diseno | 129615 | 106 | 47 |
 | 2026-12-09 | ing-diseno | paso 4, 2.a parte: forma de la potencia de SPEC-0046 rehecha con generar (estilo 0), relleno F GND U1 | 09-ing-diseno | 291348 | 63 | 23 |
 | 2026-12-10 | ing-diseno | paso 5: zona del módulo (VBUS a U3, control de alimentación, EN, BOOT, +3V3 y GND de U5, ramas de +5V); falta VBUS entre los grupos de J2 | 10-ing-diseno | 160315 | 132 | 69 |
+| 2026-12-10 | ing-diseno | paso 6, 1.a parte: VBUS de J2 por L3, canales 1-3 y 5, pulsadores y LED; el resto pide replanificar | 11-ing-diseno | 297327 | 69 | 31 |

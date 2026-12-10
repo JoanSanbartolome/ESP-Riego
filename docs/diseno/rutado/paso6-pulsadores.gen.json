@@ -1,0 +1,110 @@
+{
+ "_nota": "SPEC-0047 paso 6, grupo 2: pares de pads de SW3-SW7 (BTN1-BTN5) y Net-(D4-A).",
+ "rejilla": 0.025,
+ "minimo": 0.5,
+ "factor": 1.5,
+ "via": [
+  0.6,
+  0.3
+ ],
+ "rutas": [
+  {
+   "red": "/Conectores/BTN1",
+   "ancho": 0.25,
+   "capa": "F",
+   "puntos": [
+    [
+     134.5,
+     98.875
+    ],
+    [
+     140.5,
+     98.875
+    ]
+   ]
+  },
+  {
+   "red": "/Conectores/BTN2",
+   "ancho": 0.25,
+   "capa": "F",
+   "puntos": [
+    [
+     144.7,
+     98.875
+    ],
+    [
+     150.7,
+     98.875
+    ]
+   ]
+  },
+  {
+   "red": "/Conectores/BTN3",
+   "ancho": 0.25,
+   "capa": "F",
+   "puntos": [
+    [
+     154.9,
+     98.875
+    ],
+    [
+     160.9,
+     98.875
+    ]
+   ]
+  },
+  {
+   "red": "/Conectores/BTN4",
+   "ancho": 0.25,
+   "capa": "F",
+   "puntos": [
+    [
+     165.1,
+     98.875
+    ],
+    [
+     171.1,
+     98.875
+    ]
+   ]
+  },
+  {
+   "red": "/Conectores/BTN5",
+   "ancho": 0.25,
+   "capa": "F",
+   "puntos": [
+    [
+     175.3,
+     98.875
+    ],
+    [
+     181.3,
+     98.875
+    ]
+   ]
+  },
+  {
+   "red": "Net-(D4-A)",
+   "ancho": 0.25,
+   "capa": "F",
+   "puntos": [
+    "D4.2",
+    [
+     195.7,
+     [
+      "D4.2",
+      0
+     ]
+    ],
+    [
+     195.7,
+     [
+      "R13.2",
+      0
+     ]
+    ],
+    "R13.2"
+   ]
+  }
+ ]
+}
