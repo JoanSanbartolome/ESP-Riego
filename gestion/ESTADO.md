@@ -6,9 +6,9 @@ Actualizado el 2026-12-04, al cerrar SPEC-0046; «Siguiente», el 2026-12-10, a 
 
 Una spec cada vez, porque comparten carpeta. Actualizado el 2026-12-10, a mitad de SPEC-0047, para seguir en otra máquina (en una nueva, primero `python herramientas/entorno.py --red`; README, «Continuar en otra máquina»).
 
-**Siguiente: SPEC-0047, paso 6** (rama `spec/SPEC-0047-rutado-de-senales-analogica-y-planos`, subida a GitHub). Hechos los pasos 3 (4 capas, reglas, herramientas), 4 (par USB, analógicas y forma de la potencia; partes 08 y 09) y 5 (zona del módulo; parte 10, `parcial`): ERC 0, DRC 0, paridad 0, 184 sin conectar, `estilo --excepciones` 0, cobre 9/9, 91 pruebas OK.
+**Siguiente: SPEC-0047, replanificar el resto del paso 6** (rama `spec/SPEC-0047-rutado-de-senales-analogica-y-planos`). Hecha la 1.ª parte del paso 6 (parte 11, `parcial`): VBUS de J2 por L3 (28 mm, desviado al este por el +5V del paso 5), canales 1–3 y 5, pulsadores y LED; ERC 0, DRC 0, paridad 0, 161 sin conectar, estilo 0, cobre 9/9. Batería de pruebas sin correr tras el paso 6.
 
-- **Decisión del usuario antes del paso 6:** VBUS entre los dos grupos de J2 (A4/B9 → U6; B4/A9 → C26/U3) sigue sin unir. Opciones del parte 10: tramo por L3 de 1,3 mm ya probado (DRC 0, estilo 0), que corta el pasillo norte-sur de D-SO y obliga a desviarlo en el paso 6; o rehacer CC1/CC2 del paso 4.
+- **Decisión del usuario:** el parte 11 dice que el resto (bus D-N, fila superior de U5, D-SO, sur, abanico de U18) no cabe en el plan del §8.7 con lo rutado en los pasos 4 y 5, y pide replanificar; los canales 4 y 5 necesitan mover R48/R49 (≥ 1 mm al este o R48 0,35 mm arriba), lo que toca IS4/IS5.
 - **Desviación del paso 5 para la validación:** el tronco de +3V3 de U4 a U5 va por L3 a 0,6 mm (el §8.1 decía F.Cu). C24 entra 0,025 mm con el patio en el área de la antena. Del paso 4: el criterio `--excluir-vias 1,375` del margen, el relleno «F GND U1» y la holgura de ≈ 0,1 mm del par.
 - Paso 6: resto de señales y ramas de +3V3 (R6, R17, R24, R25, R79, J3, TP3, U18/C52/R13 y expansión). Paso 7: planos, cosido, GND de los pasivos y `rutado-senales.png`, que aprueba el usuario antes de la validación completa.
 - **SPEC-0048 no está en main:** su rama se pasó a la de SPEC-0047 y entra en main con el merge de SPEC-0047.
