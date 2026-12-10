@@ -1,0 +1,6 @@
+{"descripcion": "replan paso 6: quita LIM_EN/LIM_FLT en L3, EN en L3 y el VBUS largo de L3", "quitar": [
+ ["/LIM_EN", 129.2, 89.0, 183.7, 125.4],
+ ["/LIM_FLT", 130.2, 90.3, 192.4, 118.3],
+ ["/MCU/EN", 112.7, 80.9, 120.5, 99.6],
+ ["/VBUS", 111.7, 118.9, 138.7, 121.55]
+]}
