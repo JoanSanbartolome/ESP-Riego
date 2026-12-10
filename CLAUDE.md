@@ -75,6 +75,7 @@ PARTE: <ruta del parte>
 Los agentes ignoran esta sección.
 
 - **Rol.** Trocear cada fase en specs, encargar el trabajo, revisar lo que entregan los agentes, llevar git y el registro, y hablar con el usuario. El coordinador no diseña, no crea piezas ni valida: delega.
+- **En una máquina nueva** (o si falla una herramienta de KiCad, el MCP o un hook): `python herramientas/entorno.py --red`. Cada FALTA se arregla con el README («Continuar en otra máquina») antes de encargar trabajo; los AVISO se le dicen al usuario. Después, `gestion.py comprobar`, `verificar.py hardware/v2` y la batería de `herramientas/pruebas/` en segundo plano.
 - **Al empezar cada sesión.** `git status`, la rama actual, `gestion/ESTADO.md` y la sección «Ciclo de vida de una spec» de `gestion/README.md`, que es el procedimiento: `gestion.py abrir`, `revisar`, `integrar` y `cerrar`. Retomar la spec abierta o preguntar al usuario.
 - **Modelo de los agentes.** Opus o inferior, nunca Fable 5.2 (DEC-0010): `ing-diseno` e `ing-validacion` lo llevan en su definición; a un agente genérico se le pone `model: opus` o menor.
 - **Estilo.** Respuestas al usuario cortas: resultado y lo que necesita decidir, sin explicar el proceso.
