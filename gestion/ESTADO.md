@@ -6,7 +6,7 @@ Actualizado el 2026-12-04, al cerrar SPEC-0046; «Siguiente», el 2026-12-10, a 
 
 Una spec cada vez, porque comparten carpeta. Actualizado el 2026-12-10, a mitad de SPEC-0047, para seguir en otra máquina (en una nueva, primero `python herramientas/entorno.py --red`; README, «Continuar en otra máquina»).
 
-**Siguiente: SPEC-0047, rutar el resto del paso 6 según `docs/diseno/rutado-plan6.md`** (rama `spec/SPEC-0047-rutado-de-senales-analogica-y-planos`), por los grupos del §7. Hecha la 1.ª parte del paso 6 (parte 11: 161 sin conectar, DRC 0, estilo 0) y el plan del resto (parte 12, sin rutar).
+**Siguiente: SPEC-0047, rutar el resto del paso 6 según `docs/diseno/rutado-plan6.md`** (rama `spec/SPEC-0047-rutado-de-senales-analogica-y-planos`), por los grupos del §7. Hechos los grupos 1–3 (parte 13: 138 sin conectar, DRC 0, estilo 0; batería 91 OK antes de ellos); **faltan los grupos 4–6** (P1 y D-SO, U18 y BTN, sur y canales 4–5), con lo pendiente del parte 13 (P1-este en y 95,3–97,55; IN3→R34, OUT_DEN-S, +3V3 de R79 y R13). R6 girada 180° (parte 13).
 
 - **Decisión del usuario (2026-12-10):** aprueba el plan y P1–P6 como recomienda el §6: R79 junto a U18; 4 pistas de F bajo U5; R48/R49 +1 mm con el final de IS4/IS5 rehecho; L3 sobre «B BUS arriba» en los ramales IN→R63–R65; 9 vías tapadas bajo U18; +3V3 de R13 moviendo R13/D4 cerca de C52 (si no cabe, L3 cruzando IN3 por F).
 - **Desviación del paso 5 para la validación:** el tronco de +3V3 de U4 a U5 va por L3 a 0,6 mm (el §8.1 decía F.Cu). C24 entra 0,025 mm con el patio en el área de la antena. Del paso 4: el criterio `--excluir-vias 1,375` del margen, el relleno «F GND U1» y la holgura de ≈ 0,1 mm del par.
