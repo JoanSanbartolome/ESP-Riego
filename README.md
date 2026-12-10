@@ -79,3 +79,15 @@ Al clonar el repositorio, activa la validación de commits:
 ```bash
 git config core.hooksPath .githooks
 ```
+
+## Continuar en otra máquina (Windows)
+
+Versiones con las que se trabaja (2026-12-10): KiCad 10.0.6, Python 3.12, Node 22, Git for Windows 2.49 y servidor MCP KiCAD-MCP-Server 2.8.3.
+
+1. **Instalar** KiCad 10 en `C:\Program Files\KiCad\10.0` (si no, `KICAD_DIR`), Git for Windows con `core.autocrlf=true` (su opción por defecto: `herramientas/`, `hardware/v2` y `docs/` están en CRLF en el árbol de trabajo), Python 3 en el PATH como `python` (lo llaman los hooks de `.claude/`), Node 22 y Claude Code.
+2. **Clonar** en `C:\Users\<usuario>\proyectos\KICAD_mcp`, traer la rama de la spec abierta (`gestion/ESTADO.md`) y activar `core.hooksPath` (arriba). Con la misma ruta, Claude Code encuentra la memoria del usuario en `~\.claude\projects\C--Users-<usuario>-proyectos-KICAD-mcp\memory\`, que no va en el repositorio: se copia a mano. La memoria de los agentes (`.claude/agent-memory/`) sí va.
+3. **Servidor MCP de KiCad:** clonar `https://github.com/mixelpixx/KiCAD-MCP-Server` (rama `stable`) junto al repositorio, `npm install` y `npm run build`, y sus dependencias de Python en el Python de KiCad: `"C:\Program Files\KiCad\10.0\bin\python.exe" -m pip install -r requirements.txt`. Registrarlo en Claude Code como `kicad`: orden `node <ruta>\dist\index.js`, con `PYTHONPATH=C:\Program Files\KiCad\10.0\bin\Lib\site-packages` y `KICAD_PYTHON=C:\Program Files\KiCad\10.0\bin\python.exe`.
+4. **Comprobar:** `python herramientas/gestion.py comprobar`, `python herramientas/verificar.py hardware/v2` y `python -m unittest herramientas.pruebas.test_kicad` (≈ 5–10 min).
+5. **Opcionales:** Java ≥ 21 y `freerouting-2.6.0.jar` solo para `rutado.py factible --jar`; BetterSPICE para la impedancia (`bspice tline-calc`); la carpeta del TFG (`C:\Users\<usuario>\proyectos\TFG`) solo para `integridad_tfg.py`. La guarda protege esa ruta con el usuario `josan` (`.claude/hooks/guardia.py`, `herramientas/kicad/_comun.py`): con otro usuario, cambiarla allí.
+
+No viajan con el repositorio: `.claude/settings.local.json` (permisos de esta máquina), los `stash` de git y las copias `*-backups/` y `.mcp-backups/`.
