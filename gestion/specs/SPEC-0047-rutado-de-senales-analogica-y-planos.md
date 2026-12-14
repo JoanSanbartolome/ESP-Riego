@@ -128,3 +128,4 @@ Nivel **completo** (layout con analógica, USB y márgenes térmicos justos; DEC
 | 2026-12-10 | ing-diseno | paso 6, 1.a parte: VBUS de J2 por L3, canales 1-3 y 5, pulsadores y LED; el resto pide replanificar | 11-ing-diseno | 297327 | 69 | 31 |
 | 2026-12-10 | ing-diseno | paso 6: plan del resto (rutado-plan6), sin rutar; decisiones P1-P6 para el usuario | 12-ing-diseno | 493918 | 61 | 56 |
 | 2026-12-10 | ing-diseno | paso 6, resto: grupos 1-3 (J2, VBUS-B y +5V, norte de U5, bus D-N); 138 sin conectar | 13-ing-diseno | 210896 | 107 | 57 |
+| 2026-12-14 | ing-diseno | paso 6, resto: canales 4-5 (P3), U18 y BTN (P1, P5, P6), OUT_DEN-S; grupo 4 parado en N2; 122 sin conectar | 14-ing-diseno | 260326 | 112 | 68 |

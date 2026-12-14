@@ -1,0 +1,67 @@
+{
+ "_nota": "SPEC-0047 paso 6, resto, grupo 6b (rutado-plan6.md §3, sur): OUT_DEN-S entre R41.1 y R42.1, sin la bajada desde el norte (depende de N2). Al oeste por L3 en y 127,375 (bajo el haz analógico de F; vía (133,475; 129,1) a 0,975 de IS4); al este por F en y 128,7 desde la vía (147,05; 128,7) (a 1,025 de IS5), para que IN5 cruce por L3 debajo y no haya cruce en L3 con la rama este de OUT_DEN. Reservado: IN4 en L3 y 126,925 hasta R29.1 (vía 129,475; 129,1); IN5 desde la bajada (x 147,5) por L3 y 127,375 hasta la vía (153,975; 129,4) junto a R30.1; bajada del norte en x 146,6 / 147,05 / 147,5.",
+ "rejilla": 0.025,
+ "minimo": 0.5,
+ "factor": 1.5,
+ "via": [
+  0.6,
+  0.3
+ ],
+ "rutas": [
+  {
+   "red": "/OUT_DEN",
+   "ancho": 0.25,
+   "capa": "F",
+   "puntos": [
+    "R41.1",
+    {
+     "via": [
+      133.475,
+      129.1
+     ]
+    }
+   ]
+  },
+  {
+   "red": "/OUT_DEN",
+   "ancho": 0.25,
+   "capa": "In2",
+   "puntos": [
+    [
+     133.475,
+     129.1
+    ],
+    [
+     133.475,
+     127.375
+    ],
+    [
+     147.05,
+     127.375
+    ],
+    {
+     "via": [
+      147.05,
+      128.7
+     ]
+    }
+   ]
+  },
+  {
+   "red": "/OUT_DEN",
+   "ancho": 0.25,
+   "capa": "F",
+   "puntos": [
+    [
+     147.05,
+     128.7
+    ],
+    [
+     157.975,
+     128.7
+    ],
+    "R42.1"
+   ]
+  }
+ ]
+}

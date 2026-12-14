@@ -1,6 +1,6 @@
 ---
 name: rutado-generar
-description: Trucos de rutado.py generar/estilo con pines fuera de rejilla (columna este de U5), vías, chaflanes automáticos y el coste en `cobre` de las vías sobre islas de B
+description: Trucos de rutado.py generar/estilo: pines fuera de rejilla, F7 en L3, F6 con pads de la propia red, T en esquina achaflanada, chaflanes y coste en `cobre` de vías sobre islas de B
 metadata:
   type: reference
 ---
@@ -11,3 +11,6 @@ metadata:
 - F3 solo mira los tramos entre dos giros, no el primero ni el último. Aun así, `generar` pone el chaflán solo en los giros de 90° y falla («no cabe el chaflán», «gira dentro de PAD») si el tramo es corto. Entonces hay que dibujar la diagonal a mano.
 - Una vía de otra red sobre una isla `Power_In` de B recorta π·0,9² ≈ 2,5 mm² (radio 0,3 + 0,6 de separación). En «B BUS arriba» (y ≤ 89,8), U7 quedó con 331 de 330 mm². Pasa `cobre` antes de añadir vías allí. [[drc-reglas]]
 - Desde Git Bash, el nombre de una red que empieza por `/` se pasa sin la barra (`VBUS`, no `/VBUS`): MSYS la convierte en una ruta. [[entorno-y-guarda]]
+- F6 (vía a ≥ 0,2 de cualquier pad) cuenta también los pads de **la propia red**: bajo un TSSOP de 0,65 (U18), la vía de un pin del este va en x ≤ borde del pad − 0,5. Si caben pocos carriles bajo el cuerpo, se suma la holgura carril–vía de 0,625 (0,2 justos) antes de diseñar.
+- Una T que acaba en la **esquina** de otra ruta queda colgando (`track_dangling`), porque `generar` achaflana esa esquina. La T tiene que acabar en el tramo recto de la otra ruta (sirve el centro de un tramo; no hace falta que sea vértice).
+- Para atravesar el haz de analógicas de F sin cruzar en L3: se lleva la rama que estorba a F por debajo del haz (vía a ≥ 0,95 + 0,3 + 0,125 del eje analógico) y se deja la otra en L3 (sur de SPEC-0047, `paso6c-sur.gen.json`).

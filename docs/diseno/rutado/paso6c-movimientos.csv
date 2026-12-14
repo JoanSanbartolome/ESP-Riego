@@ -1,0 +1,12 @@
+ref,de_x,de_y,de_giro,a_x,a_y,a_giro,motivo
+R48,137.300,134.400,90,138.300,134.200,90,"P3 (rutado-plan6.md §6, aprobada): +1,0 mm en x para que DEN_HS e IN_HS suban por vía entre U10 y R48; −0,2 mm en y para que IS_HS (pin 6 de U10, y 134,11) quede a 0,685 de R48.2 (IS4; regla IS_HS 0,6) (ajuste <= 1 mm, spec)"
+C42,138.075,129.100,0,139.075,129.100,0,"P3: sigue a R48 (C42.1 en el eje de IS4, x 138,3)"
+R54,138.125,130.800,0,139.125,130.800,0,"P3: sigue a R48 (R54.1 en el eje de IS4, x 138,3)"
+R49,161.800,134.400,90,162.800,134.400,90,"P3: +1,0 mm en x, como R48 (canal 5)"
+C43,162.575,129.300,0,163.575,129.300,0,"P3: sigue a R49 (C43.1 en el eje de IS5, x 162,8)"
+R55,162.625,131.000,0,163.625,131.000,0,"P3: sigue a R49 (R55.1 en el eje de IS5, x 162,8)"
+C46,166.000,136.500,90,166.650,136.500,90,"Con R49 a +1 mm, N01 (patio a patio entre bloques >= 1) daba C46/R49 0,48; +0,65 mm en x lo deja en 1,13 (ajuste <= 1 mm, spec)"
+C52,184.250,101.800,90,184.250,101.450,90,"−0,35 mm en y: C52.1 (+3V3) en la línea del pin 16 de U18 (y 102,225), unidos por una pista recta de 1,2 mm entre pads (restricciones fila 73: <= 2 mm) (ajuste <= 1 mm, spec)"
+R79,111.150,77.400,0,184.700,98.600,180,"P1 (aprobada): junto a U18 (C07: patio a 2 mm del de U18), al NE, con R79.2 unida a BTN_INT por una vía y L3 desde la vía de U18.13; y 98,6 deja la vía a 0,965 de IS3 (y 97,21; regla 0,95)"
+R13,194.500,73.300,90,188.025,99.325,90,"P6 (aprobada): junto a C52, con +3V3 desde R79.1/C52.1 por F; patio a 1,02 del de R79 (N01, bloques distintos)"
+D4,194.500,69.500,90,189.625,99.2875,90,"P6: sigue a R13 (D4.2 en la línea de R13.2, y 98,5); patio a 0,11 del de TP1 (mismo bloque) y fuera de L01; referencia girada a 90° al este"

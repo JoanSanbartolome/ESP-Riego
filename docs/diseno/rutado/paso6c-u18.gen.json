@@ -1,0 +1,451 @@
+{
+ "_nota": "SPEC-0047 paso 6, resto, grupo 5 (rutado-plan6.md §3, P1, P5, P6): U18 y BTN1-BTN5. C52 −0,35 mm en y (C52.1 en la línea del pin 16); R79 (P1) a (184,7; 98,6), al NE de U18, con BTN_INT por L3 desde la vía bajo U18 (x 181,3); R13/D4 (P6) en vertical a (188,025; 99,33) y (189,625; 99,29), +3V3 de R13 desde R79.1 y C52.1; la vía de BTN_INT de R79 a 0,965 de IS3 (y 97,21). +3V3 de U18 por F desde «F +3V3 U4 norte» por y 100,55 (0,625 a la zona VIN_PROT de C2: la vía de GND de C2.2 pasa a (174,15; 103,0)). BTN: vía al S de cada SW (BTN1 por F hasta x 149,5, fuera de «B +3V3 U4»), carriles en L3 a y 101,95/101,5/101,05/100,6 (BTN1 al S) y vías bajo U18 a x 177,4/178,05/178,7/179,325; BTN5 por L3 en x 182,31 (vías en x del pin 9 + 0,45) bajo los pads del este hasta una vía al SE del pin 9. Reservado para SDA/SCL (N2): vías (180,6; 102,875) y (179,95; 103,525).",
+ "rejilla": 0.025,
+ "minimo": 0.5,
+ "factor": 1.5,
+ "via": [
+  0.6,
+  0.3
+ ],
+ "quitar": [
+  [
+   "Net-(D4-A)",
+   194.0,
+   68.0,
+   196.0,
+   73.0
+  ],
+  [
+   "GND",
+   172.9,
+   100.7,
+   173.05,
+   103.05
+  ]
+ ],
+ "rutas": [
+  {
+   "red": "GND",
+   "ancho": 0.4,
+   "capa": "F",
+   "puntos": [
+    "C2.2",
+    {
+     "via": [
+      174.15,
+      103.0
+     ]
+    }
+   ]
+  },
+  {
+   "red": "+3V3",
+   "ancho": 0.25,
+   "capa": "F",
+   "puntos": [
+    "U18.16",
+    "C52.1"
+   ]
+  },
+  {
+   "red": "+3V3",
+   "ancho": 0.25,
+   "capa": "F",
+   "puntos": [
+    [
+     140.3,
+     101.3
+    ],
+    [
+     141.05,
+     100.55
+    ],
+    [
+     183.2,
+     100.55
+    ],
+    [
+     183.2,
+     102.225
+    ]
+   ]
+  },
+  {
+   "red": "/Conectores/BTN1",
+   "ancho": 0.25,
+   "capa": "F",
+   "puntos": [
+    [
+     140.5,
+     98.875
+    ],
+    [
+     140.5,
+     99.9
+    ],
+    {
+     "via": [
+      149.5,
+      99.9
+     ]
+    }
+   ]
+  },
+  {
+   "red": "/Conectores/BTN1",
+   "ancho": 0.25,
+   "capa": "In2",
+   "puntos": [
+    [
+     149.5,
+     99.9
+    ],
+    [
+     149.5,
+     101.95
+    ],
+    [
+     177.4,
+     101.95
+    ],
+    {
+     "via": [
+      177.4,
+      104.175
+     ]
+    }
+   ]
+  },
+  {
+   "red": "/Conectores/BTN1",
+   "ancho": 0.25,
+   "capa": "F",
+   "puntos": [
+    [
+     177.4,
+     104.175
+    ],
+    "U18.4"
+   ]
+  },
+  {
+   "red": "/Conectores/BTN2",
+   "ancho": 0.25,
+   "capa": "F",
+   "puntos": [
+    [
+     150.7,
+     98.875
+    ],
+    {
+     "via": [
+      150.7,
+      99.9
+     ]
+    }
+   ]
+  },
+  {
+   "red": "/Conectores/BTN2",
+   "ancho": 0.25,
+   "capa": "In2",
+   "puntos": [
+    [
+     150.7,
+     99.9
+    ],
+    [
+     150.7,
+     101.5
+    ],
+    [
+     178.05,
+     101.5
+    ],
+    {
+     "via": [
+      178.05,
+      104.825
+     ]
+    }
+   ]
+  },
+  {
+   "red": "/Conectores/BTN2",
+   "ancho": 0.25,
+   "capa": "F",
+   "puntos": [
+    [
+     178.05,
+     104.825
+    ],
+    "U18.5"
+   ]
+  },
+  {
+   "red": "/Conectores/BTN3",
+   "ancho": 0.25,
+   "capa": "F",
+   "puntos": [
+    [
+     160.9,
+     98.875
+    ],
+    {
+     "via": [
+      160.9,
+      99.9
+     ]
+    }
+   ]
+  },
+  {
+   "red": "/Conectores/BTN3",
+   "ancho": 0.25,
+   "capa": "In2",
+   "puntos": [
+    [
+     160.9,
+     99.9
+    ],
+    [
+     160.9,
+     101.05
+    ],
+    [
+     178.7,
+     101.05
+    ],
+    {
+     "via": [
+      178.7,
+      105.475
+     ]
+    }
+   ]
+  },
+  {
+   "red": "/Conectores/BTN3",
+   "ancho": 0.25,
+   "capa": "F",
+   "puntos": [
+    [
+     178.7,
+     105.475
+    ],
+    "U18.6"
+   ]
+  },
+  {
+   "red": "/Conectores/BTN4",
+   "ancho": 0.25,
+   "capa": "F",
+   "puntos": [
+    [
+     171.1,
+     98.875
+    ],
+    {
+     "via": [
+      171.1,
+      99.9
+     ]
+    }
+   ]
+  },
+  {
+   "red": "/Conectores/BTN4",
+   "ancho": 0.25,
+   "capa": "In2",
+   "puntos": [
+    [
+     171.1,
+     99.9
+    ],
+    [
+     171.8,
+     100.6
+    ],
+    [
+     179.325,
+     100.6
+    ],
+    {
+     "via": [
+      179.325,
+      106.125
+     ]
+    }
+   ]
+  },
+  {
+   "red": "/Conectores/BTN4",
+   "ancho": 0.25,
+   "capa": "F",
+   "puntos": [
+    [
+     179.325,
+     106.125
+    ],
+    "U18.7"
+   ]
+  },
+  {
+   "red": "Net-(D4-A)",
+   "ancho": 0.25,
+   "capa": "F",
+   "puntos": [
+    "R13.2",
+    "D4.2"
+   ]
+  },
+  {
+   "red": "/BTN_INT",
+   "ancho": 0.25,
+   "capa": "F",
+   "puntos": [
+    "U18.13",
+    {
+     "via": [
+      180.6,
+      104.175
+     ]
+    }
+   ]
+  },
+  {
+   "red": "/BTN_INT",
+   "ancho": 0.25,
+   "capa": "In2",
+   "puntos": [
+    [
+     180.6,
+     104.175
+    ],
+    [
+     181.3,
+     103.475
+    ],
+    [
+     181.3,
+     98.6
+    ],
+    {
+     "via": [
+      182.95,
+      98.6
+     ]
+    }
+   ]
+  },
+  {
+   "red": "/BTN_INT",
+   "ancho": 0.25,
+   "capa": "F",
+   "puntos": [
+    [
+     182.95,
+     98.6
+    ],
+    "R79.2"
+   ]
+  },
+  {
+   "red": "/Conectores/BTN5",
+   "ancho": 0.25,
+   "capa": "F",
+   "puntos": [
+    [
+     181.3,
+     98.875
+    ],
+    [
+     [
+      "U18.9",
+      0.45
+     ],
+     98.875
+    ],
+    {
+     "via": [
+      [
+       "U18.9",
+       0.45
+      ],
+      99.9
+     ]
+    }
+   ]
+  },
+  {
+   "red": "/Conectores/BTN5",
+   "ancho": 0.25,
+   "capa": "In2",
+   "puntos": [
+    [
+     [
+      "U18.9",
+      0.45
+     ],
+     99.9
+    ],
+    {
+     "via": [
+      [
+       "U18.9",
+       0.45
+      ],
+      107.55
+     ]
+    }
+   ]
+  },
+  {
+   "red": "/Conectores/BTN5",
+   "ancho": 0.25,
+   "capa": "F",
+   "puntos": [
+    [
+     [
+      "U18.9",
+      0.45
+     ],
+     107.55
+    ],
+    [
+     [
+      "U18.9",
+      0
+     ],
+     107.1
+    ],
+    "U18.9"
+   ]
+  },
+  {
+   "red": "+3V3",
+   "ancho": 0.25,
+   "capa": "F",
+   "puntos": [
+    "R79.1",
+    [
+     185.525,
+     102.225
+    ],
+    "C52.1"
+   ]
+  },
+  {
+   "red": "+3V3",
+   "ancho": 0.25,
+   "capa": "F",
+   "puntos": [
+    "R13.1",
+    [
+     185.525,
+     100.15
+    ]
+   ]
+  }
+ ]
+}
