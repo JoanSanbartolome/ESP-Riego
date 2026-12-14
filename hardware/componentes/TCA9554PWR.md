@@ -16,6 +16,8 @@ verificado_por:
 
 # TCA9554PWR · expansor de los pulsadores
 
+> **DEC-0040 (2026-12-14):** ya no se usa en la v3.0 (sin pulsadores); la ficha queda como referencia.
+
 ## Datos clave
 
 | Parámetro | Valor | Fuente (página) |

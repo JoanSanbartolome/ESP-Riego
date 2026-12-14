@@ -1,6 +1,6 @@
 # Especificaciones de la PCB v2
 
-**Estado:** borrador v0.13 (2026-12-09). Los cambios respecto a la v0.1 están en [DEC-0002](../gestion/decisiones/DEC-0002-objetivo-v2-revisado.md), [DEC-0003](../gestion/decisiones/DEC-0003-salidas-high-side-y-limitador.md), [DEC-0004](../gestion/decisiones/DEC-0004-fuente-led-y-carga-maxima.md), [DEC-0008](../gestion/decisiones/DEC-0008-led-rojo-rueda-libre-y-separacion-salidas.md), [DEC-0011](../gestion/decisiones/DEC-0011-sin-pulsos-pulsadores-conector-y-valvulas.md), [DEC-0012](../gestion/decisiones/DEC-0012-expansion-i2c.md), [DEC-0014](../gestion/decisiones/DEC-0014-salidas-con-limites-nominales.md), [DEC-0015](../gestion/decisiones/DEC-0015-esquema-legible.md), [DEC-0016](../gestion/decisiones/DEC-0016-criterios-de-colocacion.md), [DEC-0019](../gestion/decisiones/DEC-0019-desglose-fase-4-caja-y-cobre.md), [DEC-0023](../gestion/decisiones/DEC-0023-v3-cinco-salidas.md), [DEC-0038](../gestion/decisiones/DEC-0038-placa-de-4-capas-y-par-usb.md), [DEC-0039](../gestion/decisiones/DEC-0039-plan-de-rutado-en-4-capas.md) y en el [historial](#10-historial).
+**Estado:** borrador v0.14 (2026-12-14). Los cambios respecto a la v0.1 están en [DEC-0002](../gestion/decisiones/DEC-0002-objetivo-v2-revisado.md), [DEC-0003](../gestion/decisiones/DEC-0003-salidas-high-side-y-limitador.md), [DEC-0004](../gestion/decisiones/DEC-0004-fuente-led-y-carga-maxima.md), [DEC-0008](../gestion/decisiones/DEC-0008-led-rojo-rueda-libre-y-separacion-salidas.md), [DEC-0011](../gestion/decisiones/DEC-0011-sin-pulsos-pulsadores-conector-y-valvulas.md), [DEC-0012](../gestion/decisiones/DEC-0012-expansion-i2c.md), [DEC-0014](../gestion/decisiones/DEC-0014-salidas-con-limites-nominales.md), [DEC-0015](../gestion/decisiones/DEC-0015-esquema-legible.md), [DEC-0016](../gestion/decisiones/DEC-0016-criterios-de-colocacion.md), [DEC-0019](../gestion/decisiones/DEC-0019-desglose-fase-4-caja-y-cobre.md), [DEC-0023](../gestion/decisiones/DEC-0023-v3-cinco-salidas.md), [DEC-0038](../gestion/decisiones/DEC-0038-placa-de-4-capas-y-par-usb.md), [DEC-0039](../gestion/decisiones/DEC-0039-plan-de-rutado-en-4-capas.md), [DEC-0040](../gestion/decisiones/DEC-0040-sin-pulsadores-manuales.md) y en el [historial](#10-historial).
 
 Decisiones de partida:
 
@@ -17,7 +17,7 @@ Controlador de riego de **5 salidas**, con temperatura y humedad medidas en la p
 
 - Las salidas alimentan en continua, a la tensión de entrada, una electroválvula cada una, con un *high-side* inteligente por canal, con protección y diagnóstico (D8, DEC-0003), detrás de un limitador común del bus de salidas. No se diseñan para una válvula concreta: la carga admitida la fijan los límites de uso de la placa (REL-11, DEC-0014).
 - Las válvulas instaladas (Bermad S-390-3-D, con bobina de 24 V AC alimentada en continua; DEC-0011) son un ejemplo de carga: se comprueba que caben en los límites de uso, sin que condicionen el diseño (DEC-0014).
-- 5 pulsadores manuales en la placa, uno por salida, que lee el firmware (EXP-03).
+- Sin pulsadores manuales en la placa: las salidas se accionan desde Home Assistant (DEC-0040).
 - El número de canales se puede ampliar con un módulo de expansión (D9).
 - La v2 corrige los hallazgos de [01-analisis-v1.md](01-analisis-v1.md) y se monta en JLCPCB.
 - No incluye sensor de nivel de depósito (DEC-0002) ni entrada de pulsos o de lluvia (DEC-0011).
@@ -31,7 +31,7 @@ Controlador de riego de **5 salidas**, con temperatura y humedad medidas en la p
 | Salidas | 4 relés, opto + BC817 | 5 salidas alimentadas de 24 V DC con *high-side* inteligente (BTT6050-1ERA) y limitador común; una válvula por salida, dentro de los límites de uso de la placa (DEC-0014) |
 | Nivel | 4–20 mA alimentado a 12 V | Eliminado |
 | Temperatura / humedad | DHT11 en placa | Sensor I²C en placa (SHT4x o similar), aislado térmicamente, que mide el aire de la caseta |
-| Accionamiento manual | Hoja `Panel_Control` sin conectar (H9) | 5 pulsadores en la placa, uno por salida, leídos por el firmware |
+| Accionamiento manual | Hoja `Panel_Control` sin conectar (H9) | Sin pulsadores en la placa; desde Home Assistant (DEC-0040) |
 | Expansión | — | Conector para un módulo de más canales (D9) |
 | Instalación | Caja estanca | Interior, caja ventilada a la pared |
 | Montaje | Todo a mano, 1210 / 0805 | SMT JLCPCB (≥ 0603) + THT a mano |
@@ -56,7 +56,6 @@ flowchart LR
     MCU <--> TH["Sensor T/HR en placa (I²C)"]
     MCU <--> EXP["Conector de expansión (I²C + GPIO)"]
     OR --> EXP
-    BTN["5 pulsadores manuales"] --> MCU
     PROT --> VMON["Divisor VIN → ADC1"]
     VMON --> MCU
 ```
@@ -124,7 +123,6 @@ Prioridad: **M** debe · **S** debería · **C** podría.
 | ID | P | Requisito |
 |---|---|---|
 | EXP-02 | M | Conector de expansión con ESD: I²C, alimentación, al menos 2 GPIO (una de interrupción), 3V3 y GND. SPEC-0006 fija sus pines, tensiones, tipo y ESD junto con el informe de viabilidad (EXP-04), antes de cerrar el esquema (DEC-0011). |
-| EXP-03 | S | 5 pulsadores de accionamiento manual en la placa, uno por salida, en fila en el centro de la placa (solo se alcanzan con la caja abierta). Los lee el firmware con antirrebote; no actúan directamente sobre la salida, y el accionamiento manual mantiene las protecciones del firmware (REL-08, FW-04). Retoma la hoja `Panel_Control` del TFG (DEC-0011). |
 | EXP-04 | M | Ampliación de canales con un módulo de expansión. El informe de viabilidad de SPEC-0006 (`docs/diseno/viabilidad-expansion.md`) compara arquitecturas, componentes y costes y fija el conector EXP-02 (DEC-0011). D9 decidida: arquitectura 1, I²C con TCA9535 y ADS1115 (DEC-0012). |
 | EXP-05 | M | El módulo de expansión tiene su propia entrada de 24 V DC y su propio limitador para sus salidas. EXP-02 no lleva 24 V: la placa solo le da la lógica (5 V y 3,3 V, cada uno con su TPS2553; DEC-0012, VAL-0006-01 punto a). ALI-01, ALI-12 y ALI-13 no cambian. |
 
@@ -138,7 +136,7 @@ Prioridad: **M** debe · **S** debería · **C** podría.
 | FAB-04 | M | Plano de GND continuo en la capa 2, sin pistas ni cortes salvo la zona libre de la antena y la isla del SHT40, y GND en B.Cu bajo las señales de la capa 3, salvo las islas de disipación; sin cortes bajo el buck ni bajo las señales analógicas; cosido de vías. |
 | FAB-05 | M | SMD mínimo 0603 (sin 0402). Cada componente con campo `LCSC Part#` (preferencia: piezas *Basic* de JLCPCB) y exportación de BOM + CPL para JLCPCB. |
 | FAB-06 | M | Componentes THT (bornes) en la cara superior, soldados a mano o con montaje THT. |
-| FAB-07 | M | Conectores de campo en los bordes superior e inferior: salidas según REL-09, con 2 polos por canal (OUT_n y GND), es decir, 6 polos en el borde superior (30,5 mm a 5,08 mm) y 4 en el inferior (20,3 mm); en el inferior, también la entrada de alimentación y el conector de expansión. Antes del layout, `docs/diseno/` justifica la longitud de cada borde con los taladros M3. Los laterales quedan para la antena (MCU-02), el USB-C (accesible desde fuera) y el sensor de temperatura y humedad (AMB-02). Los pulsadores de EXP-03 van en el centro de la placa, no en los bordes. |
+| FAB-07 | M | Conectores de campo en los bordes superior e inferior: salidas según REL-09, con 2 polos por canal (OUT_n y GND), es decir, 6 polos en el borde superior (30,5 mm a 5,08 mm) y 4 en el inferior (20,3 mm); en el inferior, también la entrada de alimentación y el conector de expansión. Antes del layout, `docs/diseno/` justifica la longitud de cada borde con los taladros M3. Los laterales quedan para la antena (MCU-02), el USB-C (accesible desde fuera) y el sensor de temperatura y humedad (AMB-02). |
 | FAB-08 | M | Placa de 100 × 100 mm como máximo, dentro del precio de JLCPCB para ≤ 100 × 100 mm (DEC-0016). 4 taladros M3 para fijarla dentro de la caja. |
 | FAB-09 | M | Serigrafía con la función de cada borne, polaridades, tensión máxima y carga máxima por canal de las salidas (REL-05), versión y fecha. |
 | FAB-10 | C | Barniz conformado si el recinto es húmedo, con los conectores y el sensor de humedad enmascarados. |
@@ -183,7 +181,6 @@ Amplían las pruebas del pliego del TFG.
 | Consumo de la lógica | Potencia de entrada ≤ 4,8 W (≤ 0,2 A a 24 V) con las salidas apagadas, el Wi-Fi transmitiendo y el 5 V de la expansión a su carga máxima (ALI-12) |
 | Corte total de la fuente | La placa aparece como no disponible en Home Assistant; al volver la tensión, arranca con las salidas desactivadas (REL-04) |
 | Salidas | Cada uno de los 5 canales conmuta una carga en cada extremo de los límites de uso de REL-11 (la resistencia mínima, que a 30 V da la corriente de REL-05, y la carga mínima que detecta el diagnóstico) y, como ejemplo, una de las electroválvulas instaladas (DEC-0014); los canales y el limitador común quedan desactivados durante el reset y el flasheo (REL-04) |
-| Pulsadores manuales | Cada pulsador enciende y apaga solo su canal a través del firmware, con un cambio por pulsación, sin rebotes (EXP-03) |
 | Wi-Fi / Home Assistant | Conexión, OTA e integración correctas |
 | Temperatura / humedad | Tras calibrar la corrección de AMB-02, lectura coherente (±0,5 °C, ±3 % HR) con una referencia situada en la caseta, fuera de la caja, en reposo y tras 1 h con las 5 salidas activas, aplicando en cada estado la corrección de AMB-02 que le corresponde (fija, o según las salidas activas) |
 | Cortocircuito en una salida | Corto franco en el borne y con un cable largo (≥ 10 m), con la fuente de 5 A: actúa el limitador común; la lógica no se reinicia; el firmware deja apagado el canal en fallo, avisa en Home Assistant y los demás canales vuelven a funcionar en ≤ 5 s (REL-08) |
@@ -200,7 +197,7 @@ Amplían las pruebas del pliego del TFG.
 | D1 | Número de canales | **Cerrada:** 5, ampliables (DEC-0002; 6 hasta la v2.0, DEC-0023) |
 | D2 | Salida alimentada desde 24 V DC, contacto libre o ambas (REL-08) | **Cerrada:** solo salida alimentada (DEC-0003) |
 | D3 | Entrada de pulsos o de lluvia (EXP-01) | **Cerrada:** no hay entrada de pulsos ni de lluvia; EXP-01 retirado (DEC-0011) |
-| D4 | Pulsadores de forzado manual (EXP-03) | **Cerrada:** 5 en la placa, uno por salida, leídos por el firmware (DEC-0011, DEC-0023) |
+| D4 | Pulsadores de forzado manual (EXP-03) | **Cerrada:** sin pulsadores en la placa; EXP-03 retirado (DEC-0040; antes, 5 leídos por el firmware, DEC-0011 y DEC-0023) |
 | D5 | Modelo de caja ventilada y medidas internas | **Aplazada:** se diseña cuando la PCB esté terminada; entonces, la revisión en 3D con la caja y el recorte de la zona de U5 que dependa de ella (DEC-0019) |
 | D6 | Cobre de 1 oz o 2 oz | **Provisional:** 1 oz hasta el diseño térmico del rutado, con `Power_In` a 5 A y las salidas a 4,9 A (REL-05); si no basta, se proponen 2 oz con su coste (DEC-0019) |
 | D7 | ADC interno o ADS1115 para el 4–20 mA | **Sin objeto:** se elimina el sensor de nivel (DEC-0002) |
@@ -219,7 +216,7 @@ Amplían las pruebas del pliego del TFG.
 | H6 DHT11 | AMB-01, AMB-02, AMB-03 (se mide la caseta: DEC-0002, decisión 3) |
 | H7 Wemos enchufable | MCU-01, MCU-03, FAB-07 |
 | H8 Librerías absolutas | KIC-01 |
-| H9 Hojas huérfanas | KIC-02, EXP-03 |
+| H9 Hojas huérfanas | KIC-02 (EXP-03, retirado por DEC-0040, retomaba la hoja `Panel_Control`) |
 | H10 DRC | KIC-03 |
 | H11 Tamaño y encapsulados | FAB-05, FAB-08 |
 | H12 Firmware | FW-01, FW-02 |
@@ -239,6 +236,7 @@ Sus IDs no se reutilizan.
 | NIV-07 | v0.2 | DEC-0002 | Se elimina el sensor de nivel (DEC-0002, decisión 4) | ADC externo ADS1115 |
 | NIV-08 | v0.2 | DEC-0002 | Se elimina el sensor de nivel (DEC-0002, decisión 4) | Segundo canal 4–20 mA |
 | EXP-01 | v0.6 | DEC-0011 | Sin caudalímetro ni sensor de lluvia (DEC-0011, decisión 1); GPIO37 (`PULSE_IN`) queda libre | 1 entrada digital o de pulsos (S), protegida, para un caudalímetro o un sensor de lluvia: de 5 a 24 V o contacto seco |
+| EXP-03 | v0.14 | DEC-0040 | Los pulsadores y su TCA9554 ocupaban el centro de la placa y entorpecían el rutado; las salidas se accionan desde Home Assistant. GPIO39 (`BTN_INT`) queda libre | 5 pulsadores de accionamiento manual en la placa (S), uno por salida, en fila en el centro, leídos por el firmware con antirrebote y sin actuar directamente sobre la salida (REL-08, FW-04) |
 | AMB-04 | v0.2 | DEC-0002 | Ya no hay conector de sonda externa propio: el sensor va en placa (decisión 3) y la sonda opcional usa el I²C de expansión (AMB-03) | Compatibilidad 1-Wire (DS18B20) en el conector del sensor externo |
 
 En la v0.2 se redefinen sin cambiar de ID. Cuando se redefinieron, solo SPEC-0005 citaba alguno (REL-01, REL-03 y REL-05), y ya con el sentido nuevo.
@@ -318,3 +316,4 @@ En la v0.11 (SPEC-0043, DEC-0023), la placa v3.0:
 | v0.11 | 2026-12-02 | Placa v3.0 con 5 salidas y 5 pulsadores (se quita el canal 6): §1–§3, REL-01, REL-05, REL-06, REL-09, EXP-03, FAB-07, ALI-12, §6 y D1 y D4 | SPEC-0043 · DEC-0023 |
 | v0.12 | 2026-12-08 | FAB-01: 4 capas (pila estándar de JLCPCB) con plano de GND interno, en lugar de 2 | SPEC-0048 · DEC-0038 |
 | v0.13 | 2026-12-09 | FAB-04: GND continuo en la capa 2 y en B.Cu bajo la capa 3, en lugar de «en ambas caras» (VAL-0048-01, M02) | SPEC-0048 · DEC-0039 |
+| v0.14 | 2026-12-14 | EXP-03 retirado: sin pulsadores manuales en la placa (D4). Cambian §1, §2, §3, FAB-07, §6 y §8 | SPEC-0047 · DEC-0040 |

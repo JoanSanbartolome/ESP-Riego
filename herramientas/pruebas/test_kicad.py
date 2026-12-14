@@ -612,7 +612,7 @@ class Hoja(unittest.TestCase):
         tablas = campos.tablas_por_defecto(archivos)
         self.assertIs(tablas["canal.kicad_sch"], tablas["salidas.kicad_sch"])
         r = campos.revisar(archivos, tablas)
-        self.assertEqual((r["piezas"], r["tabla"]), (182, []))
+        self.assertEqual((r["piezas"], r["tabla"]), (174, []))
         tablas["salidas.kicad_sch"]["U99"] = {"Value": "X"}
         r = campos.revisar(archivos, tablas)
         self.assertEqual(r["tabla"], ["canal.kicad_sch, salidas.kicad_sch: en la tabla y no en la hoja: U99"])
@@ -652,7 +652,7 @@ class Hoja(unittest.TestCase):
         r = verificar(proy)
         self.assertEqual(r["erc"]["errores"], 0, r["erc"])
         puntos = {x["punto"]: x for x in comprobar.resumen(proy)["puntos"]}
-        self.assertIn("184 piezas", puntos["esquema.campos"]["detalle"][0])          # una pieza por instancia
+        self.assertIn("176 piezas", puntos["esquema.campos"]["detalle"][0])          # una pieza por instancia
         self.assertEqual(puntos["esquema.cruces"]["estado"], "OK", puntos["esquema.cruces"])
         self.assertIn("prueba_canal.kicad_sch: R901 fuera de un recuadro", puntos["esquema.recuadros"]["detalle"])
         # extraer conserva las refs de cada instancia y las subhojas; generar desde ahí da la misma netlist
@@ -829,7 +829,7 @@ class Hoja(unittest.TestCase):
         _comun.escribir(raiz, _comun.leer(raiz).replace('(pin "I2C_SCL" input', '(pin "I2C_SCL" output', 1))  # la descripción manda
         codigo, salida, error = correr("hoja", "raiz", desc, "--proyecto", proy, "-o", raiz)
         self.assertEqual(codigo, 0, salida + error)
-        self.assertIn("5 hojas, 50 pines de hoja, 50 etiquetas o NC · avisos 0", salida)
+        self.assertIn("5 hojas, 46 pines de hoja, 46 etiquetas o NC · avisos 0", salida)
         self.assertEqual(hoja.extraer_raiz(raiz), d)
         self.assertEqual(pines(raiz), pines(BASE / "v2" / "esp-riego.kicad_sch"))
         codigo, salida, error = correr("hoja", "netlist", BASE / "v2", proy)              # mismas redes, con sus nombres
@@ -886,19 +886,19 @@ class Hoja(unittest.TestCase):
     def test_netlist_plan(self):
         """hoja.py netlist --plan: cada red del plan, con exactamente esos pines; NC; sección; entradas sin interpretar."""
         doc = TMP / "plan.md"
-        doc.write_text("# Doc\n\n## Anexo A. Plan\n\n| Red | Pines |\n|---|---|\n| `/I2C_SDA` = {U5-34, R24-2, U13-1, U18-15} | |\n"
-                       "- Internas: ILIM_5V {U14-5, R69-1}; NC {U18-11, U18-12}; BTN1…BTN6 {SWn-1, U18 P0…P5}.\n\n"
+        doc.write_text("# Doc\n\n## Anexo A. Plan\n\n| Red | Pines |\n|---|---|\n| `/I2C_SDA` = {U5-34, R24-2, U13-1} | |\n"
+                       "- Internas: ILIM_5V {U14-5, R69-1}; NC {U5-32, U18-12}; BTN1…BTN6 {SWn-1, U18 P0…P5}.\n\n"
                        "## Otra\n\n- X = {U5-34}\n", encoding="utf-8")
         codigo, salida, error = correr("hoja", "netlist", BASE / "v2", "--plan", doc, "--seccion", "Anexo A")
         self.assertEqual(codigo, 0, salida + error)
-        self.assertIn("(Anexo A): 3 redes, 8 pines; 0 diferencias; 1 entradas sin interpretar", salida)
+        self.assertIn("(Anexo A): 3 redes, 7 pines; 0 diferencias; 1 entradas sin interpretar", salida)
         codigo, salida, _ = correr("hoja", "netlist", BASE / "v2", "--plan", doc)
         self.assertEqual(codigo, 1)
         self.assertIn("X: no está en la netlist (sus pines están en /I2C_SDA)", salida)
         plan, ignoradas = hoja.leer_plan(doc.read_text(encoding="utf-8"), "anexo a")
-        self.assertEqual(plan[0], ("/I2C_SDA", [("U5", "34"), ("R24", "2"), ("U13", "1"), ("U18", "15")]))
+        self.assertEqual(plan[0], ("/I2C_SDA", [("U5", "34"), ("R24", "2"), ("U13", "1")]))
         self.assertEqual(len(ignoradas), 1)
-        net = {"redes": {"/I2C_SDA": {("U5", "34"), ("R24", "2"), ("U18", "15"), ("R99", "1")},
+        net = {"redes": {"/I2C_SDA": {("U5", "34"), ("R24", "2"), ("R99", "1")},
                          "/Conectores/ILIM_5V": {("U14", "5"), ("R69", "1")}, "/Otra/ILIM_5V": {("R1", "1")},
                          "unconnected-(U18-P6-Pad11)": {("U18", "11")}, "GND": {("U18", "12"), ("U13", "1")}}}
         dif = hoja.comparar_plan(net, plan)
@@ -1055,7 +1055,7 @@ class Colocacion(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         for r in reglas + clases:
             self.assertRegex(r["origen"], r"[A-Z]{3}-\d\d|\.md §|DEC-\d{4}|\.md\b", r["id"])
-        self.assertTrue({"borde", "hacia", "cerca_par", "lejos", "fila", "zona", "sale", "libre"} <= {r["tipo"] for r in reglas})
+        self.assertTrue({"borde", "hacia", "cerca_par", "lejos", "sale", "libre"} <= {r["tipo"] for r in reglas})
         self.assertEqual(colocacion.clase_de("/Alimentacion/VIN_PROT", clases), ("Power_In", 3))
         self.assertEqual(colocacion.clase_de("/Salidas/Canal1/OUT", clases), ("Salidas", 3))
         self.assertEqual(colocacion.clase_de("GND", clases), ("GND", 0))

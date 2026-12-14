@@ -4,6 +4,9 @@
 **Requisitos:** KIC-02, KIC-03, KIC-06, ALI-11, ALI-12, ALI-13, MCU-05, REL-04, REL-11, FAB-05 y FW-02 de `docs/02` v0.8; DEC-0014 y DEC-0015.
 **Fuentes:** netlist de `hardware/v2` (`kicad-cli sch export netlist`, 197 piezas, 165 redes, 2026-11-19); `docs/diseno/<bloque>.md`; datasheets de `hardware/componentes/datasheets/` (páginas del PDF).
 
+
+> **DEC-0040 (2026-12-14):** sin pulsadores manuales: U18, SW3–SW7, R79, C52 y `BTN_INT` ya no están en el diseño (GPIO39 libre; en el bus I²C de la placa solo queda U13). Las filas que los citan quedan como historial.
+
 ## 0. Resumen
 
 **Decisiones**

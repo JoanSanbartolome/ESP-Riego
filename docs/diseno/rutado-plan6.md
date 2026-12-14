@@ -2,6 +2,9 @@
 
 Versión 0.1 · 2026-12-10 · ing-diseno · estado: **aprobado (P1–P6)**, como recomienda el §6 (usuario, 2026-12-10; `gestion/ESTADO.md`). Base: commit 8875442 (161 sin conectar: GND 70, señales 91). Imagen: `rutado-plan6.png` (F.Cu en claro, L3 existente en gris; rojo, lo que se quita; azul, L3 nuevo; verde, F nuevo; magenta, piezas). Sin cambios en `hardware/v2`.
 
+
+> **DEC-0040 (2026-12-14):** sin pulsadores. Ya no existen U18, R79, C52, SW3–SW7, BTN1–BTN5 ni `BTN_INT`: lo que este documento dice de ellos (P1, P5, el grupo 5, el cruce de `BTN_INT` bajo U5 y la rama de SDA/SCL a U18) ya no se aplica. Tras quitarlos, la PCB queda con 106 sin conectar.
+
 ## 0. Resumen
 
 - **Causa.** Tres recorridos largos de L3 de los pasos 5 y 6 cierran los pasillos que el §8.7 de `rutado-diagnostico.md` reservaba: LIM_EN/LIM_FLT en y 91,6/92,4 (bajo la fila R26–R40), EN en «L» bajo la fila superior de U5, y VBUS de J2 a lo largo de y 119–120,35 (28 mm). Además, VBUS-B y +5V cruzan la columna analógica justo donde debe girar la autopista D-SO.

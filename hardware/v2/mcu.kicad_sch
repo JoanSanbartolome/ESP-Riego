@@ -3248,6 +3248,10 @@
 		(uuid "3a2c0a58-431e-4034-944f-3df326821e1c")
 	)
 	(no_connect
+		(at 175.26 109.22)
+		(uuid "7d6528e1-9979-4de8-9ed1-b04ae53f55b0")
+	)
+	(no_connect
 		(at 175.26 86.36)
 		(uuid "64427849-94f2-4f8e-b067-457955bea0d0")
 	)
@@ -3596,16 +3600,6 @@
 			(type default)
 		)
 		(uuid "30c64886-8e66-4d29-9158-1777306a635c")
-	)
-	(wire
-		(pts
-			(xy 175.26 109.22) (xy 180.34 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f1b6edf8-e104-4044-bffa-c117f5519efa")
 	)
 	(wire
 		(pts
@@ -4768,17 +4762,6 @@
 			(justify left)
 		)
 		(uuid "402188c7-3748-4968-bfef-df422c536cea")
-	)
-	(hierarchical_label "BTN_INT"
-		(shape input)
-		(at 180.34 109.22 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "ea2352f7-9d9f-43e5-88e7-9fe846f97b62")
 	)
 	(hierarchical_label "I2C_SDA"
 		(shape bidirectional)

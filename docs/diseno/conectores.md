@@ -5,6 +5,9 @@
 **Decisiones:** DEC-0011 (sin entrada de pulsos; pulsadores), DEC-0012 (D9: expansión I²C con TCA9535 + ADS1115; conector de `viabilidad-expansion.md` §10) y DEC-0013 (pulsadores con TCA9554).
 **Hoja:** `hardware/v2/conectores.kicad_sch` (A3). **Campos y stock:** `hardware/componentes/campos-conectores.csv` y `stock-conectores.csv` (JLCPCB, 2026-11-15).
 
+
+> **DEC-0040 (2026-12-14):** EXP-03 retirado; sin pulsadores en la placa. SW3–SW7, U18, R79, C52 y las redes BTN1–BTN5 y `BTN_INT` se quitan del esquema y de la PCB; GPIO39 queda libre. Las secciones de los pulsadores (§1, §3 y sus filas en §0, §5 y §6) quedan como historial.
+
 ## 0. Resumen
 
 ```

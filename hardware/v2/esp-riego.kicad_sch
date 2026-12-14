@@ -14,18 +14,6 @@
 	(lib_symbols
 
 	)
-	(junction
-		(at 76.2 81.28)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "27111bff-01a8-460c-862d-60e08c4d7223")
-	)
-	(junction
-		(at 81.28 78.74)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "473a1af1-1803-4ccc-b4e8-a75b6c52feb9")
-	)
 	(wire
 		(pts
 			(xy 66.04 33.02) (xy 215.9 33.02)
@@ -128,26 +116,6 @@
 	)
 	(wire
 		(pts
-			(xy 66.04 73.66) (xy 119.38 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bd7736b4-a652-4644-8542-2cebb4c6d6e9")
-	)
-	(wire
-		(pts
-			(xy 66.04 78.74) (xy 81.28 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "db26a6f1-ab09-46e2-8456-34149020379d")
-	)
-	(wire
-		(pts
 			(xy 81.28 78.74) (xy 119.38 78.74)
 		)
 		(stroke
@@ -155,16 +123,6 @@
 			(type default)
 		)
 		(uuid "5b460425-9666-40d7-b575-25b8d5493795")
-	)
-	(wire
-		(pts
-			(xy 66.04 81.28) (xy 76.2 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "79c5ed99-7c2e-44e6-9001-de26ed6d5a32")
 	)
 	(wire
 		(pts
@@ -425,16 +383,6 @@
 			(justify left bottom)
 		)
 		(uuid "c2b03c67-f836-4ad1-a3fb-ef58e73bcba5")
-	)
-	(label "BTN_INT"
-		(at 91.44 73.66 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "9597a973-2c03-447a-93f0-20ece7ea0bdd")
 	)
 	(label "I2C_SDA"
 		(at 91.44 78.74 0)
@@ -946,16 +894,6 @@
 				(justify left)
 			)
 		)
-		(pin "BTN_INT" input
-			(at 119.38 73.66 180)
-			(uuid "35e17922-5a6f-464d-b35f-e22306b12f0e")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(pin "I2C_SDA" bidirectional
 			(at 119.38 78.74 180)
 			(uuid "b2b1e20b-1990-438b-9699-64f5673991da")
@@ -1271,36 +1209,6 @@
 		(pin "EXP_EN" input
 			(at 66.04 71.12 0)
 			(uuid "8bbd1d83-82fa-447f-ae47-fb2ee6b391c4")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "BTN_INT" output
-			(at 66.04 73.66 0)
-			(uuid "983df143-a3cc-4278-9d2f-ec4d723ec99d")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "I2C_SDA" bidirectional
-			(at 66.04 78.74 0)
-			(uuid "f2709952-da0d-4471-ab3d-afbeeaafc61b")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "I2C_SCL" input
-			(at 66.04 81.28 0)
-			(uuid "c65ac444-b7e3-4e82-9e23-60cf52e3ff47")
 			(effects
 				(font
 					(size 1.27 1.27)

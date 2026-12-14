@@ -9,6 +9,9 @@
 > - **LMR:** TI LMR36520 (`datasheets/LMR36520.pdf`); **TPS:** TI TPS2116 (`datasheets/TPS2116.pdf`).
 > - `mcu.md` §1, §8.2, §9.2, §11 y §12; `alimentacion.md` §3.9 y §10; `salidas.md` §6.
 
+
+> **DEC-0040 (2026-12-14):** U18 (TCA9554) se quita: el SHT40 es el único dispositivo del bus I²C de la placa, que sigue a 100 kHz.
+
 ## 0. Resumen
 
 ```

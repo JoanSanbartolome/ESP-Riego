@@ -33,7 +33,7 @@ Una regla por fila, sacada del texto de un DEC o de sus secciones «Tras …», 
 | requisitos | Las 5 salidas pueden estar activas a la vez. | DEC-0002, DEC-0023 | ALI-12, REL-05 |
 | requisitos | Ante un corte de la fuente basta con que Home Assistant vea la placa «no disponible»: sin reserva de energía. | DEC-0002 | ALI-09, FW-03 |
 | requisitos | Sin entrada de pulsos ni de lluvia. | DEC-0011 | — |
-| requisitos | 5 pulsadores manuales en la placa, uno por salida, en fila en el centro, que lee el firmware con antirrebote sin actuar directamente sobre la salida. | DEC-0011, DEC-0023 | EXP-03 |
+| requisitos | Sin pulsadores manuales en la placa (EXP-03 retirado): SW3–SW7, U18, R79 y C52 fuera; las salidas se accionan desde Home Assistant. | DEC-0040 | — |
 | requisitos | El diseño no se hace a medida de una válvula: la placa publica sus límites de uso en una tabla, como un manual. | DEC-0014 | REL-11 |
 | requisitos | El módulo de expansión lleva su propia entrada de 24 V y su propio limitador, y EXP-02 no lleva 24 V. | DEC-0012, DEC-0014 | EXP-05 |
 | requisitos | Esquema legible: subhoja «Canal» repetida 5 veces (DEC-0023), un recuadro por bloque con nombre, referencias y requisitos, cables dentro del bloque, etiquetas solo para lo que sale y rejilla de 1,27 mm. | DEC-0015, DEC-0023 | KIC-02, KIC-06 |
@@ -61,20 +61,18 @@ Una regla por fila, sacada del texto de un DEC o de sus secciones «Tras …», 
 | salidas | Separación de 0,6 mm en la clase `Salidas` cuando un objeto es un pad de U7–U11, R57–R61 o C33–C37 o está en su patio, y 1 mm en el resto, escrita en las reglas de diseño. | DEC-0008, DEC-0023 | FAB-03 |
 | salidas | C27–C31 y C33–C37 son de 100 nF 100 V Basic (C28233). | DEC-0018, DEC-0023 | REL-10 |
 | MCU | LED de estado D5 rojo (KT-0603R, C2286), con la serigrafía «STATUS». | DEC-0008 | MCU-07 |
-| MCU | GPIO39 es `BTN_INT`. Analógicas en ADC1: IS1 GPIO10, IS2 GPIO9, IS3 GPIO3 (solo entrada), IS4 GPIO4, IS5 GPIO5, LIM_IMON GPIO6 y VIN_SENSE GPIO7. GPIO1, 2, 8, 17, 18 y 37 quedan libres. | DEC-0013, DEC-0023, DEC-0029 | MCU-05 |
+| MCU | Analógicas en ADC1: IS1 GPIO10, IS2 GPIO9, IS3 GPIO3 (solo entrada), IS4 GPIO4, IS5 GPIO5, LIM_IMON GPIO6 y VIN_SENSE GPIO7. GPIO1, 2, 8, 17, 18, 37 y 39 quedan libres. | DEC-0023, DEC-0029, DEC-0040 | MCU-05 |
 | MCU | Los filtros RC de las analógicas van en su origen: cada uno de IS junto a su resistencia de medida (R45–R49) y C20 y C5 junto a su divisor, dentro de su bloque. | DEC-0031 | MCU-05, FAB-04 |
-| sensores | El SHT40 (0x44) y el TCA9554 (0x20) comparten el bus I²C de la placa a 100 kHz, con el riesgo de bloqueo aceptado. | DEC-0013 | AMB-01 |
+| sensores | El SHT40 (0x44) es el único dispositivo del bus I²C de la placa, a 100 kHz. | DEC-0040 | AMB-01 |
 | conectores | Bornes de salida de 2 polos (OUT_n y GND). | DEC-0003 | FAB-07 |
 | conectores | Expansión por I²C con TCA9535 y ADS1115 en el módulo, cuyo diseño queda fuera de la v2. | DEC-0012 | EXP-02, EXP-04 |
 | conectores | J10 es una cabecera IDC 2 × 5 de 2,54 mm polarizada BH254R-10P (C492448), horizontal y al ras del borde inferior, con el pinout de `viabilidad-expansion.md` §10. | DEC-0012, DEC-0017 | EXP-02, FAB-07 |
 | conectores | En EXP-02, 5 V y 3,3 V por sendos TPS2553, ESD con dos USBLC6-2SC6 y *pull-ups* de 2,2 kΩ en el lado del conector. | DEC-0012 | EXP-02 |
-| conectores | Pulsadores leídos por un TCA9554PWR (C477924) en 0x20, a GND con sus *pull-ups* internos de 100 kΩ e INT en GPIO39 con 10 kΩ a +3V3; respaldo PCA9554PWR (C2873588). | DEC-0013 | EXP-03, FW-04 |
 | colocación | Criterios por orden: fabricación de la clase más barata de JLCPCB, serigrafía legible, diseño térmico en la distribución y tamaño como variable. | DEC-0016 | FAB-02, FAB-05, FAB-09, AMB-02, MCU-02 |
 | colocación | Placa de 100 × 100 mm, que no crece; la caja (D5) se diseña cuando la PCB esté terminada. | DEC-0016, DEC-0019 | FAB-08 |
 | colocación | Cuerpo de cada pieza a ≥ 2,5 mm del borde, salvo J2 y J10, al ras; U5, con la antena, a 2,5–3,0 mm del borde lateral. | DEC-0016, DEC-0017, DEC-0024 | FAB-07, MCU-02 |
 | colocación | La antena de U5 va completamente dentro de la placa, en el borde lateral, con su zona libre de cobre en todas las capas hasta el borde. | DEC-0016, DEC-0024 | MCU-02 |
 | colocación | Cobre de disipación con +10 % de margen (U1, U4, Q1 y BTT6050) y +5 % en U2. En U4, ≥ 4,4 cm² sumando F.Cu y B.Cu unidos por vías, con 1 oz; su T_J se mide en el prototipo. | DEC-0016, DEC-0025 | AMB-02, ALI-07 |
-| colocación | El TCA9554 va junto a la fila de pulsadores, en el centro de la placa. | DEC-0013 | EXP-03 |
 | colocación | Sin consultar al usuario: desplazar o girar hasta 3 mm un pasivo de desacoplo, *bootstrap*, filtro o realimentación hacia su pin, o la pieza vecina que estorbe, para cumplir el datasheet, las restricciones o una regla de colocación; con cada pieza en el parte, sin obligatorias nuevas en `colocacion.py evaluar` y visible en la imagen del rutado. CI, conectores, elementos de fabricación y piezas del *floorplan* (más de 1 mm), más de 3 mm o lo que cambie coste, requisitos o decisiones se siguen consultando. | DEC-0026 | FAB-02 |
 | colocación | Resto de la fase 4, por orden: aplicar b4 a la PCB con la imagen aprobada; clases de red y `.kicad_dru`; rutado (potencia y salidas, analógica, señales y planos); cierre con DRC 0, paridad 0 y 3D. | DEC-0019 | FAB-02, FAB-03, FAB-08, KIC-04 |
 | colocación | Excepciones de `colocacion.py evaluar` por R33 fuera de la banda IS (DEC-0039): N01 de R33 con R26, SW3 y R32 (0,20–0,25 mm), T12 en la referencia de R26 hasta la serigrafía final y Q13 de U7, donde manda el cobre medido. | DEC-0039 | FAB-02 |

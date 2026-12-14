@@ -2,6 +2,9 @@
 
 SPEC-0047 · ing-diseno · 2026-12-14 · base: `hardware/v2` tras `paso6c-canales45`, `paso6c-u18` y `paso6c-sur`.
 
+
+> **DEC-0040 (2026-12-14):** sin pulsadores. Ya no existen U18, R79, C52, SW3–SW7, BTN1–BTN5 ni `BTN_INT`: lo que este documento dice de ellos (P1, P5, el grupo 5, el cruce de `BTN_INT` bajo U5 y la rama de SDA/SCL a U18) ya no se aplica. Tras quitarlos, la PCB queda con 106 sin conectar.
+
 ## 1. N2: las cuerdas bajo U5 no caben con los 4 cruces de P2
 
 El plan (§3, fila «Bajo U5 → P1») sacaba por el borde inferior de U5, por L3, ocho redes que salen de la columna este y de la fila superior. Al ordenarlas sobre el contorno salen estos cruces obligados:

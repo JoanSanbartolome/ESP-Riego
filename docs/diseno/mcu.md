@@ -13,6 +13,9 @@
 > - **USBLC6:** USBLC6-2SC6 Rev 5 (ficha). **UMW:** UMW USBLC6-2SC6, nov. 2024 (PDF de LCSC, C2687116). **TYPE-C:** TYPE-C-31-M-12 (ficha).
 > - **KT-0603R:** PDF de LCSC (C2286). **CL10A105KB8NNNC:** SimSurfing (curvas DC-bias y TCC; VAL-0021-01).
 
+
+> **DEC-0040 (2026-12-14):** sin pulsadores manuales (EXP-03 retirado). GPIO39 (`BTN_INT`) queda libre y sin conectar (U5-32); el bus I²C de la placa solo lleva el SHT40 (sigue a 100 kHz). Las filas de los pulsadores, U18, R79 y `BTN_INT` de este documento quedan como historial.
+
 ## 0. Resumen
 
 | Función | Pieza principal | Alternativa | Requisito |
@@ -267,7 +270,7 @@ Estado: **Z** = alta impedancia, sin *pull* interno · **WPU/WPD** = *pull-up* o
 | 36 | 29 | EXP_EN | Conectores (EXP-02) | S, activa alta (habilita el limitador de los módulos) | — | Z | Z | **R78 100 kΩ** a GND en el lado del MCU de R76 (470 Ω) → U17 → J10-10 (REL-04, §10.2) |
 | 37 | 30 | — (libre; vale para salidas) | — | — | — | Z | Z | — |
 | 38 | 31 | OUT_DEN (común a los 5 canales) | Salidas | S, activa alta | — | Z | **Bajo** (VMO) | 5 × R_DEN 10 kΩ + **R_PD 100 kΩ** a GND |
-| 39 | 32 | BTN_INT | Conectores (EXP-03) | E, activa baja (INT de drenador abierto de U18) | — | Z → WPU | Bajo (VPO) | R79 10 kΩ a +3V3 (`conectores.md` §3; DEC-0013) |
+| 39 | 32 | — (libre; BTN_INT hasta DEC-0040) | Conectores (EXP-03, retirado) | E, activa baja (INT de drenador abierto de U18) | — | Z → WPU | Bajo (VPO) | R79 10 kΩ a +3V3 (`conectores.md` §3; DEC-0013) |
 | 40 | 33 | LED_STATUS | MCU | S | — | Z | **Alto** (OEN): LED encendido | R23 1 kΩ, D5 (rojo) |
 | 41 | 34 | I2C_SDA (placa: SHT40 0x44 y TCA9554 0x20) | Sensores, Conectores | E/S (drenador abierto) | — | Z | Entrada | R24 4,7 kΩ a +3V3 |
 | 42 | 35 | I2C_SCL (placa) | Sensores | S (drenador abierto) | — | Z | Entrada | R25 4,7 kΩ a +3V3 |
